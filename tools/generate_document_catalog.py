@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(__file__).with_name('document_catalog.json')
@@ -40,6 +41,16 @@ def esc(value):
 def links(text):
     # Both Markdown and HTML links in the older index are preserved below.
     return set(re.findall(r'\]\(([^)]+)\)', text)) | set(re.findall(r'href="([^"]+)"', text))
+
+def reference_url(url):
+    """Match the destination rendered by the Markdown link converter."""
+    if not url or url.startswith(("#", "/", "../")) or urlsplit(url).scheme:
+        return url
+    path, separator, fragment = url.partition("#")
+    if path.endswith(".md"):
+        path = path.removesuffix(".md") + ".html"
+    return "./" + path.removeprefix("./") + separator + fragment
+
 
 def display_name(row, lang):
     name = esc(row['name_' + lang])
@@ -148,7 +159,8 @@ def render(rows, lang, old):
             'Nim-ACLのライセンスはリポジトリの `LICENSE`（CC0）を参照してください。既存のライセンス本文は変更していません。' if ja else 'See the repository-root `LICENSE` (CC0) for Nim-ACL. The existing license text is unchanged.', '']
     # Preserve old guide URLs and all links that are not represented in the new table.
     rendered = '\n'.join(out)
-    additional = sorted((links(old) | set(legacy['links'])) - links(rendered))
+    known = {reference_url(url) for url in links(rendered)}
+    additional = sorted({reference_url(url) for url in links(old) | set(legacy['links'])} - known)
     if additional:
         out += ['<h2 id="_5">既存のガイドと参照先</h2>' if ja else '## Existing guides and references', '']
         for url in additional:
@@ -177,7 +189,7 @@ def main():
         path = directory / 'index.md'
         old = path.read_text()
         new = render(rows, lang, old)
-        assert not (links(old) - links(new)), 'Existing index links must remain accessible'
+        assert {reference_url(url) for url in links(old)} <= {reference_url(url) for url in links(new)}, 'Existing index links must remain accessible'
         path.write_text(new)
         for name in ('catalog.css', 'catalog.js'):
             asset = Path(__file__).with_name('doc_assets') / name

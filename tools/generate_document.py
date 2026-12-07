@@ -385,6 +385,12 @@ def convert_doc_dir(dirname: str, lang: str, template: str) -> int:
         if "lib" in rel_parts:
             continue
 
+        if md_path.read_text(encoding="utf-8").startswith("<!-- NIM_ACL_COMPATIBILITY_SHIM -->\n"):
+            redirect = md_path.with_suffix(".html")
+            if not redirect.is_file() or 'http-equiv="refresh"' not in redirect.read_text(encoding="utf-8"):
+                raise ValueError(f"Missing compatibility redirect: {redirect.relative_to(ROOT)}")
+            continue
+
         html_path = convert_one(md_path, doc_dir, lang, template, keywords)
         print(f"write: {html_path.relative_to(ROOT)}")
         count += 1

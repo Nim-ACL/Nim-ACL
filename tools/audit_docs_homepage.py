@@ -127,19 +127,19 @@ for fragment in (
     )
 
 ja_headings = [
-    "## ライブラリマップ",
+    "## アルゴリズム辞典",
     "### まず使う標準API",
     "### 最近追加・整備されたAPI",
-    "### 分野別追加ライブラリ",
+    "### ライブラリ一覧",
     "### ガイド",
     "### ドキュメントの構成",
 ]
 
 en_headings = [
-    "## Library map",
+    "## Algorithm encyclopedia",
     "### Start with the standard APIs",
     "### Recently added or substantially improved",
-    "### Additional libraries by category",
+    "### Libraries by category",
     "### Guides",
     "### Documentation structure",
 ]
@@ -188,12 +188,12 @@ if args.html:
         (
             "Japanese HTML",
             ja_html,
-            "ライブラリマップ",
+            "アルゴリズム辞典",
         ),
         (
             "English HTML",
             en_html,
-            "Library map",
+            "Algorithm encyclopedia",
         ),
     ):
         require(

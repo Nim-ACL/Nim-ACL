@@ -1,3 +1,5 @@
+<!-- NIM_ACL_COMPATIBILITY_SHIM -->
+
 # Bitset compatibility import
 
 従来のimport経路から密なビット集合を使う.

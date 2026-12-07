@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 from pathlib import Path
+from audit_document_catalog_rows import catalog_rows
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -198,19 +199,16 @@ for marker in (
     )
 
 
+rows = catalog_rows(index)
+
 require(
-    index.count(
-        "[Range utilities](./rangeutils.html)"
-    )
+    rows.links.count("./rangeutils.html")
     == 1,
     "rangeutils catalog row is not unique",
 )
 
 require(
-    index.count(
-        "[Slice utilities]"
-        "(./extra/other/sliceutils.html)"
-    )
+    rows.links.count("./extra/other/sliceutils.html")
     == 1,
     "sliceutils catalog row is not unique",
 )

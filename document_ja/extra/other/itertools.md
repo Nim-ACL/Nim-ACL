@@ -23,6 +23,26 @@
 bit位置の重複を渡す`subsets([1,1])`は既知の未解決契約で停止しません。
 正規化や拒否を追加する修正は未採用です。整数maskか一意な位置列を使ってください。
 
+## permutations
+
+入力位置を区別して列挙します。値を重複除去する distinctPermutations 相当の処理には、ソートしてから nextPermutation を使えます。
+
+## combinations
+
+選んだ位置が昇順になる組を列挙します。
+
+## product
+
+同じpoolから指定回数選びます。std/algorithm.product は各poolの全直積をまとめて返す標準APIです。
+
+## cartesianProduct
+
+座標ごとに異なるpoolを使い、右端の座標から先に進めます。
+
+## Cartesian power
+
+範囲から5回選ぶ場合は (0 .. 3) ^ 5 と書けます。範囲の両端を含みます。
+
 ## 使用例
 
 <!-- ITERTOOLS_EXAMPLES -->
@@ -80,7 +100,7 @@ doAssert adjacentSum == 18
 
 <!-- ITERTOOLS_EXAMPLES -->
 
-## 境界・所有権
+## 境界条件と所有権
 
 - `r = 0`、`repeat = 0`、poolが0個の直積は空列を1件返します。
 - `r < 0`、`r > pool.len`、`repeat < 0`は0件です。負値で例外になるPythonとは異なります。
@@ -90,6 +110,9 @@ doAssert adjacentSum == 18
   `ref`要素の指すオブジェクトは共有し、deep copyは行いません。
 - `product`は列挙開始時、`CartesianPower`は構築時にpoolを保存します。
   `permutations`・`combinations`・`cartesianProduct`の列挙中に元poolを変更しないでください。
+
+## 遅延評価
+
 - 任意の位置で`break`できます。全結果は保持しません。`CartesianPower`は再反復できます。
 - 空入力の型が推論できない場合は`let empty: seq[int] = @[]`のように指定します。
 

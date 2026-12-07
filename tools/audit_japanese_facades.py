@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from audit_document_catalog_rows import catalog_rows
 import unicodedata
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -115,13 +116,7 @@ FACADE_END = (
     "<!-- /NIM_ACL_JAPANESE_FACADE_V1 -->"
 )
 
-INDEX_START = (
-    "<!-- NIM_ACL_JAPANESE_FACADE_INDEX_V1 -->"
-)
 
-INDEX_END = (
-    "<!-- /NIM_ACL_JAPANESE_FACADE_INDEX_V1 -->"
-)
 
 errors: list[str] = []
 
@@ -279,31 +274,16 @@ for relative in (
     path = ROOT / relative
     text = read_file(path)
 
-    if text.count(INDEX_START) != 1:
-        errors.append(
-            "facade index marker count differs: "
-            f"{relative}"
-        )
+    rows = catalog_rows(text)
+    for module in EXPECTED_MODULES:
+        url = "./" + module.removeprefix("src/atcoder/").removesuffix(".nim") + ".html"
+        if rows.links.count(url) != 1:
+            errors.append(f"expected one facade catalog link: {relative}: {url}")
 
-    if text.count(INDEX_END) != 1:
-        errors.append(
-            "facade index end marker count differs: "
-            f"{relative}"
-        )
-
-
-english_kruskal = (
-    ROOT
-    / "document_en"
-    / "extra"
-    / "graph"
-    / "kruskal.md"
-)
-
-if english_kruskal.exists():
-    errors.append(
-        "unexpected English Kruskal page exists"
-    )
+english_kruskal = ROOT / "document_en/extra/graph/kruskal.md"
+for token in ("minimum spanning forest", "g.kruskal()", "forestEdges"):
+    if token not in read_file(english_kruskal):
+        errors.append(f"missing English Kruskal contract: {token}")
 
 
 quick_verify = read_file(
@@ -352,7 +332,7 @@ print(
 )
 
 print(
-    "ENGLISH_KRUSKAL_DOC=ABSENT_AS_EXPECTED"
+    "ENGLISH_KRUSKAL_DOC=QUALIFIED"
 )
 
 if errors:

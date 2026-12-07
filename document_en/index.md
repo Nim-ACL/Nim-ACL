@@ -381,10 +381,7 @@ See the repository-root `LICENSE` (CC0) for Nim-ACL. The existing license text i
 ## Existing guides and references
 
 - [geometry guide](./extra/geometry/geometry_guide.html)
+- [index](./extra/ja/index.html)
 - [atcoder algorithm lectures coverage](./guide/atcoder_algorithm_lectures_coverage.html)
 - [atcoder level guide](./guide/atcoder_level_guide.html)
 - [flows](./guide/flows.html)
-- [divide and conquer optimization](extra/dp/divide_and_conquer_optimization.md)
-- [monotone minima](extra/dp/monotone_minima.md)
-- [virtual tree](extra/graph/virtual_tree.md)
-- [index](extra/ja/index.md)

@@ -1,3 +1,5 @@
+<!-- NIM_ACL_COMPATIBILITY_SHIM -->
+
 # Bit utilities compatibility import
 
 従来のimport経路からビット集合を列挙する.
