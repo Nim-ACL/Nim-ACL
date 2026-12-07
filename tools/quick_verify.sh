@@ -228,6 +228,10 @@ trap nacl_finish EXIT
 python3 tools/postprocess_document_html.py
   fi
 
+  # Audit the fresh HTML before non-strict CI restores tracked documentation.
+  STEP="documentation homepage audit"
+  python3 tools/audit_docs_homepage.py --html
+
   STEP="check generated docs"
   if [ "${NACL_VERIFY_WORKTREE:-0}" = "1" ]; then
     if [ "$(nacl_worktree_state docs)" != "$NACL_INITIAL_DOCS" ]; then
@@ -815,15 +819,6 @@ fi
 
 rm -rf "$KD_MINKOWSKI_TMP"
 # <<< KD_TREE_AND_MINKOWSKI_SUM_TEST <<<
-
-# >>> DOCS_HOMEPAGE_AUDIT >>>
-if ! python3 tools/audit_docs_homepage.py --html
-then
-  STATUS="NG"
-  STEP="documentation homepage audit"
-fi
-# <<< DOCS_HOMEPAGE_AUDIT <<<
-
 
 # <<< BITUTILS_THREE_DEFECTS_REGRESSION_V1 >>>
 STEP="BitUtils dedicated regression"
