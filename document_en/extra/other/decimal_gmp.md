@@ -4,6 +4,8 @@ Choose a bit precision and perform arithmetic on GMP mpf values.
 
 ## Example requiring GMP
 
+> **External dependency or environment requirement** Requires GMP and its Nim bindings. No successful run is recorded for any of the three versions.
+
 ```nim
 import atcoder/extra/other/decimal_gmp
 

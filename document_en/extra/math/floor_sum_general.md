@@ -4,6 +4,8 @@ Legacy sums of powers of x times powers of a floor function. Standalone import c
 
 ## Compile-failure reproducer
 
+> **Known library failure** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10.
+
 ```nim
 import atcoder/extra/math/floor_sum_general
 

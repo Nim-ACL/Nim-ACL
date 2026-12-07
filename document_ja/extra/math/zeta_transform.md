@@ -6,6 +6,8 @@
 
 ## 最小実行例
 
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 2.2.4／2.2.10 は失敗しました。 Nim 1.6.20（C++／ORC、チェック有効）では実行できました。
+
 ```nim
 import std/sequtils
 import atcoder/extra/math/zeta_transform

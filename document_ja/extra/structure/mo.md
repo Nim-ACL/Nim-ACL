@@ -5,6 +5,8 @@
 
 ## importとAPI
 
+> **コード断片** 使い方を示す断片です。単独実行の検証対象外です。
+
 ~~~nim
 import atcoder/extra/structure/mo
 

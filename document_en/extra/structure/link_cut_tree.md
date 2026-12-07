@@ -6,6 +6,8 @@ Add and remove edges of a forest and aggregate values along the path between two
 
 This path cannot compile node assignment in v0.5.3. For a fixed tree, use the [Heavy-Light Decomposition example](../tree/heavy_light_decomposition.html).
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10.
+
 ```nim
 import atcoder/extra/structure/link_cut_tree
 

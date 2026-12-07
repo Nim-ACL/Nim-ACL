@@ -8,6 +8,8 @@ Build a product tree for evaluation, switching to Horner evaluation for small re
 
 ## Minimal example
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import std/sequtils
 import atcoder/modint

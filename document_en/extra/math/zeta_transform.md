@@ -6,6 +6,8 @@ Aggregate values over subsets or supersets and undo that transform.
 
 ## Minimal example
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 2.2.4, 2.2.10. It ran with Nim 1.6.20 (C++, ORC, checks enabled).
+
 ```nim
 import std/sequtils
 import atcoder/extra/math/zeta_transform

@@ -28,6 +28,11 @@
   const quickLinks = document.getElementById('catalog-quicklinks');
   if (quickLinks) quickLinks.open = false;
   const category = document.getElementById('catalog-category');
+  const showUnavailable = document.getElementById('catalog-show-unavailable');
+  if (showUnavailable) {
+    document.getElementById('catalog-availability').hidden = false;
+    showUnavailable.addEventListener('change', filter);
+  }
   const rows = [...document.querySelectorAll('.catalog-table tbody tr')];
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[_\-\u2010-\u2015\u2212]/g, '').replace(/\s+/g, ' ').trim();
   const compact = text => text.replace(/ /g, '');
@@ -41,7 +46,8 @@
     rows.forEach((row, i) => {
       const matches = compactNames[i].some(field => field.includes(joined)) ||
         terms.every(term => haystacks[i].some(field => field.includes(term)));
-      row.hidden = Boolean(category.value && row.dataset.category !== category.value) || !matches;
+      const unavailable = row.dataset.releaseUnavailable === 'true' && !query && !showUnavailable?.checked;
+      row.hidden = unavailable || Boolean(category.value && row.dataset.category !== category.value) || !matches;
       if (!row.hidden) visible++;
     });
     document.getElementById('catalog-count').textContent = ja ? `${visible} / ${rows.length} 件` : `${visible} / ${rows.length} libraries`;

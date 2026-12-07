@@ -4,6 +4,8 @@ GMPのmpfを使い、ビット精度を選んで四則演算する。
 
 ## GMPを必要とする最小例
 
+> **外部依存・環境制約** GMPと対応するNimバインディングが必要です。 3版とも実行PASSに含めていません。
+
 ```nim
 import atcoder/extra/other/decimal_gmp
 

@@ -4,6 +4,8 @@ GMPの多倍長実数で円周率や指数・三角関数を計算する。
 
 ## GMP bindingがない環境での再現
 
+> **外部依存・環境制約** GMPと対応するNimバインディングが必要です。 3版とも実行PASSに含めていません。
+
 ```nim
 import atcoder/extra/other/[decimal, decimal_gmp]
 

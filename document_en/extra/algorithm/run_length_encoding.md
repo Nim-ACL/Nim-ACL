@@ -4,6 +4,8 @@ Run-Length Encoding groups consecutive equal values into `(value, count)` pairs.
 
 ## Import and API
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/algorithm/run_length_encoding
 

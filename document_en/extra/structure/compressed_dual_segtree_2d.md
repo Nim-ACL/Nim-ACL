@@ -4,6 +4,8 @@ Apply rectangle actions to a sparse set of registered integer-coordinate points 
 
 ## Minimal example
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import atcoder/extra/structure/compressed_dual_segtree_2d
 import atcoder/extra/monoid/monoid

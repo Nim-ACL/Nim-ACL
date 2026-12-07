@@ -4,6 +4,8 @@ Read distances and reconstruct paths to vertices reached by a nonnegative shorte
 
 ## Minimal runnable example
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import atcoder/extra/graph/[graph_template, dijkstra]
 var g = initGraph(3)

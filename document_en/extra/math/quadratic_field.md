@@ -6,6 +6,8 @@ Represent a+b√d as a pair of modular coefficients and reduce (√d)² to d dur
 
 ## Minimal example
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import atcoder/modint
 import atcoder/extra/math/quadratic_field

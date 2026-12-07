@@ -4,6 +4,8 @@ MPFRの実数を生成し、丸めを伴う実数・複素数演算を行う。
 
 ## リンク制約の再現
 
+> **外部依存・環境制約** MPFRと対応するNimバインディングが必要です。 3版とも実行PASSに含めていません。
+
 ```nim
 import atcoder/extra/other/decimal_mpfr
 

@@ -6,6 +6,8 @@ Build ordinary and lazy segment trees from reusable monoid descriptions.
 
 The sum carries its segment length so a range addition acts on an aggregate correctly.
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import atcoder/extra/structure/monoid_segtree
 type SumLen = tuple[sum, len: int]

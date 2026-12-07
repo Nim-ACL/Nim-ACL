@@ -4,6 +4,8 @@ Add π and trigonometric functions to a multiple-precision decimal type.
 
 ## Example requiring nim-decimal
 
+> **External dependency or environment requirement** Requires nim-decimal at the path hard-coded by the legacy implementation. No successful run is recorded for any of the three versions.
+
 ```nim
 import atcoder/extra/other/decimal_mp
 

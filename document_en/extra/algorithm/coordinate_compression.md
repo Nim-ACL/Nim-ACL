@@ -4,6 +4,8 @@ Coordinate compression replaces sparse or large values with consecutive indices 
 
 ## Import and API
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/algorithm/coordinate_compression
 

@@ -4,6 +4,8 @@ Decode a zlib or gzip byte string using the zlib library.
 
 ## Limitation reproducer
 
+> **External dependency or environment requirement** Requires libz.so.1. Loading it failed in the macOS test environment. No successful run is recorded for any of the three versions.
+
 ```nim
 import atcoder/extra/other/uncompress
 

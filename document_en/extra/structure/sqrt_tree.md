@@ -12,6 +12,8 @@ The optimized level-selection variant can reduce queries to `O(1)`.
 
 ## Import and API
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/structure/sqrt_tree
 

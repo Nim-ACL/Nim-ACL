@@ -16,6 +16,9 @@ import atcoder/extra/graph/dijkstra_radix_heap
 ## Example
 
 <!-- nim-line-numbers -->
+
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ~~~nim
 import atcoder/extra/graph/graph_template
 import atcoder/extra/graph/dijkstra_radix_heap

@@ -6,6 +6,8 @@ It is useful when adding or removing one array element from the current range is
 
 ## Import and API
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/algorithm/mo
 

@@ -4,6 +4,8 @@ Work with a one-dimensional sequence of modular pairs a+b√d. The transform act
 
 ## Minimal example
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import atcoder/modint
 import atcoder/extra/math/[quadratic_field, ntt_quadratic_field]

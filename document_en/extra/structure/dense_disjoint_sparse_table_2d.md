@@ -4,6 +4,8 @@ Aggregate a rectangle of a static grid using disjoint blocks. Nonidempotent oper
 
 ## Minimal example
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import atcoder/extra/structure/dense_disjoint_sparse_table_2d
 import atcoder/extra/monoid/monoid

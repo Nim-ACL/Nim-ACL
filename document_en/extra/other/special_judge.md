@@ -4,6 +4,8 @@ Capture solution output in a stream and check it locally.
 
 ## Verified capture example
 
+> **Input or runtime setup** The example uses an output-capture stream. This example was excluded from the batch run.
+
 ```nim
 import std/[streams, strutils]
 

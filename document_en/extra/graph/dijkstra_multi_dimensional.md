@@ -4,6 +4,8 @@ Explore tuple-valued states using transitions with nonnegative weights.
 
 ## Limitation reproducer
 
+> **Known library failure** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10. If coordinates can be mapped to vertex IDs and edge weights are nonnegative, use [Dijkstra](dijkstra.html).
+
 ```nim
 import atcoder/extra/graph/dijkstra_multi_dimensional
 import std/[sequtils, sets, tables]

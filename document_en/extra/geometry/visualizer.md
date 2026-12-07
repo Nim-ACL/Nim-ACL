@@ -4,6 +4,8 @@ Add points, lines and segments to a canvas for visual inspection.
 
 ## Limitation reproducer
 
+> **External dependency or environment requirement** Requires NiGui and a graphical environment. No successful run is recorded for any of the three versions.
+
 ```nim
 import atcoder/extra/geometry/[geometry_template, visualizer]
 

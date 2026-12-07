@@ -4,6 +4,8 @@ Represent residues with a fixed or dynamic modulus. Fixed-type arithmetic has a 
 
 ## Limitation reproducer
 
+> **Known library failure** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10. Use [DynamicModInt](../../modint.html) for a runtime modulus.
+
 ```nim
 import atcoder/extra/math/modint_asm
 

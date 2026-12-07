@@ -6,6 +6,8 @@ Read one delimited token at a time from standard input or a file. Choose `nextIn
 
 ## Minimal example
 
+> **Input or runtime setup** The input is the string supplied in the example. This example was excluded from the batch run.
+
 ```nim
 import std/streams
 import atcoder/extra/other/reader

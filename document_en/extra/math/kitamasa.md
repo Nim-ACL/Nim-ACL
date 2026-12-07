@@ -4,6 +4,8 @@ Reduce x^k modulo the characteristic polynomial to compute A^k b. Its arguments 
 
 ## Known failure reproducer
 
+> **Known library failure** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10. For small recurrences, use [matrix exponentiation](matrix.html).
+
 ```nim
 import atcoder/modint
 import atcoder/extra/math/[ntt, formal_power_series]

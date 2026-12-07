@@ -4,6 +4,8 @@
 
 ## 制約の再現
 
+> **既知の不具合の再現** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。 実行時に法を決める場合は [DynamicModInt](../../modint.html) を使えます。
+
 ```nim
 import atcoder/extra/math/modint_asm
 

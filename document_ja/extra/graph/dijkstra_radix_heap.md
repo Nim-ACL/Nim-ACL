@@ -16,6 +16,9 @@ import atcoder/extra/graph/dijkstra_radix_heap
 ## 使用例
 
 <!-- nim-line-numbers -->
+
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。
+
 ~~~nim
 import atcoder/extra/graph/graph_template
 import atcoder/extra/graph/dijkstra_radix_heap

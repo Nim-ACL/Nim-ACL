@@ -4,6 +4,8 @@
 
 ## 型実体化失敗の再現
 
+> **既知の不具合の再現** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。
+
 ```nim
 import atcoder/extra/structure/set_map_by_randomized_binary_search_tree
 var s = initSortedSet[int]()

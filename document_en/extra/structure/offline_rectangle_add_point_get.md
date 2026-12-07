@@ -4,6 +4,8 @@ Register weighted rectangle additions and reads at arbitrary integer coordinates
 
 ## Minimal example
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import atcoder/extra/structure/offline_rectangle_add_point_get
 import atcoder/extra/monoid/monoid

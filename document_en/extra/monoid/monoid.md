@@ -4,6 +4,8 @@ Bind operations and identities to types for segment trees and related structures
 
 ## Minimal example: range addition and range sums
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import atcoder/extra/monoid/monoid
 proc addInt(a, b: int): int = a + b
@@ -62,6 +64,8 @@ MF.op becomes composition. Define MF.op(f,g) to apply g first, then f. An additi
 
 <!-- COMMUTATIVE-MONOID-DOC:BEGIN -->
 ## Commutativity tags
+
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
 
 ```nim
 import atcoder/extra/monoid/monoid

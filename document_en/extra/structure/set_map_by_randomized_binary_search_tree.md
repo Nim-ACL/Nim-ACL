@@ -4,6 +4,8 @@ Maintain sets or maps in key order with bound searches and rank queries.
 
 ## Generic-instantiation reproducer
 
+> **Known library failure** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10.
+
 ```nim
 import atcoder/extra/structure/set_map_by_randomized_binary_search_tree
 var s = initSortedSet[int]()

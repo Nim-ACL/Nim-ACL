@@ -6,6 +6,8 @@ Unlike an ordinary Sparse Table, the operation does not need to be idempotent. S
 
 ## Import and API
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/structure/disjoint_sparse_table
 

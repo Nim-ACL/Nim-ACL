@@ -6,6 +6,8 @@
 
 ## 最小例
 
+> **入力・実行環境** 例の入力はコード内の文字列です。 一括実行検証では対象外です。
+
 ```nim
 import std/streams
 import atcoder/extra/other/reader

@@ -6,6 +6,8 @@ Compute the prefix of a formal solution from its initial value, right-hand side 
 
 ## Minimal example
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import atcoder/modint
 import atcoder/extra/math/[formal_power_series, formal_power_series_differential_equation, ntt]

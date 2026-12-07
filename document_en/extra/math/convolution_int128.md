@@ -4,6 +4,8 @@
 
 ## Incorrect-result reproducer
 
+> **Known library failure** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10. Use [convolution_ll](../../convolution.html) if the coefficients fit in signed 64 bits.
+
 ```nim
 import atcoder/extra/math/convolution_int128
 import atcoder/extra/numeric/int128

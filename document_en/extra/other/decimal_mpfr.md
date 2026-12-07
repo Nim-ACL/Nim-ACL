@@ -4,6 +4,8 @@ Construct MPFR values for rounded real and complex arithmetic.
 
 ## Linking limitation reproducer
 
+> **External dependency or environment requirement** Requires MPFR and its Nim bindings. No successful run is recorded for any of the three versions.
+
 ```nim
 import atcoder/extra/other/decimal_mpfr
 

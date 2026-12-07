@@ -4,6 +4,8 @@ Convolve sequences over a field supplying power-of-two roots. The standard integ
 
 ## Known failure reproducer
 
+> **Known library failure** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10. Use [Convolution](../../convolution.html) for modular convolution with a supported modulus.
+
 ```nim
 import atcoder/extra/math/convolution_universal
 

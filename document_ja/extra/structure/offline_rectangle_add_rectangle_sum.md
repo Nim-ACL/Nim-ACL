@@ -6,6 +6,8 @@
 
 下例は10^9+7を法とする加法群です。重みと群演算の結果は常に `0..<Modulus` に保ちます。`negative` は加法的逆元で、逆数ではありません。
 
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。
+
 ```nim
 import atcoder/extra/structure/offline_rectangle_add_rectangle_sum
 import atcoder/extra/monoid/monoid

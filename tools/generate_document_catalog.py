@@ -79,6 +79,10 @@ def render(rows, lang, old):
            f'<label for="catalog-search">{search}<input id="catalog-search" type="search" placeholder="segtree / 木 / BIT" autocomplete="off" aria-describedby="catalog-help"></label>',
            f'<label for="catalog-category">' + ('分野' if ja else 'Category') + f'<select id="catalog-category">{categories}</select></label>',
            '<button type="button" id="catalog-clear">' + ('クリア' if ja else 'Clear') + '</button></div>',
+           ('<p class="catalog-help" id="catalog-availability" hidden><label>'
+            '<input id="catalog-show-unavailable" type="checkbox"> '
+            + ('v0.5.3に非収録の項目も表示' if ja else 'Show items unavailable in v0.5.3')
+            + '</label></p>') if any(row.get('release_unavailable') for row in rows) else '',
            '<p id="catalog-help" class="catalog-help">' + ('日英名・略称に対応。複数語はスペース区切り。検索: /' if ja else 'Names and aliases in both languages. Separate terms with spaces; / to search.') + '</p>',
            f'<p id="catalog-count" role="status" aria-live="polite">{len(rows)} ' + ('件' if ja else 'libraries') + '</p>',
            '<table class="catalog-table" role="table"><caption class="sr-only">' + ('Nim-ACLライブラリ一覧' if ja else 'Nim-ACL libraries') + '</caption>',
@@ -111,12 +115,14 @@ def render(rows, lang, old):
             + ('import文をコピー' if ja else 'copy import') + '">'
             + ('コピー' if ja else 'Copy') + '</button></div>'
         )
+        availability_marker = ''
         if row.get('release_unavailable'):
+            availability_marker = ' data-release-unavailable="true"'
             label = 'v0.5.3 非収録' if ja else 'Unavailable in v0.5.3'
             import_cell = '<span class="catalog-unavailable">' + label + '</span>'
             api = '—'
 
-        out.append(f'<tr role="row" data-category="{esc(row["category"])}" data-search="{search_terms}">'
+        out.append(f'<tr role="row" data-category="{esc(row["category"])}" data-search="{search_terms}"{availability_marker}>'
                    f'<td role="cell" data-label="{labels[0]}"><a href="{esc(url)}"{title}>{display_name(row, lang)}</a></td>'
                    f'<td role="cell" data-label="{labels[1]}">{esc(purpose)}</td>'
                    f'<td role="cell" data-label="{labels[2]}">{import_cell}</td>'

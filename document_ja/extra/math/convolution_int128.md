@@ -4,6 +4,8 @@
 
 ## 誤答の再現
 
+> **既知の不具合の再現** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。 係数が符号付き64ビットに収まる場合は [convolution_ll](../../convolution.html) を使えます。
+
 ```nim
 import atcoder/extra/math/convolution_int128
 import atcoder/extra/numeric/int128

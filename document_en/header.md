@@ -6,6 +6,8 @@ Read integers, floating-point numbers and strings from standard input when the i
 
 The example prints `5` for input `2 3`.
 
+> **Input or runtime setup** Pass 2 3 followed by a newline on standard input to print 5. This example was excluded from the batch run.
+
 ```nim
 include atcoder/header
 

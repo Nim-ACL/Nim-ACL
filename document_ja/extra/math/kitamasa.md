@@ -4,6 +4,8 @@
 
 ## 既知の失敗を再現する
 
+> **既知の不具合の再現** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。 小規模な漸化式には [行列累乗](matrix.html) を使えます。
+
 ```nim
 import atcoder/modint
 import atcoder/extra/math/[ntt, formal_power_series]

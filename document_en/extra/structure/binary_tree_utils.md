@@ -4,6 +4,8 @@ Look up bounds and ranks in a compatible ordered set or map backed by a binary t
 
 ## Limitation reproducer
 
+> **Known library failure** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10.
+
 ```nim
 import atcoder/extra/structure/[binary_tree_utils, set_map_by_randomized_binary_search_tree]
 

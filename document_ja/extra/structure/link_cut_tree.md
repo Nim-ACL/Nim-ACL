@@ -6,6 +6,8 @@
 
 この経路はv0.5.3ではノードの代入をコンパイルできません。木が固定なら [Heavy-Light Decomposition](../tree/heavy_light_decomposition.html) の例を使用できます。
 
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。
+
 ```nim
 import atcoder/extra/structure/link_cut_tree
 

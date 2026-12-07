@@ -6,6 +6,8 @@ Apply additions to integer lattice unit cells and sum their values in query rect
 
 This uses the additive group modulo10^9+7. Keep weights and operation results within `0..<Modulus`. `negative` is the additive inverse, not a reciprocal.
 
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ```nim
 import atcoder/extra/structure/offline_rectangle_add_rectangle_sum
 import atcoder/extra/monoid/monoid

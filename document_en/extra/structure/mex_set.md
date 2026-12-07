@@ -6,6 +6,8 @@ The mex is the smallest non-negative integer that is absent.
 
 ## Import and API
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/structure/mex_set
 

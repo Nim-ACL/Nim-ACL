@@ -4,6 +4,8 @@
 
 ## nim-decimalを必要とする最小例
 
+> **外部依存・環境制約** 旧実装が参照する固定パスのnim-decimalが必要です。 3版とも実行PASSに含めていません。
+
 ```nim
 import atcoder/extra/other/decimal_mp
 

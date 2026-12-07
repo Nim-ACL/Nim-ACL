@@ -4,6 +4,8 @@
 
 ## 制約の再現
 
+> **外部依存・環境制約** NiGuiとGUI環境が必要です。 3版とも実行PASSに含めていません。
+
 ```nim
 import atcoder/extra/geometry/[geometry_template, visualizer]
 

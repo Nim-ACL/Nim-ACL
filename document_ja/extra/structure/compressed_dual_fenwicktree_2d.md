@@ -6,6 +6,8 @@ CommutativeGroupが必要です。P登録点の構築はO(P log²(P+1))以下、
 
 ## 最小例
 
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。
+
 ```nim
 import atcoder/extra/structure/compressed_dual_fenwicktree_2d
 import atcoder/extra/monoid/monoid

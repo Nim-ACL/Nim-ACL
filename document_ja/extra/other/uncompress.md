@@ -4,6 +4,8 @@ zlibまたはgzipのバイト列をzlibライブラリで展開する。
 
 ## 制約の再現
 
+> **外部依存・環境制約** libz.so.1が必要です。検証用macOSではロードに失敗しました。 3版とも実行PASSに含めていません。
+
 ```nim
 import atcoder/extra/other/uncompress
 

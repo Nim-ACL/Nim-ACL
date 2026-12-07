@@ -2,6 +2,8 @@
 
 入力・列構築・列挙をまとめて利用する競プロ用ヘッダ.
 
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。
+
 ```nim
 include atcoder/extra/header/chaemon_header
 ```

@@ -4,6 +4,8 @@
 
 ## 最小実行例：区間加算と区間和
 
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。
+
 ```nim
 import atcoder/extra/monoid/monoid
 proc addInt(a, b: int): int = a + b
@@ -62,6 +64,8 @@ MF.opをcompositionとして使うため、MF.op(f,g)を「先にg、次にf」�
 
 <!-- COMMUTATIVE-MONOID-DOC:BEGIN -->
 ## 可換性のtag
+
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。
 
 ```nim
 import atcoder/extra/monoid/monoid

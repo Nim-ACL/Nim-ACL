@@ -4,6 +4,8 @@
 
 ## 既知の失敗を再現する
 
+> **既知の不具合の再現** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。 対応する法での剰余畳み込みは [Convolution](../../convolution.html) を使えます。
+
 ```nim
 import atcoder/extra/math/convolution_universal
 
