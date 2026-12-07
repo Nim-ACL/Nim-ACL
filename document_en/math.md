@@ -2,10 +2,21 @@
 
 It contains number-theoretic algorithms.
 
+## Minimal Nim example
+
+```nim
+import atcoder/math
+doAssert pow_mod(-2, 3, 5) == 2
+doAssert inv_mod(3, 7) == 5
+doAssert crt(@[2, 3], @[3, 5]) == (8, 15)
+doAssert crt(newSeq[int](), newSeq[int]()) == (0, 1)
+doAssert floor_sum(3, 5, -2, 3) == -1
+```
+
 ## pow_mod
 
-```cpp
-ll pow_mod(ll x, ll n, int m)
+```nim
+pow_mod(x, n, m: int): int
 ```
 
 It returns $x^n \bmod m$.
@@ -21,8 +32,8 @@ It returns $x^n \bmod m$.
 
 ## inv_mod
 
-```cpp
-ll inv_mod(ll x, ll m)
+```nim
+inv_mod(x, m: int): int
 ```
 
 It returns an integer $y$ such that $0 \le y < m$ and  $xy \equiv 1 \pmod m$.
@@ -38,8 +49,8 @@ It returns an integer $y$ such that $0 \le y < m$ and  $xy \equiv 1 \pmod m$.
 
 ## crt
 
-```cpp
-pair<ll, ll> crt(vector<ll> r, vector<ll> m)
+```nim
+crt(r, m: openArray[int]): (int, int)
 ```
 
 Given two arrays $r,m$ with length $n$, it solves the modular equation system
@@ -53,7 +64,7 @@ $y, z$ $(0 \leq y < z = \mathrm{lcm}(m[i]))$. It returns this $(y, z)$ as a pair
 
 - $|r| = |m|$
 - $1 \le m[i]$
-- $\mathrm{lcm}(m[i])$ is in `ll`.
+- $\mathrm{lcm}(m[i])$ is in `int`.
 
 **@{keyword.complexity}**
 
@@ -61,17 +72,16 @@ $y, z$ $(0 \leq y < z = \mathrm{lcm}(m[i]))$. It returns this $(y, z)$ as a pair
 
 ## floor_sum
 
-```cpp
-ll floor_sum(ll n, ll m, ll a, ll b)
+```nim
+floor_sum(n, m, a, b: int): int
 ```
 
 It returns $\sum_{i = 0}^{n - 1} \mathrm{floor}(\frac{a \times i + b}{m})$.
 
 **@{keyword.constraints}**
 
-- $0 \leq n \leq 10^9$
-- $1 \leq m \leq 10^9$
-- $0 \leq a, b \lt m$
+- `0 <= n < 2^32`, `1 <= m < 2^32` on the supported 64-bit target
+- Signed a/b are supported; the integer result follows machine-word arithmetic
 
 **@{keyword.complexity}**
 
@@ -80,3 +90,7 @@ It returns $\sum_{i = 0}^{n - 1} \mathrm{floor}(\frac{a \times i + b}{m})$.
 ## @{keyword.examples}
 
 @{example.floor_sum_practice}
+
+## Nim integer limits
+
+The return type is Nim int (64 bits on the tested target), not a C++ `ll` alias. pow_mod uses the internal Barrett implementation; use its supported machine-word modulus range, including ACL's usual m≤2×10^9. This is not arbitrary-precision modular arithmetic. CRT requires the combined modulus to fit. If an exact signed floor_sum is needed, its mathematical answer must also fit int.

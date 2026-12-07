@@ -1,20 +1,24 @@
-# `float256`
+# 256ビットのソフトウェア浮動小数点数（Float256）
 
-`atcoder/extra/numeric/float256` の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。
+`Float256` はNim-ACLのbinary256形式で浮動小数点演算を行います。正規化数の仮数精度は237ビットです。十進文字列との変換、特殊値の分類、ビット列の操作も利用できます。
 
-## ソース上の概要
+## 最小例
 
-Project-local binary256-style raw representation.
-This module provides:
-- exact raw-bit construction and decomposition
-- sign, exponent and fraction extraction
-- encoding classification
-- signed zero, infinity and NaN constants
-- sign manipulation
-- total ordering and adjacent-value operations
-Native float32 / float64, Float128 and fixed-width integer conversion is available.
-Parsing and formatting are available.
+```nim
+import atcoder/extra/numeric/float256
+
+let x = parseFloat256("1.5")
+let y = x * toFloat256(2.0)
+doAssert y.toFloat64 == 3.0
+doAssert nextUp(x).toShortestString != x.toShortestString
+doAssert parseFloat256(x.toShortestString).sameBits(x)
+```
+
+## 使い方と前提
+
+十進文字列は `parseFloat256` で直接読み込みます。すでに丸められた値を `toFloat256` で拡幅しても、丸めで失われた桁は戻りません。不正な書式は `ValueError` になります。`fromBits` と `toBits` でビット列を扱い、`classify` で特殊値を分類します。符号付きゼロやNaNを区別したい場合は数値比較とビット比較 `sameBits` を使い分けてください。
+
+基本演算は固定幅のソフトウェア演算です。文字列変換は入力や出力の桁数にも依存します。`toShortestString` は同じ形式に読み戻すための十進表現を返します。`float64` に縮小すると精度や範囲を失う場合があります。別の精度が必要な場合は [Float128](float128.html) を参照してください。
 
 ## インポート
 

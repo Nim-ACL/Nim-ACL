@@ -177,3 +177,5 @@ It is slightly slower than a normal DSU because it does not use path compression
 - [Library Checker: Dynamic Graph Vertex Add Component Sum](https://judge.yosupo.jp/problem/dynamic_graph_vertex_add_component_sum)
 - Nyaan Library: Offline Dynamic Connectivity
 - ei1333 Library: Union-Find rollback / offline dynamic connectivity
+
+[Choosing how to query changing graphs and past connectivity](../../guide/trees.html)

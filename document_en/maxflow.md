@@ -2,10 +2,29 @@
 
 It solves [maximum flow problem](https://en.wikipedia.org/wiki/Maximum_flow_problem).
 
+## Minimal Nim example
+
+```nim
+import atcoder/maxflow
+var graph = init_mf_graph[int](4)
+let first = graph.add_edge(0, 1, 3)
+graph.add_edge(0, 2, 2)
+graph.add_edge(1, 3, 2)
+graph.add_edge(2, 3, 4)
+graph.add_edge(1, 2, 1)
+doAssert graph.flow(0, 3, 2) == 2
+doAssert graph.flow(0, 3) == 3  # additional flow
+let edge = graph.get_edge(first)
+doAssert edge.src == 0 and edge.dst == 1
+doAssert edge.cap == 3 and edge.flow == 3
+doAssert graph.edges().len == 5
+doAssert graph.min_cut(0) == @[true, false, false, false]
+```
+
 ## Constructor
 
-```cpp
-mf_graph<Cap> graph(int n)
+```nim
+var graph = init_mf_graph[Cap](n)
 ```
 
 It creates a graph of `n` vertices and $0$ edges. `Cap` is the type of the capacity.
@@ -13,7 +32,7 @@ It creates a graph of `n` vertices and $0$ edges. `Cap` is the type of the capac
 **@{keyword.constraints}**
 
 - $0 \leq n \leq 10^8$
-- `Cap` is `int` or `ll`
+- Use a machine integer capacity type such as Nim `int` or `int64`; there is no built-in `ll` alias
 
 **@{keyword.complexity}**
 
@@ -21,8 +40,8 @@ It creates a graph of `n` vertices and $0$ edges. `Cap` is the type of the capac
 
 ## add_edge
 
-```cpp
-int graph.add_edge(int from, int to, Cap cap);
+```nim
+graph.add_edge(src, dst, cap): int
 ```
 
 It adds an edge oriented from the vertex `from` to the vertex `to` with the capacity `cap` and the flow amount $0$. It returns an integer $k$ such that this is the $k$-th edge that is added.
@@ -38,9 +57,9 @@ It adds an edge oriented from the vertex `from` to the vertex `to` with the capa
 
 ## flow
 
-```cpp
-(1) Cap graph.flow(int s, int t);
-(2) Cap graph.flow(int s, int t, Cap flow_limit);
+```nim
+graph.flow(s, t): Cap
+graph.flow(s, t, flow_limit): Cap
 ```
 
 - It augments the flow from $s$ to $t$ as much as possible. It returns the amount of the flow augmented.
@@ -60,8 +79,8 @@ where $m$ is the number of added edges.
 
 ## min_cut
 
-```cpp
-vector<bool> graph.min_cut(int s)
+```nim
+graph.min_cut(s): seq[bool]
 ```
 
 It returns a vector of length $n$, such that the $i$-th element is `true` if and only if there is a directed path from $s$ to $i$ in the residual network.
@@ -73,14 +92,10 @@ The returned vector corresponds to a $s-t$ minimum cut after calling `flow(s, t)
 
 ## get_edge / edges
 
-```cpp
-struct mf_graph<Cap>::edge {
-    int from, to;
-    Cap cap, flow;
-};
-
-(1) mf_graph<Cap>::edge graph.get_edge(int i);
-(2) vector<mf_graph<Cap>::edge> graph.edges();
+```nim
+MFEdge[Cap]  # exported src, dst: int; cap, flow: Cap
+graph.get_edge(i): MFEdge[Cap]
+graph.edges(): seq[MFEdge[Cap]]
 ```
 
 - It returns the current internal state of the edges.
@@ -95,8 +110,8 @@ struct mf_graph<Cap>::edge {
 
 ## change_edge
 
-```cpp
-void graph.change_edge(int i, Cap new_cap, Cap new_flow);
+```nim
+graph.change_edge(i, new_cap, new_flow)
 ```
 
 It changes the capacity and the flow amount of the $i$-th edge to `new_cap` and `new_flow`, respectively. It doesn't change the capacity or the flow amount of other edges. See [Appendix](./appendix.html) for further details.
@@ -112,3 +127,9 @@ It changes the capacity and the flow amount of the $i$-th edge to `new_cap` and 
 ## @{keyword.examples}
 
 @{example.maxflow_practice}
+
+## Nim contracts and related tools
+
+The fenced call signatures describe APIs; the minimal example is a complete program. `initMaxFlow[Cap](n)` is an existing constructor too. Edge IDs are zero-based and remain in insertion order, including loops and parallel edges. `flow` mutates residual capacities and returns **additional** flow; calling it repeatedly for the same source/sink is supported. Require valid vertices, distinct source/sink, nonnegative capacities/limit, and all intermediate capacities and total flow to fit Cap. The constructor allocates O(n) space; persistent storage is O(n+m), and flow has O(n) work arrays and a recursive DFS that can be O(n) deep.
+
+`change_edge` checks `0 <= new_flow <= new_cap` and updates one forward/reverse pair; it does not restore conservation at other vertices. Preserve a feasible flow before solving again. `min_cut` always reports residual reachability; it certifies a minimum cut only after maximum flow is exhausted for the same source/sink. Use the costed solver below when edges have a cost, or [DSU](./dsu.html) for undirected connectivity alone.

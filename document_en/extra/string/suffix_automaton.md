@@ -26,6 +26,8 @@ len[v] - len[link[v]]
 
 ## Import and construction
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/string/suffix_automaton
 

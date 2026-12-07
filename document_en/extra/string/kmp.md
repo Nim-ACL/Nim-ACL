@@ -4,6 +4,8 @@ KMP searches for a pattern in linear time by reusing previous match information 
 
 ## Import and API
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/string/kmp
 

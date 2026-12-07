@@ -1,129 +1,46 @@
-# DSU
+# DSU（素集合データ構造）
 
-無向グラフに対して、
+集合の併合、連結判定、成分サイズの取得を行います。無向グラフへ辺を追加する場合の連結性にも使えます。辺そのものを保存するグラフではありません。
 
-- 辺の追加
-- $2$ 頂点が連結かの判定
-
-をならし $O(\alpha(n))$ 時間で処理することが出来ます。
-
-また、内部的に各連結成分ごとに代表となる頂点を $1$ つ持っています。辺の追加により連結成分がマージされる時、新たな代表元は元の連結成分の代表元のうちどちらかになります。
-
-## コンストラクタ
+## 最小例
 
 ```nim
-d = initDSU(n:int):DSU
+import atcoder/dsu
+let d = initDSU(4)
+discard d.merge(0, 1)
+doAssert d.same(0, 1)
+doAssert not d.same(0, 2)
+doAssert d.size(0) == 2
+let alias = d
+discard alias.merge(1, 2)
+doAssert d.size(0) == 3
+doAssert d.groups().len == 2
 ```
 
-- $n$ 頂点 $0$ 辺の無向グラフを作ります。
+## APIと所有権
 
-**@{keyword.constraints}**
+`initDSU(n)`は0..n-1のn個の単独集合を作ります。`merge(a,b)`は併合後の代表元を返し、戻り値はdiscard可能です。既に同じ集合ならその代表元です。`same(a,b)`は同じ集合か、`leader(a)`は代表元、`size(a)`はaの属する成分の頂点数を返します。代表元は最小番号とは限らず、併合で変わります。
 
-- $0 \leq n \leq 10^8$
+**DSUはref objectです。** `let other = d`は独立snapshotではなく同じ構造への別参照になります。let変数からもmergeでき、leader/same/sizeの照会も経路圧縮で内部を更新します。永続性・rollbackはこのAPIの機能ではありません。必要ならPersistent DSU等と使い分けてください。
 
-**@{keyword.complexity}**
+`groups()`は成分ごとの頂点seqをまとめて返します。外側・内側の順序には依存しないでください。空DSUのgroupsは空です。
 
-- $O(n)$
+## 制約と計算量
 
-## merge
+nは非負でO(n)領域を確保できる必要があります。頂点を取る操作は0≤a,b<nが前提です。構築はO(n)。union by sizeと経路圧縮によりmerge/same/leader/sizeはならしO(α(n))、groupsは固定した親の森を全走査・圧縮するためO(n)時間、追加・結果領域O(n)です。
 
-```nim
-d.merge(a:int, b:int):int
-```
-
-辺 $(a, b)$ を足します。
-
-$a, b$ が連結だった場合はその代表元、非連結だった場合は新たな代表元を返します。
-
-**@{keyword.constraints}**
-
-- $0 \leq a < n$
-- $0 \leq b < n$
-
-**@{keyword.complexity}**
-
-- ならし $O(\alpha(n))$
-
-## same
-
-```nim
-d.same(a:int, b:int):bool
-```
-
-頂点 $a, b$ が連結かどうかを返します。
-
-**@{keyword.constraints}**
-
-- $0 \leq a < n$
-- $0 \leq b < n$
-
-**@{keyword.complexity}**
-
-- ならし $O(\alpha(n))$
-
-## leader
-
-```nim
-d.leader(a:int):int
-```
-
-頂点 $a$ の属する連結成分の代表元を返します。
-
-**@{keyword.constraints}**
-
-- $0 \leq a < n$
-
-**@{keyword.complexity}**
-
-- ならし $O(\alpha(n))$
-
-## size
-
-```nim
-d.size(a:int):int
-```
-
-頂点 $a$ の属する連結成分のサイズを返します。
-
-**@{keyword.constraints}**
-
-- $0 \leq a < n$
-
-**@{keyword.complexity}**
-
-- ならし $O(\alpha(n))$
-
-## groups
-
-```nim
-d.groups():seq[seq[int]]
-```
-
-グラフを連結成分に分け、その情報を返します。
-
-返り値は「「一つの連結成分の頂点番号のリスト」のリスト」です。
-(内側外側限らず)vector内でどの順番で頂点が格納されているかは未定義です。
-
-**@{keyword.complexity}**
-
-- $O(n)$
-
-## @{keyword.examples}
-
-@{example.dsu_practice}
-
-<!-- NIM_ACL_JAPANESE_FACADE_V1 -->
 ## 日本語API（試験的）
 
+<!-- NIM_ACL_JAPANESE_FACADE_V1 -->
 ~~~nim
 import "atcoder/extra/ja/structure/素集合データ構造"
-
-var uf = 素集合データ構造を初期化(n)
-
-discard uf.併合(a, b)
-doAssert uf.同じ集合か(a, b)
+var uf = 素集合データ構造を初期化(4)
+discard uf.併合(0, 1)
+doAssert uf.同じ集合か(0, 1)
 ~~~
-
-正式APIの `initDSU`, `merge`, `same`,
-`leader`, `size`, `groups` もそのまま利用できます。
+正式APIの`initDSU`, `merge`, `same`, `leader`, `size`, `groups`も維持しています。
 <!-- /NIM_ACL_JAPANESE_FACADE_V1 -->
+
+## 既存の検証問題
+
+@{example.dsu_practice}

@@ -6,11 +6,22 @@ $$c_i = \sum_{j = 0}^i a_j b_{i - j}$$
 
 を計算します。
 
+## 最小実行例
+
+```nim
+import atcoder/convolution
+import atcoder/modint
+type Mint = modint998244353
+doAssert convolution(@[1, 2], @[3, 4]) == @[3, 10, 8]
+doAssert convolution(@[Mint(1), Mint(2)], @[Mint(3), Mint(4)]) == @[Mint(3), Mint(10), Mint(8)]
+doAssert convolution_ll(@[-1, 2], @[3, 4]) == @[-3, 2, 8]
+```
+
 ## convolution
 
 ```nim
-(1) convolution[T:SomeInteger](a:seq[T], b:seq[T], m:static[int]):seq[T]
-💻(2) convolution[T:StaticModInt](a:seq[StaticModInt], b:seq[StaticModInt]):seq[StaticModInt]
+(1) convolution[T: SomeInteger](a, b: seq[T], M: static[uint] = 998244353): seq[T]
+(2) convolution[Mint: FiniteFieldElem](a, b: seq[Mint]): seq[Mint]
 ```
 
 畳み込みを $\bmod m$ で計算します。$a, b$ の少なくとも一方が空配列の場合は空配列を返します。
@@ -48,6 +59,8 @@ $n = |a| + |b|$ として
 - $O(n\log{n})$
 
 ## @{keyword.examples}
+
+下の2例は同じ問題に対する実装です。整数列の例は既定の法998244353を使い、Modint列の例は係数型で同じ法を指定します。
 
 @{example.convolution_int_practice}
 

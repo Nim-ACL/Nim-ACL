@@ -1,41 +1,32 @@
-# mincostflow_generalized
+# 負辺を扱う最小費用流
 
-このページは自動生成された下書きです。
+始点から終点へ容量の範囲でフローを流し、流せた量に対する最小費用を求めます。初期ポテンシャルの求め方を、辺費用やグラフの種類に合わせて指定します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 負費用を持つDAGの最小例
 
-## import
+```nim
+import atcoder/extra/graph/mincostflow_generalized
 
-    import atcoder/extra/graph/mincostflow_generalized
+var g = initMCFGraph[int, int, GRAPHTYPE_DAG](3)
+g.add_edge(0, 1, 2, -3)
+g.add_edge(1, 2, 2, 1)
+g.add_edge(0, 2, 1, 4)
+let (amount, cost) = g.flow(0, 2, 3)
+doAssert (amount, cost) == (3, 0)
+```
 
-## 公開 API
+## APIと制約
 
-    const ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP* = 1
-    type MCFEdge*[Cap, Cost] = object
-    type MCFGraph*[Cap, Cost, graphType] = object
-    proc initMCFGraph*[Cap, Cost, graphType](n:int):MCFGraph[Cap, Cost, graphType] = result.n = n
-    proc initMinCostFLow*[Cap, Cost, graphType](n:int):MCFGraph[Cap, Cost, graphType] = result.n = n
-    proc add_edge*[Cap, Cost, graphType](self: var MCFGraph[Cap, Cost, graphType], src, dst:int, cap:Cap, cost:Cost):int {.discardable.} =
-    proc get_edge*[Cap, Cost, graphType](self:MCFGraph[Cap, Cost, graphType], i:int): MCFEdge[Cap, Cost] =
-    proc edges*[Cap, Cost, graphType](self:var MCFGraph[Cap, Cost, graphType]):seq[MCFEdge[Cap, Cost]] = self.edges
-    proc `<`*[Cost](l, r:MCFQ[Cost]):bool = l.key > r.key
-    proc slope*[Cap, Cost, graphType](self: MCFGraph[Cap, Cost, graphType], g:var csr[MCFInternalEdge[Cap, Cost]], s, t:int, flow_limit:Cap):seq[tuple[cap:Cap, cost:Cost]] =
-    proc slope*[Cap, Cost, graphType](self:var MCFGraph[Cap, Cost, graphType], s, t:int, flow_limit:Cap):seq[tuple[cap:Cap, cost:Cost]] =
-    var elist = newSeqOfCap[(int, MCFInternalEdge[Cap, Cost])](2 * m)
-    proc flow*[Cap, Cost, graphType](self:var MCFGraph[Cap, Cost, graphType], s, t:int, flow_limit:Cap):tuple[cap:Cap, cost:Cost] = self.slope(s, t, flow_limit)[^1]
-    proc flow*[Cap, Cost, graphType](self:var MCFGraph[Cap, Cost, graphType], s, t:int):tuple[cap:Cap, cost:Cost] = self.flow(s, t, Cap.high)
-    proc slope*[Cap, Cost, graphType](self:var MCFGraph[Cap, Cost, graphType], s, t:int):seq[tuple[cap:Cap, cost:Cost]] = self.slope(s, t, Cap.high)
-    proc reset*[Cap, Cost, graphType](self: var MCFGraph[Cap, Cost, graphType]) =
-    proc set_edge*[Cap, Cost, graphType](self: var MCFGraph[Cap, Cost, graphType], i:int, cap:Cap, cost:Cost) =
+`initMCFGraph[Cap, Cost, Mode](n)` で初期化し、`add_edge(u, v, cap, cost)` で辺を追加します。頂点は 0 始まり、始点と終点は異なり、容量と流量上限は非負です。`flow(s, t, limit)` は `(cap, cost)` を返します。流せた量が limit 未満なら、指定量には届いていません。
 
-## 概要
+- `GRAPHTYPE_POSITIVEEDGE` は元の辺費用が非負のとき。
+- `GRAPHTYPE_DAG` は入力が有向非巡回グラフのとき。負費用を許します。
+- `GRAPHTYPE_GENERAL` は Bellman–Ford 型の初期化を使います。負閉路のある入力には使わないでください。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+`flow` と `slope` は残余フローを変更します。別の質問を解くときは新しいグラフを作るか `reset()` で流量を消して始めます。距離・ポテンシャル・費用の積和が整数型に収まる必要があります。残余辺の領域は O(V+E) です。時間は最短増加路の反復回数に依存します。DAG の初期化は O(V+E)、GENERAL の初期化は O(VE) です。
 
-## 使用例
+### 現行の slope の制限
 
-TODO: 使用例を追加してください。
+最初の増加路の単位費用が −1 のとき、現行版は原点 `(0, 0)` を取り除きます。容量1、費用−1の辺を1本だけ張ったDAGでは、`slope(0, 1, 1)` が `@[(1, -1)]` 相当を返します。先頭を原点と仮定しないでください。流量と最終費用だけが必要なら `flow` を使います。
 
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+非負費用だけなら [ACL MinCostFlow](../../mincostflow.html)、各頂点の供給・需要や辺の流量下限が必要なら [最小費用B-flow](bflow.html) を使います。

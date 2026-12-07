@@ -17,13 +17,6 @@ import atcoder/extra/graph/graph_template
 import atcoder/extra/graph/euler_tour
 ~~~
 
-ローカル短縮import：
-
-~~~nim
-import lib/graph/graph_template
-import lib/graph/euler_tour
-~~~
-
 ## API
 
 ~~~nim

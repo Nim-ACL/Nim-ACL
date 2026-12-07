@@ -1,241 +1,108 @@
 # Modint
 
-自動でmodを取る構造体です。AC Libraryはmodintを使わなくとも全アルゴリズムが使えるように整備しているので、必ずしもこのファイルの内容を把握する必要はありません。
-
-多くの問題では `modint998244353`, `modint1000000007`, `modint` のどれかを使えば十分で、以下のように使えます。
-
-```nim
-import atcoder/header
-import atcoder/modint
-
-type mint = modint998244353
-
-# print sum of array (mod 998244353)
-let n = nextInt()
-var sum = mint(0)
-for i in 0..<n:
-  sum += nextInt()
-echo sum.val()
-```
-
-modがfixedでない場合は、`modint` を使用し以下のように書けます。
-
-```nim
-import atcoder/header
-import atcoder/modint as modint_lib
-
-type mint = modint
-
-# print sum of array (input mod)
-let n, M = nextInt()
-mint.set_mod(M)
-var sum = mint(0)
-for i in 0..<n:
-  sum += nextInt()
-echo sum.val()
-
-```
-
-以下の関数らは、`set_mod` を除き $3$ つともに対して動きます。
+`StaticModInt[M]` と `DynamicModInt[Id]` は、正のmodに対する剰余を格納します。`atcoder/modint` をimportすれば使えます。
 
 ## コンストラクタ
 
+符号付き・符号なし整数は `Mint.init(value)` でmodを取って構築します。`var x: Mint` の初期値は0です。同じModint型の値も `init` に渡せます。`char` や `bool` は明示的に整数へ変換してください。
+
 ```nim
-(1) x = modint()
-(2) x = modint[T](y:T)
+import atcoder/modint
+
+type Mint = modint998244353
+var total = Mint.init(0)
+for x in [1, -2, 5]: total += x
+doAssert total.val == 4
+doAssert Mint.init(-1).val == 998244352
+doAssert Mint.mod == 998244353
 ```
 
-- (1) modintのデフォルトコンストラクタです。$0$ が格納されます。
-- (2) 整数型 `T`(`int, char, ull, bool, ...`) に対するコンストラクタです。`y` のmodを取ってmodintに格納します。
+組込み型は `modint998244353`、`modint1000000007`、`modint`（`DynamicModInt[-1]`）です。これらにはNimの `int` からの暗黙変換もあります。独自の型でも `Mint.init` はconverterの宣言なしで使えます。暗黙変換が必要なら既存の `useStaticModInt(Name, M)` / `useDynamicModInt(Name, Id)` で型と `int` converterを宣言できます。
 
 ## set_mod
 
+動的modは `Mint.setMod(m)` で設定します。計算量はO(1)、ACLとの共通契約は `1 <= m <= 2_000_001_000` です。値を構築する前に設定し、mod変更前の値を再利用しないでください。異なる `Id` の状態は独立です。静的modにはACLの範囲内の正のコンパイル時整数を指定します。
+
 ```nim
-set_mod(m:int):void
+import atcoder/modint
+
+type Mint = DynamicModInt[0]
+Mint.setMod(11)
+let x = Mint.init(10)
+doAssert (x * 1234).val == 9
+doAssert Mint.getMod.int == 11
 ```
-
-modを設定します。最初に呼んでください。
-
-**@{keyword.constraints}**
-
-- $1 \leq m \leq 2 \times 10^9 + 1000$
-
-**@{keyword.complexity}**
-
-- $O(1)$
 
 ## mod
 
-```nim
-modint.mod():int
-```
-
-modを返します。
+`Mint.mod` はmodをNimの `int` で返します。`getMod` も利用でき、返却型は静的modでは `int`、動的modでは `uint32` です。
 
 ## val
 
-```nim
-x.val():int
-```
-
-`x`に格納されている値を返します。
+`x.val` は `0 ..< Mint.mod` の剰余を `int` で返します。`$x` はその値を文字列にします。いずれもO(1)です。
 
 ## 各種演算
 
-```nim
--modint
+単項 `-`、二項 `+`、`-`、`*`、`/`、`==` / `!=`、代入演算 `+=`、`-=`、`*=`、`/=` が使えます。整数を左右のどちらに置くこともできます。増減は `inc` / `dec`（既存の別名 `++` / `--` も可）で行います。C++の後置インクリメント構文はありません。
 
-modint.inc
-modint.dec
-
-modint + modint
-modint - modint
-modint * modint
-modint / modint
-
-modint += modint
-modint -= modint
-modint *= modint
-modint /= modint
-
-modint == modint
-modint != modint
-```
-
-が動きます。
+`a / b` は `gcd(b.val, Mint.mod) == 1` が前提です。合成数modでも可逆な要素の除算は使えますが、Modint全体が体になるとは限りません。除算はO(log mod)、その他の算術はO(1)です。
 
 ```nim
-modint x = 10;
-1 + x;
+import atcoder/modint
+
+type Mint = modint998244353
+var x = Mint.init(3)
+x += 2
+x *= 4
+x -= 1
+x /= 19
+doAssert x == 1
+x.inc
+x.dec
+doAssert (2 + x).val == 3
+doAssert (-x + x).val == 0
+doAssert Mint.init(3).pow(5).val == 243
+doAssert Mint.init(3).inv() * 3 == 1
+doAssert Mint.init(0).pow(0) == 1
 ```
-
-も(`modint(1) + x`と自動で解釈されるので)動きます。
-
-```cpp
-modint.set_mod(11)
-var y = modint(10)
-var z = 1234
-y * z
-```
-
-も`y * modint(z)`と解釈され、動きます。
-
-**@{keyword.constraints}**
-
-- `a / b`(or `a /= b`)を行なう時、`gcd(b.val(), mod) == 1`
-
-**@{keyword.complexity}**
-
-- $O(1)$ (割り算以外)
-- $O(\log \mathrm{mod})$ (割り算)
 
 ## pow
 
-```nim
-x.pow(ll n):modint
-```
-
-$x^n$ を返します。
-
-**@{keyword.constraints}**
-
-- $0 \le n$
-
-**@{keyword.complexity}**
-
-- $O(\log n)$
+`x.pow(k)`（または `x ^ k`）は非負整数 `k` に対しO(log k)です。`0^0` は1をmodで取った値です。既存のNim拡張では、`x` が可逆で `-k` が表現可能なら負の指数も使えます。ACLとの共通契約は非負指数です。
 
 ## inv
 
-```nim
-x.inv():modint
-```
-
-$xy \equiv 1$ なる $y$ を返します。
-
-**@{keyword.constraints}**
-
-- `gcd(x.val(), mod) = 1`
-
-**@{keyword.complexity}**
-
-- $O(\log \mathrm{mod})$
+`x.inv()` は `gcd(x.val, Mint.mod) == 1` が前提で、O(log mod)です。現実装は非可逆な入力をすべて検出するわけではありません。前提外の入力で値が返っても逆元を保証しません。
 
 ## raw
 
-```nim
-modint.raw(int x):modint
-```
-
-`x`に対してmodを取らずに、`modint(x)`を返す。
-
-定数倍高速化のための関数です。
-
-上で述べたように
+整数変数からは `Mint.raw(x.uint32)` でmodを取らずに構築します。現実装では、変数が `uint32` でなければこの明示変換が必要です。`0 <= x < Mint.mod` は呼出側の責任であり検査しません。剰余であることが分からない値には `init` を使ってください。
 
 ```nim
-var a:modint
-var i:int
-a += i
+import atcoder/modint
+
+type Mint = modint1000000007
+var sum = Mint.init(0)
+for i in 0 ..< 100: sum += Mint.raw(i.uint32)
+doAssert sum.val == 4950
 ```
 
-は、`i`がmod以上でも動きます。勝手に`i`に対してmodを取るためです。
-
-ですが、たとえば以下のようなコードでは、`i`がmodを超えないことを保証できます。
+## Tips（別のmod・複数のmod）
 
 ```nim
-modint::set_mod(1000000007)
-var a = modint(1)
-for i in 1..< 100000:
-    a += i
+import atcoder/modint
+
+type Other = StaticModInt[1000000009]
+type A = DynamicModInt[0]
+type B = DynamicModInt[1]
+A.setMod(11)
+B.setMod(13)
+doAssert A.init(12).val == 1
+doAssert B.init(12).val == 12
+doAssert Other.init(1000000010).val == 1
 ```
 
-このような時に、
-
-```nim
-modint::set_mod(1000000007)
-var a = modint(1)
-for i in 1..< 100000:
-  a += modint.raw(i)
-```
-
-と書くと、modの回数を減らすことが出来ます。
-
-当然ながら`modint::raw(x)`にmod以上の値を入れたときの挙動は未定義です。
-
-**@{keyword.constraints}**
-
-- $0 \leq x \lt \mathrm{mod}$
-
-## Tips(other mod)
-
-問題文で他のmod (例: `1000000009`) が与えられる場合、以下のように書けます
-
-```nim
-type mint = StaticModInt[1000000009]
-```
-
-`modint998244353`, `modint1000000007` は、`static_modint<998244353>`, `static_modint<1000000007>`のエイリアスになっています。
-
-```nim
-type modint998244353 = StaticModInt[998244353]
-type modint1000000007 = StaticModInt[1000000007]
-```
-
-## Tips(複数mod)
-
-複数種類modを使用したい場合以下のようにできます
-
-```nim
-type mint0 = DynamicModInt[0]
-type mint1 = DynamicModInt[1]
-```
-
-`modint`は、`DynamicModInt[-1]`のエイリアスになっています。
-
-```cpp
-type modint = DynamicModInt[-1]
-```
+算術の共通契約は [ACL Modint](https://atcoder.github.io/ac-library/production/document_ja/modint.html) に対応します。構築方法、整数変換、`getMod` の型はNim実装に従います。
 
 ## @{keyword.examples}
 

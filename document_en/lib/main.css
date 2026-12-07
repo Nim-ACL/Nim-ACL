@@ -8,6 +8,13 @@
   --header-bg: #171717;
   --header-border: #2a2a2a;
   --header-text: #f5f5f5;
+  --inline-code-fg: #b42360;
+  --inline-code-bg: #f8f8f8;
+}
+
+:root[data-theme="dark"] {
+  --inline-code-fg: #ffafd1;
+  --inline-code-bg: #2c2635;
 }
 
 html {
@@ -135,14 +142,14 @@ li {
   margin: 0.25em 0;
 }
 
-/* Inline code only: pink/red, like official AC Library docs. */
+/* Inline code: theme-aware colors for ordinary-size text. */
 p code,
 li code,
 td code,
 dd code,
 blockquote code {
-  color: #e83e8c;
-  background: #f8f8f8;
+  color: var(--inline-code-fg);
+  background: var(--inline-code-bg);
   padding: 0.15em 0.35em;
   border-radius: 3px;
   font-family:

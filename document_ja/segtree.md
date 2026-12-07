@@ -16,14 +16,30 @@
 
 また、このライブラリはオラクルとして`op, e`の2種類を使用しますが、これらが定数時間で動くものと仮定したときの計算量を記述します。オラクル内部の計算量が $O(f(n))$ である場合はすべての計算量が $O(f(n))$ 倍となります。
 
+## 最小実行例
+
+```nim
+import atcoder/segtree
+proc op(a, b: int): int = a + b
+proc e(): int = 0
+proc atMostTen(x: int): bool = x <= 10
+var seg = initSegTree[int](@[1, 2, 3, 4], op, e)
+seg[1] = 5
+doAssert seg.prod(0 ..< 3) == 9
+doAssert seg[1 .. ^1] == 12
+doAssert seg.max_right(0, atMostTen) == 3
+doAssert seg.min_left(4, atMostTen) == 2
+doAssert seg.all_prod() == 13
+```
+
 ## コンストラクタ
 
 ```nim
 (1) var seg = initSegTree[S](n:int, op:(S,S)->S, e:()->S):segtree[S]
-    var seg = SegTreeType(S, op:(S,S)->S, e:()->S).init(n)
+    var seg = SegTreeType[S](op:(S,S)->S, e:()->S).init(n)
     var seg = SegTree.getType(S, op:(S,S)->S, e:()->S).init(n)
 (2) var seg = initSegTree[S](v:seq[S], op:(S,S)->S, e:()->S):segtree[S]
-    var seg = SegTreeType(S, op:(S,S)->S, e:()->S).init(v)
+    var seg = SegTreeType[S](op:(S,S)->S, e:()->S).init(v)
     var seg = SegTree.getType(S, op:(S,S)->S, e:()->S).init(v)
 ```
 
@@ -38,9 +54,9 @@ proc op(a:int, b:int):int =
     return min(a, b)
 
 proc e():int =
-    return 10^9
+    return int.high
 
-var seg = initSegTree[int](10, seg, e)
+var seg = initSegTree[int](10, op, e)
 ```
 
 のようになります。
@@ -134,12 +150,10 @@ seg.all_prod():S
 ## max_right
 
 ```nim
-(1) seg.max_right<f>(l:int):int
-(2💻) seg.max_right[F](l:int, f:F):int
+seg.max_right(l:int, f:proc(x:S):bool):int
 ```
 
-- (1): 関数 `bool f(S x)` を定義する必要があります。segtreeの上で二分探索をします。  
-- (2): `S`を引数にとり`bool`を返す関数オブジェクトを渡して使用します。  
+第2引数へ`proc(x:S):bool`を渡して木上の二分探索をします。C++のtemplate呼出し構文ではありません。
 
 以下の条件を両方満たす `r` を(いずれか一つ)返します。
 
@@ -161,12 +175,10 @@ seg.all_prod():S
 ## min_left
 
 ```nim
-(1) seg.min_left[f](r:int):int
-(2💻) seg.min_left[F](r:int, f:F):int
+seg.min_left(r:int, f:proc(x:S):bool):int
 ```
 
-- (1): 関数 `bool f(S x)` を定義する必要があります。segtreeの上で二分探索をします。  
-- (2): `S`を引数にとり`bool`を返す関数オブジェクトを渡して使用します。  
+第2引数へ`proc(x:S):bool`を渡して木上の二分探索をします。C++のtemplate呼出し構文ではありません。
 
 以下の条件を両方満たす `l` を(いずれか一つ)返します。
 

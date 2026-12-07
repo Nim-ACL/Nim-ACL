@@ -462,6 +462,7 @@ def ensure_highlighter() -> Path:
             "-d:release",
             "--hints:off",
             "--warnings:off",
+            f"--nimcache:{binary}.nimcache",
             f"--out:{temporary}",
             str(HIGHLIGHTER_SOURCE),
         ],

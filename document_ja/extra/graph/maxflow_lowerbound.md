@@ -1,32 +1,24 @@
-# maxflow_lowerbound
+# 流量下限つき最大流（試験的）
 
-このページは自動生成された下書きです。
+> v0.5.3では構築時に診断出力が出るため、標準出力の一致が必要な提出には注意してください。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+流量の下限と上限を指定した辺を持つグラフで、始点から終点への最大流を求める試験的な実装です。
 
-## import
+## 最小例
 
-    import atcoder/extra/graph/maxflow_lowerbound
+```nim
+import std/options
+import atcoder/extra/graph/maxflow_lowerbound
 
-## 公開 API
+var g = initMaxFlowLowerBound[int](2)
+g.add_edge(0, 1, 2, 5)
+doAssert g.max_flow(0, 1).get == 5
+```
 
-    const ATCODER_EXTRA_GRAPH_MAXFLOW_LOWERBOUND_HPP* = 1
-    type MaxFlowLowerBound*[Cap] = object
-    proc initMaxFlowLowerBound*[Cap](V:int):MaxFlowLowerBound[Cap] =
-    proc add_edge*[Cap](self: var MaxFlowLowerBound[Cap], src, dst:int, low, high: Cap) =
-    proc build*[Cap](self: var MaxFlowLowerBound[Cap]) =
-    proc can_flow*[Cap](self: var MaxFlowLowerBound[Cap]):bool =
-    proc can_flow*[Cap](self: var MaxFlowLowerBound[Cap], s, t:int):bool =
-    proc max_flow*[Cap](self: var MaxFlowLowerBound[Cap], s, t:int):Option[Cap] =
+## APIと前提
 
-## 概要
+`initMaxFlowLowerBound[Cap](n)` で初期化し、`add_edge(u, v, low, high)` を追加します。頂点は 0 始まりで自己ループを使わず、`0 <= low <= high` とします。容量差・頂点の収支には符号付き整数型を使い、中間値を範囲内に収めてください。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+新しいグラフに辺を追加してから、`max_flow(s, t)` を一度呼ぶ使い方を対象とします。内部で可否判定と残余グラフでの最大流を実行します。判定と計算は残余容量を変更するため、`build` や `can_flow` を事前に別呼び出ししたり、別クエリを同じ状態で実行したりしないでください。終点から始点に追加する補助辺の容量は `Cap.high div 10` です。これが必要なフローを制限する入力は対象外です。
 
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+補助頂点2個と O(V) 本の辺を加え、[ACL MaxFlow](../../maxflow.html) を最大2回呼びます。下限がなければ直接ACL MaxFlowを使います。指定された需給での可否判定や費用最小化が目的なら [最小費用B-flow](bflow.html) を使います。

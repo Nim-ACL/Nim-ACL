@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 
@@ -126,31 +127,48 @@ for fragment in (
     )
 
 ja_headings = [
-    "## ライブラリマップ",
+    "## アルゴリズム辞典",
     "### まず使う標準API",
     "### 最近追加・整備されたAPI",
-    "### 分野別追加ライブラリ",
+    "### ライブラリ一覧",
     "### ガイド",
     "### ドキュメントの構成",
 ]
 
 en_headings = [
-    "## Library map",
+    "## Algorithm encyclopedia",
     "### Start with the standard APIs",
     "### Recently added or substantially improved",
-    "### Additional libraries by category",
+    "### Libraries by category",
     "### Guides",
     "### Documentation structure",
 ]
+
+def heading_positions(text: str, headings: list[str]) -> list[int]:
+    """Keep the required heading levels, titles and order in either source form.
+
+    Native details use explicit HTML headings because Markdown inside HTML is
+    not enabled. Accept that representation as well as ordinary Markdown.
+    """
+    positions = []
+    for heading in headings:
+        level = len(heading) - len(heading.lstrip("#"))
+        title = heading[level:].strip()
+        markdown = re.search(r"^" + re.escape(heading) + r"[ \t]*$", text, re.MULTILINE)
+        explicit = re.search(
+            r"<h" + str(level) + r"\b[^>]*>\s*" + re.escape(title)
+            + r"\s*</h" + str(level) + r">", text,
+        )
+        matches = [m.start() for m in (markdown, explicit) if m is not None]
+        positions.append(min(matches) if matches else -1)
+    return positions
+
 
 for label, text, headings in (
     ("Japanese", ja, ja_headings),
     ("English", en, en_headings),
 ):
-    positions = [
-        text.find(heading)
-        for heading in headings
-    ]
+    positions = heading_positions(text, headings)
 
     require(
         all(position >= 0 for position in positions),
@@ -170,17 +188,24 @@ if args.html:
         (
             "Japanese HTML",
             ja_html,
-            "ライブラリマップ",
+            "アルゴリズム辞典",
         ),
         (
             "English HTML",
             en_html,
-            "Library map",
+            "Algorithm encyclopedia",
         ),
     ):
         require(
             heading in text,
             f"{label} navigation heading missing",
+        )
+        expected = ja_headings if label.startswith("Japanese") else en_headings
+        positions = heading_positions(text, expected)
+        require(
+            all(position >= 0 for position in positions)
+            and positions == sorted(positions),
+            f"{label} rendered heading levels/titles/order differ",
         )
 
         for fragment in (

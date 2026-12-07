@@ -1,27 +1,20 @@
-# composition_kinoshita_li
+# 形式的べき級数の合成（Kinoshita–Li）
 
-このページは自動生成された下書きです。
+`composition(outer, inner, d)` は `outer(inner(x))` の次数がd未満の係数を返します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/modint
+import atcoder/extra/math/[formal_power_series, composition_kinoshita_li, ntt]
 
-    import atcoder/extra/math/composition_kinoshita_li
+type Mint = modint998244353
+let inner = initFormalPowerSeries[Mint](@[0, 1, 1, 0])
+let outer = initFormalPowerSeries[Mint](@[1, 2, 3, 0])
+let f = composition(outer, inner, 4)
+doAssert f == initFormalPowerSeries[Mint](@[1, 2, 5, 6])
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    const ATCODER_EXTRA_COMPOSITION_FPS* = 1
-    proc composition*[mint](g, f: FormalPowerSeries[mint], deg = -1):FormalPowerSeries[mint] =
-    var Q = initFormalPowerSeries[mint](h * k)
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+先頭係数が0のinnerと、指定長に収まるouterを使うのが安全です。使用例では法998244353と数論変換を明示しています。変換の最大長は係数型の法に依存します。長さdの畳み込みをM(d)とすると、長さを半分ずつに分ける計算はO(M(d) log d)です。 [もう一方の合成実装](composition.html)は引数順が逆です。

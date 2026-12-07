@@ -53,3 +53,13 @@ When an unqualified generic name is ambiguous, use the corresponding direct modu
 - `MINIMUM_ARBORESCENCE`
 - `RAW_ADD_REMOVE_ODC_EVENT_BUILDER`
 - `GLOBAL_ALL_LIBRARY_FACADE`
+
+## Graph / CSR / shortest-path selection
+
+GraphTemplate supports incremental directed `addEdge` and undirected `addBiEdge`. `rev` is a local adjacency index, and a self-loop is stored once. StaticGraph is an undirected CSR builder: add all edges, call `build()` once, then traverse without further mutation. It stores two arcs per edge, even a self-loop; `rev` indexes the global `g.elist` array. The returned insertion id is a builder id, not a post-build CSR position. The representations remain separate.
+
+`dijkstra`, `dijkstra01` and `dijkstra_radix_heap` return results combining distances and predecessor metadata. Check that a distance is finite before calling `path(v)`. On v0.5.3, stored slots do not indicate reachability. Multiple sources (including an empty sequence) are supported; one shortest path from any source is returned, and equal-length ties are unspecified. Distances use `T.inf` as the unreachable sentinel: all finite distances must be below it and evaluated sums must fit the type. Ordinary Dijkstra requires nonnegative weights, 0-1 BFS requires only 0/1, and radix Dijkstra requires nonnegative integers. Unit-weight BFS can use the existing `dijkstra01`; no alias is needed.
+
+Bellman-Ford permits negative edges and marks vertices affected by reachable negative cycles as `-T.inf`. Its path helper, and Floyd-Warshall path reconstruction, require an existing finite shortest path; do not reconstruct through a negative cycle. Prim returns a tree of the start component, whereas Kruskal returns a minimum spanning forest. They are not interchangeable on disconnected input. LCA, HLD and Euler Tour require a connected tree and a valid root (nonempty input). LCA distance counts edges, not weights. LCA/HLD preprocessing is recursive and process-stack limits still apply.
+
+The facade export list is unchanged. StaticGraph, radix Dijkstra, LCA and HLD still use direct imports. The old alternate directed/undirected Graph type is not a drop-in replacement for GraphTemplate. Table-backed construction may require caller `std/tables`; 0-1 BFS with that representation is not qualified here. Use direct modules when import cost matters.

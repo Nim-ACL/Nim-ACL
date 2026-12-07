@@ -1,51 +1,19 @@
-# generalized_slope_trick
+# 凸区分線形関数の管理（Generalized Slope Trick）
 
-このページは自動生成された下書きです。
+折れ曲がり点をsplay treeで保持する旧実装です。絶対値や片側の傾きを加え、横方向の移動や区間最小化を行う設計です。現行の `SplayTreeNode` と型引数が合わず、Nim 1.6.20／2.2.4／2.2.10でこのモジュールのコンパイルに失敗します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 現行の使い方
 
-## import
+最小値と最小化区間を求めるなら、2つのヒープを使う [Slope Trick](slope_trick.html) を利用できます。次の例では |x−2|+|x−6| を表します。
 
-    import atcoder/extra/structure/generalized_slope_trick
+```nim
+import atcoder/extra/structure/slope_trick
+var f = initSlopeTrick[int]()
+f.add_abs(2)
+f.add_abs(6)
+let minimum = f.query()
+doAssert minimum.min_f == 4
+doAssert minimum.lx == 2 and minimum.rx == 6
+```
 
-## 公開 API
-
-    const ATCODER_GENERALIZED_SLOPE_TRICK* = 1
-    proc split_lower_bound*[T:SomeSplayTree](self:T, t:T.Node, key:T.D):(T.Node, T.Node) =
-    proc merge_wuh*[T:SomeSplayTree](self: T, t1, t2:T.Node):T.Node =
-    proc insert_lower_bound*[T:SomeSplayTree](self: var T, t:T.Node, v:T.D):T.Node =
-    type GeneralizedSlopeTrick*[T, ST] = object
-    proc initGeneralizedSlopeTrick*[T]:auto =
-    proc g(a:T, b:int):T = a * b
-    proc like*[T, ST](self: GeneralizedSlopeTrick[T, ST]):auto =
-    proc push_R*[T](self:var GeneralizedSlopeTrick, a: T) =
-    proc top_R*[ST:GeneralizedSlopeTrick](self: var ST):ST.T =
-    proc pop_R*[ST:GeneralizedSlopeTrick](self:var ST):ST.T =
-    proc push_L*[T](self: var GeneralizedSlopeTrick, a:T) =
-    proc top_L*[ST:GeneralizedSlopeTrick](self: var ST):ST.T =
-    proc pop_L*[ST:GeneralizedSlopeTrick](self: var ST):ST.T =
-    proc len*[T](self:GeneralizedSlopeTrick):int =
-    type Query*[T] = object
-    proc query*[ST:GeneralizedSlopeTrick](self:var ST):Query[ST.T] =
-    proc add_all*[ST:GeneralizedSlopeTrick](self:var ST, a:ST.T) =
-    proc add_a_minus_x*[ST:GeneralizedSlopeTrick](self: var ST, a:ST.T) =
-    proc add_x_minus_a*[ST:GeneralizedSlopeTrick](self: var ST, a:ST.T) =
-    proc add_abs*[ST:GeneralizedSlopeTrick](self: var ST, a:ST.T) =
-    proc clear_right*[ST:GeneralizedSlopeTrick](self: var ST) =
-    proc clear_left*[ST:GeneralizedSlopeTrick](self: var ST) =
-    proc shift*[ST:GeneralizedSlopeTrick](self: var ST, a, b:ST.T) =
-    proc shift*[ST:GeneralizedSlopeTrick](self: var ST, a:ST.T) =
-    proc get*[ST:GeneralizedSlopeTrick](self: var ST, x:ST.T):ST.T =
-    proc merge*[ST:GeneralizedSlopeTrick](self: var ST, g:var ST) =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+`add_abs` は1回 O(log n)、`query` は O(1) です。n は保持する折れ曲がり点の数で、整数型の範囲内で費用と座標を扱ってください。旧実装の `get`・`merge` を置き換える場合は、挙動や計算量を個別に確認してください。

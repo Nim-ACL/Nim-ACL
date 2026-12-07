@@ -13,27 +13,48 @@ Given an array $S$ of length $N$, it processes the following queries in $O(\log 
 
 For simplicity, in this document, we assume that the oracles `op`, `e`, `mapping`, `composition`, and `id` work in constant time. If these oracles work in $O(T)$ time, each time complexity appear in this document is multipled by $O(T)$.
 
+## Minimal Nim example
+
+```nim
+import atcoder/lazysegtree
+type Node = tuple[sum, len: int]
+proc op(a, b: Node): Node = (a.sum + b.sum, a.len + b.len)
+proc e(): Node = (0, 0)
+proc mapping(f: int, x: Node): Node = (x.sum + f * x.len, x.len)
+proc composition(newer, older: int): int = newer + older
+proc identity(): int = 0
+var seg = initLazySegTree[Node, int](
+  @[(sum: 1, len: 1), (sum: 2, len: 1), (sum: 3, len: 1)],
+  op, e, mapping, composition, identity)
+seg.apply(0 ..< 2, 5)
+doAssert seg[1].sum == 7
+doAssert seg.prod(0 ..< 3).sum == 16
+seg[2] = (sum: 10, len: 1)
+doAssert seg.all_prod().sum == 23
+```
+
 ## Constructor
 
-```cpp
-(1) lazy_segtree<S, op, e, F, mapping, composition, id> seg(int n);
-(2) lazy_segtree<S, op, e, F, mapping, composition, id> seg(vector<T> v);
+```nim
+var seg = initLazySegTree[S, F](n, op, e, mapping, composition, id)
+var fromValues = initLazySegTree[S, F](values, op, e, mapping, composition, id)
+type Tree = LazySegTreeType[S, F](op, e, mapping, composition, id)
 ```
 
 The following should be defined.
 
 - The type `S` of the monoid
-- The binary operation `S op(S a, S b)`
-- The function `S e()` that returns $e$
+- The binary operation `proc op(a, b: S): S`
+- The function `proc e(): S` that returns $e$
 - The type `F` of the map
-- The function `S mapping(F f, S x)` that returns $f(x)$
-- The function `F composition(F f, F g)` that returns $f \circ g$
-- The function `F id()` that returns $\mathrm{id}$
+- The function `proc mapping(f: F, x: S): S` that returns $f(x)$
+- The function `proc composition(f, g: F): F` that returns $f \circ g$
+- The function `proc id(): F` that returns $\mathrm{id}$
 
 See examples and [here](https://atcoder.jp/contests/practice2/editorial) for further details.
 
 - (1): It creates an array `a` of length `n`. All the elements are initialized to `e()`.
-- (2): It creates an array `a` of length `n = v.size()`, initialized to `v`.
+- (2): It creates an array `a` of length `n = values.len`, initialized to `values`.
 
 **@{keyword.constraints}**
 
@@ -45,8 +66,9 @@ See examples and [here](https://atcoder.jp/contests/practice2/editorial) for fur
 
 ## set
 
-```cpp
-void seg.set(int p, S x)
+```nim
+seg.set(p, x)
+seg[p] = x
 ```
 
 `a[p] = x`
@@ -61,8 +83,9 @@ void seg.set(int p, S x)
 
 ## get
 
-```cpp
-S seg.get(int p)
+```nim
+seg.get(p)
+seg[p]
 ```
 
 It returns `a[p]`.
@@ -77,8 +100,9 @@ It returns `a[p]`.
 
 ## prod
 
-```cpp
-S seg.prod(int l, int r)
+```nim
+seg.prod(l ..< r)
+seg[l ..< r]
 ```
 
 It returns `op(a[l], ..., a[r - 1])`, assuming the properties of the monoid. It returns `e()` if $l = r$.
@@ -93,8 +117,8 @@ It returns `op(a[l], ..., a[r - 1])`, assuming the properties of the monoid. It 
 
 ## all_prod
 
-```cpp
-S seg.all_prod()
+```nim
+seg.all_prod()
 ```
 
 It returns `op(a[0], ..., a[n - 1])`, assuming the properties of the monoid. It returns `e()` if $n = 0$.
@@ -105,9 +129,9 @@ It returns `op(a[0], ..., a[n - 1])`, assuming the properties of the monoid. It 
 
 ## apply
 
-```cpp
-(1) void seg.apply(int p, F f)
-(2) void seg.apply(int l, int r, F f)
+```nim
+seg.apply(p, f)
+seg.apply(l ..< r, f)
 ```
 
 - (1) It applies `a[p] = f(a[p])`.
@@ -124,13 +148,11 @@ It returns `op(a[0], ..., a[n - 1])`, assuming the properties of the monoid. It 
 
 ## max_right
 
-```cpp
-(1) int seg.max_right<g>(int l)
-(2 ) int seg.max_right<G>(int l, G g)
+```nim
+seg.max_right(l, predicate)
 ```
 
-- (1): It applies a binary search on the segment tree. The function `bool g(S x)` should be defined.  
-- (2): The function object that takes `S` as the argument and returns `bool` should be defined.  
+Pass a stable predicate `proc(x: S): bool` as the second argument. This Nim API has no C++ template-call spelling.
 
 It returns an index `r` that satisfies both of the followings.
 
@@ -151,13 +173,11 @@ If `g` is monotone, this is the maximum `r` that satisfies `g(op(a[l], a[l + 1],
 
 ## min_left
 
-```cpp
-(1) int seg.min_left<g>(int r)
-(2 ) int seg.min_left<G>(int r, G g)
+```nim
+seg.min_left(r, predicate)
 ```
 
-- (1): It applies a binary search on the segment tree. The function `bool g(S x)` should be defined.  
-- (2): The function object that takes `S` as the argument and returns `bool` should be defined.  
+Pass a stable predicate `proc(x: S): bool` as the second argument. This Nim API has no C++ template-call spelling.
 
 It returns an index `l` that satisfies both of the following.
 
@@ -181,3 +201,11 @@ If `g` is monotone, this is the minimum `l` that satisfies `g(op(a[l], a[l + 1],
 @{example.lazyseg_practice1}
 
 @{example.lazyseg_practice2}
+
+## Nim range and construction notes
+
+Pass a Slice to prod/apply, not two C++ endpoint arguments. `l ..< r` is half-open; `l .. r` includes both endpoints. Backward indices are supported. Empty folds return e(). n must be nonnegative and the O(n) allocation must fit; a documented size range is not an allocation guarantee.
+
+Composition is **newer after older**: `composition(f,g)` represents f(g(x)). Queries such as get/prod push pending actions and require a mutable tree. Length construction initializes every leaf with e(); when S contains a segment length, construct explicit `(sum:0,len:1)` leaves if actual zero-valued elements are intended. The algebraic mapping/distribution conditions above are essential.
+
+The existing ActionMonoid facade is available from `atcoder/extra/structure/monoid_segtree`: `Action.initLazySegTree(values)`. `useActionMonoid(Name,F,S,mapping)` lists the action monoid first; legacy `useActedMonoid(Name,S,F,mapping)` and native callback factories remain available. See the [selection guide](guide/range_queries.html).

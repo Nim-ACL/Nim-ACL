@@ -1,0 +1,3477 @@
+{
+  "document_ja/monoid.md": {
+    "_1": "atcodermonoid",
+    "_2": "atcodermonoid",
+    "_3": "atcodermonoid",
+    "api": "atcodermonoid",
+    "import": "atcodermonoid",
+    "monoid": "atcodermonoid"
+  },
+  "document_ja/guide/atcoder_algorithm_lectures_coverage.md": {
+    "_3": "atcoder-algorithm-lectureslibrary-checker",
+    "_4": "atcoder-algorithm-lectureslibrary-checker",
+    "_5": "atcoder-algorithm-lectureslibrary-checker",
+    "_6": "atcoder-algorithm-lectureslibrary-checker",
+    "_7": "atcoder-algorithm-lectureslibrary-checker",
+    "_8": "atcoder-algorithm-lectureslibrary-checker",
+    "atcoder-algorithm-lectures": "atcoder-algorithm-lectureslibrary-checker",
+    "fps": "atcoder-algorithm-lectureslibrary-checker"
+  },
+  "document_en/guide/atcoder_algorithm_lectures_coverage.md": {
+    "atcoder-algorithm-lectures-coverage": "atcoder-algorithm-lectures-and-library-checker-coverage",
+    "evaluation-policy": "priorities-and-corrected-detection"
+  },
+  "document_ja/extra/tree/doubling_lowest_common_ancestor.md": {
+    "doubling_lowest_common_ancestor": "doubling-lowest-common-ancestor",
+    "import": "_2",
+    "content": "_5",
+    "nim-acl-highlight-style-v1": "_5",
+    "theme-toggle": "_5"
+  },
+  "document_ja/extra/tree/heavy_light_decomposition.md": {
+    "heavy_light_decomposition": "heavy-light-decomposition",
+    "import": "_2",
+    "content": "_5",
+    "nim-acl-highlight-style-v1": "_5",
+    "theme-toggle": "_5"
+  },
+  "document_ja/extra/graph/lowlink.md": {
+    "import": "_2"
+  },
+  "document_ja/extra/graph/dijkstra_result.md": {
+    "dijkstra_result": "dijkstra-result",
+    "import": "_2",
+    "_3": "_2",
+    "_4": "_2",
+    "api": "_2",
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/extra/graph/topological_sort.md": {
+    "import": "_2",
+    "topological_sort": "topological-sort"
+  },
+  "document_ja/extra/graph/prim.md": {
+    "import": "_2"
+  },
+  "document_ja/extra/graph/kruskal.md": {
+    "api_1": "api",
+    "import": "_2"
+  },
+  "document_ja/extra/math/coef_of_generating_function.md": {
+    "coef_of_generating_function": "bostanmori",
+    "import": "_2"
+  },
+  "document_en/extra/math/eratosthenes.md": {
+    "import": "minimal-example",
+    "main-apis": "recommended-apis",
+    "detailed-reference-japanese": "preconditions-and-complexity",
+    "_1": "recommended-apis",
+    "_2": "recommended-apis",
+    "_3": "recommended-apis",
+    "_4": "recommended-apis",
+    "_5": "recommended-apis",
+    "_6": "recommended-apis",
+    "_7": "recommended-apis"
+  },
+  "document_ja/extra/math/static_eratosthenes.md": {
+    "static_eratosthenes": "api-apis",
+    "import": "example",
+    "api": "api-apis",
+    "_1": "contracts",
+    "_2": "contracts",
+    "_3": "contracts"
+  },
+  "document_en/extra/math/static_eratosthenes.md": {
+    "import": "example",
+    "main-apis": "apis",
+    "detailed-reference-japanese": "apis",
+    "static_eratosthenes": "apis",
+    "import_1": "apis",
+    "api": "apis",
+    "_1": "contracts",
+    "_2": "contracts",
+    "_3": "contracts"
+  },
+  "document_ja/element_concepts.md": {
+    "element_concepts": "element-concepts",
+    "import": "example",
+    "api": "api",
+    "_1": "contracts",
+    "_2": "example",
+    "_3": "contracts"
+  },
+  "document_en/element_concepts.md": {
+    "import": "minimal-example",
+    "main-apis": "recommended-apis-and-expressions",
+    "detailed-reference-japanese": "preconditions-and-complexity",
+    "element_concepts": "element-concepts",
+    "import_1": "minimal-example",
+    "api": "recommended-apis-and-expressions",
+    "_1": "preconditions-and-complexity",
+    "_2": "minimal-example",
+    "_3": "preconditions-and-complexity"
+  },
+  "document_ja/dynamic_segtree.md": {
+    "_1": "constructors",
+    "_2": "example",
+    "_3": "contracts"
+  },
+  "document_en/dynamic_segtree.md": {
+    "main-apis": "minimal-example",
+    "detailed-reference-japanese": "choosing-a-related-tree",
+    "dynamicsegtree_1": "dynamicsegtree",
+    "import_1": "import",
+    "_1": "constructors",
+    "max_right-min_left": "max_right-min_left",
+    "_2": "minimal-example",
+    "_3": "choosing-a-related-tree"
+  },
+  "document_ja/dynamic_lazysegtree.md": {
+    "_1": "constructors",
+    "_2": "example",
+    "_3": "contracts"
+  },
+  "document_en/dynamic_lazysegtree.md": {
+    "main-apis": "constructors",
+    "detailed-reference-japanese": "contracts-and-complexity",
+    "dynamiclazysegtree_1": "dynamiclazysegtree",
+    "import_1": "import",
+    "_1": "constructors",
+    "_2": "minimal-example",
+    "_3": "contracts-and-complexity"
+  },
+  "document_en/rangeutils.md": {
+    "main-apis": "apis",
+    "detailed-reference-japanese": "boundary-conditions",
+    "range-utilities_1": "range-utilities",
+    "_1": "range-utilities",
+    "import_1": "import",
+    "range": "supported-ranges",
+    "api": "apis",
+    "_2": "data-structure-example",
+    "_3": "boundary-conditions",
+    "_4": "complexity",
+    "_5": "related-libraries",
+    "_6": "verification"
+  },
+  "document_en/extra/other/binary_search.md": {
+    "_1": "integer-predicate-binary-search",
+    "_2": "integer-predicate-binary-search",
+    "_3": "integer-predicate-binary-search",
+    "api": "integer-predicate-binary-search",
+    "binary-search": "integer-predicate-binary-search",
+    "binary_search": "integer-predicate-binary-search",
+    "detailed-reference-japanese": "integer-predicate-binary-search",
+    "import": "integer-predicate-binary-search",
+    "import_1": "integer-predicate-binary-search",
+    "main-apis": "integer-predicate-binary-search",
+    "content": "requirements-and-alternatives",
+    "contracts": "requirements-and-alternatives",
+    "minimal-example": "requirements-and-alternatives",
+    "nim-acl-highlight-style-v1": "requirements-and-alternatives",
+    "theme-toggle": "requirements-and-alternatives"
+  },
+  "document_en/extra/other/compress.md": {
+    "_1": "legacy-coordinate-compression",
+    "_2": "legacy-coordinate-compression",
+    "_3": "legacy-coordinate-compression",
+    "_4": "legacy-coordinate-compression",
+    "api": "legacy-coordinate-compression",
+    "api_1": "legacy-coordinate-compression",
+    "compress": "legacy-coordinate-compression",
+    "compress_1": "legacy-coordinate-compression",
+    "detailed-reference-japanese": "legacy-coordinate-compression",
+    "import": "legacy-coordinate-compression",
+    "import_1": "legacy-coordinate-compression",
+    "main-apis": "legacy-coordinate-compression"
+  },
+  "document_en/extra/other/divutils.md": {
+    "_1": "floor-and-ceiling-integer-division",
+    "_2": "floor-and-ceiling-integer-division",
+    "_3": "floor-and-ceiling-integer-division",
+    "api": "floor-and-ceiling-integer-division",
+    "detailed-reference-japanese": "floor-and-ceiling-integer-division",
+    "divutils": "floor-and-ceiling-integer-division",
+    "divutils_1": "floor-and-ceiling-integer-division",
+    "import": "floor-and-ceiling-integer-division",
+    "import_1": "floor-and-ceiling-integer-division",
+    "main-apis": "floor-and-ceiling-integer-division"
+  },
+  "document_en/extra/other/fold.md": {
+    "_1": "balanced-associative-folds",
+    "_2": "balanced-associative-folds",
+    "_3": "balanced-associative-folds",
+    "api": "balanced-associative-folds",
+    "detailed-reference-japanese": "balanced-associative-folds",
+    "fold": "balanced-associative-folds",
+    "fold_1": "balanced-associative-folds",
+    "import": "balanced-associative-folds",
+    "import_1": "balanced-associative-folds",
+    "main-apis": "balanced-associative-folds"
+  },
+  "document_en/extra/other/inf.md": {
+    "_1": "infinity-sentinels-and-saturating-arithmetic",
+    "_2": "infinity-sentinels-and-saturating-arithmetic",
+    "_3": "infinity-sentinels-and-saturating-arithmetic",
+    "api": "infinity-sentinels-and-saturating-arithmetic",
+    "detailed-reference-japanese": "infinity-sentinels-and-saturating-arithmetic",
+    "import": "infinity-sentinels-and-saturating-arithmetic",
+    "import_1": "infinity-sentinels-and-saturating-arithmetic",
+    "inf": "infinity-sentinels-and-saturating-arithmetic",
+    "inf_1": "infinity-sentinels-and-saturating-arithmetic",
+    "main-apis": "infinity-sentinels-and-saturating-arithmetic"
+  },
+  "document_en/extra/other/zip.md": {
+    "_1": "zip-sequences-and-collect-repeated-tuple-expressions",
+    "_2": "zip-sequences-and-collect-repeated-tuple-expressions",
+    "_3": "zip-sequences-and-collect-repeated-tuple-expressions",
+    "api": "zip-sequences-and-collect-repeated-tuple-expressions",
+    "detailed-reference-japanese": "zip-sequences-and-collect-repeated-tuple-expressions",
+    "import": "zip-sequences-and-collect-repeated-tuple-expressions",
+    "import_1": "zip-sequences-and-collect-repeated-tuple-expressions",
+    "main-apis": "zip-sequences-and-collect-repeated-tuple-expressions",
+    "zip": "zip-sequences-and-collect-repeated-tuple-expressions",
+    "zip_1": "zip-sequences-and-collect-repeated-tuple-expressions"
+  },
+  "document_en/extra/string/knuth_morris_pratt.md": {
+    "_1": "legacy-knuthmorrispratt-entry-point",
+    "api": "legacy-knuthmorrispratt-entry-point",
+    "detailed-reference-japanese": "legacy-knuthmorrispratt-entry-point",
+    "import": "legacy-knuthmorrispratt-entry-point",
+    "kmp-legacy-import-path": "legacy-knuthmorrispratt-entry-point",
+    "knuthmorrisprattapi": "legacy-knuthmorrispratt-entry-point",
+    "main-apis": "legacy-knuthmorrispratt-entry-point"
+  },
+  "document_en/extra/string/run_length_compress.md": {
+    "_1": "legacy-run-length-compression",
+    "_2": "legacy-run-length-compression",
+    "_3": "legacy-run-length-compression",
+    "api": "legacy-run-length-compression",
+    "detailed-reference-japanese": "legacy-run-length-compression",
+    "import": "legacy-run-length-compression",
+    "import_1": "legacy-run-length-compression",
+    "main-apis": "legacy-run-length-compression",
+    "run-length-compress": "legacy-run-length-compression",
+    "run_length_compress": "legacy-run-length-compression"
+  },
+  "document_ja/extra/other/divutils.md": {
+    "_3": "_1",
+    "divutils": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/other/fold.md": {
+    "_3": "_1",
+    "fold": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/other/inf.md": {
+    "_3": "_1",
+    "import": "_1",
+    "inf": "_1"
+  },
+  "document_ja/extra/other/zip.md": {
+    "_2": "zip",
+    "_3": "zip",
+    "import": "zip"
+  },
+  "document_ja/extra/string/run_length_compress.md": {
+    "_2": "api",
+    "_3": "api",
+    "import": "api",
+    "run_length_compress": "api"
+  },
+  "document_en/dsu.md": {
+    "constructor": "dsu-disjoint-set-union",
+    "dsu": "dsu-disjoint-set-union",
+    "examples": "dsu-disjoint-set-union",
+    "groups": "dsu-disjoint-set-union",
+    "leader": "dsu-disjoint-set-union",
+    "merge": "dsu-disjoint-set-union",
+    "same": "dsu-disjoint-set-union",
+    "size": "dsu-disjoint-set-union"
+  },
+  "document_en/extra/graph/bellman_ford.md": {
+    "_1": "bellmanford",
+    "_2": "bellmanford",
+    "_3": "bellmanford",
+    "_4": "bellmanford",
+    "_5": "bellmanford",
+    "detailed-reference-japanese": "bellmanford",
+    "import": "bellmanford",
+    "main-apis": "bellmanford"
+  },
+  "document_en/extra/graph/dijkstra.md": {
+    "01": "dijkstra-and-01-bfs",
+    "_1": "dijkstra-and-01-bfs",
+    "_2": "dijkstra-and-01-bfs",
+    "_3": "dijkstra-and-01-bfs",
+    "_4": "dijkstra-and-01-bfs",
+    "_5": "dijkstra-and-01-bfs",
+    "_6": "dijkstra-and-01-bfs",
+    "detailed-reference-japanese": "dijkstra-and-01-bfs",
+    "dijkstra": "dijkstra-and-01-bfs",
+    "import": "dijkstra-and-01-bfs",
+    "main-apis": "dijkstra-and-01-bfs",
+    "radix-heap": "dijkstra-and-01-bfs",
+    "content": "preconditions-and-cost",
+    "nim-acl-highlight-style-v1": "preconditions-and-cost",
+    "theme-toggle": "preconditions-and-cost"
+  },
+  "document_en/extra/graph/warshall_floyd.md": {
+    "_1": "warshallfloyd",
+    "_2": "warshallfloyd",
+    "_3": "warshallfloyd",
+    "_4": "warshallfloyd",
+    "detailed-reference-japanese": "warshallfloyd",
+    "floydwarshall": "warshallfloyd",
+    "import": "warshallfloyd",
+    "main-apis": "warshallfloyd"
+  },
+  "document_en/extra/math/combination.md": {
+    "_1": "factorials-and-binomial-coefficients",
+    "_10": "factorials-and-binomial-coefficients",
+    "_11": "factorials-and-binomial-coefficients",
+    "_12": "factorials-and-binomial-coefficients",
+    "_13": "factorials-and-binomial-coefficients",
+    "_2": "factorials-and-binomial-coefficients",
+    "_3": "factorials-and-binomial-coefficients",
+    "_4": "factorials-and-binomial-coefficients",
+    "_5": "factorials-and-binomial-coefficients",
+    "_6": "factorials-and-binomial-coefficients",
+    "_7": "factorials-and-binomial-coefficients",
+    "_8": "factorials-and-binomial-coefficients",
+    "_9": "factorials-and-binomial-coefficients",
+    "combinations-factorials-and-inverses": "factorials-and-binomial-coefficients",
+    "detailed-reference-japanese": "factorials-and-binomial-coefficients",
+    "import": "factorials-and-binomial-coefficients",
+    "main-apis": "factorials-and-binomial-coefficients"
+  },
+  "document_en/extra/math/divisor.md": {
+    "_1": "divisors-and-trial-factorization",
+    "_2": "divisors-and-trial-factorization",
+    "_3": "divisors-and-trial-factorization",
+    "_4": "divisors-and-trial-factorization",
+    "detailed-reference-japanese": "divisors-and-trial-factorization",
+    "divisor-enumeration": "divisors-and-trial-factorization",
+    "import": "divisors-and-trial-factorization",
+    "main-apis": "divisors-and-trial-factorization"
+  },
+  "document_en/extra/math/gaussian_elimination_bit.md": {
+    "_1": "bitwise-elimination-over-gf2",
+    "_2": "bitwise-elimination-over-gf2",
+    "_3": "bitwise-elimination-over-gf2",
+    "api": "bitwise-elimination-over-gf2",
+    "detailed-reference-japanese": "bitwise-elimination-over-gf2",
+    "gaussian-elimination-bit": "bitwise-elimination-over-gf2",
+    "gaussian_elimination_bit": "bitwise-elimination-over-gf2",
+    "import": "bitwise-elimination-over-gf2",
+    "import_1": "bitwise-elimination-over-gf2",
+    "main-apis": "bitwise-elimination-over-gf2"
+  },
+  "document_en/extra/math/lagrange_polynomial.md": {
+    "_1": "interpolation-at-consecutive-integer-points",
+    "_2": "interpolation-at-consecutive-integer-points",
+    "_3": "interpolation-at-consecutive-integer-points",
+    "api": "interpolation-at-consecutive-integer-points",
+    "detailed-reference-japanese": "interpolation-at-consecutive-integer-points",
+    "import": "interpolation-at-consecutive-integer-points",
+    "import_1": "interpolation-at-consecutive-integer-points",
+    "lagrange-polynomial": "interpolation-at-consecutive-integer-points",
+    "lagrange_polynomial": "interpolation-at-consecutive-integer-points",
+    "main-apis": "interpolation-at-consecutive-integer-points"
+  },
+  "document_en/extra/math/sqrt_int.md": {
+    "_1": "integer-square-root",
+    "_2": "integer-square-root",
+    "_3": "integer-square-root",
+    "api": "integer-square-root",
+    "detailed-reference-japanese": "integer-square-root",
+    "import": "integer-square-root",
+    "import_1": "integer-square-root",
+    "main-apis": "integer-square-root",
+    "sqrt-int": "integer-square-root",
+    "sqrt_int": "integer-square-root"
+  },
+  "document_en/extra/other/assignment_operator.md": {
+    "_1": "assignment-and-comparison-update-operators",
+    "_2": "assignment-and-comparison-update-operators",
+    "_3": "assignment-and-comparison-update-operators",
+    "api": "assignment-and-comparison-update-operators",
+    "assignment-operator": "assignment-and-comparison-update-operators",
+    "assignment_operator": "assignment-and-comparison-update-operators",
+    "detailed-reference-japanese": "assignment-and-comparison-update-operators",
+    "import": "assignment-and-comparison-update-operators",
+    "import_1": "assignment-and-comparison-update-operators",
+    "main-apis": "assignment-and-comparison-update-operators"
+  },
+  "document_en/extra/other/cfor.md": {
+    "_1": "c-style-loop-expansion",
+    "_2": "c-style-loop-expansion",
+    "_3": "c-style-loop-expansion",
+    "api": "c-style-loop-expansion",
+    "cfor": "c-style-loop-expansion",
+    "cfor_1": "c-style-loop-expansion",
+    "detailed-reference-japanese": "c-style-loop-expansion",
+    "import": "c-style-loop-expansion",
+    "import_1": "c-style-loop-expansion",
+    "main-apis": "c-style-loop-expansion"
+  },
+  "document_en/extra/other/curly_init.md": {
+    "_1": "curly-initialization-syntax",
+    "_2": "curly-initialization-syntax",
+    "_3": "curly-initialization-syntax",
+    "api": "curly-initialization-syntax",
+    "curly-init": "curly-initialization-syntax",
+    "curly_init": "curly-initialization-syntax",
+    "detailed-reference-japanese": "curly-initialization-syntax",
+    "import": "curly-initialization-syntax",
+    "import_1": "curly-initialization-syntax",
+    "main-apis": "curly-initialization-syntax"
+  },
+  "document_en/extra/other/direction.md": {
+    "_1": "grid-neighbors",
+    "_2": "grid-neighbors",
+    "_3": "grid-neighbors",
+    "api": "grid-neighbors",
+    "detailed-reference-japanese": "grid-neighbors",
+    "direction": "grid-neighbors",
+    "direction_1": "grid-neighbors",
+    "import": "grid-neighbors",
+    "import_1": "grid-neighbors",
+    "main-apis": "grid-neighbors"
+  },
+  "document_en/extra/other/listutils.md": {
+    "_1": "split-and-join-doubly-linked-lists",
+    "_2": "split-and-join-doubly-linked-lists",
+    "_3": "split-and-join-doubly-linked-lists",
+    "api": "split-and-join-doubly-linked-lists",
+    "detailed-reference-japanese": "split-and-join-doubly-linked-lists",
+    "import": "split-and-join-doubly-linked-lists",
+    "import_1": "split-and-join-doubly-linked-lists",
+    "listutils": "split-and-join-doubly-linked-lists",
+    "listutils_1": "split-and-join-doubly-linked-lists",
+    "main-apis": "split-and-join-doubly-linked-lists"
+  },
+  "document_en/extra/other/reference.md": {
+    "_1": "address-based-aliases",
+    "_2": "address-based-aliases",
+    "_3": "address-based-aliases",
+    "api": "address-based-aliases",
+    "detailed-reference-japanese": "address-based-aliases",
+    "import": "address-based-aliases",
+    "import_1": "address-based-aliases",
+    "main-apis": "address-based-aliases",
+    "reference": "address-based-aliases",
+    "reference_1": "address-based-aliases"
+  },
+  "document_en/extra/other/return_type.md": {
+    "_1": "return-kind-enumeration",
+    "_2": "return-kind-enumeration",
+    "_3": "return-kind-enumeration",
+    "api": "return-kind-enumeration",
+    "detailed-reference-japanese": "return-kind-enumeration",
+    "import": "return-kind-enumeration",
+    "import_1": "return-kind-enumeration",
+    "main-apis": "return-kind-enumeration",
+    "return-type": "return-kind-enumeration",
+    "return_type": "return-kind-enumeration"
+  },
+  "document_en/extra/other/shadowing.md": {
+    "_1": "local-variable-shadowing",
+    "_2": "local-variable-shadowing",
+    "_3": "local-variable-shadowing",
+    "api": "local-variable-shadowing",
+    "detailed-reference-japanese": "local-variable-shadowing",
+    "import": "local-variable-shadowing",
+    "import_1": "local-variable-shadowing",
+    "main-apis": "local-variable-shadowing",
+    "shadowing": "local-variable-shadowing",
+    "shadowing_1": "local-variable-shadowing"
+  },
+  "document_en/extra/tree/centroid_decomposition.md": {
+    "_1": "centroid-decomposition",
+    "_2": "centroid-decomposition",
+    "_3": "centroid-decomposition",
+    "api": "centroid-decomposition",
+    "centroid_decomposition": "centroid-decomposition",
+    "detailed-reference-japanese": "centroid-decomposition",
+    "import": "centroid-decomposition",
+    "import_1": "centroid-decomposition",
+    "main-apis": "centroid-decomposition"
+  },
+  "document_en/extra/tree/rerooting.md": {
+    "_1": "rerooting-tree-dp",
+    "_2": "rerooting-tree-dp",
+    "_3": "rerooting-tree-dp",
+    "_4": "rerooting-tree-dp",
+    "detailed-reference-japanese": "rerooting-tree-dp",
+    "dp": "rerooting-tree-dp",
+    "examples": "rerooting-tree-dp",
+    "import": "rerooting-tree-dp",
+    "main-apis": "rerooting-tree-dp",
+    "rerooting-dp": "rerooting-tree-dp"
+  },
+  "document_en/extra/tree/tree_diameter.md": {
+    "_1": "tree-diameter-and-path-midpoint",
+    "_2": "tree-diameter-and-path-midpoint",
+    "_3": "tree-diameter-and-path-midpoint",
+    "api": "tree-diameter-and-path-midpoint",
+    "detailed-reference-japanese": "tree-diameter-and-path-midpoint",
+    "import": "tree-diameter-and-path-midpoint",
+    "import_1": "tree-diameter-and-path-midpoint",
+    "main-apis": "tree-diameter-and-path-midpoint",
+    "tree-diameter": "tree-diameter-and-path-midpoint",
+    "tree_diameter": "tree-diameter-and-path-midpoint"
+  },
+  "document_en/fenwicktree.md": {
+    "add": "fenwick-tree",
+    "constructor": "fenwick-tree",
+    "examples": "fenwick-tree",
+    "sum": "fenwick-tree"
+  },
+  "document_ja/dsu.md": {
+    "groups": "dsu",
+    "leader": "dsu",
+    "merge": "dsu",
+    "same": "dsu",
+    "size": "dsu"
+  },
+  "document_ja/extra/graph/bellman_ford.md": {
+    "_2": "bellmanford",
+    "_3": "bellmanford",
+    "_4": "bellmanford",
+    "_5": "bellmanford"
+  },
+  "document_ja/extra/graph/dijkstra.md": {
+    "01": "dijkstra01-bfs",
+    "_3": "dijkstra01-bfs",
+    "_4": "dijkstra01-bfs",
+    "_5": "dijkstra01-bfs",
+    "_6": "dijkstra01-bfs",
+    "radix-heap": "dijkstra01-bfs",
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/extra/graph/warshall_floyd.md": {
+    "_2": "warshallfloyd",
+    "_3": "warshallfloyd",
+    "_4": "warshallfloyd"
+  },
+  "document_ja/extra/math/combination.md": {
+    "_10": "cache",
+    "_11": "cache",
+    "_12": "cache",
+    "_13": "cache",
+    "_2": "cache",
+    "_3": "cache",
+    "_4": "cache",
+    "_5": "cache",
+    "_6": "cache",
+    "_7": "cache",
+    "_8": "cache",
+    "_9": "cache"
+  },
+  "document_ja/extra/math/divisor.md": {
+    "_3": "_1",
+    "_4": "_1"
+  },
+  "document_ja/extra/math/gaussian_elimination_bit.md": {
+    "_2": "gf2bit",
+    "_3": "gf2bit",
+    "api": "gf2bit",
+    "gaussian_elimination_bit": "gf2bit",
+    "import": "gf2bit"
+  },
+  "document_ja/extra/math/lagrange_polynomial.md": {
+    "_3": "_1",
+    "api": "_1",
+    "import": "_1",
+    "lagrange_polynomial": "_1"
+  },
+  "document_ja/extra/math/sqrt_int.md": {
+    "_3": "_1",
+    "api": "_1",
+    "import": "_1",
+    "sqrt_int": "_1"
+  },
+  "document_ja/extra/other/assignment_operator.md": {
+    "_3": "_1",
+    "api": "_1",
+    "assignment_operator": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/other/cfor.md": {
+    "_2": "c",
+    "_3": "c",
+    "api": "c",
+    "cfor": "c",
+    "import": "c"
+  },
+  "document_ja/extra/other/curly_init.md": {
+    "_2": "init",
+    "_3": "init",
+    "api": "init",
+    "curly_init": "init",
+    "import": "init"
+  },
+  "document_ja/extra/other/direction.md": {
+    "_3": "_1",
+    "api": "_1",
+    "direction": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/other/listutils.md": {
+    "_3": "_1",
+    "api": "_1",
+    "import": "_1",
+    "listutils": "_1"
+  },
+  "document_ja/extra/other/reference.md": {
+    "_2": "alias",
+    "_3": "alias",
+    "api": "alias",
+    "import": "alias",
+    "reference": "alias"
+  },
+  "document_ja/extra/other/return_type.md": {
+    "_2": "enum",
+    "_3": "enum",
+    "api": "enum",
+    "import": "enum",
+    "return_type": "enum"
+  },
+  "document_ja/extra/other/shadowing.md": {
+    "_3": "_1",
+    "api": "_1",
+    "import": "_1",
+    "shadowing": "_1"
+  },
+  "document_ja/extra/tree/centroid_decomposition.md": {
+    "_3": "_1",
+    "api": "_1",
+    "centroid_decomposition": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/tree/rerooting.md": {
+    "_4": "dp",
+    "_5": "dp"
+  },
+  "document_ja/extra/tree/tree_diameter.md": {
+    "api": "_1",
+    "import": "_1",
+    "tree_diameter": "_1"
+  },
+  "document_ja/fenwicktree.md": {
+    "add": "fenwick-tree",
+    "sum": "fenwick-tree"
+  },
+  "document_en/extra/math/arbitrary_mod_convolution.md": {
+    "_1": "modint-convolution-via-three-ntt-primes",
+    "_2": "modint-convolution-via-three-ntt-primes",
+    "_3": "modint-convolution-via-three-ntt-primes",
+    "api": "modint-convolution-via-three-ntt-primes",
+    "arbitrary-mod-convolution": "modint-convolution-via-three-ntt-primes",
+    "arbitrary_mod_convolution": "modint-convolution-via-three-ntt-primes",
+    "detailed-reference-japanese": "modint-convolution-via-three-ntt-primes",
+    "import": "modint-convolution-via-three-ntt-primes",
+    "import_1": "modint-convolution-via-three-ntt-primes",
+    "main-apis": "modint-convolution-via-three-ntt-primes"
+  },
+  "document_en/extra/math/formal_power_series.md": {
+    "_1": "formal-power-series-core",
+    "_2": "formal-power-series-core",
+    "_3": "formal-power-series-core",
+    "_4": "formal-power-series-core",
+    "coefficients-lengths-and-division": "formal-power-series-core",
+    "detailed-reference-japanese": "formal-power-series-core",
+    "formal-power-series": "formal-power-series-core",
+    "import": "formal-power-series-core",
+    "import_1": "formal-power-series-core",
+    "main-apis": "formal-power-series-core",
+    "start-with-the-existing-facade": "formal-power-series-core",
+    "content": "backends-and-cost",
+    "nim-acl-highlight-style-v1": "backends-and-cost",
+    "theme-toggle": "backends-and-cost"
+  },
+  "document_en/extra/math/formal_power_series_sqrt.md": {
+    "_1": "formal-power-series-square-root",
+    "_2": "formal-power-series-square-root",
+    "_3": "formal-power-series-square-root",
+    "api": "formal-power-series-square-root",
+    "detailed-reference-japanese": "formal-power-series-square-root",
+    "formal-power-series-sqrt": "formal-power-series-square-root",
+    "formal_power_series_sqrt": "formal-power-series-square-root",
+    "import": "formal-power-series-square-root",
+    "import_1": "formal-power-series-square-root",
+    "main-apis": "formal-power-series-square-root"
+  },
+  "document_en/extra/math/ntt.md": {
+    "_1": "ntt-backend-selection-for-fps",
+    "_2": "ntt-backend-selection-for-fps",
+    "_3": "ntt-backend-selection-for-fps",
+    "api": "ntt-backend-selection-for-fps",
+    "detailed-reference-japanese": "ntt-backend-selection-for-fps",
+    "import": "ntt-backend-selection-for-fps",
+    "import_1": "ntt-backend-selection-for-fps",
+    "main-apis": "ntt-backend-selection-for-fps",
+    "ntt": "ntt-backend-selection-for-fps",
+    "ntt_1": "ntt-backend-selection-for-fps"
+  },
+  "document_en/extra/math/particular_mod_convolution.md": {
+    "_1": "single-modulus-ntt-backend",
+    "_2": "single-modulus-ntt-backend",
+    "_3": "single-modulus-ntt-backend",
+    "api": "single-modulus-ntt-backend",
+    "detailed-reference-japanese": "single-modulus-ntt-backend",
+    "import": "single-modulus-ntt-backend",
+    "import_1": "single-modulus-ntt-backend",
+    "main-apis": "single-modulus-ntt-backend",
+    "particular-mod-convolution": "single-modulus-ntt-backend",
+    "particular_mod_convolution": "single-modulus-ntt-backend"
+  },
+  "document_en/extra/math/polynomial.md": {
+    "_1": "lightweight-naive-polynomials",
+    "_2": "lightweight-naive-polynomials",
+    "_3": "lightweight-naive-polynomials",
+    "api": "lightweight-naive-polynomials",
+    "detailed-reference-japanese": "lightweight-naive-polynomials",
+    "import": "lightweight-naive-polynomials",
+    "import_1": "lightweight-naive-polynomials",
+    "main-apis": "lightweight-naive-polynomials",
+    "polynomial": "lightweight-naive-polynomials",
+    "polynomial_1": "lightweight-naive-polynomials"
+  },
+  "document_en/extra/string/rolling_hash.md": {
+    "_1": "substring-rolling-hashes",
+    "_2": "substring-rolling-hashes",
+    "_3": "substring-rolling-hashes",
+    "api": "substring-rolling-hashes",
+    "detailed-reference-japanese": "substring-rolling-hashes",
+    "import": "substring-rolling-hashes",
+    "import_1": "substring-rolling-hashes",
+    "main-apis": "substring-rolling-hashes",
+    "rolling-hash": "substring-rolling-hashes",
+    "rolling_hash": "substring-rolling-hashes"
+  },
+  "document_en/extra/string/run_enumerate.md": {
+    "_1": "enumerate-periodic-runs",
+    "_2": "enumerate-periodic-runs",
+    "_3": "enumerate-periodic-runs",
+    "api": "enumerate-periodic-runs",
+    "detailed-reference-japanese": "enumerate-periodic-runs",
+    "import": "enumerate-periodic-runs",
+    "import_1": "enumerate-periodic-runs",
+    "main-apis": "enumerate-periodic-runs",
+    "run-enumerate": "enumerate-periodic-runs",
+    "run_enumerate": "enumerate-periodic-runs"
+  },
+  "document_en/extra/string/suffix_array_utils.md": {
+    "_1": "suffix-array-search-wrapper",
+    "_2": "suffix-array-search-wrapper",
+    "_3": "suffix-array-search-wrapper",
+    "api": "suffix-array-search-wrapper",
+    "detailed-reference-japanese": "suffix-array-search-wrapper",
+    "import": "suffix-array-search-wrapper",
+    "import_1": "suffix-array-search-wrapper",
+    "main-apis": "suffix-array-search-wrapper",
+    "suffix-array-utils": "suffix-array-search-wrapper",
+    "suffix_array_utils": "suffix-array-search-wrapper"
+  },
+  "document_en/extra/structure/compressed_dual_fenwicktree_2d.md": {
+    "_1": "compresseddualfenwicktree2d",
+    "_2": "compresseddualfenwicktree2d",
+    "_3": "compresseddualfenwicktree2d",
+    "_4": "compresseddualfenwicktree2d",
+    "_5": "compresseddualfenwicktree2d",
+    "api": "compresseddualfenwicktree2d",
+    "compressed-dual-fenwicktree-2d": "compresseddualfenwicktree2d",
+    "compressed-dual-fenwicktree-2d_1": "compresseddualfenwicktree2d",
+    "detailed-reference-japanese": "compresseddualfenwicktree2d",
+    "import": "compresseddualfenwicktree2d",
+    "main-apis": "compresseddualfenwicktree2d"
+  },
+  "document_en/extra/structure/compressed_fenwicktree_2d.md": {
+    "_1": "compressedfenwicktree2d",
+    "_2": "compressedfenwicktree2d",
+    "_3": "compressedfenwicktree2d",
+    "_4": "compressedfenwicktree2d",
+    "_5": "compressedfenwicktree2d",
+    "_6": "compressedfenwicktree2d",
+    "api": "compressedfenwicktree2d",
+    "compressedfenwicktree2d_1": "compressedfenwicktree2d",
+    "detailed-reference-japanese": "compressedfenwicktree2d",
+    "import": "compressedfenwicktree2d",
+    "import_1": "compressedfenwicktree2d",
+    "main-apis": "compressedfenwicktree2d"
+  },
+  "document_en/extra/structure/compressed_range_fenwicktree_2d.md": {
+    "2d-api": "compressedrangefenwicktree2d",
+    "_1": "compressedrangefenwicktree2d",
+    "_2": "compressedrangefenwicktree2d",
+    "_3": "compressedrangefenwicktree2d",
+    "api": "compressedrangefenwicktree2d",
+    "compressed_range_fenwicktree_2d": "compressedrangefenwicktree2d",
+    "compressed_range_fenwicktree_2d_1": "compressedrangefenwicktree2d",
+    "detailed-reference-japanese": "compressedrangefenwicktree2d",
+    "import": "compressedrangefenwicktree2d",
+    "main-apis": "compressedrangefenwicktree2d"
+  },
+  "document_en/extra/structure/dense_fenwicktree_2d.md": {
+    "_1": "densefenwicktree2d",
+    "_2": "densefenwicktree2d",
+    "_3": "densefenwicktree2d",
+    "_4": "densefenwicktree2d",
+    "_5": "densefenwicktree2d",
+    "densefenwicktree2d_1": "densefenwicktree2d",
+    "detailed-reference-japanese": "densefenwicktree2d",
+    "import": "densefenwicktree2d",
+    "import_1": "densefenwicktree2d",
+    "main-apis": "densefenwicktree2d",
+    "prefix": "densefenwicktree2d"
+  },
+  "document_en/extra/structure/dense_range_fenwicktree_2d.md": {
+    "_1": "denserangefenwicktree2d",
+    "_2": "denserangefenwicktree2d",
+    "_3": "denserangefenwicktree2d",
+    "_4": "denserangefenwicktree2d",
+    "_5": "denserangefenwicktree2d",
+    "api": "denserangefenwicktree2d",
+    "dense-range-fenwicktree-2d": "denserangefenwicktree2d",
+    "dense-range-fenwicktree-2d_1": "denserangefenwicktree2d",
+    "detailed-reference-japanese": "denserangefenwicktree2d",
+    "import": "denserangefenwicktree2d",
+    "main-apis": "denserangefenwicktree2d"
+  },
+  "document_en/extra/structure/sparse_dual_fenwicktree_2d.md": {
+    "2d-api": "sparsedualfenwicktree2d",
+    "_1": "sparsedualfenwicktree2d",
+    "_2": "sparsedualfenwicktree2d",
+    "_3": "sparsedualfenwicktree2d",
+    "_4": "sparsedualfenwicktree2d",
+    "api": "sparsedualfenwicktree2d",
+    "detailed-reference-japanese": "sparsedualfenwicktree2d",
+    "import": "sparsedualfenwicktree2d",
+    "main-apis": "sparsedualfenwicktree2d",
+    "sparse_dual_fenwicktree_2d": "sparsedualfenwicktree2d",
+    "sparse_dual_fenwicktree_2d_1": "sparsedualfenwicktree2d"
+  },
+  "document_en/extra/structure/sparse_fenwicktree_2d.md": {
+    "2d-api": "sparsefenwicktree2d",
+    "_1": "sparsefenwicktree2d",
+    "_2": "sparsefenwicktree2d",
+    "_3": "sparsefenwicktree2d",
+    "_4": "sparsefenwicktree2d",
+    "api": "sparsefenwicktree2d",
+    "detailed-reference-japanese": "sparsefenwicktree2d",
+    "import": "sparsefenwicktree2d",
+    "main-apis": "sparsefenwicktree2d",
+    "sparse_fenwicktree_2d": "sparsefenwicktree2d",
+    "sparse_fenwicktree_2d_1": "sparsefenwicktree2d"
+  },
+  "document_en/extra/structure/sparse_range_fenwicktree_2d.md": {
+    "2d-api": "sparserangefenwicktree2d",
+    "_1": "sparserangefenwicktree2d",
+    "_2": "sparserangefenwicktree2d",
+    "_3": "sparserangefenwicktree2d",
+    "api": "sparserangefenwicktree2d",
+    "dense": "sparserangefenwicktree2d",
+    "detailed-reference-japanese": "sparserangefenwicktree2d",
+    "import": "sparserangefenwicktree2d",
+    "main-apis": "sparserangefenwicktree2d",
+    "sparse_range_fenwicktree_2d": "sparserangefenwicktree2d",
+    "sparse_range_fenwicktree_2d_1": "sparserangefenwicktree2d"
+  },
+  "document_ja/extra/math/arbitrary_mod_convolution.md": {
+    "_2": "3crtmodint",
+    "_3": "3crtmodint",
+    "api": "3crtmodint",
+    "arbitrary_mod_convolution": "3crtmodint",
+    "import": "3crtmodint"
+  },
+  "document_ja/extra/math/formal_power_series.md": {
+    "_4": "core",
+    "import": "core",
+    "content": "backend",
+    "nim-acl-highlight-style-v1": "backend",
+    "theme-toggle": "backend"
+  },
+  "document_ja/extra/math/formal_power_series_sqrt.md": {
+    "_2": "fps",
+    "_3": "fps",
+    "api": "fps",
+    "formal_power_series_sqrt": "fps",
+    "import": "fps"
+  },
+  "document_ja/extra/math/ntt.md": {
+    "_2": "fpsntt-backend",
+    "_3": "fpsntt-backend",
+    "api": "fpsntt-backend",
+    "import": "fpsntt-backend",
+    "ntt": "fpsntt-backend"
+  },
+  "document_ja/extra/math/particular_mod_convolution.md": {
+    "_2": "modntt-backend",
+    "_3": "modntt-backend",
+    "api": "modntt-backend",
+    "import": "modntt-backend",
+    "particular_mod_convolution": "modntt-backend"
+  },
+  "document_ja/extra/math/polynomial.md": {
+    "_3": "_1",
+    "api": "_1",
+    "import": "_1",
+    "polynomial": "_1"
+  },
+  "document_ja/extra/string/rolling_hash.md": {
+    "_2": "rolling-hash",
+    "_3": "rolling-hash",
+    "api": "rolling-hash",
+    "import": "rolling-hash",
+    "rolling_hash": "rolling-hash"
+  },
+  "document_ja/extra/string/run_enumerate.md": {
+    "_2": "run",
+    "_3": "run",
+    "api": "run",
+    "import": "run",
+    "run_enumerate": "run"
+  },
+  "document_ja/extra/string/suffix_array_utils.md": {
+    "_2": "suffix-arraywrapper",
+    "_3": "suffix-arraywrapper",
+    "api": "suffix-arraywrapper",
+    "import": "suffix-arraywrapper",
+    "suffix_array_utils": "suffix-arraywrapper"
+  },
+  "document_ja/extra/structure/compressed_dual_fenwicktree_2d.md": {
+    "_3": "compresseddualfenwicktree2d",
+    "_4": "compresseddualfenwicktree2d",
+    "_5": "compresseddualfenwicktree2d",
+    "api": "compresseddualfenwicktree2d",
+    "compressed-dual-fenwicktree-2d": "compresseddualfenwicktree2d"
+  },
+  "document_ja/extra/structure/compressed_range_fenwicktree_2d.md": {
+    "2d-api": "compressedrangefenwicktree2d",
+    "_3": "compressedrangefenwicktree2d",
+    "api": "compressedrangefenwicktree2d",
+    "compressed_range_fenwicktree_2d": "compressedrangefenwicktree2d"
+  },
+  "document_ja/extra/structure/dense_fenwicktree_2d.md": {
+    "_3": "densefenwicktree2d",
+    "_4": "densefenwicktree2d",
+    "_5": "densefenwicktree2d",
+    "import": "densefenwicktree2d",
+    "prefix": "densefenwicktree2d"
+  },
+  "document_ja/extra/structure/dense_range_fenwicktree_2d.md": {
+    "_3": "denserangefenwicktree2d",
+    "_4": "denserangefenwicktree2d",
+    "_5": "denserangefenwicktree2d",
+    "api": "denserangefenwicktree2d",
+    "dense-range-fenwicktree-2d": "denserangefenwicktree2d"
+  },
+  "document_ja/extra/structure/sparse_dual_fenwicktree_2d.md": {
+    "2d-api": "sparsedualfenwicktree2d",
+    "_3": "sparsedualfenwicktree2d",
+    "_4": "sparsedualfenwicktree2d",
+    "api": "sparsedualfenwicktree2d",
+    "sparse_dual_fenwicktree_2d": "sparsedualfenwicktree2d"
+  },
+  "document_ja/extra/structure/sparse_fenwicktree_2d.md": {
+    "2d-api": "sparsefenwicktree2d",
+    "_3": "sparsefenwicktree2d",
+    "_4": "sparsefenwicktree2d",
+    "api": "sparsefenwicktree2d",
+    "sparse_fenwicktree_2d": "sparsefenwicktree2d"
+  },
+  "document_ja/extra/structure/sparse_range_fenwicktree_2d.md": {
+    "sparse_range_fenwicktree_2d": "sparserangefenwicktree2d"
+  },
+  "document_en/extra/math/bitwise_convolution.md": {
+    "_1": "and-and-or-convolution",
+    "_2": "and-and-or-convolution",
+    "_3": "and-and-or-convolution",
+    "api": "and-and-or-convolution",
+    "bitwise-convolution": "and-and-or-convolution",
+    "bitwise_convolution": "and-and-or-convolution",
+    "detailed-reference-japanese": "and-and-or-convolution",
+    "import": "and-and-or-convolution",
+    "import_1": "and-and-or-convolution",
+    "main-apis": "and-and-or-convolution"
+  },
+  "document_en/extra/math/kitamasa.md": {
+    "_1": "matrix-power-action-via-its-characteristic-polynomial",
+    "_2": "matrix-power-action-via-its-characteristic-polynomial",
+    "_3": "matrix-power-action-via-its-characteristic-polynomial",
+    "api": "matrix-power-action-via-its-characteristic-polynomial",
+    "detailed-reference-japanese": "matrix-power-action-via-its-characteristic-polynomial",
+    "import": "matrix-power-action-via-its-characteristic-polynomial",
+    "import_1": "matrix-power-action-via-its-characteristic-polynomial",
+    "kitamasa": "matrix-power-action-via-its-characteristic-polynomial",
+    "kitamasa_1": "matrix-power-action-via-its-characteristic-polynomial",
+    "main-apis": "matrix-power-action-via-its-characteristic-polynomial",
+    "minimal-example": "known-failure-reproducer",
+    "content": "complexity-and-choosing-an-alternative",
+    "nim-acl-highlight-style-v1": "complexity-and-choosing-an-alternative",
+    "theme-toggle": "complexity-and-choosing-an-alternative"
+  },
+  "document_en/extra/math/multipoint_evaluation.md": {
+    "_1": "multipoint-evaluation-by-remainder-tree",
+    "_2": "multipoint-evaluation-by-remainder-tree",
+    "_3": "multipoint-evaluation-by-remainder-tree",
+    "api": "multipoint-evaluation-by-remainder-tree",
+    "detailed-reference-japanese": "multipoint-evaluation-by-remainder-tree",
+    "import": "multipoint-evaluation-by-remainder-tree",
+    "import_1": "multipoint-evaluation-by-remainder-tree",
+    "main-apis": "multipoint-evaluation-by-remainder-tree",
+    "multipoint-evaluation": "multipoint-evaluation-by-remainder-tree",
+    "multipoint_evaluation": "multipoint-evaluation-by-remainder-tree"
+  },
+  "document_en/extra/math/multipoint_evaluation_slow.md": {
+    "_1": "reusable-producttree-evaluation",
+    "_2": "reusable-producttree-evaluation",
+    "_3": "reusable-producttree-evaluation",
+    "api": "reusable-producttree-evaluation",
+    "detailed-reference-japanese": "reusable-producttree-evaluation",
+    "import": "reusable-producttree-evaluation",
+    "import_1": "reusable-producttree-evaluation",
+    "main-apis": "reusable-producttree-evaluation",
+    "multipoint-evaluation-slow": "reusable-producttree-evaluation",
+    "multipoint_evaluation_slow": "reusable-producttree-evaluation",
+    "content": "complexity-and-choosing-an-alternative",
+    "nim-acl-highlight-style-v1": "complexity-and-choosing-an-alternative",
+    "theme-toggle": "complexity-and-choosing-an-alternative"
+  },
+  "document_en/extra/math/polynomial_taylor_shift.md": {
+    "_1": "polynomial-taylor-shift",
+    "_2": "polynomial-taylor-shift",
+    "_3": "polynomial-taylor-shift",
+    "api": "polynomial-taylor-shift",
+    "detailed-reference-japanese": "polynomial-taylor-shift",
+    "import": "polynomial-taylor-shift",
+    "import_1": "polynomial-taylor-shift",
+    "main-apis": "polynomial-taylor-shift",
+    "polynomial_taylor_shift": "polynomial-taylor-shift",
+    "content": "complexity-and-choosing-an-alternative",
+    "nim-acl-highlight-style-v1": "complexity-and-choosing-an-alternative",
+    "theme-toggle": "complexity-and-choosing-an-alternative"
+  },
+  "document_en/extra/math/rational_approximation.md": {
+    "_1": "bounded-rational-approximation",
+    "_2": "bounded-rational-approximation",
+    "_3": "bounded-rational-approximation",
+    "api": "bounded-rational-approximation",
+    "detailed-reference-japanese": "bounded-rational-approximation",
+    "import": "bounded-rational-approximation",
+    "import_1": "bounded-rational-approximation",
+    "main-apis": "bounded-rational-approximation",
+    "rational-approximation": "bounded-rational-approximation",
+    "rational_approximation": "bounded-rational-approximation"
+  },
+  "document_en/extra/math/subproduct_tree.md": {
+    "_1": "subproduct-tree",
+    "_2": "subproduct-tree",
+    "_3": "subproduct-tree",
+    "api": "subproduct-tree",
+    "detailed-reference-japanese": "subproduct-tree",
+    "import": "subproduct-tree",
+    "import_1": "subproduct-tree",
+    "main-apis": "subproduct-tree",
+    "subproduct_tree": "subproduct-tree"
+  },
+  "document_en/extra/math/zeta_transform.md": {
+    "_1": "subset-and-superset-transforms",
+    "_2": "subset-and-superset-transforms",
+    "_3": "subset-and-superset-transforms",
+    "api": "subset-and-superset-transforms",
+    "detailed-reference-japanese": "subset-and-superset-transforms",
+    "import": "subset-and-superset-transforms",
+    "import_1": "subset-and-superset-transforms",
+    "main-apis": "subset-and-superset-transforms",
+    "zeta-transform": "subset-and-superset-transforms",
+    "zeta_transform": "subset-and-superset-transforms"
+  },
+  "document_ja/extra/math/bitwise_convolution.md": {
+    "bitwise_convolution": "andor",
+    "import": "andor"
+  },
+  "document_ja/extra/math/kitamasa.md": {
+    "import": "_1",
+    "kitamasa": "_1",
+    "_2": "_2",
+    "content": "_4",
+    "nim-acl-highlight-style-v1": "_4",
+    "theme-toggle": "_4"
+  },
+  "document_ja/extra/math/multipoint_evaluation.md": {
+    "import": "_1",
+    "multipoint_evaluation": "_1"
+  },
+  "document_ja/extra/math/multipoint_evaluation_slow.md": {
+    "import": "producttree",
+    "multipoint_evaluation_slow": "producttree",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/math/polynomial_taylor_shift.md": {
+    "import": "taylor-shift",
+    "polynomial_taylor_shift": "taylor-shift",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/math/rational_approximation.md": {
+    "import": "_1",
+    "rational_approximation": "_1"
+  },
+  "document_ja/extra/math/subproduct_tree.md": {
+    "import": "_1",
+    "subproduct_tree": "_1"
+  },
+  "document_ja/extra/math/zeta_transform.md": {
+    "import": "_1",
+    "zeta_transform": "_1"
+  },
+  "document_ja/mincostflow.md": {
+    "min_cost_max_flow": "flow",
+    "min_cost_slope": "slope",
+    "_4": "_3",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "nimreset": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_en/mincostflow.md": {
+    "min_cost_max_flow": "flow",
+    "min_cost_slope": "slope",
+    "content": "integer-and-storage-requirements",
+    "nim-acl-highlight-style-v1": "integer-and-storage-requirements",
+    "nim-reset-and-edge-updates": "integer-and-storage-requirements",
+    "theme-toggle": "integer-and-storage-requirements"
+  },
+  "document_en/extra/other/binary_search_float.md": {
+    "_1": "binary-search-on-real-intervals",
+    "_2": "binary-search-on-real-intervals",
+    "_3": "binary-search-on-real-intervals",
+    "api": "binary-search-on-real-intervals",
+    "binary-search-float": "binary-search-on-real-intervals",
+    "binary_search_float": "binary-search-on-real-intervals",
+    "detailed-reference-japanese": "binary-search-on-real-intervals",
+    "import": "binary-search-on-real-intervals",
+    "import_1": "binary-search-on-real-intervals",
+    "main-apis": "binary-search-on-real-intervals"
+  },
+  "document_en/extra/other/copy_proc.md": {
+    "_1": "procedure-forwarders",
+    "_2": "procedure-forwarders",
+    "_3": "procedure-forwarders",
+    "api": "procedure-forwarders",
+    "copy-proc": "procedure-forwarders",
+    "copy_proc": "procedure-forwarders",
+    "detailed-reference-japanese": "procedure-forwarders",
+    "import": "procedure-forwarders",
+    "import_1": "procedure-forwarders",
+    "main-apis": "procedure-forwarders"
+  },
+  "document_en/extra/other/debug.md": {
+    "_1": "conditional-debug-output",
+    "_2": "conditional-debug-output",
+    "_3": "conditional-debug-output",
+    "api": "conditional-debug-output",
+    "debug": "conditional-debug-output",
+    "debug_1": "conditional-debug-output",
+    "detailed-reference-japanese": "conditional-debug-output",
+    "import": "conditional-debug-output",
+    "import_1": "conditional-debug-output",
+    "main-apis": "conditional-debug-output"
+  },
+  "document_en/extra/other/dice.md": {
+    "_1": "six-face-dice-rotations",
+    "_2": "six-face-dice-rotations",
+    "_3": "six-face-dice-rotations",
+    "api": "six-face-dice-rotations",
+    "detailed-reference-japanese": "six-face-dice-rotations",
+    "dice": "six-face-dice-rotations",
+    "dice_1": "six-face-dice-rotations",
+    "import": "six-face-dice-rotations",
+    "import_1": "six-face-dice-rotations",
+    "main-apis": "six-face-dice-rotations"
+  },
+  "document_en/extra/other/floatutils.md": {
+    "_1": "floating-point-tolerances-and-comparison",
+    "_2": "floating-point-tolerances-and-comparison",
+    "_3": "floating-point-tolerances-and-comparison",
+    "api": "floating-point-tolerances-and-comparison",
+    "detailed-reference-japanese": "floating-point-tolerances-and-comparison",
+    "floatutils": "floating-point-tolerances-and-comparison",
+    "floatutils_1": "floating-point-tolerances-and-comparison",
+    "import": "floating-point-tolerances-and-comparison",
+    "import_1": "floating-point-tolerances-and-comparison",
+    "main-apis": "floating-point-tolerances-and-comparison"
+  },
+  "document_en/extra/other/format_expression.md": {
+    "_1": "tokenizing-simple-algebra-like-strings",
+    "_2": "tokenizing-simple-algebra-like-strings",
+    "_3": "tokenizing-simple-algebra-like-strings",
+    "api": "tokenizing-simple-algebra-like-strings",
+    "detailed-reference-japanese": "tokenizing-simple-algebra-like-strings",
+    "format-expression": "tokenizing-simple-algebra-like-strings",
+    "format_expression": "tokenizing-simple-algebra-like-strings",
+    "import": "tokenizing-simple-algebra-like-strings",
+    "import_1": "tokenizing-simple-algebra-like-strings",
+    "main-apis": "tokenizing-simple-algebra-like-strings"
+  },
+  "document_en/extra/other/operator.md": {
+    "_1": "operator-tuples-for-configurable-algebra",
+    "_2": "operator-tuples-for-configurable-algebra",
+    "_3": "operator-tuples-for-configurable-algebra",
+    "api": "operator-tuples-for-configurable-algebra",
+    "detailed-reference-japanese": "operator-tuples-for-configurable-algebra",
+    "import": "operator-tuples-for-configurable-algebra",
+    "import_1": "operator-tuples-for-configurable-algebra",
+    "main-apis": "operator-tuples-for-configurable-algebra",
+    "operator": "operator-tuples-for-configurable-algebra",
+    "operator_1": "operator-tuples-for-configurable-algebra",
+    "content": "cost-and-alternatives",
+    "nim-acl-highlight-style-v1": "cost-and-alternatives",
+    "theme-toggle": "cost-and-alternatives"
+  },
+  "document_en/extra/other/static_var.md": {
+    "_1": "shared-variables-per-type",
+    "_2": "shared-variables-per-type",
+    "_3": "shared-variables-per-type",
+    "api": "shared-variables-per-type",
+    "detailed-reference-japanese": "shared-variables-per-type",
+    "import": "shared-variables-per-type",
+    "import_1": "shared-variables-per-type",
+    "main-apis": "shared-variables-per-type",
+    "static-var": "shared-variables-per-type",
+    "static_var": "shared-variables-per-type"
+  },
+  "document_en/extra/other/warlus_operator.md": {
+    "_1": "short-variable-declaration-operator",
+    "_2": "short-variable-declaration-operator",
+    "_3": "short-variable-declaration-operator",
+    "api": "short-variable-declaration-operator",
+    "detailed-reference-japanese": "short-variable-declaration-operator",
+    "import": "short-variable-declaration-operator",
+    "import_1": "short-variable-declaration-operator",
+    "main-apis": "short-variable-declaration-operator",
+    "warlus-operator": "short-variable-declaration-operator",
+    "warlus_operator": "short-variable-declaration-operator"
+  },
+  "document_ja/extra/other/binary_search_float.md": {
+    "binary_search_float": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/other/copy_proc.md": {
+    "copy_proc": "procforwarder",
+    "import": "procforwarder"
+  },
+  "document_ja/extra/other/debug.md": {
+    "api": "debug",
+    "import": "debug"
+  },
+  "document_ja/extra/other/dice.md": {
+    "dice": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/other/floatutils.md": {
+    "floatutils": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/other/format_expression.md": {
+    "format_expression": "token",
+    "import": "token"
+  },
+  "document_ja/extra/other/operator.md": {
+    "import": "operator-tuple",
+    "operator": "operator-tuple",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/other/static_var.md": {
+    "import": "_1",
+    "static_var": "_1"
+  },
+  "document_ja/extra/other/warlus_operator.md": {
+    "import": "_1",
+    "warlus_operator": "_1"
+  },
+  "document_en/extra/monoid/monoid.md": {
+    "_1": "type-based-monoids-groups-and-actions",
+    "_2": "type-based-monoids-groups-and-actions",
+    "actionmonoid": "type-based-monoids-groups-and-actions",
+    "api": "type-based-monoids-groups-and-actions",
+    "detailed-reference-japanese": "type-based-monoids-groups-and-actions",
+    "facade-aliases": "type-based-monoids-groups-and-actions",
+    "import": "type-based-monoids-groups-and-actions",
+    "import_1": "type-based-monoids-groups-and-actions",
+    "main-apis": "type-based-monoids-groups-and-actions",
+    "monoid": "type-based-monoids-groups-and-actions",
+    "monoid_1": "type-based-monoids-groups-and-actions",
+    "usemonoid-helpers": "type-based-monoids-groups-and-actions"
+  },
+  "document_en/extra/other/solution.md": {
+    "detailed-reference-japanese": "running-solution-procedures",
+    "import": "running-solution-procedures",
+    "interactive": "running-solution-procedures",
+    "main-apis": "running-solution-procedures",
+    "solution-proc": "running-solution-procedures",
+    "solution-ui-ordinary-procs": "running-solution-procedures",
+    "compatibility-and-choice": "running-solution-procedures",
+    "content": "running-solution-procedures",
+    "interactive-procedures": "running-solution-procedures",
+    "nim-acl-highlight-style-v1": "running-solution-procedures",
+    "optional-execution-marker": "running-solution-procedures",
+    "solutions-with-ordinary-nim-procedures": "running-solution-procedures",
+    "theme-toggle": "running-solution-procedures"
+  },
+  "document_en/extra/structure/persistent_array.md": {
+    "_1": "persistent-array",
+    "_2": "persistent-array",
+    "_3": "persistent-array",
+    "_4": "persistent-array",
+    "_5": "persistent-array",
+    "detailed-reference-japanese": "persistent-array",
+    "import": "persistent-array",
+    "main-apis": "persistent-array"
+  },
+  "document_en/extra/structure/persistent_dsu.md": {
+    "_1": "persistent-dsu",
+    "detailed-reference-japanese": "persistent-dsu",
+    "dsu": "persistent-dsu",
+    "dsu_1": "persistent-dsu",
+    "import": "persistent-dsu",
+    "leader": "persistent-dsu",
+    "main-apis": "persistent-dsu",
+    "merge": "persistent-dsu",
+    "same": "persistent-dsu"
+  },
+  "document_en/extra/structure/skew_heap.md": {
+    "_1": "skew-heap",
+    "_2": "skew-heap",
+    "_3": "skew-heap",
+    "api": "skew-heap",
+    "detailed-reference-japanese": "skew-heap",
+    "import": "skew-heap",
+    "import_1": "skew-heap",
+    "main-apis": "skew-heap",
+    "skew_heap": "skew-heap"
+  },
+  "document_en/extra/structure/sliding_window_aggregation.md": {
+    "_1": "sliding-window-aggregation-swag",
+    "_2": "sliding-window-aggregation-swag",
+    "_3": "sliding-window-aggregation-swag",
+    "api": "sliding-window-aggregation-swag",
+    "detailed-reference-japanese": "sliding-window-aggregation-swag",
+    "import": "sliding-window-aggregation-swag",
+    "import_1": "sliding-window-aggregation-swag",
+    "main-apis": "sliding-window-aggregation-swag",
+    "sliding-window-aggregation": "sliding-window-aggregation-swag",
+    "sliding_window_aggregation": "sliding-window-aggregation-swag"
+  },
+  "document_en/extra/structure/trie.md": {
+    "_1": "trie-prefix-matching",
+    "_2": "trie-prefix-matching",
+    "_3": "trie-prefix-matching",
+    "api": "trie-prefix-matching",
+    "detailed-reference-japanese": "trie-prefix-matching",
+    "import": "trie-prefix-matching",
+    "import_1": "trie-prefix-matching",
+    "main-apis": "trie-prefix-matching",
+    "trie": "trie-prefix-matching",
+    "trie_1": "trie-prefix-matching"
+  },
+  "document_ja/extra/monoid/monoid.md": {
+    "actionmonoid": "_1",
+    "facade-aliases": "_1",
+    "import": "_1",
+    "monoid": "_1",
+    "usemonoid-helpers": "_1"
+  },
+  "document_ja/extra/structure/persistent_array.md": {
+    "_5": "_1"
+  },
+  "document_ja/extra/structure/persistent_dsu.md": {
+    "dsu_1": "dsu",
+    "leader": "dsu",
+    "merge": "dsu",
+    "same": "dsu"
+  },
+  "document_ja/extra/structure/skew_heap.md": {
+    "import": "skew-heap",
+    "skew_heap": "skew-heap"
+  },
+  "document_ja/extra/structure/sliding_window_aggregation.md": {
+    "import": "sliding-window-aggregationswag",
+    "sliding_window_aggregation": "sliding-window-aggregationswag"
+  },
+  "document_ja/extra/structure/trie.md": {
+    "import": "trie"
+  },
+  "document_en/extra/structure/compressed_segtree_2d.md": {
+    "_1": "compressed-2d-segment-tree",
+    "_2": "compressed-2d-segment-tree",
+    "_3": "compressed-2d-segment-tree",
+    "_4": "compressed-2d-segment-tree",
+    "_5": "compressed-2d-segment-tree",
+    "compressedsegtree2d": "compressed-2d-segment-tree",
+    "compressedsegtree2d_1": "compressed-2d-segment-tree",
+    "detailed-reference-japanese": "compressed-2d-segment-tree",
+    "import": "compressed-2d-segment-tree",
+    "import_1": "compressed-2d-segment-tree",
+    "main-apis": "compressed-2d-segment-tree"
+  },
+  "document_en/extra/structure/dense_segtree_2d.md": {
+    "_1": "dense-2d-segment-tree",
+    "_2": "dense-2d-segment-tree",
+    "_3": "dense-2d-segment-tree",
+    "_4": "dense-2d-segment-tree",
+    "_5": "dense-2d-segment-tree",
+    "api": "dense-2d-segment-tree",
+    "dense-segtree-2d": "dense-2d-segment-tree",
+    "dense-segtree-2d_1": "dense-2d-segment-tree",
+    "detailed-reference-japanese": "dense-2d-segment-tree",
+    "import": "dense-2d-segment-tree",
+    "main-apis": "dense-2d-segment-tree"
+  },
+  "document_en/extra/structure/monoid_segtree.md": {
+    "_1": "monoid-segtree-facade",
+    "_2": "monoid-segtree-facade",
+    "_3": "monoid-segtree-facade",
+    "_4": "monoid-segtree-facade",
+    "_5": "monoid-segtree-facade",
+    "_6": "monoid-segtree-facade",
+    "actionmonoid": "monoid-segtree-facade",
+    "callback-api": "monoid-segtree-facade",
+    "detailed-reference-japanese": "monoid-segtree-facade",
+    "import": "monoid-segtree-facade",
+    "import_1": "monoid-segtree-facade",
+    "lazysegtree": "monoid-segtree-facade",
+    "main-apis": "monoid-segtree-facade",
+    "monoid": "monoid-segtree-facade",
+    "monoid-segtree-facade_1": "monoid-segtree-facade",
+    "segtree": "monoid-segtree-facade"
+  },
+  "document_en/extra/structure/sparse_segtree_2d.md": {
+    "2d-api": "sparse-2d-segment-tree",
+    "_1": "sparse-2d-segment-tree",
+    "_2": "sparse-2d-segment-tree",
+    "_3": "sparse-2d-segment-tree",
+    "api": "sparse-2d-segment-tree",
+    "detailed-reference-japanese": "sparse-2d-segment-tree",
+    "import": "sparse-2d-segment-tree",
+    "main-apis": "sparse-2d-segment-tree",
+    "sparse_segtree_2d": "sparse-2d-segment-tree",
+    "sparse_segtree_2d_1": "sparse-2d-segment-tree"
+  },
+  "document_en/extra/structure/universal_segtree.md": {
+    "_1": "universalsegtree",
+    "_2": "universalsegtree",
+    "_3": "universalsegtree",
+    "_4": "universalsegtree",
+    "_5": "universalsegtree",
+    "_6": "universalsegtree",
+    "_7": "universalsegtree",
+    "all_prod": "universalsegtree",
+    "detailed-reference-japanese": "universalsegtree",
+    "dualsegtree": "universalsegtree",
+    "import": "universalsegtree",
+    "import_1": "universalsegtree",
+    "lazysegtree": "universalsegtree",
+    "lazysegtree_with_p": "universalsegtree",
+    "main-apis": "universalsegtree",
+    "max_right-min_left": "universalsegtree",
+    "segtree": "universalsegtree",
+    "segtreebeats": "universalsegtree",
+    "universalsegtree_1": "universalsegtree"
+  },
+  "document_ja/extra/structure/dense_segtree_2d.md": {
+    "_4": "2d-segment-tree",
+    "_5": "2d-segment-tree",
+    "dense-segtree-2d": "2d-segment-tree"
+  },
+  "document_ja/extra/structure/sparse_segtree_2d.md": {
+    "sparse_segtree_2d": "2d-segment-tree"
+  },
+  "document_en/extra/structure/dense_bitset.md": {
+    "_1": "dense-bitset",
+    "_10": "dense-bitset",
+    "_11": "dense-bitset",
+    "_12": "dense-bitset",
+    "_2": "dense-bitset",
+    "_3": "dense-bitset",
+    "_4": "dense-bitset",
+    "_5": "dense-bitset",
+    "_6": "dense-bitset",
+    "_7": "dense-bitset",
+    "_8": "dense-bitset",
+    "_9": "dense-bitset",
+    "bit": "dense-bitset",
+    "constructor-alias": "dense-bitset",
+    "copy": "dense-bitset",
+    "dense-bitset_1": "dense-bitset",
+    "detailed-reference-japanese": "dense-bitset",
+    "import": "dense-bitset",
+    "import-path": "dense-bitset",
+    "import_1": "dense-bitset",
+    "main-apis": "dense-bitset",
+    "shift": "dense-bitset",
+    "content": "alternatives-and-verification",
+    "nim-acl-highlight-style-v1": "alternatives-and-verification",
+    "theme-toggle": "alternatives-and-verification"
+  },
+  "document_en/extra/structure/mo.md": {
+    "_1": "mo-legacy-constructor",
+    "detailed-reference-japanese": "mo-legacy-constructor",
+    "import": "mo-legacy-constructor",
+    "importapi": "mo-legacy-constructor",
+    "main-apis": "mo-legacy-constructor",
+    "mo-legacy-import-path": "mo-legacy-constructor",
+    "moapi": "mo-legacy-constructor"
+  },
+  "document_en/extra/structure/slope_trick.md": {
+    "_1": "slope-trick",
+    "_2": "slope-trick",
+    "_3": "slope-trick",
+    "api": "slope-trick",
+    "detailed-reference-japanese": "slope-trick",
+    "import": "slope-trick",
+    "import_1": "slope-trick",
+    "main-apis": "slope-trick",
+    "slope_trick": "slope-trick"
+  },
+  "document_ja/extra/structure/slope_trick.md": {
+    "import": "slope-trick",
+    "slope_trick": "slope-trick"
+  },
+  "document_en/extra/bit/bitmask.md": {
+    "_1": "bitmask-utilities",
+    "_2": "bitmask-utilities",
+    "_3": "bitmask-utilities",
+    "_4": "bitmask-utilities",
+    "_5": "bitmask-utilities",
+    "_6": "bitmask-utilities",
+    "_7": "bitmask-utilities",
+    "api": "bitmask-utilities",
+    "bit": "bitmask-utilities",
+    "bit-access": "bitmask-utilities",
+    "bit-mask": "bitmask-utilities",
+    "bit-slice": "bitmask-utilities",
+    "bitmask": "bitmask-utilities",
+    "bitmask_1": "bitmask-utilities",
+    "bitmask_2": "bitmask-utilities",
+    "detailed-reference-japanese": "bitmask-utilities",
+    "import": "bitmask-utilities",
+    "import-path": "bitmask-utilities",
+    "import_1": "bitmask-utilities",
+    "main-apis": "bitmask-utilities",
+    "submask": "bitmask-utilities"
+  },
+  "document_en/extra/other/algorithmutils.md": {
+    "_1": "algorithm-utilities",
+    "_2": "algorithm-utilities",
+    "_3": "algorithm-utilities",
+    "_4": "algorithm-utilities",
+    "_5": "algorithm-utilities",
+    "algorithm-utilities_1": "algorithm-utilities",
+    "copyreverse": "algorithm-utilities",
+    "detailed-reference-japanese": "algorithm-utilities",
+    "import": "algorithm-utilities",
+    "import_1": "algorithm-utilities",
+    "main-apis": "algorithm-utilities",
+    "nth_element": "algorithm-utilities",
+    "permutationcombination": "algorithm-utilities",
+    "setunion": "algorithm-utilities"
+  },
+  "document_en/extra/other/sliceutils.md": {
+    "_1": "slice-utilities",
+    "_2": "slice-utilities",
+    "_3": "slice-utilities",
+    "_4": "slice-utilities",
+    "_5": "slice-utilities",
+    "_6": "slice-utilities",
+    "_7": "slice-utilities",
+    "_8": "slice-utilities",
+    "api": "slice-utilities",
+    "detailed-reference-japanese": "slice-utilities",
+    "import": "slice-utilities",
+    "import_1": "slice-utilities",
+    "index": "slice-utilities",
+    "main-apis": "slice-utilities",
+    "slice-utilities_1": "slice-utilities",
+    "step": "slice-utilities",
+    "step_1": "slice-utilities",
+    "content": "complexity-and-alternatives",
+    "nim-acl-highlight-style-v1": "complexity-and-alternatives",
+    "theme-toggle": "complexity-and-alternatives"
+  },
+  "document_en/extra/other/tuple_index.md": {
+    "_1": "tuple-index-private-prototype",
+    "_2": "tuple-index-private-prototype",
+    "_3": "tuple-index-private-prototype",
+    "api": "tuple-index-private-prototype",
+    "detailed-reference-japanese": "tuple-index-private-prototype",
+    "import": "tuple-index-private-prototype",
+    "import_1": "tuple-index-private-prototype",
+    "main-apis": "tuple-index-private-prototype",
+    "tuple-index": "tuple-index-private-prototype",
+    "tuple_index": "tuple-index-private-prototype"
+  },
+  "document_en/extra/other/tuple_indexing.md": {
+    "_1": "tuple-indexing-for-nested-containers",
+    "_2": "tuple-indexing-for-nested-containers",
+    "_3": "tuple-indexing-for-nested-containers",
+    "api": "tuple-indexing-for-nested-containers",
+    "detailed-reference-japanese": "tuple-indexing-for-nested-containers",
+    "import": "tuple-indexing-for-nested-containers",
+    "import_1": "tuple-indexing-for-nested-containers",
+    "main-apis": "tuple-indexing-for-nested-containers",
+    "tuple-indexing": "tuple-indexing-for-nested-containers",
+    "tuple_indexing": "tuple-indexing-for-nested-containers",
+    "compatibility-and-related-modules": "minimal-example",
+    "content": "minimal-example",
+    "evaluation-types-and-ownership": "minimal-example",
+    "nim-acl-highlight-style-v1": "minimal-example",
+    "recommended-api": "minimal-example",
+    "theme-toggle": "minimal-example"
+  },
+  "document_ja/extra/other/tuple_index.md": {
+    "_2": "tuple-index",
+    "_3": "tuple-index",
+    "api": "tuple-index",
+    "tuple_index": "tuple-index"
+  },
+  "document_ja/extra/other/tuple_indexing.md": {
+    "import": "tuple",
+    "tuple_indexing": "tuple",
+    "_2": "_1",
+    "_3": "_1",
+    "api": "_1",
+    "content": "_1",
+    "nim-acl-highlight-style-v1": "_1",
+    "theme-toggle": "_1"
+  },
+  "document_en/extra/graph/cycle_detection.md": {
+    "_1": "cycle-detection-and-reconstruction",
+    "_2": "cycle-detection-and-reconstruction",
+    "_3": "cycle-detection-and-reconstruction",
+    "_4": "cycle-detection-and-reconstruction",
+    "api": "cycle-detection-and-reconstruction",
+    "cycle-detection": "cycle-detection-and-reconstruction",
+    "cycle_detection": "cycle-detection-and-reconstruction",
+    "detailed-reference-japanese": "cycle-detection-and-reconstruction",
+    "import": "cycle-detection-and-reconstruction",
+    "import_1": "cycle-detection-and-reconstruction",
+    "main-apis": "cycle-detection-and-reconstruction"
+  },
+  "document_en/extra/graph/eulerian_trail.md": {
+    "_1": "euler-trails-and-circuits",
+    "_2": "euler-trails-and-circuits",
+    "_3": "euler-trails-and-circuits",
+    "api": "euler-trails-and-circuits",
+    "detailed-reference-japanese": "euler-trails-and-circuits",
+    "eulerian-trail": "euler-trails-and-circuits",
+    "eulerian_trail": "euler-trails-and-circuits",
+    "import": "euler-trails-and-circuits",
+    "import_1": "euler-trails-and-circuits",
+    "main-apis": "euler-trails-and-circuits"
+  },
+  "document_en/extra/graph/hopcroft_karp.md": {
+    "_1": "bipartite-matching-and-minimum-vertex-covers",
+    "_2": "bipartite-matching-and-minimum-vertex-covers",
+    "_3": "bipartite-matching-and-minimum-vertex-covers",
+    "_4": "bipartite-matching-and-minimum-vertex-covers",
+    "_5": "bipartite-matching-and-minimum-vertex-covers",
+    "_6": "bipartite-matching-and-minimum-vertex-covers",
+    "bipartite-matching-hopcroftkarp": "bipartite-matching-and-minimum-vertex-covers",
+    "detailed-reference-japanese": "bipartite-matching-and-minimum-vertex-covers",
+    "import": "bipartite-matching-and-minimum-vertex-covers",
+    "main-apis": "bipartite-matching-and-minimum-vertex-covers"
+  },
+  "document_en/extra/graph/hungarian.md": {
+    "_1": "minimum-cost-assignment-with-the-hungarian-algorithm",
+    "detailed-reference-japanese": "minimum-cost-assignment-with-the-hungarian-algorithm",
+    "hungarian-algorithm": "minimum-cost-assignment-with-the-hungarian-algorithm",
+    "import": "minimum-cost-assignment-with-the-hungarian-algorithm",
+    "main-apis": "minimum-cost-assignment-with-the-hungarian-algorithm"
+  },
+  "document_ja/extra/graph/cycle_detection.md": {
+    "cycle_detection": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/graph/eulerian_trail.md": {
+    "eulerian_trail": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/graph/hopcroft_karp.md": {
+    "_4": "_1",
+    "_5": "_1",
+    "_6": "_1"
+  },
+  "document_en/extra/graph/chromatic_number.md": {
+    "_1": "chromatic-numbers-of-small-graphs",
+    "_2": "chromatic-numbers-of-small-graphs",
+    "_3": "chromatic-numbers-of-small-graphs",
+    "api": "chromatic-numbers-of-small-graphs",
+    "chromatic-number": "chromatic-numbers-of-small-graphs",
+    "chromatic_number": "chromatic-numbers-of-small-graphs",
+    "detailed-reference-japanese": "chromatic-numbers-of-small-graphs",
+    "import": "chromatic-numbers-of-small-graphs",
+    "import_1": "chromatic-numbers-of-small-graphs",
+    "main-apis": "chromatic-numbers-of-small-graphs"
+  },
+  "document_en/extra/graph/maximum_independent_set.md": {
+    "_1": "randomized-independent-set-search",
+    "_2": "randomized-independent-set-search",
+    "_3": "randomized-independent-set-search",
+    "api": "randomized-independent-set-search",
+    "detailed-reference-japanese": "randomized-independent-set-search",
+    "import": "randomized-independent-set-search",
+    "import_1": "randomized-independent-set-search",
+    "main-apis": "randomized-independent-set-search",
+    "maximum-independent-set": "randomized-independent-set-search",
+    "maximum_independent_set": "randomized-independent-set-search"
+  },
+  "document_en/extra/math/factorization.md": {
+    "_1": "factoring-larger-integers",
+    "_2": "factoring-larger-integers",
+    "_3": "factoring-larger-integers",
+    "detailed-reference-japanese": "factoring-larger-integers",
+    "import": "factoring-larger-integers",
+    "integer-factorization-pollardrho": "factoring-larger-integers",
+    "main-apis": "factoring-larger-integers"
+  },
+  "document_en/extra/math/min_plus_convolution.md": {
+    "_1": "min-plus-convolution",
+    "_2": "min-plus-convolution",
+    "_3": "min-plus-convolution",
+    "_4": "min-plus-convolution",
+    "_5": "min-plus-convolution",
+    "_6": "min-plus-convolution",
+    "_7": "min-plus-convolution",
+    "api": "min-plus-convolution",
+    "detailed-reference-japanese": "min-plus-convolution",
+    "import": "min-plus-convolution",
+    "import_1": "min-plus-convolution",
+    "main-apis": "min-plus-convolution",
+    "min-plus-convolution_1": "min-plus-convolution"
+  },
+  "document_ja/extra/graph/chromatic_number.md": {
+    "chromatic_number": "_1",
+    "import": "_1"
+  },
+  "document_ja/extra/graph/maximum_independent_set.md": {
+    "import": "_1",
+    "maximum_independent_set": "_1"
+  },
+  "document_ja/extra/math/min_plus_convolution.md": {
+    "_5": "min-plus-convolution",
+    "_6": "min-plus-convolution",
+    "_7": "min-plus-convolution",
+    "import": "min-plus-convolution"
+  },
+  "document_en/extra/graph/graph_concept.md": {
+    "_1": "graphc-a-read-only-graph-constraint",
+    "_2": "graphc-a-read-only-graph-constraint",
+    "_3": "graphc-a-read-only-graph-constraint",
+    "api": "graphc-a-read-only-graph-constraint",
+    "detailed-reference-japanese": "graphc-a-read-only-graph-constraint",
+    "graph-concept": "graphc-a-read-only-graph-constraint",
+    "graph_concept": "graphc-a-read-only-graph-constraint",
+    "import": "graphc-a-read-only-graph-constraint",
+    "import_1": "graphc-a-read-only-graph-constraint",
+    "main-apis": "graphc-a-read-only-graph-constraint"
+  },
+  "document_en/extra/graph/graph_template.md": {
+    "_1": "graph-template",
+    "_2": "graph-template",
+    "_3": "graph-template",
+    "_4": "graph-template",
+    "_5": "graph-template",
+    "detailed-reference-japanese": "graph-template",
+    "edges-reverse-indices-and-complexity": "graph-template",
+    "graphtemplate": "graph-template",
+    "import": "graph-template",
+    "main-apis": "graph-template",
+    "minimal-example-and-recommended-operations": "graph-template",
+    "content": "choosing-a-representation",
+    "nim-acl-highlight-style-v1": "choosing-a-representation",
+    "theme-toggle": "choosing-a-representation"
+  },
+  "document_en/extra/graph/graph_template_directed_undirected.md": {
+    "_1": "graph-with-direction-encoded-in-its-type-experimental",
+    "_2": "graph-with-direction-encoded-in-its-type-experimental",
+    "_3": "graph-with-direction-encoded-in-its-type-experimental",
+    "_4": "graph-with-direction-encoded-in-its-type-experimental",
+    "api": "graph-with-direction-encoded-in-its-type-experimental",
+    "detailed-reference-japanese": "graph-with-direction-encoded-in-its-type-experimental",
+    "graph-template-directed-undirected": "graph-with-direction-encoded-in-its-type-experimental",
+    "graph_template_directed_undirected": "graph-with-direction-encoded-in-its-type-experimental",
+    "import": "graph-with-direction-encoded-in-its-type-experimental",
+    "import_1": "graph-with-direction-encoded-in-its-type-experimental",
+    "main-apis": "graph-with-direction-encoded-in-its-type-experimental",
+    "content": "compatibility-and-limits",
+    "nim-acl-highlight-style-v1": "compatibility-and-limits",
+    "theme-toggle": "compatibility-and-limits"
+  },
+  "document_ja/extra/graph/graph_concept.md": {
+    "_3": "graphc",
+    "graph_concept": "graphc",
+    "import": "graphc"
+  },
+  "document_ja/extra/graph/graph_template_directed_undirected.md": {
+    "_4": "_1",
+    "graph_template_directed_undirected": "_1",
+    "import": "_1",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_en/extra/structure/offline_point_add_rectangle_sum.md": {
+    "_1": "offline-point-addition-and-rectangle-sums",
+    "_2": "offline-point-addition-and-rectangle-sums",
+    "_3": "offline-point-addition-and-rectangle-sums",
+    "_4": "offline-point-addition-and-rectangle-sums",
+    "_5": "offline-point-addition-and-rectangle-sums",
+    "api": "offline-point-addition-and-rectangle-sums",
+    "detailed-reference-japanese": "offline-point-addition-and-rectangle-sums",
+    "import": "offline-point-addition-and-rectangle-sums",
+    "main-apis": "offline-point-addition-and-rectangle-sums",
+    "offline-point-add-rectangle-sum": "offline-point-addition-and-rectangle-sums",
+    "offline-point-add-rectangle-sum_1": "offline-point-addition-and-rectangle-sums"
+  },
+  "document_en/extra/structure/static_rectangle_sum.md": {
+    "_1": "static-weighted-point-rectangle-sums",
+    "_2": "static-weighted-point-rectangle-sums",
+    "_3": "static-weighted-point-rectangle-sums",
+    "_4": "static-weighted-point-rectangle-sums",
+    "_5": "static-weighted-point-rectangle-sums",
+    "api": "static-weighted-point-rectangle-sums",
+    "detailed-reference-japanese": "static-weighted-point-rectangle-sums",
+    "import": "static-weighted-point-rectangle-sums",
+    "main-apis": "static-weighted-point-rectangle-sums",
+    "static-rectangle-sum": "static-weighted-point-rectangle-sums",
+    "static-rectangle-sum_1": "static-weighted-point-rectangle-sums"
+  },
+  "document_en/extra/structure/static_wavelet_matrix_2d.md": {
+    "2d-api": "two-dimensional-point-counts-and-order-statistics",
+    "_1": "two-dimensional-point-counts-and-order-statistics",
+    "_2": "two-dimensional-point-counts-and-order-statistics",
+    "_3": "two-dimensional-point-counts-and-order-statistics",
+    "_4": "two-dimensional-point-counts-and-order-statistics",
+    "api": "two-dimensional-point-counts-and-order-statistics",
+    "detailed-reference-japanese": "two-dimensional-point-counts-and-order-statistics",
+    "import": "two-dimensional-point-counts-and-order-statistics",
+    "main-apis": "two-dimensional-point-counts-and-order-statistics",
+    "static_wavelet_matrix_2d": "two-dimensional-point-counts-and-order-statistics",
+    "static_wavelet_matrix_2d_1": "two-dimensional-point-counts-and-order-statistics"
+  },
+  "document_ja/extra/structure/offline_point_add_rectangle_sum.md": {
+    "offline-point-add-rectangle-sum": "_1"
+  },
+  "document_ja/extra/structure/static_rectangle_sum.md": {
+    "_5": "_1",
+    "static-rectangle-sum": "_1"
+  },
+  "document_ja/extra/structure/static_wavelet_matrix_2d.md": {
+    "2d-api": "_1",
+    "static_wavelet_matrix_2d": "_1"
+  },
+  "document_en/extra/structure/compressed_dual_segtree_2d.md": {
+    "2d-api": "rectangle-actions-and-reads-on-registered-points",
+    "_1": "rectangle-actions-and-reads-on-registered-points",
+    "_2": "rectangle-actions-and-reads-on-registered-points",
+    "_3": "rectangle-actions-and-reads-on-registered-points",
+    "api": "rectangle-actions-and-reads-on-registered-points",
+    "compressed_dual_segtree_2d": "rectangle-actions-and-reads-on-registered-points",
+    "compressed_dual_segtree_2d_1": "rectangle-actions-and-reads-on-registered-points",
+    "detailed-reference-japanese": "rectangle-actions-and-reads-on-registered-points",
+    "import": "rectangle-actions-and-reads-on-registered-points",
+    "main-apis": "rectangle-actions-and-reads-on-registered-points"
+  },
+  "document_en/extra/structure/dense_disjoint_sparse_table_2d.md": {
+    "_1": "two-dimensional-disjoint-sparse-table",
+    "_2": "two-dimensional-disjoint-sparse-table",
+    "_3": "two-dimensional-disjoint-sparse-table",
+    "_4": "two-dimensional-disjoint-sparse-table",
+    "_5": "two-dimensional-disjoint-sparse-table",
+    "api": "two-dimensional-disjoint-sparse-table",
+    "dense-disjoint-sparse-table-2d": "two-dimensional-disjoint-sparse-table",
+    "dense-disjoint-sparse-table-2d_1": "two-dimensional-disjoint-sparse-table",
+    "detailed-reference-japanese": "two-dimensional-disjoint-sparse-table",
+    "import": "two-dimensional-disjoint-sparse-table",
+    "main-apis": "two-dimensional-disjoint-sparse-table"
+  },
+  "document_en/extra/structure/dense_dual_segtree_2d.md": {
+    "_1": "dense-two-dimensional-dual-segment-tree",
+    "_2": "dense-two-dimensional-dual-segment-tree",
+    "_3": "dense-two-dimensional-dual-segment-tree",
+    "_4": "dense-two-dimensional-dual-segment-tree",
+    "_5": "dense-two-dimensional-dual-segment-tree",
+    "api": "dense-two-dimensional-dual-segment-tree",
+    "dense-dual-segtree-2d": "dense-two-dimensional-dual-segment-tree",
+    "dense-dual-segtree-2d_1": "dense-two-dimensional-dual-segment-tree",
+    "detailed-reference-japanese": "dense-two-dimensional-dual-segment-tree",
+    "import": "dense-two-dimensional-dual-segment-tree",
+    "main-apis": "dense-two-dimensional-dual-segment-tree"
+  },
+  "document_en/extra/structure/dense_sparse_table_2d.md": {
+    "_1": "two-dimensional-sparse-table",
+    "_2": "two-dimensional-sparse-table",
+    "_3": "two-dimensional-sparse-table",
+    "_4": "two-dimensional-sparse-table",
+    "_5": "two-dimensional-sparse-table",
+    "api": "two-dimensional-sparse-table",
+    "dense-sparse-table-2d": "two-dimensional-sparse-table",
+    "dense-sparse-table-2d_1": "two-dimensional-sparse-table",
+    "detailed-reference-japanese": "two-dimensional-sparse-table",
+    "import": "two-dimensional-sparse-table",
+    "main-apis": "two-dimensional-sparse-table"
+  },
+  "document_en/extra/structure/sparse_dual_segtree_2d.md": {
+    "2d-api": "rectangle-actions-on-a-huge-fixed-grid",
+    "_1": "rectangle-actions-on-a-huge-fixed-grid",
+    "_2": "rectangle-actions-on-a-huge-fixed-grid",
+    "_3": "rectangle-actions-on-a-huge-fixed-grid",
+    "_4": "rectangle-actions-on-a-huge-fixed-grid",
+    "api": "rectangle-actions-on-a-huge-fixed-grid",
+    "detailed-reference-japanese": "rectangle-actions-on-a-huge-fixed-grid",
+    "import": "rectangle-actions-on-a-huge-fixed-grid",
+    "main-apis": "rectangle-actions-on-a-huge-fixed-grid",
+    "sparse_dual_segtree_2d": "rectangle-actions-on-a-huge-fixed-grid",
+    "sparse_dual_segtree_2d_1": "rectangle-actions-on-a-huge-fixed-grid"
+  },
+  "document_ja/extra/structure/compressed_dual_segtree_2d.md": {
+    "2d-api": "_1",
+    "compressed_dual_segtree_2d": "_1"
+  },
+  "document_ja/extra/structure/dense_disjoint_sparse_table_2d.md": {
+    "_5": "disjoint-sparse-table",
+    "dense-disjoint-sparse-table-2d": "disjoint-sparse-table"
+  },
+  "document_ja/extra/structure/dense_dual_segtree_2d.md": {
+    "_5": "dual-segment-tree",
+    "dense-dual-segtree-2d": "dual-segment-tree"
+  },
+  "document_ja/extra/structure/dense_sparse_table_2d.md": {
+    "_5": "sparse-table",
+    "dense-sparse-table-2d": "sparse-table"
+  },
+  "document_ja/extra/structure/sparse_dual_segtree_2d.md": {
+    "2d-api": "_1",
+    "sparse_dual_segtree_2d": "_1"
+  },
+  "document_en/extra/structure/offline_rectangle_add_point_get.md": {
+    "2d-api": "offline-rectangle-addition-and-point-reads",
+    "_1": "offline-rectangle-addition-and-point-reads",
+    "_2": "offline-rectangle-addition-and-point-reads",
+    "_3": "offline-rectangle-addition-and-point-reads",
+    "_4": "offline-rectangle-addition-and-point-reads",
+    "api": "offline-rectangle-addition-and-point-reads",
+    "detailed-reference-japanese": "offline-rectangle-addition-and-point-reads",
+    "import": "offline-rectangle-addition-and-point-reads",
+    "main-apis": "offline-rectangle-addition-and-point-reads",
+    "offline_rectangle_add_point_get": "offline-rectangle-addition-and-point-reads",
+    "offline_rectangle_add_point_get_1": "offline-rectangle-addition-and-point-reads"
+  },
+  "document_en/extra/structure/offline_rectangle_add_rectangle_sum.md": {
+    "2d-api": "offline-rectangle-addition-and-unit-cell-sums",
+    "_1": "offline-rectangle-addition-and-unit-cell-sums",
+    "_2": "offline-rectangle-addition-and-unit-cell-sums",
+    "_3": "offline-rectangle-addition-and-unit-cell-sums",
+    "api": "offline-rectangle-addition-and-unit-cell-sums",
+    "detailed-reference-japanese": "offline-rectangle-addition-and-unit-cell-sums",
+    "import": "offline-rectangle-addition-and-unit-cell-sums",
+    "main-apis": "offline-rectangle-addition-and-unit-cell-sums",
+    "offline_rectangle_add_rectangle_sum": "offline-rectangle-addition-and-unit-cell-sums",
+    "offline_rectangle_add_rectangle_sum_1": "offline-rectangle-addition-and-unit-cell-sums"
+  },
+  "document_ja/extra/structure/offline_rectangle_add_point_get.md": {
+    "2d-api": "_1",
+    "offline_rectangle_add_point_get": "_1"
+  },
+  "document_ja/extra/structure/offline_rectangle_add_rectangle_sum.md": {
+    "2d-api": "_1",
+    "offline_rectangle_add_rectangle_sum": "_1"
+  },
+  "document_en/extra/graph/gabow_edmonds.md": {
+    "gabow-edmonds": "maximum-general-graph-matching-gabowedmonds",
+    "import": "minimal-example",
+    "main-apis": "api-and-tradeoffs",
+    "detailed-reference-japanese": "maximum-general-graph-matching-gabowedmonds",
+    "gabow_edmonds": "maximum-general-graph-matching-gabowedmonds",
+    "import_1": "minimal-example",
+    "api": "api-and-tradeoffs",
+    "_1": "maximum-general-graph-matching-gabowedmonds",
+    "_2": "api-and-tradeoffs",
+    "_3": "api-and-tradeoffs"
+  },
+  "document_en/extra/graph/maxflow_lowerbound.md": {
+    "maxflow-lowerbound": "maximum-flow-with-lower-bounds-experimental",
+    "import": "minimal-example",
+    "main-apis": "api-and-requirements",
+    "detailed-reference-japanese": "maximum-flow-with-lower-bounds-experimental",
+    "maxflow_lowerbound": "maximum-flow-with-lower-bounds-experimental",
+    "import_1": "minimal-example",
+    "api": "api-and-requirements",
+    "_1": "maximum-flow-with-lower-bounds-experimental",
+    "_2": "api-and-requirements",
+    "_3": "api-and-requirements",
+    "content": "api-and-requirements",
+    "nim-acl-highlight-style-v1": "api-and-requirements",
+    "theme-toggle": "api-and-requirements"
+  },
+  "document_en/extra/graph/mcf_costscaling.md": {
+    "mcf-costscaling": "minimum-cost-flow-by-cost-scaling",
+    "import": "minimal-example",
+    "main-apis": "api-and-requirements",
+    "detailed-reference-japanese": "minimum-cost-flow-by-cost-scaling",
+    "mcf_costscaling": "minimum-cost-flow-by-cost-scaling",
+    "import_1": "minimal-example",
+    "api": "api-and-requirements",
+    "_1": "minimum-cost-flow-by-cost-scaling",
+    "_2": "api-and-requirements",
+    "_3": "api-and-requirements"
+  },
+  "document_en/extra/graph/mincostflow_generalized.md": {
+    "mincostflow-generalized": "minimum-cost-flow-with-negative-edges",
+    "import": "minimal-example-with-a-negative-edge-in-a-dag",
+    "main-apis": "api-and-requirements",
+    "detailed-reference-japanese": "minimum-cost-flow-with-negative-edges",
+    "mincostflow_generalized": "minimum-cost-flow-with-negative-edges",
+    "import_1": "minimal-example-with-a-negative-edge-in-a-dag",
+    "api": "api-and-requirements",
+    "_1": "minimum-cost-flow-with-negative-edges",
+    "_2": "api-and-requirements",
+    "_3": "api-and-requirements"
+  },
+  "document_en/extra/graph/mincostflow_lowerbound.md": {
+    "mincostflow-lowerbound": "min-cost-flow-with-lower-bounds-legacy",
+    "import": "min-cost-flow-with-lower-bounds-legacy",
+    "main-apis": "min-cost-flow-with-lower-bounds-legacy",
+    "detailed-reference-japanese": "min-cost-flow-with-lower-bounds-legacy",
+    "mincostflow_lowerbound": "min-cost-flow-with-lower-bounds-legacy",
+    "import_1": "min-cost-flow-with-lower-bounds-legacy",
+    "api": "min-cost-flow-with-lower-bounds-legacy",
+    "_1": "min-cost-flow-with-lower-bounds-legacy",
+    "_2": "min-cost-flow-with-lower-bounds-legacy",
+    "_3": "min-cost-flow-with-lower-bounds-legacy",
+    "content": "min-cost-flow-with-lower-bounds-legacy",
+    "theme-toggle": "min-cost-flow-with-lower-bounds-legacy"
+  },
+  "document_en/extra/ja/graph/最小全域有向木.md": {
+    "import": "minimal-example",
+    "main-apis": "contract-and-complexity",
+    "detailed-reference-japanese": "minimum-arborescence-japanese-api",
+    "minimum-arborescencedirected-mst": "minimum-arborescence-japanese-api",
+    "import_1": "minimal-example",
+    "_1": "minimum-arborescence-japanese-api",
+    "_2": "contract-and-complexity"
+  },
+  "document_en/extra/ja/graph/最小全域木.md": {
+    "minimum-spanning-tree-japanese-api": "minimum-spanning-forest-japanese-api",
+    "import": "minimal-example",
+    "main-apis": "contract-and-complexity",
+    "detailed-reference-japanese": "minimum-spanning-forest-japanese-api",
+    "minimum-spanning-tree": "minimum-spanning-forest-japanese-api",
+    "import_1": "minimal-example",
+    "_1": "minimum-spanning-forest-japanese-api",
+    "_2": "contract-and-complexity"
+  },
+  "document_en/extra/ja/structure/素集合データ構造.md": {
+    "import": "minimal-example",
+    "main-apis": "practice",
+    "detailed-reference-japanese": "disjoint-set-union-japanese-api",
+    "disjoint-set-unionunion-find": "disjoint-set-union-japanese-api",
+    "import_1": "minimal-example",
+    "_1": "disjoint-set-union-japanese-api",
+    "api": "practice",
+    "_2": "practice"
+  },
+  "document_ja/extra/graph/gabow_edmonds.md": {
+    "gabow_edmonds": "gabowedmonds",
+    "import": "_1",
+    "_2": "api",
+    "_3": "api"
+  },
+  "document_ja/extra/graph/maxflow_lowerbound.md": {
+    "maxflow_lowerbound": "_1",
+    "import": "_2",
+    "_3": "api",
+    "content": "api",
+    "nim-acl-highlight-style-v1": "api",
+    "theme-toggle": "api"
+  },
+  "document_ja/extra/graph/mcf_costscaling.md": {
+    "mcf_costscaling": "_1",
+    "import": "_2",
+    "_3": "api"
+  },
+  "document_ja/extra/graph/mincostflow_generalized.md": {
+    "mincostflow_generalized": "_1",
+    "import": "dag",
+    "_2": "api",
+    "_3": "api"
+  },
+  "document_ja/extra/graph/mincostflow_lowerbound.md": {
+    "mincostflow_lowerbound": "_1",
+    "import": "_1",
+    "api": "_1",
+    "_2": "_1",
+    "_3": "_1",
+    "content": "_1",
+    "theme-toggle": "_1"
+  },
+  "document_ja/extra/ja/graph/最小全域有向木.md": {
+    "minimum-arborescencedirected-mst": "chuliuedmonds",
+    "import": "_1"
+  },
+  "document_ja/extra/ja/graph/最小全域木.md": {
+    "minimum-spanning-tree": "kruskal",
+    "import": "_1"
+  },
+  "document_ja/extra/ja/structure/素集合データ構造.md": {
+    "disjoint-set-unionunion-find": "union-find",
+    "import": "_1",
+    "api": "_2"
+  },
+  "document_ja/extra/math/fft.md": {
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2"
+  },
+  "document_ja/extra/math/fft2d.md": {
+    "fft2d": "2d-ntt",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2"
+  },
+  "document_ja/extra/math/estimate_modint_frac.md": {
+    "estimate_modint_frac": "_1",
+    "import": "_2",
+    "api": "_3"
+  },
+  "document_ja/extra/math/newton_method.md": {
+    "newton_method": "newton",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2",
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_en/extra/math/fft.md": {
+    "fft": "real-coefficient-convolution-fft",
+    "import": "minimal-example",
+    "main-apis": "api-and-requirements",
+    "detailed-reference-japanese": "real-coefficient-convolution-fft",
+    "fft_1": "real-coefficient-convolution-fft",
+    "import_1": "minimal-example",
+    "api": "api-and-requirements",
+    "_1": "real-coefficient-convolution-fft",
+    "_2": "api-and-requirements",
+    "_3": "api-and-requirements"
+  },
+  "document_en/extra/math/fft2d.md": {
+    "fft2d": "modular-two-dimensional-convolution-2d-ntt",
+    "import": "minimal-example",
+    "main-apis": "api-and-requirements",
+    "detailed-reference-japanese": "modular-two-dimensional-convolution-2d-ntt",
+    "fft2d_1": "modular-two-dimensional-convolution-2d-ntt",
+    "import_1": "minimal-example",
+    "api": "api-and-requirements",
+    "_1": "modular-two-dimensional-convolution-2d-ntt",
+    "_2": "api-and-requirements",
+    "_3": "api-and-requirements"
+  },
+  "document_en/extra/math/estimate_modint_frac.md": {
+    "estimate-modint-frac": "estimate-a-small-fraction-from-a-residue",
+    "import": "minimal-example",
+    "main-apis": "api-and-requirements",
+    "detailed-reference-japanese": "estimate-a-small-fraction-from-a-residue",
+    "estimate_modint_frac": "estimate-a-small-fraction-from-a-residue",
+    "import_1": "minimal-example",
+    "api": "api-and-requirements",
+    "_1": "estimate-a-small-fraction-from-a-residue",
+    "_2": "api-and-requirements",
+    "_3": "api-and-requirements"
+  },
+  "document_en/extra/math/newton_method.md": {
+    "newton-method": "newton-iteration-for-power-series-equations",
+    "import": "minimal-example",
+    "main-apis": "api-and-requirements",
+    "detailed-reference-japanese": "newton-iteration-for-power-series-equations",
+    "newton_method": "newton-iteration-for-power-series-equations",
+    "import_1": "minimal-example",
+    "api": "api-and-requirements",
+    "_1": "newton-iteration-for-power-series-equations",
+    "_2": "api-and-requirements",
+    "_3": "api-and-requirements",
+    "content": "api-and-requirements",
+    "nim-acl-highlight-style-v1": "api-and-requirements",
+    "theme-toggle": "api-and-requirements"
+  },
+  "document_ja/extra/math/quadratic_field.md": {
+    "quadratic_field": "quadratic-field",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2",
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/extra/math/ntt_quadratic_field.md": {
+    "ntt_quadratic_field": "ntt",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2"
+  },
+  "document_en/extra/math/quadratic_field.md": {
+    "quadratic-field": "quadratic-extension-elements-quadratic-field",
+    "import": "minimal-example",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "quadratic-extension-elements-quadratic-field",
+    "quadratic_field": "quadratic-extension-elements-quadratic-field",
+    "import_1": "minimal-example",
+    "api": "usage-and-requirements",
+    "_1": "quadratic-extension-elements-quadratic-field",
+    "_2": "usage-and-requirements",
+    "_3": "usage-and-requirements",
+    "content": "usage-and-requirements",
+    "nim-acl-highlight-style-v1": "usage-and-requirements",
+    "theme-toggle": "usage-and-requirements"
+  },
+  "document_en/extra/math/ntt_quadratic_field.md": {
+    "ntt-quadratic-field": "number-theoretic-transforms-over-quadratic-extensions",
+    "import": "minimal-example",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "number-theoretic-transforms-over-quadratic-extensions",
+    "ntt_quadratic_field": "number-theoretic-transforms-over-quadratic-extensions",
+    "import_1": "minimal-example",
+    "api": "usage-and-requirements",
+    "_1": "number-theoretic-transforms-over-quadratic-extensions",
+    "_2": "usage-and-requirements",
+    "_3": "usage-and-requirements"
+  },
+  "document_ja/extra/math/int128.md": {
+    "int128": "128import",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2"
+  },
+  "document_ja/extra/math/modint61.md": {
+    "modint61": "2611-modint61",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2"
+  },
+  "document_en/extra/math/int128.md": {
+    "int128": "128-bit-integers-through-the-compatibility-import",
+    "import": "minimal-example",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "128-bit-integers-through-the-compatibility-import",
+    "int128_1": "128-bit-integers-through-the-compatibility-import",
+    "import_1": "minimal-example",
+    "api": "usage-and-requirements",
+    "_1": "128-bit-integers-through-the-compatibility-import",
+    "_2": "usage-and-requirements",
+    "_3": "usage-and-requirements"
+  },
+  "document_en/extra/math/modint61.md": {
+    "modint61": "modular-arithmetic-modulo-2611-modint61",
+    "import": "minimal-example",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "modular-arithmetic-modulo-2611-modint61",
+    "modint61_1": "modular-arithmetic-modulo-2611-modint61",
+    "import_1": "minimal-example",
+    "api": "usage-and-requirements",
+    "_1": "modular-arithmetic-modulo-2611-modint61",
+    "_2": "usage-and-requirements",
+    "_3": "usage-and-requirements"
+  },
+  "document_ja/extra/math/chirp_z.md": {
+    "chirp_z": "chirp-z",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2",
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_en/extra/math/chirp_z.md": {
+    "chirp-z": "polynomial-evaluation-at-geometric-points-chirp-z",
+    "import": "minimal-example",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "polynomial-evaluation-at-geometric-points-chirp-z",
+    "chirp_z": "polynomial-evaluation-at-geometric-points-chirp-z",
+    "import_1": "minimal-example",
+    "api": "usage-and-requirements",
+    "_1": "polynomial-evaluation-at-geometric-points-chirp-z",
+    "_2": "usage-and-requirements",
+    "_3": "usage-and-requirements",
+    "content": "usage-and-requirements",
+    "nim-acl-highlight-style-v1": "usage-and-requirements",
+    "theme-toggle": "usage-and-requirements"
+  },
+  "document_ja/extra/structure/link_cut_tree.md": {
+    "link_cut_tree": "link-cut-tree",
+    "import": "_1",
+    "api": "_1",
+    "_3": "_1",
+    "content": "_1",
+    "nim-acl-highlight-style-v1": "_1",
+    "theme-toggle": "_1",
+    "_2": "_1"
+  },
+  "document_ja/extra/structure/range_chmin_chmax_add_range_sum.md": {
+    "range_chmin_chmax_add_range_sum": "segment-tree-beats",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2"
+  },
+  "document_en/extra/structure/link_cut_tree.md": {
+    "link-cut-tree": "path-queries-on-dynamic-forests-link-cut-tree",
+    "import": "usage-and-requirements",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "path-queries-on-dynamic-forests-link-cut-tree",
+    "link_cut_tree": "path-queries-on-dynamic-forests-link-cut-tree",
+    "import_1": "usage-and-requirements",
+    "api": "usage-and-requirements",
+    "_1": "path-queries-on-dynamic-forests-link-cut-tree",
+    "_2": "usage-and-requirements",
+    "_3": "usage-and-requirements",
+    "content": "usage-and-requirements",
+    "minimal-example": "usage-and-requirements",
+    "nim-acl-highlight-style-v1": "usage-and-requirements",
+    "theme-toggle": "usage-and-requirements"
+  },
+  "document_en/extra/structure/range_chmin_chmax_add_range_sum.md": {
+    "range-chmin-chmax-add-range-sum": "range-caps-floors-additions-and-sums-segment-tree-beats",
+    "import": "minimal-example",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "range-caps-floors-additions-and-sums-segment-tree-beats",
+    "range_chmin_chmax_add_range_sum": "range-caps-floors-additions-and-sums-segment-tree-beats",
+    "import_1": "minimal-example",
+    "api": "usage-and-requirements",
+    "_1": "range-caps-floors-additions-and-sums-segment-tree-beats",
+    "_2": "usage-and-requirements",
+    "_3": "usage-and-requirements"
+  },
+  "document_ja/extra/structure/splay_tree.md": {
+    "splay_tree": "splay-tree",
+    "backend": "splay-tree",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2",
+    "_4": "splay-tree",
+    "_5": "splay-tree"
+  },
+  "document_ja/extra/structure/generalized_slope_trick.md": {
+    "generalized_slope_trick": "generalized-slope-trick",
+    "import": "_1",
+    "api": "generalized-slope-trick",
+    "_2": "generalized-slope-trick",
+    "_3": "generalized-slope-trick"
+  },
+  "document_en/extra/structure/splay_tree.md": {
+    "splay-tree": "range-aggregation-in-editable-sequences-splay-tree",
+    "import": "minimal-example",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "range-aggregation-in-editable-sequences-splay-tree",
+    "splay_tree": "range-aggregation-in-editable-sequences-splay-tree",
+    "backend": "range-aggregation-in-editable-sequences-splay-tree",
+    "_1": "range-aggregation-in-editable-sequences-splay-tree",
+    "import_1": "minimal-example",
+    "api": "usage-and-requirements",
+    "_2": "usage-and-requirements",
+    "_3": "usage-and-requirements",
+    "_4": "range-aggregation-in-editable-sequences-splay-tree",
+    "_5": "range-aggregation-in-editable-sequences-splay-tree"
+  },
+  "document_en/extra/structure/generalized_slope_trick.md": {
+    "generalized-slope-trick": "managing-convex-piecewise-linear-functions-generalized-slope-trick",
+    "import": "supported-alternative",
+    "main-apis": "managing-convex-piecewise-linear-functions-generalized-slope-trick",
+    "detailed-reference-japanese": "managing-convex-piecewise-linear-functions-generalized-slope-trick",
+    "generalized_slope_trick": "managing-convex-piecewise-linear-functions-generalized-slope-trick",
+    "import_1": "supported-alternative",
+    "api": "managing-convex-piecewise-linear-functions-generalized-slope-trick",
+    "_1": "managing-convex-piecewise-linear-functions-generalized-slope-trick",
+    "_2": "managing-convex-piecewise-linear-functions-generalized-slope-trick",
+    "_3": "managing-convex-piecewise-linear-functions-generalized-slope-trick"
+  },
+  "document_ja/extra/other/reader.md": {
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2",
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/extra/math/modint_montgomery.md": {
+    "modint_montgomery": "montgomery-modint",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2"
+  },
+  "document_en/extra/other/reader.md": {
+    "reader": "incremental-input-and-output-for-integers-floats-and-strings-reader",
+    "import": "minimal-example",
+    "main-apis": "contract-and-requirements",
+    "detailed-reference-japanese": "incremental-input-and-output-for-integers-floats-and-strings-reader",
+    "reader_1": "incremental-input-and-output-for-integers-floats-and-strings-reader",
+    "import_1": "minimal-example",
+    "api": "contract-and-requirements",
+    "_1": "incremental-input-and-output-for-integers-floats-and-strings-reader",
+    "_2": "contract-and-requirements",
+    "_3": "contract-and-requirements",
+    "content": "contract-and-requirements",
+    "nim-acl-highlight-style-v1": "contract-and-requirements",
+    "theme-toggle": "contract-and-requirements"
+  },
+  "document_en/extra/math/modint_montgomery.md": {
+    "modint-montgomery": "modular-arithmetic-for-odd-moduli-montgomery-modint",
+    "import": "minimal-example",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "modular-arithmetic-for-odd-moduli-montgomery-modint",
+    "modint_montgomery": "modular-arithmetic-for-odd-moduli-montgomery-modint",
+    "import_1": "minimal-example",
+    "api": "usage-and-requirements",
+    "_1": "modular-arithmetic-for-odd-moduli-montgomery-modint",
+    "_2": "usage-and-requirements",
+    "_3": "usage-and-requirements"
+  },
+  "document_ja/header.md": {
+    "header": "_1",
+    "import": "_2",
+    "api": "_3"
+  },
+  "document_ja/extra/structure/binary_tree_node_utils.md": {
+    "binary_tree_node_utils": "_1",
+    "import": "_2",
+    "api": "_3"
+  },
+  "document_en/header.md": {
+    "header": "contest-input-header",
+    "import": "minimal-example",
+    "main-apis": "contract-and-requirements",
+    "detailed-reference-japanese": "contest-input-header",
+    "header_1": "contest-input-header",
+    "import_1": "minimal-example",
+    "api": "contract-and-requirements",
+    "_1": "contest-input-header",
+    "_2": "contract-and-requirements",
+    "_3": "contract-and-requirements"
+  },
+  "document_en/extra/structure/binary_tree_node_utils.md": {
+    "binary-tree-node-utils": "binary-tree-traversal-and-ranks",
+    "import": "minimal-example",
+    "main-apis": "contract-and-requirements",
+    "detailed-reference-japanese": "binary-tree-traversal-and-ranks",
+    "binary_tree_node_utils": "binary-tree-traversal-and-ranks",
+    "import_1": "minimal-example",
+    "api": "contract-and-requirements",
+    "_1": "binary-tree-traversal-and-ranks",
+    "_2": "contract-and-requirements",
+    "_3": "contract-and-requirements"
+  },
+  "document_ja/extra/numeric/float128.md": {
+    "float128": "128float128"
+  },
+  "document_ja/extra/numeric/float256.md": {
+    "float256": "256float256"
+  },
+  "document_en/extra/numeric/int128.md": {
+    "128-bit-integer": "signed-and-unsigned-128-bit-integers",
+    "import": "minimal-example",
+    "main-apis": "construction-and-range",
+    "detailed-reference-japanese": "signed-and-unsigned-128-bit-integers",
+    "128-bit-integer_1": "signed-and-unsigned-128-bit-integers",
+    "_1": "signed-and-unsigned-128-bit-integers",
+    "_2": "construction-and-range",
+    "_3": "construction-and-range",
+    "wrapoverflowsaturating": "signed-and-unsigned-128-bit-integers",
+    "wrapping": "signed-and-unsigned-128-bit-integers",
+    "overflowing": "signed-and-unsigned-128-bit-integers",
+    "saturating": "signed-and-unsigned-128-bit-integers",
+    "bit": "signed-and-unsigned-128-bit-integers",
+    "_4": "signed-and-unsigned-128-bit-integers",
+    "_5": "signed-and-unsigned-128-bit-integers",
+    "_6": "signed-and-unsigned-128-bit-integers",
+    "_7": "signed-and-unsigned-128-bit-integers"
+  },
+  "document_en/extra/numeric/int256.md": {
+    "uint256-int256": "signed-and-unsigned-256-bit-integers",
+    "import": "minimal-example",
+    "main-apis": "construction-and-range",
+    "detailed-reference-japanese": "signed-and-unsigned-256-bit-integers",
+    "uint256-int256_1": "signed-and-unsigned-256-bit-integers",
+    "_1": "signed-and-unsigned-256-bit-integers",
+    "_2": "construction-and-range",
+    "_3": "construction-and-range",
+    "fromuint64words": "signed-and-unsigned-256-bit-integers",
+    "fromint256bits": "signed-and-unsigned-256-bit-integers",
+    "fromuint128halves": "signed-and-unsigned-256-bit-integers",
+    "touint256": "signed-and-unsigned-256-bit-integers",
+    "toint256": "signed-and-unsigned-256-bit-integers",
+    "bit": "signed-and-unsigned-256-bit-integers",
+    "asint256-asuint256": "signed-and-unsigned-256-bit-integers",
+    "low128-high128": "signed-and-unsigned-256-bit-integers",
+    "word64": "signed-and-unsigned-256-bit-integers",
+    "_4": "signed-and-unsigned-256-bit-integers",
+    "_5": "signed-and-unsigned-256-bit-integers",
+    "wrapping": "signed-and-unsigned-256-bit-integers",
+    "overflow": "signed-and-unsigned-256-bit-integers",
+    "saturating": "signed-and-unsigned-256-bit-integers",
+    "bit_1": "signed-and-unsigned-256-bit-integers",
+    "bit-count": "signed-and-unsigned-256-bit-integers",
+    "rotation": "signed-and-unsigned-256-bit-integers",
+    "power": "signed-and-unsigned-256-bit-integers",
+    "parse": "signed-and-unsigned-256-bit-integers",
+    "api": "construction-and-range",
+    "iszero-isnegative": "signed-and-unsigned-256-bit-integers",
+    "abs": "signed-and-unsigned-256-bit-integers",
+    "_6": "signed-and-unsigned-256-bit-integers",
+    "_7": "signed-and-unsigned-256-bit-integers",
+    "hash": "signed-and-unsigned-256-bit-integers",
+    "wide-arithmetic": "signed-and-unsigned-256-bit-integers"
+  },
+  "document_en/extra/numeric/float128.md": {
+    "float128": "128-bit-software-floating-point-float128",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "128-bit-software-floating-point-float128",
+    "float128_1": "128-bit-software-floating-point-float128",
+    "_1": "128-bit-software-floating-point-float128",
+    "_2": "usage-and-requirements",
+    "api": "usage-and-requirements",
+    "_3": "usage-and-requirements",
+    "_4": "128-bit-software-floating-point-float128"
+  },
+  "document_en/extra/numeric/float256.md": {
+    "float256": "256-bit-software-floating-point-float256",
+    "main-apis": "usage-and-requirements",
+    "detailed-reference-japanese": "256-bit-software-floating-point-float256",
+    "float256_1": "256-bit-software-floating-point-float256",
+    "_1": "256-bit-software-floating-point-float256",
+    "_2": "usage-and-requirements",
+    "api": "usage-and-requirements",
+    "_3": "usage-and-requirements",
+    "_4": "256-bit-software-floating-point-float256"
+  },
+  "document_ja/extra/math/composition.md": {
+    "composition": "_1",
+    "import": "_2",
+    "api": "_3"
+  },
+  "document_ja/extra/math/composition_kinoshita_li.md": {
+    "composition_kinoshita_li": "kinoshitali",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2"
+  },
+  "document_ja/extra/graph/ear_decomposition.md": {
+    "ear_decomposition": "_1",
+    "import": "_2",
+    "api": "_3"
+  },
+  "document_ja/extra/math/convolution_int128.md": {
+    "convolution_int128": "128",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/math/simplex.md": {
+    "simplex": "_1",
+    "import": "_2",
+    "api": "_3",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_en/extra/math/composition.md": {
+    "composition": "power-series-composition-square-root-blocking",
+    "import": "minimal-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "power-series-composition-square-root-blocking",
+    "composition_1": "power-series-composition-square-root-blocking",
+    "import_1": "minimal-example",
+    "api": "contract-and-alternatives",
+    "_1": "power-series-composition-square-root-blocking",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/math/composition_kinoshita_li.md": {
+    "composition-kinoshita-li": "power-series-composition-kinoshitali",
+    "import": "minimal-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "power-series-composition-kinoshitali",
+    "composition_kinoshita_li": "power-series-composition-kinoshitali",
+    "import_1": "minimal-example",
+    "api": "contract-and-alternatives",
+    "_1": "power-series-composition-kinoshitali",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/graph/ear_decomposition.md": {
+    "ear-decomposition": "ear-decomposition-of-an-undirected-graph",
+    "import": "minimal-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "ear-decomposition-of-an-undirected-graph",
+    "ear_decomposition": "ear-decomposition-of-an-undirected-graph",
+    "import_1": "minimal-example",
+    "api": "contract-and-alternatives",
+    "_1": "ear-decomposition-of-an-undirected-graph",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/math/convolution_int128.md": {
+    "convolution-int128": "integer-convolution-with-128-bit-output-known-incorrect-results",
+    "import": "incorrect-result-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "integer-convolution-with-128-bit-output-known-incorrect-results",
+    "convolution_int128": "integer-convolution-with-128-bit-output-known-incorrect-results",
+    "import_1": "incorrect-result-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "integer-convolution-with-128-bit-output-known-incorrect-results",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "range-of-the-proposed-correction",
+    "nim-acl-highlight-style-v1": "range-of-the-proposed-correction",
+    "theme-toggle": "range-of-the-proposed-correction"
+  },
+  "document_en/extra/math/simplex.md": {
+    "simplex": "two-phase-simplex-for-linear-programming-coefficient-requirements",
+    "import": "compile-failure-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "two-phase-simplex-for-linear-programming-coefficient-requirements",
+    "simplex_1": "two-phase-simplex-for-linear-programming-coefficient-requirements",
+    "import_1": "compile-failure-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "two-phase-simplex-for-linear-programming-coefficient-requirements",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_ja/extra/math/bigint.md": {
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2"
+  },
+  "document_ja/extra/math/convolution_universal.md": {
+    "convolution_universal": "_1",
+    "import": "_2",
+    "api": "_3",
+    "_2": "_2",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/math/power_projection.md": {
+    "power_projection": "_1",
+    "import": "_2",
+    "api": "_3"
+  },
+  "document_ja/extra/math/floor_sum_general.md": {
+    "floor_sum_general": "_1",
+    "import": "_2",
+    "api": "_3",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/math/formal_power_series_differential_equation.md": {
+    "formal_power_series_differential_equation": "_1",
+    "import": "_2",
+    "api": "_3",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/geometry/segment_graph.md": {
+    "segment_graph": "_1",
+    "import": "_2",
+    "api": "_3"
+  },
+  "document_en/extra/math/bigint.md": {
+    "bigint": "arbitrary-precision-integers-bigint",
+    "import": "minimal-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "arbitrary-precision-integers-bigint",
+    "bigint_1": "arbitrary-precision-integers-bigint",
+    "import_1": "minimal-example",
+    "api": "contract-and-alternatives",
+    "_1": "arbitrary-precision-integers-bigint",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/math/convolution_universal.md": {
+    "convolution-universal": "convolution-for-extensible-coefficient-fields",
+    "import": "known-failure-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "convolution-for-extensible-coefficient-fields",
+    "convolution_universal": "convolution-for-extensible-coefficient-fields",
+    "import_1": "known-failure-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "convolution-for-extensible-coefficient-fields",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "compile-failure-reproducer": "known-failure-reproducer",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_en/extra/math/power_projection.md": {
+    "power-projection": "coefficients-across-powers-of-a-series",
+    "import": "minimal-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "coefficients-across-powers-of-a-series",
+    "power_projection": "coefficients-across-powers-of-a-series",
+    "import_1": "minimal-example",
+    "api": "contract-and-alternatives",
+    "_1": "coefficients-across-powers-of-a-series",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/math/floor_sum_general.md": {
+    "floor-sum-general": "power-sums-of-floor-functions-legacy",
+    "import": "compile-failure-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "power-sums-of-floor-functions-legacy",
+    "floor_sum_general": "power-sums-of-floor-functions-legacy",
+    "import_1": "compile-failure-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "power-sums-of-floor-functions-legacy",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_en/extra/math/formal_power_series_differential_equation.md": {
+    "formal-power-series-differential-equation": "differential-equations-over-formal-power-series",
+    "import": "minimal-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "differential-equations-over-formal-power-series",
+    "formal_power_series_differential_equation": "differential-equations-over-formal-power-series",
+    "import_1": "minimal-example",
+    "api": "contract-and-alternatives",
+    "_1": "differential-equations-over-formal-power-series",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_en/extra/geometry/segment_graph.md": {
+    "segment-graph": "graph-of-intersecting-segments",
+    "import": "minimal-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "graph-of-intersecting-segments",
+    "segment_graph": "graph-of-intersecting-segments",
+    "import_1": "minimal-example",
+    "api": "contract-and-alternatives",
+    "_1": "graph-of-intersecting-segments",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_ja/extra/graph/graphviz.md": {
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2"
+  },
+  "document_ja/extra/graph/visualizer.md": {
+    "visualizer": "_1",
+    "import": "_2",
+    "api": "_3"
+  },
+  "document_ja/extra/geometry/visualizer.md": {
+    "visualizer": "_1",
+    "import": "_2",
+    "api": "_3",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/graph/dijkstra_multi_dimensional.md": {
+    "dijkstra_multi_dimensional": "_1",
+    "import": "_2",
+    "api": "_3",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/math/modint_asm.md": {
+    "modint_asm": "_1",
+    "import": "_2",
+    "api": "_3",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/other/uncompress.md": {
+    "uncompress": "zlibgzip",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2",
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/extra/structure/binary_tree_utils.md": {
+    "binary_tree_utils": "_1",
+    "import": "_2",
+    "api": "_3",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/structure/red_black_tree.md": {
+    "red_black_tree": "_1",
+    "import": "_2",
+    "api": "_3"
+  },
+  "document_en/extra/graph/graphviz.md": {
+    "graphviz": "graph-rendering-with-graphviz",
+    "import": "minimal-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "graph-rendering-with-graphviz",
+    "graphviz_1": "graph-rendering-with-graphviz",
+    "import_1": "minimal-example",
+    "api": "contract-and-alternatives",
+    "_1": "graph-rendering-with-graphviz",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/graph/visualizer.md": {
+    "visualizer": "graph-visualization-in-a-browser",
+    "import": "minimal-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "graph-visualization-in-a-browser",
+    "visualizer_1": "graph-visualization-in-a-browser",
+    "import_1": "minimal-example",
+    "api": "contract-and-alternatives",
+    "_1": "graph-visualization-in-a-browser",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/geometry/visualizer.md": {
+    "visualizer": "debug-visualization-for-plane-geometry",
+    "import": "limitation-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "debug-visualization-for-plane-geometry",
+    "visualizer_1": "debug-visualization-for-plane-geometry",
+    "import_1": "limitation-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "debug-visualization-for-plane-geometry",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_en/extra/graph/dijkstra_multi_dimensional.md": {
+    "dijkstra-multi-dimensional": "shortest-paths-over-multidimensional-states",
+    "import": "limitation-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "shortest-paths-over-multidimensional-states",
+    "dijkstra_multi_dimensional": "shortest-paths-over-multidimensional-states",
+    "import_1": "limitation-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "shortest-paths-over-multidimensional-states",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_en/extra/math/modint_asm.md": {
+    "modint-asm": "legacy-modular-arithmetic-with-fixed-or-dynamic-modulus",
+    "import": "limitation-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "legacy-modular-arithmetic-with-fixed-or-dynamic-modulus",
+    "modint_asm": "legacy-modular-arithmetic-with-fixed-or-dynamic-modulus",
+    "import_1": "limitation-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "legacy-modular-arithmetic-with-fixed-or-dynamic-modulus",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_en/extra/other/uncompress.md": {
+    "uncompress": "decompression-of-zlib-and-gzip-data",
+    "import": "limitation-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "decompression-of-zlib-and-gzip-data",
+    "uncompress_1": "decompression-of-zlib-and-gzip-data",
+    "import_1": "limitation-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "decompression-of-zlib-and-gzip-data",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_en/extra/structure/binary_tree_utils.md": {
+    "binary-tree-utils": "lookup-helpers-for-ordered-binary-trees",
+    "import": "limitation-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "lookup-helpers-for-ordered-binary-trees",
+    "binary_tree_utils": "lookup-helpers-for-ordered-binary-trees",
+    "import_1": "limitation-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "lookup-helpers-for-ordered-binary-trees",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_en/extra/structure/red_black_tree.md": {
+    "red-black-tree": "red-black-tree-node-operations",
+    "import": "minimal-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "red-black-tree-node-operations",
+    "red_black_tree": "red-black-tree-node-operations",
+    "import_1": "minimal-example",
+    "api": "contract-and-alternatives",
+    "_1": "red-black-tree-node-operations",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_ja/extra/other/decimal.md": {
+    "decimal": "gmp",
+    "import": "gmp-binding",
+    "api": "_1",
+    "_2": "_1",
+    "_3": "_1"
+  },
+  "document_ja/extra/other/decimal_gmp.md": {
+    "decimal_gmp": "gmp",
+    "import": "gmp_1",
+    "api": "_1",
+    "_2": "_1",
+    "_3": "_1"
+  },
+  "document_ja/extra/other/decimal_mp.md": {
+    "decimal_mp": "nim-decimal",
+    "import": "nim-decimal_1",
+    "api": "_1",
+    "_2": "_1",
+    "_3": "_1"
+  },
+  "document_ja/extra/other/decimal_mpfr.md": {
+    "decimal_mpfr": "mpfr",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2",
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/extra/other/interactive.md": {
+    "interactive": "_1",
+    "import": "_2",
+    "api": "_3",
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/other/solve_proc.md": {
+    "solve_proc": "_1",
+    "import": "_2",
+    "api": "_3",
+    "content": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/other/special_judge.md": {
+    "special_judge": "_1",
+    "import": "_2",
+    "api": "_3"
+  },
+  "document_ja/extra/structure/randomized_binary_search_tree_with_parent.md": {
+    "randomized_binary_search_tree_with_parent": "_1",
+    "backend": "_1",
+    "import": "_2",
+    "api": "_3",
+    "_4": "_1",
+    "_5": "_1"
+  },
+  "document_ja/extra/structure/set_map_by_randomized_binary_search_tree.md": {
+    "set_map_by_randomized_binary_search_tree": "rbst",
+    "import": "_1",
+    "api": "_2",
+    "_3": "_2",
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_en/extra/other/decimal.md": {
+    "decimal": "elementary-functions-for-gmp-multiple-precision-numbers",
+    "import": "blocked-by-the-gmp-binding",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "elementary-functions-for-gmp-multiple-precision-numbers",
+    "decimal_1": "elementary-functions-for-gmp-multiple-precision-numbers",
+    "import_1": "blocked-by-the-gmp-binding",
+    "api": "contract-and-alternatives",
+    "_1": "elementary-functions-for-gmp-multiple-precision-numbers",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/other/decimal_gmp.md": {
+    "decimal-gmp": "arbitrary-precision-floating-point-with-gmp",
+    "import": "example-requiring-gmp",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "arbitrary-precision-floating-point-with-gmp",
+    "decimal_gmp": "arbitrary-precision-floating-point-with-gmp",
+    "import_1": "example-requiring-gmp",
+    "api": "contract-and-alternatives",
+    "_1": "arbitrary-precision-floating-point-with-gmp",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/other/decimal_mp.md": {
+    "decimal-mp": "elementary-functions-over-nim-decimal",
+    "import": "example-requiring-nim-decimal",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "elementary-functions-over-nim-decimal",
+    "decimal_mp": "elementary-functions-over-nim-decimal",
+    "import_1": "example-requiring-nim-decimal",
+    "api": "contract-and-alternatives",
+    "_1": "elementary-functions-over-nim-decimal",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/other/decimal_mpfr.md": {
+    "decimal-mpfr": "multiple-precision-real-and-complex-values-with-mpfr",
+    "import": "linking-limitation-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "multiple-precision-real-and-complex-values-with-mpfr",
+    "decimal_mpfr": "multiple-precision-real-and-complex-values-with-mpfr",
+    "import_1": "linking-limitation-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "multiple-precision-real-and-complex-values-with-mpfr",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_en/extra/other/interactive.md": {
+    "interactive": "interactive-output-and-simulated-replies",
+    "import": "verified-output-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "interactive-output-and-simulated-replies",
+    "interactive_1": "interactive-output-and-simulated-replies",
+    "import_1": "verified-output-example",
+    "api": "contract-and-alternatives",
+    "_1": "interactive-output-and-simulated-replies",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_en/extra/other/solve_proc.md": {
+    "solve-proc": "generate-solution-routines-and-compare-output",
+    "import": "reading-the-existing-implementation",
+    "main-apis": "verification-scope",
+    "detailed-reference-japanese": "generate-solution-routines-and-compare-output",
+    "solve_proc": "generate-solution-routines-and-compare-output",
+    "import_1": "reading-the-existing-implementation",
+    "api": "verification-scope",
+    "_1": "generate-solution-routines-and-compare-output",
+    "_2": "verification-scope",
+    "_3": "verification-scope",
+    "content": "verification-scope",
+    "theme-toggle": "verification-scope"
+  },
+  "document_en/extra/other/special_judge.md": {
+    "special-judge": "local-validation-of-captured-output",
+    "import": "verified-capture-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "local-validation-of-captured-output",
+    "special_judge": "local-validation-of-captured-output",
+    "import_1": "verified-capture-example",
+    "api": "contract-and-alternatives",
+    "_1": "local-validation-of-captured-output",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives"
+  },
+  "document_en/extra/structure/randomized_binary_search_tree_with_parent.md": {
+    "randomized-binary-search-tree-with-parent": "randomized-binary-tree-with-parent-links",
+    "import": "verified-sequence-example",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "randomized-binary-tree-with-parent-links",
+    "randomized_binary_search_tree_with_parent": "randomized-binary-tree-with-parent-links",
+    "backend": "randomized-binary-tree-with-parent-links",
+    "_1": "randomized-binary-tree-with-parent-links",
+    "import_1": "verified-sequence-example",
+    "api": "contract-and-alternatives",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "_4": "randomized-binary-tree-with-parent-links",
+    "_5": "randomized-binary-tree-with-parent-links"
+  },
+  "document_en/extra/structure/set_map_by_randomized_binary_search_tree.md": {
+    "set-map-by-randomized-binary-search-tree": "ordered-sets-and-maps-backed-by-the-legacy-rbst",
+    "import": "generic-instantiation-reproducer",
+    "main-apis": "contract-and-alternatives",
+    "detailed-reference-japanese": "ordered-sets-and-maps-backed-by-the-legacy-rbst",
+    "set_map_by_randomized_binary_search_tree": "ordered-sets-and-maps-backed-by-the-legacy-rbst",
+    "import_1": "generic-instantiation-reproducer",
+    "api": "contract-and-alternatives",
+    "_1": "ordered-sets-and-maps-backed-by-the-legacy-rbst",
+    "_2": "contract-and-alternatives",
+    "_3": "contract-and-alternatives",
+    "content": "contract-and-alternatives",
+    "nim-acl-highlight-style-v1": "contract-and-alternatives",
+    "theme-toggle": "contract-and-alternatives"
+  },
+  "document_ja/string.md": {
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/guide/version_compatibility.md": {
+    "2026-12-03": "_1",
+    "_2": "_1",
+    "_3": "_1",
+    "content": "_1",
+    "fps": "_1",
+    "nim-1620": "_1",
+    "theme-toggle": "_1"
+  },
+  "document_ja/guide/development_status.md": {
+    "content": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/guide/polynomials.md": {
+    "content": "_4",
+    "nim-acl-highlight-style-v1": "_4",
+    "theme-toggle": "_4"
+  },
+  "document_ja/guide/shortest_paths.md": {
+    "content": "_5",
+    "nim-acl-highlight-style-v1": "_5",
+    "theme-toggle": "_5"
+  },
+  "document_ja/guide/installation.md": {
+    "content": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/guide/api_examples.md": {
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/graph/dijkstra_radix_heap.md": {
+    "content": "_4",
+    "nim-acl-highlight-style-v1": "_4",
+    "theme-toggle": "_4"
+  },
+  "document_ja/extra/graph/graph_template.md": {
+    "content": "_6",
+    "nim-acl-highlight-style-v1": "_6",
+    "theme-toggle": "_6"
+  },
+  "document_ja/extra/other/interactive_reader.md": {
+    "content": "_1",
+    "interactive_reader": "_1",
+    "nim-acl-highlight-style-v1": "_1",
+    "theme-toggle": "_1"
+  },
+  "document_ja/extra/other/itertools.md": {
+    "_4": "_3",
+    "_5": "_3",
+    "api": "_3",
+    "cartesian-power": "_3",
+    "cartesianproduct": "_3",
+    "combinations": "_3",
+    "content": "_3",
+    "import": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "permutations": "_3",
+    "product": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_ja/extra/other/sliceutils.md": {
+    "content": "_8",
+    "nim-acl-highlight-style-v1": "_8",
+    "theme-toggle": "_8"
+  },
+  "document_ja/extra/other/seq_constructors.md": {
+    "_1": "seq-constructors",
+    "_2": "seq-constructors",
+    "_3": "seq-constructors",
+    "api": "seq-constructors",
+    "content": "seq-constructors",
+    "expander": "seq-constructors",
+    "nim-acl-highlight-style-v1": "seq-constructors",
+    "seq_constructors": "seq-constructors",
+    "theme-toggle": "seq-constructors"
+  },
+  "document_ja/extra/other/binary_search.md": {
+    "_3": "_2",
+    "api": "_2",
+    "content": "_2",
+    "import": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/extra/other/seq_array_utils.md": {
+    "_1": "seq_array_utils",
+    "_2": "seq_array_utils",
+    "_3": "seq_array_utils",
+    "api": "seq_array_utils",
+    "content": "seq_array_utils",
+    "import": "seq_array_utils",
+    "nim-acl-highlight-style-v1": "seq_array_utils",
+    "theme-toggle": "seq_array_utils"
+  },
+  "document_ja/extra/other/solution.md": {
+    "content": "_1",
+    "interactive": "_1",
+    "nim-acl-highlight-style-v1": "_1",
+    "solution-proc": "_1",
+    "theme-toggle": "_1"
+  },
+  "document_ja/extra/math/matrix.md": {
+    "_3": "_2",
+    "_4": "_2",
+    "_5": "_2",
+    "_6": "_2",
+    "_7": "_2",
+    "api": "_2",
+    "content": "_2",
+    "fibonacci": "_2",
+    "import": "_2",
+    "kwalk": "_2",
+    "min-plus": "_2",
+    "modint": "_2",
+    "nim-acl-highlight-style-v1": "_2",
+    "theme-toggle": "_2"
+  },
+  "document_ja/extra/dp/cumulative_sum_2d.md": {
+    "content": "_4",
+    "nim-acl-highlight-style-v1": "_4",
+    "theme-toggle": "_4"
+  },
+  "document_ja/extra/dp/cumulative_sum.md": {
+    "content": "_4",
+    "nim-acl-highlight-style-v1": "_4",
+    "theme-toggle": "_4"
+  },
+  "document_ja/extra/structure/dense_bitset.md": {
+    "content": "import-path",
+    "nim-acl-highlight-style-v1": "import-path",
+    "theme-toggle": "import-path"
+  },
+  "document_ja/extra/header/chaemon_core.md": {
+    "_1": "chaemon-core",
+    "_2": "chaemon-core",
+    "chaemon_core": "chaemon-core",
+    "content": "chaemon-core",
+    "expander": "chaemon-core",
+    "includeimport": "chaemon-core",
+    "nim-acl-highlight-style-v1": "chaemon-core",
+    "theme-toggle": "chaemon-core"
+  },
+  "document_en/string.md": {
+    "content": "examples",
+    "nim-acl-highlight-style-v1": "examples",
+    "theme-toggle": "examples"
+  },
+  "document_en/guide/version_compatibility.md": {
+    "2026-12-03-reference-checks": "requirements-and-alternatives",
+    "additional-transform-and-fps-checks": "requirements-and-alternatives",
+    "content": "requirements-and-alternatives",
+    "existing-policy-and-nim-1620-limitations": "requirements-and-alternatives",
+    "night-follow-up": "requirements-and-alternatives",
+    "result-labels": "requirements-and-alternatives",
+    "theme-toggle": "requirements-and-alternatives"
+  },
+  "document_en/guide/development_status.md": {
+    "additional-independent-candidates": "requirements-and-alternatives",
+    "content": "requirements-and-alternatives",
+    "theme-toggle": "requirements-and-alternatives"
+  },
+  "document_en/guide/heuristics.md": {
+    "content": "examples-and-detailed-contracts",
+    "theme-toggle": "examples-and-detailed-contracts"
+  },
+  "document_en/guide/polynomials.md": {
+    "content": "choose-convolution-by-coefficient-type-and-precision",
+    "nim-acl-highlight-style-v1": "choose-convolution-by-coefficient-type-and-precision",
+    "theme-toggle": "choose-convolution-by-coefficient-type-and-precision"
+  },
+  "document_en/guide/shortest_paths.md": {
+    "content": "get-distance-and-path-from-the-same-search",
+    "nim-acl-highlight-style-v1": "get-distance-and-path-from-the-same-search",
+    "theme-toggle": "get-distance-and-path-from-the-same-search"
+  },
+  "document_en/guide/installation.md": {
+    "content": "local-expander-preview",
+    "nim-acl-highlight-style-v1": "local-expander-preview",
+    "theme-toggle": "local-expander-preview"
+  },
+  "document_en/guide/api_examples.md": {
+    "content": "keep-nims-existing-range-and-initialization-conventions",
+    "nim-acl-highlight-style-v1": "keep-nims-existing-range-and-initialization-conventions",
+    "theme-toggle": "keep-nims-existing-range-and-initialization-conventions"
+  },
+  "document_en/extra/tree/doubling_lowest_common_ancestor.md": {
+    "content": "alternatives-and-practice",
+    "nim-acl-highlight-style-v1": "alternatives-and-practice",
+    "theme-toggle": "alternatives-and-practice"
+  },
+  "document_en/extra/tree/heavy_light_decomposition.md": {
+    "content": "alternatives-and-learning",
+    "nim-acl-highlight-style-v1": "alternatives-and-learning",
+    "theme-toggle": "alternatives-and-learning"
+  },
+  "document_en/extra/graph/dijkstra_result.md": {
+    "content": "requirements-and-alternatives",
+    "contracts-and-complexity": "requirements-and-alternatives",
+    "minimal-example": "requirements-and-alternatives",
+    "nim-acl-highlight-style-v1": "requirements-and-alternatives",
+    "recommended-apis": "requirements-and-alternatives",
+    "related-pages-and-verification": "requirements-and-alternatives",
+    "theme-toggle": "requirements-and-alternatives",
+    "what-it-does": "requirements-and-alternatives"
+  },
+  "document_en/extra/graph/dijkstra_radix_heap.md": {
+    "content": "complexity",
+    "nim-acl-highlight-style-v1": "complexity",
+    "theme-toggle": "complexity"
+  },
+  "document_en/extra/other/interactive_reader.md": {
+    "api-and-requirements": "interactive-token-reader",
+    "content": "interactive-token-reader",
+    "minimal-example": "interactive-token-reader",
+    "nim-acl-highlight-style-v1": "interactive-token-reader",
+    "theme-toggle": "interactive-token-reader"
+  },
+  "document_en/extra/other/itertools.md": {
+    "content": "complexity",
+    "nim-acl-highlight-style-v1": "complexity",
+    "theme-toggle": "complexity"
+  },
+  "document_en/extra/other/seq_constructors.md": {
+    "basic-and-multidimensional-examples": "seq-constructors",
+    "choosing-between-the-apis": "seq-constructors",
+    "content": "seq-constructors",
+    "implementation-and-complexity": "seq-constructors",
+    "independent-rows-and-reference-values": "seq-constructors",
+    "names-and-expander": "seq-constructors",
+    "nim-acl-highlight-style-v1": "seq-constructors",
+    "sequence-constructors": "seq-constructors",
+    "theme-toggle": "seq-constructors"
+  },
+  "document_en/extra/other/seq_array_utils.md": {
+    "content": "existing-seq-and-array-utilities",
+    "nim-acl-highlight-style-v1": "existing-seq-and-array-utilities",
+    "theme-toggle": "existing-seq-and-array-utilities"
+  },
+  "document_en/extra/math/matrix.md": {
+    "algebra-and-boundary-contracts": "requirements-and-alternatives",
+    "api-and-complexity": "requirements-and-alternatives",
+    "content": "requirements-and-alternatives",
+    "custom-algebra-min-plus": "requirements-and-alternatives",
+    "determinants-over-modint": "requirements-and-alternatives",
+    "fibonacci-numbers": "requirements-and-alternatives",
+    "linear-systems-and-the-solution-space": "requirements-and-alternatives",
+    "matrixcolumn-vector-product": "requirements-and-alternatives",
+    "nim-acl-highlight-style-v1": "requirements-and-alternatives",
+    "recoverable-inverse-failure": "requirements-and-alternatives",
+    "references": "requirements-and-alternatives",
+    "theme-toggle": "requirements-and-alternatives",
+    "types-and-construction": "requirements-and-alternatives",
+    "usage": "requirements-and-alternatives",
+    "walks-of-length-k": "requirements-and-alternatives"
+  },
+  "document_en/extra/dp/cumulative_sum_2d.md": {
+    "content": "complexity",
+    "nim-acl-highlight-style-v1": "complexity",
+    "theme-toggle": "complexity"
+  },
+  "document_en/extra/dp/cumulative_sum.md": {
+    "content": "complexity",
+    "nim-acl-highlight-style-v1": "complexity",
+    "theme-toggle": "complexity"
+  },
+  "document_en/extra/header/chaemon_core.md": {
+    "chaemon_core": "chaemon-core",
+    "content": "chaemon-core",
+    "expander": "chaemon-core",
+    "features": "chaemon-core",
+    "include-and-import": "chaemon-core",
+    "input-output-and-interactive-tasks": "chaemon-core",
+    "nim-acl-highlight-style-v1": "chaemon-core",
+    "theme-toggle": "chaemon-core"
+  },
+  "document_ja/extra/graph/bflow.md": {
+    "content": "_6",
+    "nim-acl-highlight-style-v1": "_6",
+    "theme-toggle": "_6"
+  },
+  "document_ja/extra/graph/graph.md": {
+    "content": "graphcsr",
+    "nim-acl-highlight-style-v1": "graphcsr",
+    "theme-toggle": "graphcsr"
+  },
+  "document_ja/extra/math/factorial.md": {
+    "content": "_3",
+    "nim-acl-highlight-style-v1": "_3",
+    "theme-toggle": "_3"
+  },
+  "document_en/extra/graph/bflow.md": {
+    "content": "complexity-and-implementation",
+    "nim-acl-highlight-style-v1": "complexity-and-implementation",
+    "theme-toggle": "complexity-and-implementation"
+  },
+  "document_en/extra/graph/graph.md": {
+    "content": "graph-csr-shortest-path-selection",
+    "nim-acl-highlight-style-v1": "graph-csr-shortest-path-selection",
+    "theme-toggle": "graph-csr-shortest-path-selection"
+  },
+  "document_en/extra/math/factorial.md": {
+    "content": "complexity",
+    "nim-acl-highlight-style-v1": "complexity",
+    "theme-toggle": "complexity"
+  },
+  "document_ja/modint.md": {
+    "tipsmod": "tipsmodmod",
+    "tipsother-mod": "tipsmodmod"
+  },
+  "document_en/modint.md": {
+    "tips-multiple-mods": "tips-other-mod-multiple-mods",
+    "tips-other-mod": "tips-other-mod-multiple-mods"
+  },
+  "document_ja/extra/other/random_tree.md": {
+    "_2": "api",
+    "_3": "2",
+    "import": "_1",
+    "random_tree": "api"
+  },
+  "document_ja/extra/math/characteristic_polynomial.md": {
+    "_3": "api",
+    "characteristic_polynomial": "api",
+    "import": "_2"
+  }
+}

@@ -6,6 +6,8 @@ A min Cartesian tree has parent values no greater than child values. It is usefu
 
 ## Import and construction
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/structure/cartesian_tree
 

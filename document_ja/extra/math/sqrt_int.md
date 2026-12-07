@@ -1,26 +1,17 @@
-# sqrt_int
+# 整数平方根
 
-このページは自動生成された下書きです。
+`sqrt_int(s)`は非負のintに対して⌊√s⌋を返します。実数に変換せず、bit幅から初期値を決めた整数Newton法を使います。0と1も利用できます。負数は平方根の契約外で、例外を検査して返すAPIではありません（現実装はs≤1をそのまま返します）。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+固定長整数の除算を単位コストとすればO(log log(s+2))回の更新、O(1)領域です。極値の答えを検査するときは、`(r+1)*(r+1)`がoverflowし得るので、例のように商で比較できます。実数近似なら標準sqrt、完全平方数の判定ならこの結果を使って表現可能なr*rとsを比較します。
 
-## import
+## 最小例
 
-    import atcoder/extra/math/sqrt_int
-
-## 公開 API
-
-    const ATCODER_EXTRA_SQRT_INT_HPP* = 1
-    proc sqrt_int*(s:int):int =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+```nim
+import atcoder/extra/math/sqrt_int
+doAssert sqrt_int(0) == 0
+doAssert sqrt_int(15) == 3
+doAssert sqrt_int(16) == 4
+let r = sqrt_int(int.high)
+doAssert r <= int.high div r
+doAssert r + 1 > int.high div (r + 1)
+```

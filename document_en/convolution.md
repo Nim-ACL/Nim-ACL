@@ -4,11 +4,22 @@ It calculates $(+,\times)$ convolution. Given two arrays $a_0, a_1, \cdots, a_{N
 
 $$c_i = \sum_{j = 0}^i a_j b_{i - j}$$
 
+## Minimal Nim example
+
+```nim
+import atcoder/convolution
+import atcoder/modint
+type Mint = modint998244353
+doAssert convolution(@[1, 2], @[3, 4]) == @[3, 10, 8]
+doAssert convolution(@[Mint(1), Mint(2)], @[Mint(3), Mint(4)]) == @[Mint(3), Mint(10), Mint(8)]
+doAssert convolution_ll(@[-1, 2], @[3, 4]) == @[-3, 2, 8]
+```
+
 ## convolution
 
-```cpp
-(1) vector<T> convolution<int m = 998244353>(vector<T> a, vector<T> b)
-💻(2) vector<static_modint<m>> convolution<int m>(vector<static_modint<m>> a, vector<static_modint<m>> b)
+```nim
+convolution(a, b: seq[int], M: static[uint] = 998244353): seq[int]
+convolution(a, b: seq[modint998244353]): seq[modint998244353]
 ```
 
 It calculates the convolution in $\bmod m$. It returns an empty array if at least one of $a$ and $b$ are empty.
@@ -18,7 +29,7 @@ It calculates the convolution in $\bmod m$. It returns an empty array if at leas
 - $2 \leq m \leq 2 \times 10^9$
 - $m$ is prime.
 - There is an integer $c$ with $2^c | (m - 1)$ and $|a| + |b| - 1 \leq 2^c$.
-- (1) `T` is `int`, `uint`, `ll`, or `ull`.
+- (1) `T` is `int`, `uint`, `int`, or `uint`.
 
 **@{keyword.complexity}**
 
@@ -26,8 +37,8 @@ It calculates the convolution in $\bmod m$. It returns an empty array if at leas
 
 ## convolution_ll
 
-```cpp
-vector<ll> convolution_ll(vector<ll> a, vector<ll> b)
+```nim
+convolution_ll(a, b: seq[int]): seq[int]
 ```
 
 It calculates the convolution. It returns an empty array if at least one of $a$ and $b$ are empty.
@@ -35,7 +46,7 @@ It calculates the convolution. It returns an empty array if at least one of $a$ 
 **@{keyword.constraints}**
 
 - $|a| + |b| - 1 \leq 2^{24}$
-- All the elements of the array are in `ll` after convolution
+- All the elements of the array are in `int` after convolution
 
 **@{keyword.complexity}**
 
@@ -43,6 +54,12 @@ It calculates the convolution. It returns an empty array if at least one of $a$ 
 
 ## @{keyword.examples}
 
+Both programs solve the same practice problem. The integer version uses the default modulus 998244353; the Modint version selects the same modulus through its coefficient type.
+
 @{example.convolution_int_practice}
 
 @{example.convolution_practice}
+
+## Nim overloads
+
+For integer sequences, pass an optional static uint modulus as the third argument, for example `convolution(a,b,998244353'u)`. The generic integer overload returns the same element type T, so each canonical residue must fit T; narrow integer outputs need special care. Static Modint sequences infer their modulus from their type. `convolution_ll` uses Nim int, which is 64 bits on the tested target. For arbitrary target moduli see the separate CRT backend; it has different contracts.

@@ -1,26 +1,19 @@
-# power_projection
+# 級数のべきごとの係数抽出
 
-このページは自動生成された下書きです。
+各iについて f(x)ⁱg(x) の同じ次数の係数をまとめて求める。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/modint
+import atcoder/extra/math/[formal_power_series, power_projection, ntt]
 
-    import atcoder/extra/math/power_projection
+type Mint = modint998244353
+let f = initFormalPowerSeries[Mint](@[0, 1, 1])
+let g = initFormalPowerSeries[Mint](@[1, 1, 0])
+doAssert power_projection(f, g) == initFormalPowerSeries[Mint](@[0, 2, 1])
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    const ATCODER_POWER_PROJECTION_HPP* = 1
-    proc power_projection*[mint](f, g: FormalPowerSeries[mint]):FormalPowerSeries[mint] =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+長さn+1の空でないf、gを渡し、fの定数項を0にします。返り値のi番目は `[x^n] f(x)^i g(x)` です。二変数の積を使って行方向の次数を半分ずつに減らすため、計算量はO(log n)回の二次元畳み込みの合計に依存します。例のようにNTTもimportし、対応する法を選びます。一つの有理級数の係数が必要な場合は [生成関数の係数抽出](coef_of_generating_function.html) と使い分けてください。

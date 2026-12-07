@@ -36,33 +36,23 @@ minimumEnclosingCircle(
 
 点数を`n`とします。
 
-- 期待時間: `O(n)`
+- 一様ランダムな処理順を仮定した期待時間: `O(n)`
 - 最悪時間: `O(n^3)`
 - 追加メモリ: `O(n)`
 
-現在の実装は、入力をコピーして決定的に並べ替えた後、
-randomized incremental algorithmを使用します。
+現在の実装は、入力をコピーして固定の疑似乱数で並べ替えてから逐次的に円を広げます。
+返される円の中心は `p`、半径は `r` です。
 
 ## 使用例
 
-~~~nim
+```nim
 import std/options
+import atcoder/extra/geometry/[geometry, minimum_enclosing_circle]
 
-import atcoder/extra/geometry/geometry
-import atcoder/extra/geometry/minimum_enclosing_circle
-
-let points: seq[Point[float64]] =
-  @[
-    initPoint[float64](0.0, 0.0),
-    initPoint[float64](2.0, 0.0),
-    initPoint[float64](0.0, 2.0),
-  ]
-
-let result =
-  minimumEnclosingCircle(points)
-
-doAssert result.isSome
-~~~
+let points = [point(0.0, 0.0), point(2.0, 0.0), point(0.0, 2.0)]
+let solution = minimumEnclosingCircle(points).get
+doAssert abs(solution.r * solution.r - 2.0) < 1.0e-9
+```
 
 ## import方法
 
@@ -76,3 +66,5 @@ import atcoder/extra/geometry/minimum_enclosing_circle
 ## 主なAPI
 
 - `minimumEnclosingCircle`
+
+[Library Checker: Minimum Enclosing Circle](https://judge.yosupo.jp/problem/minimum_enclosing_circle)

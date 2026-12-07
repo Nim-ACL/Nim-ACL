@@ -8,6 +8,21 @@ Copy a sequence by copying its version rather than its elements.
 versions[x] = versions[y]
 ```
 
+## Minimal runnable example
+
+```nim
+import atcoder/extra/structure/persistent_segment_tree
+
+proc op(a, b: int): int = a + b
+proc e(): int = 0
+type SumTree = PersistentSegTreeType[int](op, e)
+var tree = SumTree.init(@[1, 2, 3])
+let before = tree.initialVersion
+let after = tree.set(before, 1, 5)
+doAssert tree.prod(before, 0, 3) == 6
+doAssert tree.prod(after, 0, 3) == 9
+```
+
 ## Initialization
 
 The general form is:

@@ -1,35 +1,36 @@
-# skew_heap
+# Skew Heap
 
-このページは自動生成された下書きです。
+複数の優先度付きキューを併合し、全要素への遅延加算を扱います。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import atcoder/extra/structure/skew_heap
+let heap = initSkewHeap[int, int]()
+var first = heap.makeheap()
+var second = heap.makeheap()
+heap.push(first, 8)
+heap.push(first, 3)
+heap.push(second, 5)
+heap.add(first, 2)
+var root = heap.merge(first, second)
+doAssert heap.top(root) == 5
+doAssert heap.pop(root) == 5
+doAssert heap.pop(root) == 5
+doAssert heap.pop(root) == 10
+doAssert heap.empty(root)
+```
 
-    import atcoder/extra/structure/skew_heap
+## 推奨API
 
-## 公開 API
+`initSkewHeap[T,E]()`は最小値優先、rev=trueは最大値優先です。heapは演算設定、`makeheap()`の戻り値が根です。push/popはvar rootを更新するため、別々に保持します。`merge(a,b)`の戻り値を新しい根へ代入し、`top(root)`、`pop(root)`、`empty(root)`、`add(root, lazy)`を使います。
 
-    const ATCODER_SKEW_HEAP_HPP* = 1
-    proc initSkewHeap*[T,E](rev = false):SkewHeap[T,E] =
-    proc initSkewHeap*[T,E](g:proc(a:T,b:E):T, h:proc(a, b:E):E, rev = false): SkewHeap[T,E] =
-    proc propagate*[T,E](self:SkewHeap[T,E], t:Node[T,E]):Node[T,E] {.discardable.} =
-    proc merge*[T,E](self:SkewHeap[T,E], x, y:Node[T,E]):Node[T,E] =
-    proc push*[T,E](self: SkewHeap[T,E], root: var Node[T, E], key:T) =
-    proc top*[T,E](self: SkewHeap[T,E], root:Node[T,E]):T = self.propagate(root).key
-    proc pop*[T,E](self: SkewHeap[T,E], root:var Node[T,E]):T {.discardable.}=
-    proc empty*[T,E](self: SkewHeap[T,E], root:Node[T,E]):bool = (root == nil)
-    proc add*[T,E](self:SkewHeap[T,E], root:Node[T,E], lazy:E) =
-    proc makeheap*[T,E](self:SkewHeap[T,E]):Node[T,E] = nil
+## 前提条件・計算量
 
-## 概要
+空rootのtop/popは禁止です。既定のT/Eは加算可能で、Eは0の構築/比較が必要。g/hを渡すconstructorもありますが、lazyの単位元は既存実装では0に固定されています。gは比較順序を保ち、hは遅延作用を正しく合成する必要があります。任意の演算tupleを無条件に渡せるわけではありません。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+merge/push/popは償却O(log n)、最悪O(n)。top/add/emptyはO(1)で、再帰の深さには最悪の高さ分のstackを使います。演算と比較をO(1)とした費用です。
 
-## 使用例
+## 所有権・使い分け
 
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+Nodeはrefで、merge/遅延伝播は既存nodeを破壊的に変更します。併合前のrootは独立snapshotではなく、同じnodeを含む二つのrootをmergeしてはいけません。popしたrootを古いaliasから再利用しません。単一queueで併合や一括作用が不要ならstd/heapqueueの方が簡潔です。

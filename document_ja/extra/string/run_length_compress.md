@@ -1,29 +1,23 @@
-# run_length_compress
+# 連続する同じ要素の圧縮（旧API）
 
-このページは自動生成された下書きです。
+隣り合う同じ値を`(c, n)`にまとめます。文字列ではcは文字、nは連続数です。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/string/run_length_compress
+let runs = encode("aaabbc")
+doAssert runs == @[(c: 'a', n: 3), (c: 'b', n: 2), (c: 'c', n: 1)]
+doAssert decode(runs) == "aaabbc"
+doAssert encode("").len == 0
+```
 
-    import atcoder/extra/string/run_length_compress
+## API・契約
 
-## 公開 API
+`encode(string)`と`encode(seq[T])`は連続する等しい要素をまとめ、空入力には空seqを返します。等しい値でも離れていれば別のrunです。文字列はUTF-8の文字数ではなくbyte（char）単位です。
 
-    const ATCODER_RUN_LENGTH_COMPRESS_HPP* = 1
-    proc encode*(s:string):seq[tuple[c:char, n:int]] =
-    proc decode*(a:seq[tuple[c:char, n:int]]):string =
-    proc encode*[T](s:seq[T]):seq[tuple[c:T, n:int]] =
-    proc decode*[T](a:seq[tuple[c:T, n:int]]):seq[T] =
+`decode(seq[(c:char,n:int)])`は文字列を返します。seq用generic版は`c.repeat(n)`を1要素としてaddする従来の挙動です。**特に文字列のseqでは各runを連結した1つのstringにします。** 例として`decode(@[(c:"ab", n:2)]) == @["abab"]`であり、要素の反復`@["ab","ab"]`ではありません。nは非負、復元長はintと利用可能なメモリに収まる必要があります。
 
-## 概要
+入力長NのencodeはO(N)、結果の保存はrun数Rに対しO(R)。stringのdecodeは総復元長に比例します。generic版のコストはTのrepeatとコピーにも依存します。
 
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+新規コードには[run_length_encoding](../algorithm/run_length_encoding.html)の`runLengthEncode`、`runLengthDecode`、`runLengthDecodeString`を推奨します。要素反復の契約が明確でopenArrayにも対応します。旧importと`c,n`というfield名は互換性のため維持しています。

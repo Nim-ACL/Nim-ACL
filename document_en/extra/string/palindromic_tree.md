@@ -14,6 +14,8 @@ Manacher computes palindrome radii around centers, while a Palindromic Tree repr
 
 ## Import and construction
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/string/palindromic_tree
 
@@ -37,6 +39,8 @@ proc longestPalindromeLength(pt: PalindromicTree): int
 
 <!-- nim-line-numbers -->
 ~~~nim
+import atcoder/extra/string/palindromic_tree
+
 let pt = initPalindromicTree("ababa")
 
 doAssert pt.distinctPalindromeCount == 5
@@ -54,3 +58,7 @@ doAssert pt.longestPalindromeLength == 5
 - build: expected `O(n)`
 - nodes: at most `n+2`
 - memory: `O(n)`
+
+## Reference
+
+- [Rubinchik and Shur, EERTREE](https://arxiv.org/abs/1506.04862)

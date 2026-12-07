@@ -1,6 +1,6 @@
 import atcoder/modint
 
-type mint = StaticModInt[11]
+useStaticModInt(mint, 11)
 
 var
   a = mint(10)
@@ -52,4 +52,4 @@ assert mint.mod == 11 and a.mod == 11
 
 # mint(x) と書くとmodを取る操作が発生します((x % mod + mod) % modをmodintに代入します)
 # mint::raw(x) はxをmodを取らずに代入するので高速です(もちろんxが[0, mod)であることを利用者が保証しないといけません)
-assert mint.raw(3) == 3
+assert mint.raw(3'u32) == 3

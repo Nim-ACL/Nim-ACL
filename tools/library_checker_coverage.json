@@ -1,0 +1,2442 @@
+{
+  "reviewed": "2026-12-03",
+  "official_commit": "6a94d97d96c5857de0c4b2a96ff85b49062ce9d3",
+  "online_judging_performed": false,
+  "problems": [
+    {
+      "problem": "addition_of_big_integers",
+      "url": "https://judge.yosupo.jp/problem/addition_of_big_integers",
+      "official_path": "big_integer/addition_of_big_integers/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "addition_of_hex_big_integers",
+      "url": "https://judge.yosupo.jp/problem/addition_of_hex_big_integers",
+      "official_path": "big_integer/addition_of_hex_big_integers/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "division_of_big_integers",
+      "url": "https://judge.yosupo.jp/problem/division_of_big_integers",
+      "official_path": "big_integer/division_of_big_integers/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "division_of_hex_big_integers",
+      "url": "https://judge.yosupo.jp/problem/division_of_hex_big_integers",
+      "official_path": "big_integer/division_of_hex_big_integers/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "multiplication_of_big_integers",
+      "url": "https://judge.yosupo.jp/problem/multiplication_of_big_integers",
+      "official_path": "big_integer/multiplication_of_big_integers/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "multiplication_of_hex_big_integers",
+      "url": "https://judge.yosupo.jp/problem/multiplication_of_hex_big_integers",
+      "official_path": "big_integer/multiplication_of_hex_big_integers/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "bitwise_and_convolution",
+      "url": "https://judge.yosupo.jp/problem/bitwise_and_convolution",
+      "official_path": "convolution/bitwise_and_convolution/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/yosupo_bitwise_or_convolution_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/bitwise_convolution"
+          ]
+        },
+        {
+          "file": "src/verify/extra/math/yosupo_bitwise_and_convolution_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/bitwise_convolution"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "bitwise_xor_convolution",
+      "url": "https://judge.yosupo.jp/problem/bitwise_xor_convolution",
+      "official_path": "convolution/bitwise_xor_convolution/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "convolution_F_2_64",
+      "url": "https://judge.yosupo.jp/problem/convolution_F_2_64",
+      "official_path": "convolution/convolution_F_2_64/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "convolution_mod",
+      "url": "https://judge.yosupo.jp/problem/convolution_mod",
+      "official_path": "convolution/convolution_mod/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/convolution_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/convolution"
+          ]
+        },
+        {
+          "file": "src/verify/extra/math/convolution_montgomery_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/convolution"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "convolution_mod_1000000007",
+      "url": "https://judge.yosupo.jp/problem/convolution_mod_1000000007",
+      "official_path": "convolution/convolution_mod_1000000007/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/arbitrary_mod_convolution_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "convolution_mod_2_64",
+      "url": "https://judge.yosupo.jp/problem/convolution_mod_2_64",
+      "official_path": "convolution/convolution_mod_2_64/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "convolution_mod_large",
+      "url": "https://judge.yosupo.jp/problem/convolution_mod_large",
+      "official_path": "convolution/convolution_mod_large/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "gcd_convolution",
+      "url": "https://judge.yosupo.jp/problem/gcd_convolution",
+      "official_path": "convolution/gcd_convolution/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "lcm_convolution",
+      "url": "https://judge.yosupo.jp/problem/lcm_convolution",
+      "official_path": "convolution/lcm_convolution/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "min_plus_convolution_concave_arbitrary",
+      "url": "https://judge.yosupo.jp/problem/min_plus_convolution_concave_arbitrary",
+      "official_path": "convolution/min_plus_convolution_concave_arbitrary/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "min_plus_convolution_convex_arbitrary",
+      "url": "https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary",
+      "official_path": "convolution/min_plus_convolution_convex_arbitrary/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "min_plus_convolution_convex_convex",
+      "url": "https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex",
+      "official_path": "convolution/min_plus_convolution_convex_convex/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "mul_mod2n_convolution",
+      "url": "https://judge.yosupo.jp/problem/mul_mod2n_convolution",
+      "official_path": "convolution/mul_mod2n_convolution/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "mul_modp_convolution",
+      "url": "https://judge.yosupo.jp/problem/mul_modp_convolution",
+      "official_path": "convolution/mul_modp_convolution/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "multivariate_convolution",
+      "url": "https://judge.yosupo.jp/problem/multivariate_convolution",
+      "official_path": "convolution/multivariate_convolution/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "multivariate_convolution_cyclic",
+      "url": "https://judge.yosupo.jp/problem/multivariate_convolution_cyclic",
+      "official_path": "convolution/multivariate_convolution_cyclic/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "area_of_union_of_rectangles",
+      "url": "https://judge.yosupo.jp/problem/area_of_union_of_rectangles",
+      "official_path": "data_structure/area_of_union_of_rectangles/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "associative_array",
+      "url": "https://judge.yosupo.jp/problem/associative_array",
+      "official_path": "data_structure/associative_array/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/map_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/set_map"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "deque",
+      "url": "https://judge.yosupo.jp/problem/deque",
+      "official_path": "data_structure/deque/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "deque_operate_all_composite",
+      "url": "https://judge.yosupo.jp/problem/deque_operate_all_composite",
+      "official_path": "data_structure/deque_operate_all_composite/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "double_ended_priority_queue",
+      "url": "https://judge.yosupo.jp/problem/double_ended_priority_queue",
+      "official_path": "data_structure/double_ended_priority_queue/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "dynamic_point_set_rectangle_affine_rectangle_sum",
+      "url": "https://judge.yosupo.jp/problem/dynamic_point_set_rectangle_affine_rectangle_sum",
+      "official_path": "data_structure/dynamic_point_set_rectangle_affine_rectangle_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "dynamic_sequence_range_affine_range_sum",
+      "url": "https://judge.yosupo.jp/problem/dynamic_sequence_range_affine_range_sum",
+      "official_path": "data_structure/dynamic_sequence_range_affine_range_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "line_add_get_min",
+      "url": "https://judge.yosupo.jp/problem/line_add_get_min",
+      "official_path": "data_structure/line_add_get_min/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "majority_voting",
+      "url": "https://judge.yosupo.jp/problem/majority_voting",
+      "official_path": "data_structure/majority_voting/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "ordered_set",
+      "url": "https://judge.yosupo.jp/problem/ordered_set",
+      "official_path": "data_structure/ordered_set/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "persistent_queue",
+      "url": "https://judge.yosupo.jp/problem/persistent_queue",
+      "official_path": "data_structure/persistent_queue/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_persistent_queue_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/persistent_array"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "persistent_range_affine_range_sum",
+      "url": "https://judge.yosupo.jp/problem/persistent_range_affine_range_sum",
+      "official_path": "data_structure/persistent_range_affine_range_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "persistent_unionfind",
+      "url": "https://judge.yosupo.jp/problem/persistent_unionfind",
+      "official_path": "data_structure/persistent_unionfind/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_persistent_unionfind_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/persistent_dsu"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "point_add_range_sum",
+      "url": "https://judge.yosupo.jp/problem/point_add_range_sum",
+      "official_path": "data_structure/point_add_range_sum/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/segtree_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/segtree"
+          ]
+        },
+        {
+          "file": "src/verify/fenwick_tree_test.nim",
+          "imports": [
+            "atcoder/header"
+          ]
+        },
+        {
+          "file": "src/verify/extra/structure/extra_segtree_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/universal_segtree"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "point_add_rectangle_sum",
+      "url": "https://judge.yosupo.jp/problem/point_add_rectangle_sum",
+      "official_path": "data_structure/point_add_rectangle_sum/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_point_add_rectangle_sum_2d_segtree_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/segtree_2d"
+          ]
+        },
+        {
+          "file": "src/verify/extra/structure/compressed_fenwicktree_2d_test.nim",
+          "imports": [
+            "atcoder/extra/monoid/monoid",
+            "atcoder/extra/structure/compressed_fenwicktree_2d"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "point_set_range_composite",
+      "url": "https://judge.yosupo.jp/problem/point_set_range_composite",
+      "official_path": "data_structure/point_set_range_composite/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_point_set_range_composite_reversible_splay_tree_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/splay_tree",
+            "atcoder/modint",
+            "atcoder/extra/forward_compatibility/internal_sugar"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "point_set_range_composite_large_array",
+      "url": "https://judge.yosupo.jp/problem/point_set_range_composite_large_array",
+      "official_path": "data_structure/point_set_range_composite_large_array/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "point_set_range_frequency",
+      "url": "https://judge.yosupo.jp/problem/point_set_range_frequency",
+      "official_path": "data_structure/point_set_range_frequency/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "point_set_range_sort_range_composite",
+      "url": "https://judge.yosupo.jp/problem/point_set_range_sort_range_composite",
+      "official_path": "data_structure/point_set_range_sort_range_composite/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "predecessor_problem",
+      "url": "https://judge.yosupo.jp/problem/predecessor_problem",
+      "official_path": "data_structure/predecessor_problem/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_predecessor_problem_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/set_map"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "queue_operate_all_composite",
+      "url": "https://judge.yosupo.jp/problem/queue_operate_all_composite",
+      "official_path": "data_structure/queue_operate_all_composite/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_queue_operate_all_composite_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/forward_compatibility/internal_sugar",
+            "atcoder/extra/structure/sliding_window_aggregation",
+            "atcoder/modint"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "range_add_range_min",
+      "url": "https://judge.yosupo.jp/problem/range_add_range_min",
+      "official_path": "data_structure/range_add_range_min/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "range_affine_point_get",
+      "url": "https://judge.yosupo.jp/problem/range_affine_point_get",
+      "official_path": "data_structure/range_affine_point_get/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "range_affine_range_sum",
+      "url": "https://judge.yosupo.jp/problem/range_affine_range_sum",
+      "official_path": "data_structure/range_affine_range_sum/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/lazy_segtree_dynamicmodint_test.nim",
+          "imports": [
+            "atcoder/modint",
+            "atcoder/header"
+          ]
+        },
+        {
+          "file": "src/verify/lazy_segtree_test.nim",
+          "imports": [
+            "atcoder/header"
+          ]
+        },
+        {
+          "file": "src/verify/extra/structure/yosupo_range_affine_range_sum_RBST_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/randomized_binary_search_tree_with_parent"
+          ]
+        },
+        {
+          "file": "src/verify/extra/structure/extra_lazy_segtree_test.nim",
+          "imports": [
+            "atcoder/modint",
+            "atcoder/header"
+          ]
+        },
+        {
+          "file": "src/verify/extra/structure/yosupo_range_affine_range_sum_splay_tree_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/splay_tree"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "range_affine_range_sum_large_array",
+      "url": "https://judge.yosupo.jp/problem/range_affine_range_sum_large_array",
+      "official_path": "data_structure/range_affine_range_sum_large_array/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "range_chmin_chmax_add_range_sum",
+      "url": "https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum",
+      "official_path": "data_structure/range_chmin_chmax_add_range_sum/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_range_chmin_chmax_add_range_sum_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/range_chmin_chmax_add_range_sum"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "range_kth_smallest",
+      "url": "https://judge.yosupo.jp/problem/range_kth_smallest",
+      "official_path": "data_structure/range_kth_smallest/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_range_kth_smallest_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/wavelet_matrix"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "range_linear_add_range_min",
+      "url": "https://judge.yosupo.jp/problem/range_linear_add_range_min",
+      "official_path": "data_structure/range_linear_add_range_min/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "range_parallel_unionfind",
+      "url": "https://judge.yosupo.jp/problem/range_parallel_unionfind",
+      "official_path": "data_structure/range_parallel_unionfind/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "range_reverse_range_sum",
+      "url": "https://judge.yosupo.jp/problem/range_reverse_range_sum",
+      "official_path": "data_structure/range_reverse_range_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "range_set_range_composite",
+      "url": "https://judge.yosupo.jp/problem/range_set_range_composite",
+      "official_path": "data_structure/range_set_range_composite/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "rectangle_add_point_get",
+      "url": "https://judge.yosupo.jp/problem/rectangle_add_point_get",
+      "official_path": "data_structure/rectangle_add_point_get/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "rectangle_sum",
+      "url": "https://judge.yosupo.jp/problem/rectangle_sum",
+      "official_path": "data_structure/rectangle_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "segment_add_get_min",
+      "url": "https://judge.yosupo.jp/problem/segment_add_get_min",
+      "official_path": "data_structure/segment_add_get_min/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "set_xor_min",
+      "url": "https://judge.yosupo.jp/problem/set_xor_min",
+      "official_path": "data_structure/set_xor_min/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "static_range_count_distinct",
+      "url": "https://judge.yosupo.jp/problem/static_range_count_distinct",
+      "official_path": "data_structure/static_range_count_distinct/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "static_range_frequency",
+      "url": "https://judge.yosupo.jp/problem/static_range_frequency",
+      "official_path": "data_structure/static_range_frequency/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "static_range_inversions_query",
+      "url": "https://judge.yosupo.jp/problem/static_range_inversions_query",
+      "official_path": "data_structure/static_range_inversions_query/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "static_range_lis_query",
+      "url": "https://judge.yosupo.jp/problem/static_range_lis_query",
+      "official_path": "data_structure/static_range_lis_query/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "static_range_mode_query",
+      "url": "https://judge.yosupo.jp/problem/static_range_mode_query",
+      "official_path": "data_structure/static_range_mode_query/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "static_range_sum",
+      "url": "https://judge.yosupo.jp/problem/static_range_sum",
+      "official_path": "data_structure/static_range_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "static_range_sum_with_upper_bound",
+      "url": "https://judge.yosupo.jp/problem/static_range_sum_with_upper_bound",
+      "official_path": "data_structure/static_range_sum_with_upper_bound/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "static_rectangle_add_rectangle_sum",
+      "url": "https://judge.yosupo.jp/problem/static_rectangle_add_rectangle_sum",
+      "official_path": "data_structure/static_rectangle_add_rectangle_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "staticrmq",
+      "url": "https://judge.yosupo.jp/problem/staticrmq",
+      "official_path": "data_structure/staticrmq/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_staticrmq_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/sparse_table"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "unionfind",
+      "url": "https://judge.yosupo.jp/problem/unionfind",
+      "official_path": "data_structure/unionfind/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/dsu_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/dsu"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "unionfind_with_potential",
+      "url": "https://judge.yosupo.jp/problem/unionfind_with_potential",
+      "official_path": "data_structure/unionfind_with_potential/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "unionfind_with_potential_non_commutative_group",
+      "url": "https://judge.yosupo.jp/problem/unionfind_with_potential_non_commutative_group",
+      "official_path": "data_structure/unionfind_with_potential_non_commutative_group/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "bell_number",
+      "url": "https://judge.yosupo.jp/problem/bell_number",
+      "official_path": "enumerative_combinatorics/bell_number/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "binomial_coefficient",
+      "url": "https://judge.yosupo.jp/problem/binomial_coefficient",
+      "official_path": "enumerative_combinatorics/binomial_coefficient/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/binomial_coefficient_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/math/arbitrary_mod_combination"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "binomial_coefficient_prime_mod",
+      "url": "https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod",
+      "official_path": "enumerative_combinatorics/binomial_coefficient_prime_mod/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "factorial",
+      "url": "https://judge.yosupo.jp/problem/factorial",
+      "official_path": "enumerative_combinatorics/factorial/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "many_factorials",
+      "url": "https://judge.yosupo.jp/problem/many_factorials",
+      "official_path": "enumerative_combinatorics/many_factorials/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "montmort_number_mod",
+      "url": "https://judge.yosupo.jp/problem/montmort_number_mod",
+      "official_path": "enumerative_combinatorics/montmort_number_mod/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "number_of_increasing_sequences_between_two_sequences",
+      "url": "https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences",
+      "official_path": "enumerative_combinatorics/number_of_increasing_sequences_between_two_sequences/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "number_of_subsequences",
+      "url": "https://judge.yosupo.jp/problem/number_of_subsequences",
+      "official_path": "enumerative_combinatorics/number_of_subsequences/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "partition_function",
+      "url": "https://judge.yosupo.jp/problem/partition_function",
+      "official_path": "enumerative_combinatorics/partition_function/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "prefix_sum_of_binomial_coefficient",
+      "url": "https://judge.yosupo.jp/problem/prefix_sum_of_binomial_coefficient",
+      "official_path": "enumerative_combinatorics/prefix_sum_of_binomial_coefficient/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "q_binomial_coefficient_prime_mod",
+      "url": "https://judge.yosupo.jp/problem/q_binomial_coefficient_prime_mod",
+      "official_path": "enumerative_combinatorics/q_binomial_coefficient_prime_mod/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "sharp_p_subset_sum",
+      "url": "https://judge.yosupo.jp/problem/sharp_p_subset_sum",
+      "official_path": "enumerative_combinatorics/sharp_p_subset_sum/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/yosupo_sharp_p_subset_sum_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "stirling_number_of_the_first_kind",
+      "url": "https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind",
+      "official_path": "enumerative_combinatorics/stirling_number_of_the_first_kind/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "stirling_number_of_the_first_kind_fixed_k",
+      "url": "https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind_fixed_k",
+      "official_path": "enumerative_combinatorics/stirling_number_of_the_first_kind_fixed_k/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "stirling_number_of_the_first_kind_small_p_large_n",
+      "url": "https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind_small_p_large_n",
+      "official_path": "enumerative_combinatorics/stirling_number_of_the_first_kind_small_p_large_n/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "stirling_number_of_the_second_kind",
+      "url": "https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind",
+      "official_path": "enumerative_combinatorics/stirling_number_of_the_second_kind/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "stirling_number_of_the_second_kind_fixed_k",
+      "url": "https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind_fixed_k",
+      "official_path": "enumerative_combinatorics/stirling_number_of_the_second_kind_fixed_k/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "stirling_number_of_the_second_kind_small_p_large_n",
+      "url": "https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind_small_p_large_n",
+      "official_path": "enumerative_combinatorics/stirling_number_of_the_second_kind_small_p_large_n/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "all_furthest_neighbors",
+      "url": "https://judge.yosupo.jp/problem/all_furthest_neighbors",
+      "official_path": "geo/all_furthest_neighbors/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "closest_pair",
+      "url": "https://judge.yosupo.jp/problem/closest_pair",
+      "official_path": "geo/closest_pair/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "convex_layers",
+      "url": "https://judge.yosupo.jp/problem/convex_layers",
+      "official_path": "geo/convex_layers/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "count_points_in_triangle",
+      "url": "https://judge.yosupo.jp/problem/count_points_in_triangle",
+      "official_path": "geo/count_points_in_triangle/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "euclidean_mst",
+      "url": "https://judge.yosupo.jp/problem/euclidean_mst",
+      "official_path": "geo/euclidean_mst/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "furthest_pair",
+      "url": "https://judge.yosupo.jp/problem/furthest_pair",
+      "official_path": "geo/furthest_pair/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "manhattanmst",
+      "url": "https://judge.yosupo.jp/problem/manhattanmst",
+      "official_path": "geo/manhattanmst/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "minimum_enclosing_circle",
+      "url": "https://judge.yosupo.jp/problem/minimum_enclosing_circle",
+      "official_path": "geo/minimum_enclosing_circle/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "sort_points_by_argument",
+      "url": "https://judge.yosupo.jp/problem/sort_points_by_argument",
+      "official_path": "geo/sort_points_by_argument/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "static_convex_hull",
+      "url": "https://judge.yosupo.jp/problem/static_convex_hull",
+      "official_path": "geo/static_convex_hull/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "assignment",
+      "url": "https://judge.yosupo.jp/problem/assignment",
+      "official_path": "graph/assignment/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/graph/yosupo_assignment_problem_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/graph/hungarian"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "biconnected_components",
+      "url": "https://judge.yosupo.jp/problem/biconnected_components",
+      "official_path": "graph/biconnected_components/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "bipartite_edge_coloring",
+      "url": "https://judge.yosupo.jp/problem/bipartite_edge_coloring",
+      "official_path": "graph/bipartite_edge_coloring/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "bipartite_independent_set",
+      "url": "https://judge.yosupo.jp/problem/bipartite_independent_set",
+      "official_path": "graph/bipartite_independent_set/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "bipartitematching",
+      "url": "https://judge.yosupo.jp/problem/bipartitematching",
+      "official_path": "graph/bipartitematching/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/graph/yosupo_bipartite_matching_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/graph/hopcroft_karp"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "chordal_graph_recognition",
+      "url": "https://judge.yosupo.jp/problem/chordal_graph_recognition",
+      "official_path": "graph/chordal_graph_recognition/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "chromatic_number",
+      "url": "https://judge.yosupo.jp/problem/chromatic_number",
+      "official_path": "graph/chromatic_number/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED",
+      "reviewed_modules": [
+        "extra/graph/chromatic_number"
+      ],
+      "notes_ja": "既存moduleあり。0〜5頂点の全1100単純グラフを局所oracleと照合。三つの固定法による判定の一般的な厳密保証・公式runner・オンラインACは別。",
+      "notes_en": "An existing module is checked against a local oracle on all 1,100 simple graphs through five vertices. General exactness of the three-fixed-modulus test, a judge runner and online AC are separate qualifications."
+    },
+    {
+      "problem": "chromatic_polynomial",
+      "url": "https://judge.yosupo.jp/problem/chromatic_polynomial",
+      "official_path": "graph/chromatic_polynomial/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "connected_components_of_complement_graph",
+      "url": "https://judge.yosupo.jp/problem/connected_components_of_complement_graph",
+      "official_path": "graph/connected_components_of_complement_graph/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "counting_c4",
+      "url": "https://judge.yosupo.jp/problem/counting_c4",
+      "official_path": "graph/counting_c4/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "counting_eulerian_circuits",
+      "url": "https://judge.yosupo.jp/problem/counting_eulerian_circuits",
+      "official_path": "graph/counting_eulerian_circuits/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "counting_spanning_tree_directed",
+      "url": "https://judge.yosupo.jp/problem/counting_spanning_tree_directed",
+      "official_path": "graph/counting_spanning_tree_directed/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "counting_spanning_tree_undirected",
+      "url": "https://judge.yosupo.jp/problem/counting_spanning_tree_undirected",
+      "official_path": "graph/counting_spanning_tree_undirected/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "cycle_detection",
+      "url": "https://judge.yosupo.jp/problem/cycle_detection",
+      "official_path": "graph/cycle_detection/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/graph/yosupo_cycle_detection_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/graph/graph_template",
+            "atcoder/extra/graph/cycle_detection"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "cycle_detection_undirected",
+      "url": "https://judge.yosupo.jp/problem/cycle_detection_undirected",
+      "official_path": "graph/cycle_detection_undirected/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "directedmst",
+      "url": "https://judge.yosupo.jp/problem/directedmst",
+      "official_path": "graph/directedmst/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/graph/yosupo_directedmst_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/graph/graph_template",
+            "atcoder/extra/graph/chu_liu_edmonds"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "dominatortree",
+      "url": "https://judge.yosupo.jp/problem/dominatortree",
+      "official_path": "graph/dominatortree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "dynamic_graph_vertex_add_component_sum",
+      "url": "https://judge.yosupo.jp/problem/dynamic_graph_vertex_add_component_sum",
+      "official_path": "graph/dynamic_graph_vertex_add_component_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "enumerate_cliques",
+      "url": "https://judge.yosupo.jp/problem/enumerate_cliques",
+      "official_path": "graph/enumerate_cliques/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "enumerate_triangles",
+      "url": "https://judge.yosupo.jp/problem/enumerate_triangles",
+      "official_path": "graph/enumerate_triangles/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "eulerian_trail_directed",
+      "url": "https://judge.yosupo.jp/problem/eulerian_trail_directed",
+      "official_path": "graph/eulerian_trail_directed/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "eulerian_trail_undirected",
+      "url": "https://judge.yosupo.jp/problem/eulerian_trail_undirected",
+      "official_path": "graph/eulerian_trail_undirected/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "general_matching",
+      "url": "https://judge.yosupo.jp/problem/general_matching",
+      "official_path": "graph/general_matching/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/graph/yosupo_matching_on_general_graph_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/graph/gabow_edmonds"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "general_weighted_matching",
+      "url": "https://judge.yosupo.jp/problem/general_weighted_matching",
+      "official_path": "graph/general_weighted_matching/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "global_minimum_cut_of_dynamic_star_augmented_graph",
+      "url": "https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph",
+      "official_path": "graph/global_minimum_cut_of_dynamic_star_augmented_graph/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "incremental_minimum_spanning_forest",
+      "url": "https://judge.yosupo.jp/problem/incremental_minimum_spanning_forest",
+      "official_path": "graph/incremental_minimum_spanning_forest/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "incremental_scc",
+      "url": "https://judge.yosupo.jp/problem/incremental_scc",
+      "official_path": "graph/incremental_scc/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "k_shortest_walk",
+      "url": "https://judge.yosupo.jp/problem/k_shortest_walk",
+      "official_path": "graph/k_shortest_walk/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "maximum_independent_set",
+      "url": "https://judge.yosupo.jp/problem/maximum_independent_set",
+      "official_path": "graph/maximum_independent_set/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/graph/yosupo_maximum_independent_set_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/graph/maximum_independent_set"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT",
+      "reviewed_modules": [
+        "extra/graph/maximum_independent_set"
+      ],
+      "notes_ja": "乱択貪欲法を反復するAPIで、最大性の保証はない。有限trialの星グラフ反例を確認。runnerの存在を厳密解法の認証としない。",
+      "notes_en": "Repeated randomized greedy heuristic, without an optimality guarantee. A finite-trial star counterexample is retained; runner presence does not certify exact optimization."
+    },
+    {
+      "problem": "min_cost_b_flow",
+      "url": "https://judge.yosupo.jp/problem/min_cost_b_flow",
+      "official_path": "graph/min_cost_b_flow/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/graph/min_cost_b_flow_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/numeric/int128",
+            "atcoder/extra/graph/bflow"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "minimum_diameter_spanning_tree",
+      "url": "https://judge.yosupo.jp/problem/minimum_diameter_spanning_tree",
+      "official_path": "graph/minimum_diameter_spanning_tree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "minimum_spanning_tree",
+      "url": "https://judge.yosupo.jp/problem/minimum_spanning_tree",
+      "official_path": "graph/minimum_spanning_tree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "minimum_steiner_tree",
+      "url": "https://judge.yosupo.jp/problem/minimum_steiner_tree",
+      "official_path": "graph/minimum_steiner_tree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "scc",
+      "url": "https://judge.yosupo.jp/problem/scc",
+      "official_path": "graph/scc/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/scc_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/scc"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "shortest_path",
+      "url": "https://judge.yosupo.jp/problem/shortest_path",
+      "official_path": "graph/shortest_path/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/shortest_path_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/graph/graph_template",
+            "atcoder/extra/graph/dijkstra"
+          ]
+        },
+        {
+          "file": "src/verify/extra/graph/yosupo_shortest_path_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/graph/graph_template",
+            "atcoder/extra/graph/dijkstra"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "st_numbering",
+      "url": "https://judge.yosupo.jp/problem/st_numbering",
+      "official_path": "graph/st_numbering/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "three_edge_connected_components",
+      "url": "https://judge.yosupo.jp/problem/three_edge_connected_components",
+      "official_path": "graph/three_edge_connected_components/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "tree_decomposition_width_2",
+      "url": "https://judge.yosupo.jp/problem/tree_decomposition_width_2",
+      "official_path": "graph/tree_decomposition_width_2/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "two_edge_connected_components",
+      "url": "https://judge.yosupo.jp/problem/two_edge_connected_components",
+      "official_path": "graph/two_edge_connected_components/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "adjugate_matrix",
+      "url": "https://judge.yosupo.jp/problem/adjugate_matrix",
+      "official_path": "linear_algebra/adjugate_matrix/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "characteristic_polynomial",
+      "url": "https://judge.yosupo.jp/problem/characteristic_polynomial",
+      "official_path": "linear_algebra/characteristic_polynomial/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/yosupo_characteristic_polynomial_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/matrix",
+            "atcoder/extra/math/characteristic_polynomial"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "hafnian_of_matrix",
+      "url": "https://judge.yosupo.jp/problem/hafnian_of_matrix",
+      "official_path": "linear_algebra/hafnian_of_matrix/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "intersection_of_f2_vector_spaces",
+      "url": "https://judge.yosupo.jp/problem/intersection_of_f2_vector_spaces",
+      "official_path": "linear_algebra/intersection_of_f2_vector_spaces/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "inverse_matrix",
+      "url": "https://judge.yosupo.jp/problem/inverse_matrix",
+      "official_path": "linear_algebra/inverse_matrix/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "inverse_matrix_mod_2",
+      "url": "https://judge.yosupo.jp/problem/inverse_matrix_mod_2",
+      "official_path": "linear_algebra/inverse_matrix_mod_2/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "matrix_det",
+      "url": "https://judge.yosupo.jp/problem/matrix_det",
+      "official_path": "linear_algebra/matrix_det/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/yosupo_determinant_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/matrix"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "matrix_det_arbitrary_mod",
+      "url": "https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod",
+      "official_path": "linear_algebra/matrix_det_arbitrary_mod/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "matrix_det_mod_2",
+      "url": "https://judge.yosupo.jp/problem/matrix_det_mod_2",
+      "official_path": "linear_algebra/matrix_det_mod_2/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "matrix_product",
+      "url": "https://judge.yosupo.jp/problem/matrix_product",
+      "official_path": "linear_algebra/matrix_product/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "matrix_product_mod_2",
+      "url": "https://judge.yosupo.jp/problem/matrix_product_mod_2",
+      "official_path": "linear_algebra/matrix_product_mod_2/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "matrix_rank",
+      "url": "https://judge.yosupo.jp/problem/matrix_rank",
+      "official_path": "linear_algebra/matrix_rank/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "matrix_rank_mod_2",
+      "url": "https://judge.yosupo.jp/problem/matrix_rank_mod_2",
+      "official_path": "linear_algebra/matrix_rank_mod_2/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "pfaffian_of_matrix",
+      "url": "https://judge.yosupo.jp/problem/pfaffian_of_matrix",
+      "official_path": "linear_algebra/pfaffian_of_matrix/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "pow_of_matrix",
+      "url": "https://judge.yosupo.jp/problem/pow_of_matrix",
+      "official_path": "linear_algebra/pow_of_matrix/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "sparse_matrix_det",
+      "url": "https://judge.yosupo.jp/problem/sparse_matrix_det",
+      "official_path": "linear_algebra/sparse_matrix_det/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "system_of_linear_equations",
+      "url": "https://judge.yosupo.jp/problem/system_of_linear_equations",
+      "official_path": "linear_algebra/system_of_linear_equations/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/yosupo_system_of_linear_equations_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/matrix"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "system_of_linear_equations_mod_2",
+      "url": "https://judge.yosupo.jp/problem/system_of_linear_equations_mod_2",
+      "official_path": "linear_algebra/system_of_linear_equations_mod_2/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "bernoulli_number",
+      "url": "https://judge.yosupo.jp/problem/bernoulli_number",
+      "official_path": "number_theory/bernoulli_number/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "counting_primes",
+      "url": "https://judge.yosupo.jp/problem/counting_primes",
+      "official_path": "number_theory/counting_primes/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "counting_squarefrees",
+      "url": "https://judge.yosupo.jp/problem/counting_squarefrees",
+      "official_path": "number_theory/counting_squarefrees/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "dirichlet_convolution_and_prefix_sums",
+      "url": "https://judge.yosupo.jp/problem/dirichlet_convolution_and_prefix_sums",
+      "official_path": "number_theory/dirichlet_convolution_and_prefix_sums/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "dirichlet_inverse_and_prefix_sums",
+      "url": "https://judge.yosupo.jp/problem/dirichlet_inverse_and_prefix_sums",
+      "official_path": "number_theory/dirichlet_inverse_and_prefix_sums/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "discrete_logarithm_fixed_mod",
+      "url": "https://judge.yosupo.jp/problem/discrete_logarithm_fixed_mod",
+      "official_path": "number_theory/discrete_logarithm_fixed_mod/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "discrete_logarithm_mod",
+      "url": "https://judge.yosupo.jp/problem/discrete_logarithm_mod",
+      "official_path": "number_theory/discrete_logarithm_mod/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "enumerate_primes",
+      "url": "https://judge.yosupo.jp/problem/enumerate_primes",
+      "official_path": "number_theory/enumerate_primes/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "enumerate_quotients",
+      "url": "https://judge.yosupo.jp/problem/enumerate_quotients",
+      "official_path": "number_theory/enumerate_quotients/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "factorize",
+      "url": "https://judge.yosupo.jp/problem/factorize",
+      "official_path": "number_theory/factorize/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/yosupo_factorization_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/math/factorization"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "gcd_of_gaussian_integers",
+      "url": "https://judge.yosupo.jp/problem/gcd_of_gaussian_integers",
+      "official_path": "number_theory/gcd_of_gaussian_integers/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "kth_root_integer",
+      "url": "https://judge.yosupo.jp/problem/kth_root_integer",
+      "official_path": "number_theory/kth_root_integer/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "kth_root_mod",
+      "url": "https://judge.yosupo.jp/problem/kth_root_mod",
+      "official_path": "number_theory/kth_root_mod/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "min_of_mod_of_linear",
+      "url": "https://judge.yosupo.jp/problem/min_of_mod_of_linear",
+      "official_path": "number_theory/min_of_mod_of_linear/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "nim_product_64",
+      "url": "https://judge.yosupo.jp/problem/nim_product_64",
+      "official_path": "number_theory/nim_product_64/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "primality_test",
+      "url": "https://judge.yosupo.jp/problem/primality_test",
+      "official_path": "number_theory/primality_test/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "primitive_root",
+      "url": "https://judge.yosupo.jp/problem/primitive_root",
+      "official_path": "number_theory/primitive_root/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "rational_approximation",
+      "url": "https://judge.yosupo.jp/problem/rational_approximation",
+      "official_path": "number_theory/rational_approximation/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/yosupo_rational_approximation_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/math/rational_approximation"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "sqrt_mod",
+      "url": "https://judge.yosupo.jp/problem/sqrt_mod",
+      "official_path": "number_theory/sqrt_mod/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "stern_brocot_tree",
+      "url": "https://judge.yosupo.jp/problem/stern_brocot_tree",
+      "official_path": "number_theory/stern_brocot_tree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "sum_of_floor_of_linear",
+      "url": "https://judge.yosupo.jp/problem/sum_of_floor_of_linear",
+      "official_path": "number_theory/sum_of_floor_of_linear/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/floor_sum_test.nim",
+          "imports": [
+            "atcoder/header"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "sum_of_multiplicative_function",
+      "url": "https://judge.yosupo.jp/problem/sum_of_multiplicative_function",
+      "official_path": "number_theory/sum_of_multiplicative_function/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "sum_of_multiplicative_function_large",
+      "url": "https://judge.yosupo.jp/problem/sum_of_multiplicative_function_large",
+      "official_path": "number_theory/sum_of_multiplicative_function_large/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "sum_of_totient_function",
+      "url": "https://judge.yosupo.jp/problem/sum_of_totient_function",
+      "official_path": "number_theory/sum_of_totient_function/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "tetration_mod",
+      "url": "https://judge.yosupo.jp/problem/tetration_mod",
+      "official_path": "number_theory/tetration_mod/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "two_square_sum",
+      "url": "https://judge.yosupo.jp/problem/two_square_sum",
+      "official_path": "number_theory/two_square_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "consecutive_terms_of_linear_recurrent_sequence",
+      "url": "https://judge.yosupo.jp/problem/consecutive_terms_of_linear_recurrent_sequence",
+      "official_path": "other/consecutive_terms_of_linear_recurrent_sequence/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "find_linear_recurrence",
+      "url": "https://judge.yosupo.jp/problem/find_linear_recurrence",
+      "official_path": "other/find_linear_recurrence/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "kth_term_of_linearly_recurrent_sequence",
+      "url": "https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence",
+      "official_path": "other/kth_term_of_linearly_recurrent_sequence/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/yosupo_kth_term_of_linearly_recurrent_sequence_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series",
+            "atcoder/extra/math/coef_of_generating_function"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "longest_increasing_subsequence",
+      "url": "https://judge.yosupo.jp/problem/longest_increasing_subsequence",
+      "official_path": "other/longest_increasing_subsequence/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/dp/longest_increasing_subsequence_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/other/return_type"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "permutation_group_order",
+      "url": "https://judge.yosupo.jp/problem/permutation_group_order",
+      "official_path": "other/permutation_group_order/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "sum_of_exponential_times_polynomial",
+      "url": "https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial",
+      "official_path": "other/sum_of_exponential_times_polynomial/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "sum_of_exponential_times_polynomial_limit",
+      "url": "https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial_limit",
+      "official_path": "other/sum_of_exponential_times_polynomial_limit/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "two_sat",
+      "url": "https://judge.yosupo.jp/problem/two_sat",
+      "official_path": "other/two_sat/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/twosat_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/twosat"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "composition_of_formal_power_series",
+      "url": "https://judge.yosupo.jp/problem/composition_of_formal_power_series",
+      "official_path": "polynomial/composition_of_formal_power_series/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/yosupo_composition_of_formal_power_series_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series",
+            "atcoder/extra/math/composition"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "composition_of_formal_power_series_large",
+      "url": "https://judge.yosupo.jp/problem/composition_of_formal_power_series_large",
+      "official_path": "polynomial/composition_of_formal_power_series_large/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "compositional_inverse_of_formal_power_series",
+      "url": "https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series",
+      "official_path": "polynomial/compositional_inverse_of_formal_power_series/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "compositional_inverse_of_formal_power_series_large",
+      "url": "https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series_large",
+      "official_path": "polynomial/compositional_inverse_of_formal_power_series_large/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "conversion_from_monomial_basis_to_newton_basis",
+      "url": "https://judge.yosupo.jp/problem/conversion_from_monomial_basis_to_newton_basis",
+      "official_path": "polynomial/conversion_from_monomial_basis_to_newton_basis/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "division_of_polynomials",
+      "url": "https://judge.yosupo.jp/problem/division_of_polynomials",
+      "official_path": "polynomial/division_of_polynomials/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/division_of_polynomials_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "exp_of_formal_power_series",
+      "url": "https://judge.yosupo.jp/problem/exp_of_formal_power_series",
+      "official_path": "polynomial/exp_of_formal_power_series/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/exp_of_formal_power_series_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "exp_of_formal_power_series_sparse",
+      "url": "https://judge.yosupo.jp/problem/exp_of_formal_power_series_sparse",
+      "official_path": "polynomial/exp_of_formal_power_series_sparse/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "factorization_of_polynomials",
+      "url": "https://judge.yosupo.jp/problem/factorization_of_polynomials",
+      "official_path": "polynomial/factorization_of_polynomials/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "inv_of_formal_power_series",
+      "url": "https://judge.yosupo.jp/problem/inv_of_formal_power_series",
+      "official_path": "polynomial/inv_of_formal_power_series/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/inv_of_formal_power_series_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "inv_of_formal_power_series_2d",
+      "url": "https://judge.yosupo.jp/problem/inv_of_formal_power_series_2d",
+      "official_path": "polynomial/inv_of_formal_power_series_2d/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "inv_of_formal_power_series_sparse",
+      "url": "https://judge.yosupo.jp/problem/inv_of_formal_power_series_sparse",
+      "official_path": "polynomial/inv_of_formal_power_series_sparse/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "inv_of_polynomials",
+      "url": "https://judge.yosupo.jp/problem/inv_of_polynomials",
+      "official_path": "polynomial/inv_of_polynomials/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "log_of_formal_power_series",
+      "url": "https://judge.yosupo.jp/problem/log_of_formal_power_series",
+      "official_path": "polynomial/log_of_formal_power_series/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/log_of_formal_power_series_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "log_of_formal_power_series_sparse",
+      "url": "https://judge.yosupo.jp/problem/log_of_formal_power_series_sparse",
+      "official_path": "polynomial/log_of_formal_power_series_sparse/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "multipoint_evaluation",
+      "url": "https://judge.yosupo.jp/problem/multipoint_evaluation",
+      "official_path": "polynomial/multipoint_evaluation/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/yosupo_multipoint_evaluation_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series",
+            "atcoder/extra/math/multipoint_evaluation"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "multipoint_evaluation_on_geometric_sequence",
+      "url": "https://judge.yosupo.jp/problem/multipoint_evaluation_on_geometric_sequence",
+      "official_path": "polynomial/multipoint_evaluation_on_geometric_sequence/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "polynomial_interpolation",
+      "url": "https://judge.yosupo.jp/problem/polynomial_interpolation",
+      "official_path": "polynomial/polynomial_interpolation/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "polynomial_interpolation_on_geometric_sequence",
+      "url": "https://judge.yosupo.jp/problem/polynomial_interpolation_on_geometric_sequence",
+      "official_path": "polynomial/polynomial_interpolation_on_geometric_sequence/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "polynomial_root_finding",
+      "url": "https://judge.yosupo.jp/problem/polynomial_root_finding",
+      "official_path": "polynomial/polynomial_root_finding/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "polynomial_taylor_shift",
+      "url": "https://judge.yosupo.jp/problem/polynomial_taylor_shift",
+      "official_path": "polynomial/polynomial_taylor_shift/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/polynomial_taylor_shift_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series",
+            "atcoder/extra/math/polynomial_taylor_shift"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "pow_of_formal_power_series",
+      "url": "https://judge.yosupo.jp/problem/pow_of_formal_power_series",
+      "official_path": "polynomial/pow_of_formal_power_series/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/pow_of_formal_power_series_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "pow_of_formal_power_series_sparse",
+      "url": "https://judge.yosupo.jp/problem/pow_of_formal_power_series_sparse",
+      "official_path": "polynomial/pow_of_formal_power_series_sparse/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "prefix_sum_of_polynomial",
+      "url": "https://judge.yosupo.jp/problem/prefix_sum_of_polynomial",
+      "official_path": "polynomial/prefix_sum_of_polynomial/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "product_of_polynomial_sequence",
+      "url": "https://judge.yosupo.jp/problem/product_of_polynomial_sequence",
+      "official_path": "polynomial/product_of_polynomial_sequence/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "shift_of_sampling_points_of_polynomial",
+      "url": "https://judge.yosupo.jp/problem/shift_of_sampling_points_of_polynomial",
+      "official_path": "polynomial/shift_of_sampling_points_of_polynomial/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "sqrt_of_formal_power_series",
+      "url": "https://judge.yosupo.jp/problem/sqrt_of_formal_power_series",
+      "official_path": "polynomial/sqrt_of_formal_power_series/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/math/sqrt_of_formal_power_series_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/math/ntt",
+            "atcoder/extra/math/formal_power_series",
+            "atcoder/extra/math/formal_power_series_sqrt"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "sqrt_of_formal_power_series_sparse",
+      "url": "https://judge.yosupo.jp/problem/sqrt_of_formal_power_series_sparse",
+      "official_path": "polynomial/sqrt_of_formal_power_series_sparse/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "aplusb",
+      "url": "https://judge.yosupo.jp/problem/aplusb",
+      "official_path": "sample/aplusb/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "many_aplusb",
+      "url": "https://judge.yosupo.jp/problem/many_aplusb",
+      "official_path": "sample/many_aplusb/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "many_aplusb_128bit",
+      "url": "https://judge.yosupo.jp/problem/many_aplusb_128bit",
+      "official_path": "sample/many_aplusb_128bit/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "exp_of_set_power_series",
+      "url": "https://judge.yosupo.jp/problem/exp_of_set_power_series",
+      "official_path": "set_power_series/exp_of_set_power_series/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "log_of_set_power_series",
+      "url": "https://judge.yosupo.jp/problem/log_of_set_power_series",
+      "official_path": "set_power_series/log_of_set_power_series/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "polynomial_composite_set_power_series",
+      "url": "https://judge.yosupo.jp/problem/polynomial_composite_set_power_series",
+      "official_path": "set_power_series/polynomial_composite_set_power_series/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "power_projection_of_set_power_series",
+      "url": "https://judge.yosupo.jp/problem/power_projection_of_set_power_series",
+      "official_path": "set_power_series/power_projection_of_set_power_series/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "subset_convolution",
+      "url": "https://judge.yosupo.jp/problem/subset_convolution",
+      "official_path": "set_power_series/subset_convolution/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "aho_corasick",
+      "url": "https://judge.yosupo.jp/problem/aho_corasick",
+      "official_path": "string/aho_corasick/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "eertree",
+      "url": "https://judge.yosupo.jp/problem/eertree",
+      "official_path": "string/eertree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "enumerate_palindromes",
+      "url": "https://judge.yosupo.jp/problem/enumerate_palindromes",
+      "official_path": "string/enumerate_palindromes/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "longest_common_substring",
+      "url": "https://judge.yosupo.jp/problem/longest_common_substring",
+      "official_path": "string/longest_common_substring/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "lyndon_factorization",
+      "url": "https://judge.yosupo.jp/problem/lyndon_factorization",
+      "official_path": "string/lyndon_factorization/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "number_of_substrings",
+      "url": "https://judge.yosupo.jp/problem/number_of_substrings",
+      "official_path": "string/number_of_substrings/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/lcp_array_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/string"
+          ]
+        },
+        {
+          "file": "src/verify/extra/string/yosupo_number_of_substrings_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/string/suffix_automaton"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "palindromes_in_deque",
+      "url": "https://judge.yosupo.jp/problem/palindromes_in_deque",
+      "official_path": "string/palindromes_in_deque/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "prefix_substring_lcs",
+      "url": "https://judge.yosupo.jp/problem/prefix_substring_lcs",
+      "official_path": "string/prefix_substring_lcs/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "runenumerate",
+      "url": "https://judge.yosupo.jp/problem/runenumerate",
+      "official_path": "string/runenumerate/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/string/yosupo_run_enumerate_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/string/run_enumerate"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "suffixarray",
+      "url": "https://judge.yosupo.jp/problem/suffixarray",
+      "official_path": "string/suffixarray/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/suffix_array_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/string"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "wildcard_pattern_matching",
+      "url": "https://judge.yosupo.jp/problem/wildcard_pattern_matching",
+      "official_path": "string/wildcard_pattern_matching/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "zalgorithm",
+      "url": "https://judge.yosupo.jp/problem/zalgorithm",
+      "official_path": "string/zalgorithm/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/z_algorithm_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/string"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "allow_re",
+      "url": "https://judge.yosupo.jp/problem/allow_re",
+      "official_path": "test/allow_re/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "allow_tle",
+      "url": "https://judge.yosupo.jp/problem/allow_tle",
+      "official_path": "test/allow_tle/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "differ_id",
+      "url": "https://judge.yosupo.jp/problem/differ_id",
+      "official_path": "test/differ_id/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "failed_verify",
+      "url": "https://judge.yosupo.jp/problem/failed_verify",
+      "official_path": "test/failed_verify/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "no_title",
+      "url": "https://judge.yosupo.jp/problem/no_title",
+      "official_path": "test/no_title/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "other_checker_place",
+      "url": "https://judge.yosupo.jp/problem/other_checker_place",
+      "official_path": "test/other_checker_place/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "other_verifier_place",
+      "url": "https://judge.yosupo.jp/problem/other_verifier_place",
+      "official_path": "test/other_verifier_place/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "simple_aplusb",
+      "url": "https://judge.yosupo.jp/problem/simple_aplusb",
+      "official_path": "test/simple_aplusb/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "unused_gen",
+      "url": "https://judge.yosupo.jp/problem/unused_gen",
+      "official_path": "test/unused_gen/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "cartesian_tree",
+      "url": "https://judge.yosupo.jp/problem/cartesian_tree",
+      "official_path": "tree/cartesian_tree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "common_interval_decomposition_tree",
+      "url": "https://judge.yosupo.jp/problem/common_interval_decomposition_tree",
+      "official_path": "tree/common_interval_decomposition_tree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "dynamic_tree_subtree_add_subtree_sum",
+      "url": "https://judge.yosupo.jp/problem/dynamic_tree_subtree_add_subtree_sum",
+      "official_path": "tree/dynamic_tree_subtree_add_subtree_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "dynamic_tree_vertex_add_path_sum",
+      "url": "https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum",
+      "official_path": "tree/dynamic_tree_vertex_add_path_sum/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_dynamic_tree_vertex_add_path_sum_link_cut_tree_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/link_cut_tree"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "dynamic_tree_vertex_add_subtree_sum",
+      "url": "https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_subtree_sum",
+      "official_path": "tree/dynamic_tree_vertex_add_subtree_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "dynamic_tree_vertex_set_path_composite",
+      "url": "https://judge.yosupo.jp/problem/dynamic_tree_vertex_set_path_composite",
+      "official_path": "tree/dynamic_tree_vertex_set_path_composite/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/structure/yosupo_dynamic_tree_vertex_set_path_composite_link_cut_tree_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/structure/splay_tree",
+            "atcoder/extra/structure/link_cut_tree",
+            "atcoder/modint"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "frequency_table_of_tree_distance",
+      "url": "https://judge.yosupo.jp/problem/frequency_table_of_tree_distance",
+      "official_path": "tree/frequency_table_of_tree_distance/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/graph/centroid_decomposition_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/convolution",
+            "atcoder/extra/graph/graph_template",
+            "atcoder/extra/tree/centroid_decomposition",
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/convolution",
+            "atcoder/extra/graph/graph_template",
+            "atcoder/extra/tree/centroid_decomposition"
+          ]
+        },
+        {
+          "file": "src/verify/extra/graph/centroid_decomposition_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/convolution",
+            "atcoder/extra/graph/graph_template",
+            "atcoder/extra/tree/centroid_decomposition",
+            "atcoder/header",
+            "atcoder/modint",
+            "atcoder/convolution",
+            "atcoder/extra/graph/graph_template",
+            "atcoder/extra/tree/centroid_decomposition"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "jump_on_tree",
+      "url": "https://judge.yosupo.jp/problem/jump_on_tree",
+      "official_path": "tree/jump_on_tree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "lca",
+      "url": "https://judge.yosupo.jp/problem/lca",
+      "official_path": "tree/lca/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/tree/yosupo_lowest_common_ancestor_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/graph/graph_template",
+            "atcoder/extra/tree/doubling_lowest_common_ancestor"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "point_set_tree_path_composite_sum",
+      "url": "https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum",
+      "official_path": "tree/point_set_tree_path_composite_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "point_set_tree_path_composite_sum_fixed_root",
+      "url": "https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum_fixed_root",
+      "official_path": "tree/point_set_tree_path_composite_sum_fixed_root/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "rooted_tree_isomorphism_classification",
+      "url": "https://judge.yosupo.jp/problem/rooted_tree_isomorphism_classification",
+      "official_path": "tree/rooted_tree_isomorphism_classification/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "rooted_tree_topological_order_with_minimum_inversions",
+      "url": "https://judge.yosupo.jp/problem/rooted_tree_topological_order_with_minimum_inversions",
+      "official_path": "tree/rooted_tree_topological_order_with_minimum_inversions/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "tree_diameter",
+      "url": "https://judge.yosupo.jp/problem/tree_diameter",
+      "official_path": "tree/tree_diameter/info.toml",
+      "verification_programs": [
+        {
+          "file": "src/verify/extra/tree/yosupo_tree_diameter_test.nim",
+          "imports": [
+            "atcoder/header",
+            "atcoder/extra/graph/graph_template",
+            "atcoder/extra/tree/tree_diameter"
+          ]
+        }
+      ],
+      "status": "VERIFICATION_PROGRAM_PRESENT"
+    },
+    {
+      "problem": "tree_path_composite_sum",
+      "url": "https://judge.yosupo.jp/problem/tree_path_composite_sum",
+      "official_path": "tree/tree_path_composite_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "vertex_add_path_sum",
+      "url": "https://judge.yosupo.jp/problem/vertex_add_path_sum",
+      "official_path": "tree/vertex_add_path_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "vertex_add_range_contour_sum_on_tree",
+      "url": "https://judge.yosupo.jp/problem/vertex_add_range_contour_sum_on_tree",
+      "official_path": "tree/vertex_add_range_contour_sum_on_tree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "vertex_add_subtree_sum",
+      "url": "https://judge.yosupo.jp/problem/vertex_add_subtree_sum",
+      "official_path": "tree/vertex_add_subtree_sum/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "vertex_get_range_contour_add_on_tree",
+      "url": "https://judge.yosupo.jp/problem/vertex_get_range_contour_add_on_tree",
+      "official_path": "tree/vertex_get_range_contour_add_on_tree/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    },
+    {
+      "problem": "vertex_set_path_composite",
+      "url": "https://judge.yosupo.jp/problem/vertex_set_path_composite",
+      "official_path": "tree/vertex_set_path_composite/info.toml",
+      "verification_programs": [],
+      "status": "UNCLASSIFIED_NOT_EQUIVALENT_TO_UNIMPLEMENTED"
+    }
+  ]
+}

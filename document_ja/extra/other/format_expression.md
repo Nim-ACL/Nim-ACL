@@ -1,27 +1,25 @@
-# format_expression
+# 数式風の文字列をtokenへ分割
 
-このページは自動生成された下書きです。
+数式風の文字列を分割し、隣り合う項へ暗黙の積を補います。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import atcoder/extra/other/format_expression
+doAssert formatExpression("2x+3(y-1)") == @["2", "*", "x", "+", "3", "*", "(", "y", "-", "1", ")"]
+doAssert formatExpression("") == newSeq[string]()
+```
 
-    import atcoder/extra/other/format_expression
+## 推奨API
 
-## 公開 API
+`formatExpression(text):seq[string]`は数値を評価せずtoken列を返します。空白と+-*/^()を区切りとして扱い、2xのような数字prefixを分けて*を追加します。
 
-    proc formatExpression*(expr: string): seq[string] =
-    let currOp = curr in ["+", "-", "*", "/", "^"]
-    let nextOp = next in ["+", "-", "*", "/", "^"]
+## 前提条件・注意
 
-## 概要
+一般の式parserではありません。小数・指数表記・関数呼出し・Unicodeの字句規則・構文妥当性を保証しません。例えば関数名と括弧の隣接も積として扱い得ます。返却文字列をそのまま安全な実行コードとみなさないでください。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 計算量・使い分け
 
-## 使用例
+入力長Lに対し文字列・tokenの確保を含めて概ねO(L)時間・O(L)領域。数式表示など限定した入力書式の前処理として使います。
 
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+[既存APIの使用例](../../guide/api_examples.html) · [バージョンの検証範囲](../../guide/version_compatibility.html)

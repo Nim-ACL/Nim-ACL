@@ -98,8 +98,10 @@ doAssert tree.sum(^3 ..< 7) == 13
 doAssert tree.sum(0 ..< ^0) == 36
 ```
 
-既存の`sum(l, r)`や`prod(l, r)`などの`(l, r)`形式も
-引き続き利用できます。
+このNim版のFenwick Tree、Segment Tree、Lazy Segment Treeでは、
+`sum(l ..< r)` / `prod(l ..< r)`のように1個のrange引数を渡します。
+ACL C++版の`sum(l, r)` / `prod(l, r)`とは呼び出し形式が異なります。
+モジュールごとの公開シグネチャを確認してください。
 
 ## 境界条件
 
@@ -113,6 +115,10 @@ doAssert tree.sum(0 ..< ^0) == 36
 - closed右端には`high(int)`を使用できません。
 - overflow checkが有効なbuildでは、`high(int) + 1`は拒否されます。
 - 実際のデータ構造が要求する`0 <= l <= r <= len`を満たす必要があります。
+
+`halfOpenEndpoints`はtemplateです。現在の実装はrange式を2回参照し、
+container式もBackwardsIndexのある端点ごとに参照します。
+引数に副作用がある場合の評価回数は契約が未確定であり、今回の監査では変更していません。
 
 ## 計算量
 

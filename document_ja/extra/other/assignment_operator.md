@@ -1,32 +1,21 @@
-# assignment_operator
+# 更新の採否を返す代入演算
 
-このページは自動生成された下書きです。
+`max=(a,b)`はa<bなら代入してtrue、そうでなければfalseを返します。`min=`は逆向きです。`>?=` / `<?=`もそれぞれの入口です。返り値はdiscard可能で、DP更新の成否にも使えます。比較・代入できる型の組が必要です。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+`//`と`%`は整数のNim標準divとmodです。負数についてPythonの床除算/剰余とは異なります。床・天井の丸めは[divutils](divutils.html)を選んでください。
 
-## import
+`generateAssignmentOperator`は指定した整数演算に対して`op=`を文字列生成します。mod/div/and/or/xor/shr/shl等の既存生成も含まれます。必要な元演算が利用可能で、中間値・変換・shiftが有効な入力だけを渡します。一般の算術overflow検査や任意型への拡張を行う機能ではありません。scalarの費用は基礎演算と同じです。
 
-    import atcoder/extra/other/assignment_operator
+## 最小例
 
-## 公開 API
-
-    const ATCODER_EXTRA_OTHER_ASSIGNMENT_OPERATOR_HPP* = 1
-    proc `max=`*[S, T](a: var S, b: T):bool {.discardable.} =
-    proc `min=`*[S, T](a: var S, b: T):bool {.discardable.} =
-    template `>?=`*(x,y:typed):bool = x.max= y
-    template `<?=`*(x,y:typed):bool = x.min= y
-    proc `//`*[T:SomeInteger](x,y:T):T = x div y
-    proc `%`*[T:SomeInteger](x,y:T):T = x mod y
-    macro generateAssignmentOperator*(ops:varargs[untyped]) =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+```nim
+import atcoder/extra/other/assignment_operator
+var best = 3
+doAssert `max=`(best, 8)
+doAssert not `max=`(best, 5)
+doAssert best == 8
+doAssert `min=`(best, 2)
+doAssert best == 2
+doAssert (-7 // 3) == -2
+doAssert (-7 % 3) == -1
+```

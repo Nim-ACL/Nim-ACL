@@ -1,31 +1,27 @@
-# reader
+# 整数・実数・文字列の逐次入出力（Reader）
 
-このページは自動生成された下書きです。
+> v0.5.3ではFile入力の最後のトークンの後に改行または空白が必要です。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+標準入力やファイルから、区切り文字で分けたトークンを一つずつ読みます。`nextInt`、`nextFloat`、`nextString` で読み取る型を選べます。標準出力には、値を区切って書く `print` と `print0` も用意しています。
 
-## import
+## 最小例
 
-    import atcoder/extra/other/reader
+> **入力・実行環境** 例の入力はコード内の文字列です。 一括実行検証では対象外です。
 
-## 公開 API
+```nim
+import std/streams
+import atcoder/extra/other/reader
 
-    const ATCODER_EXTRA_OTHER_READER_HPP* = 1
-    proc nextString*(f:auto = stdin): string =
-    proc nextInt*(f:auto = stdin): int = parseInt(f.nextString)
-    proc nextFloat*(f:auto = stdin): float = parseFloat(f.nextString)
-    proc toStr*[T](v:T):string =
-    proc print0*(x: varargs[string, toStr]; sep:string):string{.discardable.} =
-    var print*:proc(x: varargs[string, toStr]) print = proc(x: varargs[string, toStr]) =
+let input = newStringStream(" -42 word 2.5 ")
+doAssert input.nextInt() == -42
+doAssert input.nextString() == "word"
+doAssert input.nextFloat() == 2.5
+input.close()
+```
 
-## 概要
+## 仕様と前提
 
-TODO: このライブラリの用途と使いどころを記述してください。
 
-## 使用例
+`Stream` は `readChar` がEOFでNULを返します。最後の非空トークンは読めますが、トークンがない状態で再度読むと終了しないため、件数が明確な入力に使ってください。対話入力で明示した `File` の契約が必要な場合は [interactive_reader](interactive_reader.html) を参照してください。
 
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+トークン読み取りは、読み飛ばす区切りとトークンの長さに比例します。`print0` は区切りを指定でき、末尾に改行を付けて書き込んだ文字列を返します。

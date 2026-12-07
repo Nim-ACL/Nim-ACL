@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 from pathlib import Path
+from audit_document_catalog_rows import catalog_rows
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,16 +110,11 @@ for path in required_paths:
     )
 
 
-require(
-    not LEGACY_BITSET_MD.exists(),
-    "legacy BitSet Markdown must not exist",
-)
-
-require(
-    not LEGACY_BITUTILS_MD.exists(),
-    "legacy BitUtils Markdown must not exist",
-)
-
+for path in (LEGACY_BITSET_MD, LEGACY_BITUTILS_MD):
+    require(
+        path.is_file() and "<!-- NIM_ACL_COMPATIBILITY_SHIM -->" in path.read_text(encoding="utf-8"),
+        f"compatibility source must retain its static redirect: {path.name}",
+    )
 
 dense_source = DENSE_SOURCE.read_text(encoding="utf-8")
 bitmask_source = BITMASK_SOURCE.read_text(encoding="utf-8")
@@ -283,58 +279,28 @@ for path, text in (
 
 require(
     "../structure/dense_bitset.html"
-    in legacy_bitset_html,
+    in legacy_bitset_html and 'http-equiv="refresh"' in legacy_bitset_html,
     "legacy BitSet redirect target missing",
 )
 
 require(
     "../bit/bitmask.html"
-    in legacy_bitutils_html,
+    in legacy_bitutils_html and 'http-equiv="refresh"' in legacy_bitutils_html,
     "legacy BitUtils redirect target missing",
 )
 
 
-for marker in (
-    "./extra/structure/dense_bitset.html",
-    "./extra/bit/bitmask.html",
-    "`import atcoder/extra/structure/dense_bitset`",
-    "`import atcoder/extra/bit/bitmask`",
+rows = catalog_rows(index_md)
+for href, import_code in (
+    ("./extra/structure/dense_bitset.html", "import atcoder/extra/structure/dense_bitset"),
+    ("./extra/bit/bitmask.html", "import atcoder/extra/bit/bitmask"),
+    ("./extra/other/bitset.html", "import atcoder/extra/other/bitset"),
+    ("./extra/other/bitutils.html", "import atcoder/extra/other/bitutils"),
 ):
-    require(
-        index_md.count(marker) == 1,
-        (
-            "canonical curated marker must occur once: "
-            f"{marker}"
-        ),
-    )
-
-
-for marker in (
-    "extra/structure/dense_bitset.md",
-    "extra/bit/bitmask.md",
-):
-    require(
-        marker not in index_md,
-        (
-            "canonical Markdown must not be duplicated "
-            f"in the generated list: {marker}"
-        ),
-    )
-
-
-for marker in (
-    "extra/other/bitset.html",
-    "extra/other/bitutils.html",
-    "extra/other/bitset.md",
-    "extra/other/bitutils.md",
-    "`import atcoder/extra/other/bitset`",
-    "`import atcoder/extra/other/bitutils`",
-):
-    require(
-        marker not in index_md,
-        f"legacy catalog marker remains: {marker}",
-    )
-
+    require(rows.links.count(href) == 1, f"expected a unique catalog link: {href}")
+    require(rows.imports.count(import_code) == 1, f"expected a unique catalog import: {import_code}")
+    require(href.removeprefix("./").replace(".html", ".md") not in index_md,
+            f"duplicate Markdown link remains: {href}")
 
 for marker in (
     'link = link.removeprefix("./")',

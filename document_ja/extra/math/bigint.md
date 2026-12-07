@@ -1,61 +1,17 @@
-# bigint
+# 多倍長整数（BigInt）
 
-このページは自動生成された下書きです。
+固定幅整数に収まらない整数を、十進文字列から読み込み計算する。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/math/bigint
 
-    import atcoder/extra/math/bigint
+let a = initBigInt("100000000000000000000")
+doAssert $(a + initBigInt(2)) == "100000000000000000002"
+doAssert $(a * initBigInt(-3)) == "-300000000000000000000"
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    const ATCODER_MULTIPRECISION_HPP* = 1
-    type bigint* = object
-    proc initbigint*(): bigint =
-    proc initbigint*(n:bool, d:seq[int32]): bigint =
-    proc initbigint*(x:SomeInteger): bigint =
-    proc initbigint*(S:string):bigint =
-    converter toBigInt*(x: SomeInteger): bigint = initbigint(x)
-    converter toBigInt*(S: string): bigint = initbigint(S)
-    proc size*(a:bigint):int = a.dat.len
-    proc `+`*(lhs, rhs: bigint): bigint =
-    proc `-`*(a: bigint):bigint =
-    proc `-`*(lhs, rhs: bigint):bigint = return lhs + (-rhs)
-    proc inner_mul_fft*(a, b: seq[int32]):seq[int32] =
-    proc inner_mul_naive*(a, b: seq[int32]):seq[int32] =
-    let p = int(a[i]) * int(b[j])
-    proc inner_mul*(a, b: seq[int32]): seq[int32] =
-    proc `*`*(lhs, rhs: bigint):bigint =
-    proc divmod*(lhs, rhs:bigint):tuple[d, m: bigint] =
-    proc `div`*(lhs, rhs: bigint):bigint = return divmod(lhs, rhs)[0]
-    proc `mod`*(lhs, rhs: bigint):bigint = return divmod(lhs, rhs)[1]
-    proc `+=`*(this: var bigint, rhs: bigint) = this = this + rhs
-    proc `-=`*(this: var bigint, rhs: bigint) = this = this - rhs
-    proc `*=`*(this: var bigint, rhs: bigint) = this = this * rhs
-    proc `div=`*(this: var bigint, rhs: bigint) = this = this div rhs
-    proc `mod=`*(this: var bigint, rhs: bigint) = this = this mod rhs
-    proc `+`*(this: bigint):bigint = this
-    proc abs*(m: bigint):bigint = result = m;result.neg = false
-    proc `==`*(lhs, rhs:bigint):bool =
-    proc `!=`*(lhs, rhs:bigint):bool =
-    proc `<`*(lhs, rhs: bigint):bool =
-    proc `<=`*(lhs, rhs: bigint):bool =
-    proc `>`*(lhs, rhs: bigint):bool =
-    proc `>=`*(lhs, rhs: bigint):bool =
-    proc `$`*(self: bigint):string =
-    proc to_int*(self: bigint):int =
-    proc to_i128*(self: bigint): Int128 =
-    proc nextBigInt*():bigint =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+十進文字列は `initBigInt`、出力は `$`、算術は通常の演算子を使います。内部では基数10⁹の桁列を持ち、加減算は桁数に比例します。小さい乗算は桁同士の積を使い、両方が128内部桁を超える乗算は、既知の誤答がある [Convolution Int128](convolution_int128.html) を通ります。下の例で確認したのは短い桁列の演算です。ビット幅が確定している場合は [Int128](../numeric/int128.html) も参照してください。

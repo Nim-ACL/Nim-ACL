@@ -1,32 +1,21 @@
-# ntt
+# FPS向けNTT backendの選択
 
-このページは自動生成された下書きです。
+FiniteFieldElem係数に対して、nttの具体的なbackendを選ぶ入口です。通常の積は`multiply(a,b)`、FPSの高度演算用にはfft/ifft/dotを提供します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/modint
+import atcoder/extra/math/ntt
+type Mint = modint998244353
+let a = @[Mint(1), Mint(2)]
+let b = @[Mint(3), Mint(4)]
+doAssert multiply(a, b) == @[Mint(3), Mint(10), Mint(8)]
 
-    import atcoder/extra/math/ntt
+```
 
-## 公開 API
+`get_fft_type(T)`はstatic modでmod-1が2^20以上の2冪を因子に持つ場合にParticularModConvolution、それ以外にArbitraryModConvolutionを選びます。この条件だけでmodの素数性や任意長での変換可能性を保証するものではありません。FiniteFieldElemも構造的な型制約です。
 
-    const ATCODER_NTT_HPP* = 1
-    template get_fft_type*[T:FiniteFieldElem](self: typedesc[T]):typedesc =
-    proc fft*[T:FiniteFieldElem](a:seq[T]):auto =
-    proc ifft*(a:auto, T:typedesc[FiniteFieldElem]):auto =
-    proc dot*(a, b:auto, T:typedesc[FiniteFieldElem]):auto = # TODO: このdotがorcでばぐる特にaを変数ではなくfft(f)みたいに関数で読んだ場合
-    proc inplace_partial_dot*(a:var auto, b:auto, p:Slice[int], T:typedesc[FiniteFieldElem]) =
-    proc multiply*[T:FiniteFieldElem](a, b:seq[T]):seq[T] =
-    proc fft_doubling*[T: FiniteFieldElem](a: seq[T]):seq[T] =
+`fft(seq)` / `ifft(transformed,T)`、`dot(a,b,T)`、`inplace_partial_dot(a,b,slice,T)`は内部の低level APIです。同じbackend・長さ・変換形式を使い、raw変換には適切な2冪長と単位根が必要です。raw fftは自動paddingする畳み込みAPIではありません。`fft_doubling`は現在の変換を倍長へ拡張するbackend向け処理です。
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+通常の積では非空入力と、n+m-1を覆う変換長がbackendに対応することを確認します。低level入口の空列対応は統一されていないので、空の畳み込みには明示guardまたはACLのconvolutionを使ってください。一般mod経路は3素数CRTの復元範囲も制約です。サイズLのNTTはO(L log L)時間・O(L)領域、CRT経路は3変換の定数倍。float用はfft、Modint用のまとめた入口は[fps](fps.html)です。

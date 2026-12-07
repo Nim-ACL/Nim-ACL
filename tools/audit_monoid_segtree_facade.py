@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 from pathlib import Path
+from audit_document_catalog_rows import catalog_rows
 import re
 
 
@@ -193,18 +194,15 @@ require(
 )
 
 
+rows = catalog_rows(index)
+
 require(
-    index.count(
-        "`import atcoder/extra/structure/monoid_segtree`"
-    ) == 1,
+    rows.imports.count("import atcoder/extra/structure/monoid_segtree") == 1,
     "facade catalog import marker is not unique",
 )
 
 require(
-    index.count(
-        "[Monoid SegTree facade]"
-        "(./extra/structure/monoid_segtree.html)"
-    ) == 1,
+    rows.links.count("./extra/structure/monoid_segtree.html") == 1,
     "facade catalog link is not unique",
 )
 

@@ -1,48 +1,20 @@
-# fft
+# 実数係数の畳み込み（FFT）
 
-このページは自動生成された下書きです。
+二つの実数列を多項式の係数とみなし、積の係数を浮動小数点数で求めます。結果には丸め誤差があるので、比較は許容誤差を使います。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/math/fft
 
-    import atcoder/extra/math/fft
+let c = multiply(@[1.0, 2.0], @[3.0, 4.0])
+doAssert c.len == 3
+for i, expected in [3.0, 10.0, 8.0]:
+  doAssert abs(c[i] - expected) < 1.0e-9
+```
 
-## 公開 API
+## 使い方と前提
 
-    const ATCODER_FFT_HPP* = 1
-    proc initComplex*[S,T](x:S, y:T):Complex =
-    proc `+`*(a,b:Complex):Complex = initComplex(a.x + b.x, a.y + b.y)
-    proc `-`*(a,b:Complex):Complex = initComplex(a.x - b.x, a.y - b.y)
-    proc `*`*(a,b:Complex):Complex = initComplex(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x)
-    proc conj*(a:Complex):Complex = initComplex(a.x, -a.y)
-    proc initSeqComplex*(n:int):SeqComplex = SeqComplex(real: newSeqWith(n, Real(0)), imag: newSeqWith(n, Real(0)))
-    proc setLen*(self: var SeqComplex, n:int) =
-    proc swap*(self: var SeqComplex, i, j:int) =
-    type FastFourierTransform* = object of RootObj
-    proc getC*(self: SeqComplex, i:int):Complex = (self.real[i], self.imag[i])
-    proc `[]`*(self: SeqComplex, i:int):Complex = self.getC(i)
-    proc `[]=`*(self: var SeqComplex, i:int, x:Complex) =
-    proc initFastFourierTransform*():FastFourierTransform =
-    proc ensureBase*(self:var FastFourierTransform; nbase:int) =
-    let angle = arccos(Real(-1)) * Real(2) / Real(1 shl (self.base + 1))
-    let angle_i = angle * Real(2 * i + 1 - (1 shl self.base))
-    let z = a[i + j + k] * self.rts[j + k]
-    var fft_t* = initFastFourierTransform()
-    proc fft*[T:SomeFloat or Real](a:seq[T]):SeqComplex =
-    proc ifft*(a:SeqComplex, T:typedesc[SomeFloat or Real]):auto =
-    proc inplace_partial_dot*(a:var SeqComplex, b:SeqComplex, p:Slice[int], T:typedesc[SomeFloat or Real]):auto =
-    proc dot*(a, b:SeqComplex, T:typedesc[SomeFloat or Real]):auto =
-    proc multiply*[T:SomeFloat or Real](a, b:seq[T]):seq[T] =
+通常は `multiply(a,b)` を使います。両入力を非空とし、戻り値の長さは `a.len + b.len - 1` です。低水準の `fft(a)` と `ifft(spectrum, float)` は非空かつ長さが二の冪の列を対象とし、逆変換は実部を返します。スペクトルを直接掛ける `dot` は同じ長さを前提とします。
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+出力長以上の最小の二の冪を L とすると、時間 O(L log L)、作業領域 O(L) です。FFTの公開手続きはモジュール内の可変キャッシュを共有します。呼出しを同時実行する用途は想定しません。整数係数や剰余上の厳密な値が必要なら [Convolution](../../convolution.html) を使います。

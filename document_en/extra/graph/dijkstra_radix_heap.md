@@ -1,5 +1,7 @@
 # Radix Heap Dijkstra
 
+> For v0.5.3, use the distance to test reachability. Call `path` only on reached vertices.
+
 `dijkstra_radix_heap(g, s)` computes single-source shortest paths on a graph with non-negative integer edge weights using a radix heap.
 
 The return value is a `DijkstraResult`, like the ordinary `dijkstra(g, s)`. Use `d[v]` to get the distance and `d.path(v)` to restore one shortest path.
@@ -14,6 +16,9 @@ import atcoder/extra/graph/dijkstra_radix_heap
 ## Example
 
 <!-- nim-line-numbers -->
+
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ~~~nim
 import atcoder/extra/graph/graph_template
 import atcoder/extra/graph/dijkstra_radix_heap

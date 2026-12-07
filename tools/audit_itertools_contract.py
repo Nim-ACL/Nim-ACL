@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 from pathlib import Path
+from audit_document_catalog_rows import catalog_rows
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,24 +141,20 @@ for marker in (
     )
 
 
+rows = catalog_rows(index)
+
 require(
-    index.count(
-        "`import atcoder/extra/other/itertools`"
-    ) == 1,
+    rows.imports.count("import atcoder/extra/other/itertools") == 1,
     "Itertools manual catalog row is not unique",
 )
 
 require(
-    index.count(
-        "[Itertools](./extra/other/itertools.html)"
-    ) == 1,
+    rows.links.count("./extra/other/itertools.html") == 1,
     "Itertools curated link is not unique",
 )
 
 require(
-    index.count(
-        "`import atcoder/extra/other/algorithmutils`"
-    ) == 1,
+    rows.imports.count("import atcoder/extra/other/algorithmutils") == 1,
     "AlgorithmUtils manual catalog row is not unique",
 )
 

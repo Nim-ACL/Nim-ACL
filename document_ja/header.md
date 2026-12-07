@@ -1,33 +1,25 @@
-# header
+# 標準入力と競プロ向けの基本ヘッダ
 
-このページは自動生成された下書きです。
+入力形式が決まっている解答で、標準入力から整数・実数・文字列を読みます。`include atcoder/header` で入力関数、`min=`・`max=`、`inf` をまとめて利用できます。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+入力 `2 3` に対して `5` を出力します。
 
-    import atcoder/header
+> **入力・実行環境** 標準入力に 2 3 と改行を渡すと 5 を出力します。 一括実行検証では対象外です。
 
-## 公開 API
+```nim
+include atcoder/header
 
-    const ATCODER_HEADER_HPP* = 1
-    proc scanf*(formatstr: cstring){.header: "<stdio.h>", varargs.}
-    proc getchar*(): char {.header: "<stdio.h>", varargs.}
-    proc nextInt*(base:int = 0): int =
-    proc nextFloat*(): float = scanf("%lf",addr result)
-    proc nextString*(): string =
-    template `max=`*(x,y:typed):void = x = max(x,y)
-    template `min=`*(x,y:typed):void = x = min(x,y)
-    template inf*(T): untyped =
+let a = nextInt()
+let b = nextInt()
+echo a + b
+```
 
-## 概要
+## 仕様と前提
 
-TODO: このライブラリの用途と使いどころを記述してください。
+`nextInt(base)` は整数を読み、`base` を引きます。1始まりの頂点番号なら `nextInt(1)` を使えます。整数と実数はC標準の `scanf` を利用し、パースの成否を返しません。整数の読み取りには64ビット環境と、表現範囲内の入力を使ってください。各読み取りは消費する文字数に比例します。
 
-## 使用例
+## 計算量・使い分け
 
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+`nextString` はASCIIの空白以下を読み飛ばし、文字列の後に区切りが来る入力を想定します。入力不足やEOFの検出が必要なら [Reader](extra/other/reader.html) の `File` 版を選んでください。`min=`・`max=` は比較した値を代入します。整数の `inf(T)` は `T.high div 2` で、浮動小数点では正の無限大です。ヘッダは取り込み位置でコンパイラのチェック設定も変更します。

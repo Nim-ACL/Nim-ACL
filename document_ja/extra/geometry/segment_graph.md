@@ -1,27 +1,24 @@
-# segment_graph
+# 線分の交点で分割するグラフ
 
-このページは自動生成された下書きです。
+線分の端点と交点を頂点にして、同じ線分上の隣り合う頂点を結ぶ。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import std/algorithm
 
-    import atcoder/extra/geometry/segment_graph
+import atcoder/extra/geometry/[geometry_template, segment_graph]
 
-## 公開 API
+let a = initSegment(initPoint(0.0, 0.0), initPoint(2.0, 0.0))
+let b = initSegment(initPoint(1.0, -1.0), initPoint(1.0, 1.0))
+let (vertices, adj) = segment_arrangement(@[a, b])
+doAssert vertices.len == 5 and adj.len == 5
+var degree4 = 0
+for neighbors in adj:
+  if neighbors.len == 4: inc degree4
+doAssert degree4 == 1
+```
 
-    const ATCODER_SEGMENT_GRAPH_HPP* = 1
-    proc merge_segments*[Real](segs: var seq[Segment[Real]]) =
-    proc segment_arrangement*[Real](segs: seq[Segment[Real]]):(seq[Point[Real]], seq[seq[int]]) =
+## 仕様と使い分け
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+`segment_arrangement` は点列と隣接リストを返します。n本から候補点を列挙し、重複削除後の点数をvとすると、ソート前の候補数kに対して O(n²+k log k+nv) です。交点を追加する段階では平行な線分の組を飛ばします。重なる共線線分をまとめたい場合は `merge_segments` を先に検討してください。点の比較は浮動小数点誤差の影響を受けます。単一の線分対の判定には [幾何テンプレート](geometry_template.html) を使います。

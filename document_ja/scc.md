@@ -2,6 +2,21 @@
 
 有向グラフを強連結成分分解します。
 
+## 最小実行例
+
+```nim
+import atcoder/scc
+var graph = initSccGraph(3)
+graph.add_edge(0, 1)
+graph.add_edge(1, 0)
+graph.add_edge(1, 2)
+let components = graph.scc()
+doAssert components.len == 2
+doAssert components[0].len == 2
+doAssert 0 in components[0] and 1 in components[0]
+doAssert components[1] == @[2]
+```
+
 ## コンストラクタ
 
 ```nim

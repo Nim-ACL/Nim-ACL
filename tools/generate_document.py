@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import html
+import json
 import os
 import re
 import sys
@@ -159,12 +160,14 @@ def render_example(name: str, lang: str) -> str:
 
     path = find_example_file(file_key)
     if path is None:
-        label = "使用例が見つかりません" if lang == "ja" else "Example not found"
-        escaped = html.escape(name)
-        return f'<div class="warning">{label}: <code>{escaped}</code></div>'
+        raise FileNotFoundError(
+            f"{lang}: example {name!r} is missing under {EXAMPLE_DIR}; "
+            "include the tracked test/example directory in the documentation build"
+        )
 
-    code = path.read_text(encoding="utf-8")
-    code = strip_example_metadata(code)
+    code = strip_example_metadata(path.read_text(encoding="utf-8"))
+    if not code.strip():
+        raise ValueError(f"{lang}: example {name!r} is empty in {path}")
     escaped_code = html.escape(code)
 
     url = example_url_for(file_key, path)
@@ -172,7 +175,7 @@ def render_example(name: str, lang: str) -> str:
         escaped_url = html.escape(url)
         caption = (
             f'<p class="example-caption">'
-            f'AC code of <a href="{escaped_url}">{escaped_url}</a>'
+            f'{("練習問題" if lang == "ja" else "Practice problem")}: <a href="{escaped_url}">{escaped_url}</a>'
             f'</p>\n'
         )
     else:
@@ -235,6 +238,43 @@ def render_markdown(text: str) -> str:
         )
         raise
 
+    # The standard Markdown table tree already knows each column heading.
+    # Add labels before HTML serialization so mobile layout needs no JS or
+    # fragile parsing of rendered HTML. Raw HTML (including the index) is kept.
+    from markdown.extensions import Extension
+    from markdown.treeprocessors import Treeprocessor
+
+    class ReferenceTables(Treeprocessor):
+        def run(self, root):
+            for table in root.iter("table"):
+                headers = table.findall("./thead/tr/th")
+                rows = table.findall("./tbody/tr")
+                if not headers or not rows or table.get("class"):
+                    continue
+                if any(len(row) != len(headers) for row in rows):
+                    continue
+                if any(cell.get("colspan") or cell.get("rowspan")
+                       for cell in table.iter()):
+                    continue
+                labels = ["".join(cell.itertext()) for cell in headers]
+                table.set("class", "reference-table")
+                table.set("role", "table")
+                for group in list(table):
+                    group.set("role", "rowgroup")
+                    for row in group:
+                        row.set("role", "row")
+                        for cell in row:
+                            cell.set("role", "columnheader" if cell.tag == "th" else "cell")
+                for header in headers:
+                    header.set("scope", "col")
+                for row in rows:
+                    for cell, label in zip(row, labels):
+                        cell.set("data-label", label)
+
+    class ReferenceTableExtension(Extension):
+        def extendMarkdown(self, md):
+            md.treeprocessors.register(ReferenceTables(md), "reference_tables", 1)
+
     body = markdown.markdown(
         text,
         extensions=[
@@ -242,6 +282,7 @@ def render_markdown(text: str) -> str:
             "tables",
             "toc",
             "sane_lists",
+            ReferenceTableExtension(),
         ],
         output_format="html5",
     )
@@ -258,6 +299,9 @@ def render_page(
     css_path: str,
     index_path: str,
     logo_path: str,
+    catalog_css_path: str,
+    catalog_js_path: str,
+    language_path: str,
     body: str,
 ) -> str:
     return (
@@ -267,6 +311,12 @@ def render_page(
         .replace("@{css_path}", css_path)
         .replace("@{index_path}", index_path)
         .replace("@{logo_path}", logo_path)
+        .replace("@{catalog_css_path}", catalog_css_path)
+        .replace("@{catalog_js_path}", catalog_js_path)
+        .replace("@{language_path}", language_path)
+        .replace("@{other_lang}", "en" if lang == "ja" else "ja")
+        .replace("@{language_label}", "English" if lang == "ja" else "日本語")
+        .replace("@{skip_label}", "本文へ移動" if lang == "ja" else "Skip to content")
         .replace("@{body}", body)
     )
 
@@ -283,6 +333,20 @@ def convert_one(
 
     title = title_from_markdown(raw)
     body = render_markdown(raw)
+    # Preserve previously published heading URLs when a reference is rewritten.
+    legacy_file = TOOL_DIR / "document_reference_legacy.json"
+    legacy = json.loads(legacy_file.read_text(encoding="utf-8"))
+    dirname_key = str(md_path.relative_to(ROOT))
+    aliases = legacy.get(dirname_key, {})
+    for old_id, target_id in aliases.items():
+        marker = 'id="' + html.escape(old_id, quote=True) + '"'
+        if marker in body:
+            continue
+        target = re.search(r'<h[1-6] id="' + re.escape(target_id) + r'"[^>]*>', body)
+        if target is None:
+            raise ValueError(f"Missing legacy anchor target: {dirname_key}#{target_id}")
+        anchor = '<span class="legacy-reference-anchor" ' + marker + ' aria-hidden="true"></span>\n'
+        body = body[:target.start()] + anchor + body[target.start():]
 
     html_path = md_path.with_suffix(".html")
 
@@ -297,6 +361,9 @@ def convert_one(
         css_path=css_path,
         index_path=index_path,
         logo_path=logo_path,
+        catalog_css_path=rel_link(html_path, doc_dir / "lib/catalog.css"),
+        catalog_js_path=rel_link(html_path, doc_dir / "lib/catalog.js"),
+        language_path=rel_link(html_path, ROOT / ("document_en" if lang == "ja" else "document_ja") / "index.html"),
         body=body,
     )
 
@@ -318,6 +385,12 @@ def convert_doc_dir(dirname: str, lang: str, template: str) -> int:
         if "lib" in rel_parts:
             continue
 
+        if md_path.read_text(encoding="utf-8").startswith("<!-- NIM_ACL_COMPATIBILITY_SHIM -->\n"):
+            redirect = md_path.with_suffix(".html")
+            if not redirect.is_file() or 'http-equiv="refresh"' not in redirect.read_text(encoding="utf-8"):
+                raise ValueError(f"Missing compatibility redirect: {redirect.relative_to(ROOT)}")
+            continue
+
         html_path = convert_one(md_path, doc_dir, lang, template, keywords)
         print(f"write: {html_path.relative_to(ROOT)}")
         count += 1
@@ -327,6 +400,10 @@ def convert_doc_dir(dirname: str, lang: str, template: str) -> int:
 
 
 def main() -> None:
+    from generate_document_catalog import main as generate_catalog
+    generate_catalog()
+    from generate_coverage_docs import main as generate_coverage
+    generate_coverage()
     template_path = TOOL_DIR / "template.html"
     if not template_path.exists():
         raise FileNotFoundError(f"template not found: {template_path}")

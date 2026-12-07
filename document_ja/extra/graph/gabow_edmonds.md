@@ -1,28 +1,22 @@
-# gabow_edmonds
+# 一般グラフ最大マッチング（Gabow–Edmonds）
 
-このページは自動生成された下書きです。
+無向グラフから端点を共有しない辺を最大個数選びます。奇閉路を含むため二部グラフにならない場合にも使えます。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/graph/gabow_edmonds
 
-    import atcoder/extra/graph/gabow_edmonds
+var g = initGabowEdmonds(5)
+for (u, v) in [(0, 1), (1, 2), (2, 0), (2, 3), (3, 4)]:
+  g.add_edge(u, v)
+doAssert g.maxMatching().len == 2
+```
 
-## 公開 API
+## APIと使い分け
 
-    const ATCODER_GABOW_EDMONS_HPP* = 1
-    proc initGabowEdmonds*(n:int):GabowEdmonds =
-    proc add_edge*(self: var GabowEdmonds; u, v:int) =
-    proc maxMatching*(self: var GabowEdmonds):seq[(int,int)] =
+`initGabowEdmonds(n)` で初期化し、番号が `0 ..< n` の異なる頂点を `add_edge(u, v)` で結びます。最後に `maxMatching()` を一度呼び、得られた頂点対の列を使います。対の順序や、複数ある最適解のどれが返るかに依存しないでください。辺を追加して求め直す場合は新しいグラフを作ります。
 
-## 概要
+隣接辺とマッチ・探索状態に O(V+E) の領域を使います。時間は頂点からの増加路探索と、奇閉路のラベル更新に依存します。確実に二部グラフなら [Hopcroft–Karp](hopcroft_karp.html) を選ぶと、左右の頂点を明示でき、最小頂点被覆も取得できます。
 
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+[Library Checker: General Matching](https://judge.yosupo.jp/problem/general_matching)

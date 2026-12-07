@@ -1,121 +1,34 @@
-# 組み合わせライブラリ
+# 階乗・順列・二項係数のcache
 
-これ一つで階乗、階乗の逆元、ならし$O(1)$の逆元、組み合わせ($nCr$, $nPr$, $nHr$)のすべてが求められるライブラリです。
-配列の確保更新は倍々に自動で行うので、不要です。
+Modint上の階乗・逆階乗を必要に応じて倍増cacheし、順列・組合せを求めます。`FieldElem`という構文上の制約だけで一般の体をすべて扱えるわけではなく、実装は`T.mod`も使います。通常は素数mod pのModintを用います。
 
-## 階乗
+## APIと次数の条件
+
+`T.fact(k)`、`T.rfact(k)` / `T.invfact(k)`、`T.inv(k)`を提供します。階乗表の添字は0≤k<p、inv(k)は1≤k<pです。逆階乗に必要な階乗が可逆でなければなりません。合成数modを一般に扱う二項係数やLucasの定理の実装ではありません。
+
+非負nに対する`P(n,r)`、`C(n,r)`、`H(n,r)`は通常の順列・組合せ・重複組合せです。P/Cはr<0またはr>nなら0、Hはr=0なら1です。通常版では使う階乗表の最大添字がp未満である必要があります。
+
+`C(n,r)`は負のnにも拡張され、n=-mなら(-1)^r C(m+r-1,m-1)を使います。変換後の添字とint計算も有効にしてください。特にint.lowの符号反転は対象外です。
+
+`P_large`、`C_large`、`H_large`はn全体の表を作らず積を計算します。非負nなら積の回数はO(r)、C/Hの逆階乗表はr（Hでは同等の選択数）が対象です。負のnのC_largeは上の変換後にm-1個の積を使うため、常にO(r)とは限りません。
+
+## cache・費用
+
+型に対する呼出しはその型のglobal cacheを共有します。`var cmb: Combination[Mint]`から呼べば個別cacheになります。cache済み添字の照会はO(1)、表をKまで伸ばす費用はO(K)の係数演算と各拡張の逆元計算で、領域O(K)。大きいnに通常版を使ってメモリを使い切らないよう、必要な最大添字で判断してください。
+
+`T.resetCombination()`または`cmb.resetCombination()`でcacheを破棄できます。DynamicModIntのmodを変えたら既存のすべてのcacheをresetしてください。以前のmodの係数を再利用してはいけません。
+
+## 最小例
+
 ```nim
-T.fact(n:int):T
+import atcoder/modint
+import atcoder/extra/math/combination
+type Mint = modint998244353
+doAssert Mint.fact(5) == 120
+doAssert Mint.C(5, 2) == 10
+doAssert Mint.P(5, 2) == 20
+doAssert Mint.H(3, 2) == 6
+doAssert Mint.C_large(100, 2) == 4950
+doAssert Mint.C(-3, 2) == 6
+doAssert Mint(7) * Mint.inv(7) == 1
 ```
-
-$n!$の値を計算します。
-
-**@{keyword.complexity}**
-
-- ならし$O(1)$
-
-## 階乗の逆元
-```nim
-T.rfact(n:int):T
-T.invfact(n:int):T
-```
-
-$n!$の逆元の値を計算します。
-
-**@{keyword.complexity}**
-
-- ならし$O(1)$
-
-## 逆元
-```nim
-T.inv(n:int):T
-```
-
-$n$の逆元の値を計算します。返り値は```T(1) / T(n)```あるいは```T(n).inv()```と同じですが、例えばTがmodintの場合前者はならし$O(1)$で計算できるのに対して、後者は毎回$O(log n)$かかります。$n$が小さくてたくさん呼ぶときなどは前者が便利です。
-
-**@{keyword.complexity}**
-
-- ならし$O(1)$
-
-## 順列・組み合わせ
-順列、組み合わせを$O(n)$のサイズの配列を作ることで実現します。
-atcoderの時間・領域のリミットを考えると$n$は$10^7$以下程度が限界です。それより大きい場合は下記の大きい数の場合をご検討ください。
-$C, H, R$の定義は高校の教科書などを参考にしてください。
-### 順列
-```nim
-T.P(n, r:int):T
-```
-
-$nPr$の値を$T$型で計算します。
-
-**@{keyword.complexity}**
-
-- ならし$O(1)$
-
-
-### 組み合わせ
-```nim
-T.C(n, r:int):T
-```
-
-$nCr$の値を$T$型で計算します。
-
-**@{keyword.complexity}**
-
-- ならし$O(1)$
-
-### 重複組み合わせ
-```nim
-T.H(n, r:int):T
-```
-
-$nHr$の値を$T$型で計算します。
-
-**@{keyword.complexity}**
-
-- ならし$O(1)$
-
-## 大きい数について
-上記と同じですが、$n$が大きい数の場合に$O(r)$かけて計算することができます。
-「大きい数」の目安は長さ$n$の配列が作れない、つまり$10^7$以上程度です。
-### 順列
-```nim
-T.P_large(n, r:int):T
-```
-
-$nPr$の値を$T$型で計算します。
-
-**@{keyword.complexity}**
-
-- $O(r)$
-
-
-## 組み合わせ
-```nim
-T.C_large(n, r:int):T
-```
-
-$nCr$の値を$T$型で計算します。
-
-**@{keyword.complexity}**
-
-- $O(r)$
-
-## 重複組み合わせ
-```nim
-T.H_large(n, r:int):T
-```
-
-$nHr$の値を$T$型で計算します。
-
-**@{keyword.complexity}**
-
-- ならし$O(r)$
-
-## データのリセット
-```nim
-T.resetCombination()
-```
-
-確保した配列を一度リセットします。dynamic modintなどでmodを変えた場合に一度リセットしてください。
-リセットせず前のmodでの計算結果をベースに呼び出した場合の動作は未定義です。

@@ -1,5 +1,7 @@
 # Dense BitSet
 
+> v0.5.3の固定長ビット集合の整数構築には、幅内の値を渡してください。
+
 ## 概要
 
 `BitSet[N]`は長さをコンパイル時に指定する固定長bit列、
@@ -44,6 +46,16 @@ typedescからも構築できます。
 let zero = BitSet[128].init()
 let full = BitSet[128].init1()
 ```
+
+整数から固定長bit列を構築することもできます。
+
+```nim
+doAssert small.count == 5
+```
+
+整数を従来どおり`uint64`へ変換し、下位`min(N, 64)`bitを使用します。
+それより上位の論理bitは0、論理サイズを超えるbitは破棄します。
+`BitSet[N].init(value)`も同じ規約です。
 
 ## bitアクセス
 
@@ -99,6 +111,9 @@ bits.fastLog2()
 - set bitがない場合、`fastLog2`は`-1`を返します。
 - 空のbit列に対する`all()`は`true`です。
 
+空wordを標準の`firstSetBit(0)`へ渡さずに飛ばすため、
+コンパイル時評価やintrinsicsを使わないbuildでも同じ返却規約です。
+
 ## 数値比較
 
 ```nim
@@ -143,6 +158,10 @@ doAssert a[4] == 0
 - 末尾wordの未使用bitは、`not`、shift、`count`、`all`、
   比較結果へ含まれません。
 - 異なる論理サイズ同士の比較・論理演算には依存しないでください。
+
+上記の未使用bitの規約は通常のconstructorとbit操作で生成した値について検証しています。
+固定長型の公開`data`へ直接書き込み、未使用bitを1にすると、現在の集計・比較・右shiftには不一致が生じます。
+直接書き込み時のpaddingの契約は監査台帳で未確定事項として管理しており、今回の修正では変更していません。
 
 ## 計算量
 

@@ -165,3 +165,34 @@ For `n` elements:
 - `erase`: `O(log n)`
 - `find`, `lower_bound`, `upper_bound`: `O(log n)`
 - index access `{i}`: `O(log n)`
+
+
+## Comparator equivalence
+
+`comp` must provide a stable strict weak ordering. Keys are equivalent when
+`not comp(a, b) and not comp(b, a)`; key equality is not required. The default
+comparison uses `<`. Set insertion retains the first key and iterator. Map
+`insert` and `[]=` update the mapped value of an equivalent key while retaining
+the first key representation. Reading a missing Map key with `[]` still inserts
+a default value, as in the existing API.
+
+MultiSet/MultiMap retain all equivalent keys in insertion order. `find` returns
+the first equivalent key; `erase(key)` removes the equivalent range and
+`erase(iterator)` removes one element. Use the existing `kth_element`/`{}` for
+rank selection and `index(lower_bound(key))` for the number of preceding keys.
+
+Equivalence follows the [C++ associative container definition](https://eel.is/c++draft/associative.reqmts#general-3).
+The existing Map value-update behavior differs from C++ `map::insert`.
+
+
+## Bulk construction
+
+Array, seq and openArray constructors preserve the declared public container
+type, including key/value types, `comp` and `countable`. They perform ordinary
+insertion in input order: empty input produces an empty container and duplicate
+keys follow the usual insert behavior. Construction remains `O(n log n)`, even
+for sorted input. Element conversion follows normal Nim rules; no implicit
+sequence-wide conversion is added. `countable` remains a compatibility argument;
+the current backend supports rank operations even when it is omitted.
+
+In Nim 2.2.4, passing an inline `mapIt` conversion to a constructor with a static comparator can trigger an existing compiler VM error. Store the converted sequence in a `let` first. This limitation is shared by the old and corrected implementations.

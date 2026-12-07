@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 from pathlib import Path
+from audit_document_catalog_rows import catalog_rows
 import unicodedata
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,15 +19,15 @@ path_map = {
 
 documents = {
     "document_ja/extra/ja/graph/最小全域木.md": (
-        "# Minimum Spanning Tree（最小全域木）",
+        "# 最小全域木（Kruskal）",
         "minimum_spanning_tree",
     ),
     "document_ja/extra/ja/graph/最小全域有向木.md": (
-        "# Minimum Arborescence（Directed MST／最小全域有向木）",
+        "# 最小全域有向木（Chu–Liu/Edmonds）",
         "directedmst",
     ),
     "document_ja/extra/ja/structure/素集合データ構造.md": (
-        "# Disjoint Set Union（Union-Find／素集合データ構造）",
+        "# 素集合データ構造（Union-Find）",
         "unionfind",
     ),
     "document_ja/extra/graph/virtual_tree.md": (
@@ -97,56 +98,18 @@ for relative, tokens in documents.items():
             f"external links lack target=_blank: {html_path}"
         )
 
-index_requirements = {
-    "document_ja/index.md": (
-        "NIM_ACL_CURATED_JA_FACADE_V1",
-        "NIM_ACL_CURATED_AUXILIARY_TREE_V1",
-        "Minimum Spanning Tree（最小全域木）",
-        "Minimum Arborescence（Directed MST／最小全域有向木）",
-        "Disjoint Set Union（Union-Find／素集合データ構造）",
-        "Auxiliary Tree（Virtual Tree／仮想木）",
-    ),
-    "document_en/index.md": (
-        "NIM_ACL_CURATED_AUXILIARY_TREE_V1",
-        "Auxiliary Tree (Virtual Tree)",
-    ),
-}
-
-for relative, tokens in index_requirements.items():
-    path = ROOT / relative
-    text = path.read_text(encoding="utf-8")
-
-    for token in tokens:
-        if token not in text:
-            errors.append(
-                f"index token missing: {relative}: {token}"
-            )
-
-    headings = (
-        "## 自動生成ドキュメント一覧",
-        "## Auto-generated documentation list",
-    )
-
-    positions = [
-        text.find(heading)
-        for heading in headings
-        if text.find(heading) >= 0
-    ]
-
-    if positions:
-        automatic = text[min(positions):]
-
-        for token in (
-            "extra/ja/graph/最小全域木.",
-            "extra/ja/graph/最小全域有向木.",
-            "extra/ja/structure/素集合データ構造.",
-            "extra/graph/virtual_tree.",
-        ):
-            if token in automatic:
-                errors.append(
-                    f"automatic duplicate remains: "
-                    f"{relative}: {token}"
-                )
+for lang in ("ja", "en"):
+    relative = f"document_{lang}/index.md"
+    text = (ROOT / relative).read_text(encoding="utf-8")
+    rows = catalog_rows(text)
+    modules = [name.removeprefix("document_ja/").removesuffix(".md")
+               for name in documents if name.startswith("document_ja/")]
+    for module in modules:
+        url = f"./{module}.html"
+        if rows.links.count(url) != 1:
+            errors.append(f"expected one index link: {relative}: {url}")
+        if f"]({module}.md)" in text:
+            errors.append(f"automatic duplicate remains: {relative}: {module}")
 
 if errors:
     print("CURATED_DOCS_AUDIT=NG")

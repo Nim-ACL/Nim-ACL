@@ -1,5 +1,7 @@
 # Factorial
 
+> On Nim 1.6.20 with ORC, the inverse-factorial assertion fails. Use Nim 2.2 for this example.
+
 `factorial[ModInt](n)` computes `n!` over a modint type.
 
 ## Import
@@ -12,6 +14,9 @@ import atcoder/extra/math/factorial
 ## Example
 
 <!-- nim-line-numbers -->
+
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+
 ~~~nim
 import atcoder/modint
 import atcoder/extra/math/factorial

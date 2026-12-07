@@ -1,5 +1,7 @@
 # Minimum-Cost B-Flow
 
+> The cost-scaling example does not resolve its static type parameters on Nim 1.6.20. Use Nim 2.2.
+
 Solves a minimum-cost B-flow problem with lower and upper edge bounds,
 per-vertex supplies and demands, and edge costs.
 
@@ -75,6 +77,8 @@ let (feasible, minimumCost) =
 The authoritative general feasibility result is `solve()[0]`.
 
 ## Example
+
+> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
 
 ~~~nim
 import atcoder/extra/graph/bflow

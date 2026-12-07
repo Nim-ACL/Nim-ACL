@@ -1,31 +1,20 @@
-# uncompress
+# zlib・gzipデータの展開
 
-このページは自動生成された下書きです。
+zlibまたはgzipのバイト列をzlibライブラリで展開する。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 制約の再現
 
-## import
+> **外部依存・環境制約** libz.so.1が必要です。検証用macOSではロードに失敗しました。 3版とも実行PASSに含めていません。
 
-    import atcoder/extra/other/uncompress
+```nim
+import atcoder/extra/other/uncompress
 
-## 公開 API
+let compressed = "\x78\x9c\x4b\x4c\x4a\x06\x00\x02\x4d\x01\x27"
+doAssert uncompress(compressed) == "abc"
+```
 
-    const ATCODER_UNCOMPRESS_HPP* = 1
-    proc inflate*(strm: var ZStream, flush: cint): cint{.cdecl, dynlib: libz, importc: "inflate".}
-    proc inflateEnd*(strm: var ZStream): cint{.cdecl, dynlib: libz, importc: "inflateEnd".}
-    proc inflateInit2u*(strm: var ZStream, windowBits: cint, version: cstring, streamSize: cint): cint{.cdecl, dynlib: libz, importc: "inflateInit2_".}
-    proc uncompress*(sourceBuf: cstring, sourceLen: Natural): string =
-    let n = if d.len == 0: sourceLen*2 else: d.len*2
-    proc uncompress*(sourceBuf: string):string = uncompress(sourceBuf, sourceBuf.len)
+## 仕様と使い分け
 
-## 概要
+`uncompress` は圧縮バイト列と長さ、または文字列を受け取ります。戻り値は展開済みのバイト列です。zlibが入力を読みながら、出力バッファを必要に応じて倍増します。時間は圧縮入力と展開した出力の量に依存し、メモリは展開量に比例します。現行コードは `libz.so.1` を指定しており、macOSではコンパイル後のロードが3版とも失敗しました。
 
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+圧縮解除の例には対応する共有ライブラリが必要です。 [導入手順](../../guide/installation.html)
