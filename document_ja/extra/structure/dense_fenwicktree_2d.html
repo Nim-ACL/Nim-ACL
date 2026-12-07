@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DenseFenwickTree2D</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,97 +245,35 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="prefix" aria-hidden="true"></span>
 <h1 id="densefenwicktree2d">DenseFenwickTree2D</h1>
-<p><code>DenseFenwickTree2D</code> は、固定された <code>width × height</code> の格子に対して、点加算と矩形和を処理する密な二次元Fenwick Treeです。</p>
-<h2 id="import">import</h2>
+<p>固定したheight×widthの格子に一点加算を行い、矩形和を取得します。<strong>構築は(height,width)、点は(row,col)</strong>の順です。以前のdense参照にあった(width,height)/(x,y)の記載を実装へ合わせて訂正しています。</p>
+<p><code>add(row,col,delta)</code>は加算、<code>prefixSum(rowEnd,colEnd)</code>は[0,rowEnd)×[0,colEnd)、<code>sum(rowBegin,rowEnd,colBegin,colEnd)</code>は半開矩形、<code>get</code>/<code>[]</code>は一点、<code>allSum</code>は全格子の和です。範囲を逆転しないでください。大きさは非負、有効な点は0≤row&lt;height、0≤col&lt;widthです。Tのdefault値が加法の零元で、+と-が可換群を表すことが前提です。読取りや初期化が勝手にT独自のzero関数を呼ぶわけではありません。</p>
+<p>密な配列を確保し、初期化・領域はO((H+1)(W+1))です。点加算・各和はO(log(H+1)log(W+1))（零幅の空照会は定数時間）。H+1/W+1の計算と確保が可能なサイズが必要です。</p>
+<h2 id="_1">最小例</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">dense_fenwicktree_2d</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initDenseFenwickTree2D</span><span class="tok-punctuation">[</span><span class="tok-identifier">int64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">7&#39;i64</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">height</span> <span class="tok-operator">==</span> <span class="tok-number">2</span> <span class="tok-keyword">and</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">width</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">allSum</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
 </code></pre>
-<h2 id="_1">構築</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span>
-  <span class="tok-identifier">initDenseFenwickTree2D</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span>
-    <span class="tok-identifier">width</span><span class="tok-punctuation">,</span>
-    <span class="tok-identifier">height</span><span class="tok-punctuation">,</span>
-  <span class="tok-punctuation">)</span>
-</code></pre>
-<p>座標は <code>(x, y)</code> の順で指定します。</p>
-<pre><code class="language-text">0 &lt;= x &lt; width
-0 &lt;= y &lt; height
-</code></pre>
-<h2 id="_2">点加算</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span>
-  <span class="tok-identifier">x</span><span class="tok-punctuation">,</span>
-  <span class="tok-identifier">y</span><span class="tok-punctuation">,</span>
-  <span class="tok-identifier">delta</span><span class="tok-punctuation">,</span>
-<span class="tok-punctuation">)</span>
-</code></pre>
-<h2 id="prefix">prefix和</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">let</span> <span class="tok-identifier">prefix</span> <span class="tok-operator">=</span>
-  <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prefixSum</span><span class="tok-punctuation">(</span>
-    <span class="tok-identifier">xRight</span><span class="tok-punctuation">,</span>
-    <span class="tok-identifier">yRight</span><span class="tok-punctuation">,</span>
-  <span class="tok-punctuation">)</span>
-</code></pre>
-<p>対象は半開矩形です。</p>
-<pre><code class="language-text">[0, xRight) × [0, yRight)
-</code></pre>
-<h2 id="_3">矩形和</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">let</span> <span class="tok-identifier">answer</span> <span class="tok-operator">=</span>
-  <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span>
-    <span class="tok-identifier">xLeft</span><span class="tok-punctuation">,</span>
-    <span class="tok-identifier">xRight</span><span class="tok-punctuation">,</span>
-    <span class="tok-identifier">yLeft</span><span class="tok-punctuation">,</span>
-    <span class="tok-identifier">yRight</span><span class="tok-punctuation">,</span>
-  <span class="tok-punctuation">)</span>
-</code></pre>
-<p>対象は半開矩形です。</p>
-<pre><code class="language-text">[xLeft, xRight) × [yLeft, yRight)
-</code></pre>
-<p><code>get(x, y)</code> は一点の値を返し、<code>allSum</code> は全格子の和を返します。</p>
-<h2 id="_4">代数的な条件</h2>
-<p>型 <code>T</code> はzero値に加えて <code>+</code> と <code>-</code> を提供する必要があります。矩形和ではprefix和の差を取るため、加法可換群に相当する演算を前提とします。</p>
-<h2 id="_5">計算量</h2>
-<table>
-<thead>
-<tr>
-<th>操作</th>
-<th style="text-align: right;">計算量</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>構築</td>
-<td style="text-align: right;"><code>O(width × height)</code></td>
-</tr>
-<tr>
-<td><code>add</code></td>
-<td style="text-align: right;"><code>O(log width log height)</code></td>
-</tr>
-<tr>
-<td><code>prefixSum</code></td>
-<td style="text-align: right;"><code>O(log width log height)</code></td>
-</tr>
-<tr>
-<td><code>sum</code></td>
-<td style="text-align: right;"><code>O(log width log height)</code></td>
-</tr>
-<tr>
-<td><code>get</code></td>
-<td style="text-align: right;"><code>O(log width log height)</code></td>
-</tr>
-<tr>
-<td><code>allSum</code></td>
-<td style="text-align: right;"><code>O(log width log height)</code></td>
-</tr>
-</tbody>
-</table>
-<p>メモリ使用量は <code>O(width × height)</code> です。</p>
+<h2 id="_2">使い分け・検証</h2>
+<p><a href="../../guide/range_queries.html">区間クエリの選択ガイド</a>と<code>tests/extra/structure/dense_fenwicktree_2d_contract.nim</code>を参照してください。既存の正当性結果はsource同一性を確認して再利用し、Library Checkerでの新しいACとは扱いません。</p>
   </main>
 </body>
 </html>

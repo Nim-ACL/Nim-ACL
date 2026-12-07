@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SegTree2D compatibility API</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,15 +245,20 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="segtree2d-compatibility-api">SegTree2D compatibility API</h1>
 <p>このmoduleは、従来のimport pathとinterfaceを維持するための互換moduleです。</p>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">segtree_2d</span>
 </code></pre>
 <p>新規コードでは <a href="./compressed_segtree_2d.html">CompressedSegTree2D</a> を使用してください。</p>
@@ -279,29 +286,29 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-punctuation">)</span>
 </code></pre>
 <p>はcanonical APIと同じ半開矩形です。</p>
-<table>
-<thead>
-<tr>
-<th>従来API</th>
-<th>canonical API</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">従来API</th>
+<th role="columnheader" scope="col">canonical API</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>SegTree2D</code></td>
-<td><code>CompressedSegTree2D</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="従来API" role="cell"><code>SegTree2D</code></td>
+<td data-label="canonical API" role="cell"><code>CompressedSegTree2D</code></td>
 </tr>
-<tr>
-<td><code>initSegTree2D</code></td>
-<td><code>initCompressedSegTree2D</code></td>
+<tr role="row">
+<td data-label="従来API" role="cell"><code>initSegTree2D</code></td>
+<td data-label="canonical API" role="cell"><code>initCompressedSegTree2D</code></td>
 </tr>
-<tr>
-<td><code>add</code></td>
-<td><code>combineAt</code></td>
+<tr role="row">
+<td data-label="従来API" role="cell"><code>add</code></td>
+<td data-label="canonical API" role="cell"><code>combineAt</code></td>
 </tr>
-<tr>
-<td>inclusive <code>Slice</code> query</td>
-<td>4整数の半開 <code>prod</code></td>
+<tr role="row">
+<td data-label="従来API" role="cell">inclusive <code>Slice</code> query</td>
+<td data-label="canonical API" role="cell">4整数の半開 <code>prod</code></td>
 </tr>
 </tbody>
 </table>

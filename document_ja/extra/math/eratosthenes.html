@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>エラトステネス法</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,21 +245,24 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="_1">エラトステネス法</h1>
 <p>エラトステネス法で素数を列挙したり、与えられた整数を素因数分解したり約数を列挙したりします。</p>
 <h3 id="_2">コンストラクタ</h3>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">es</span> <span class="tok-operator">=</span> <span class="tok-identifier">initEratosthenes</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-number">10000</span><span class="tok-punctuation">)</span>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">es</span> <span class="tok-operator">=</span> <span class="tok-identifier">initEratosthenes</span><span class="tok-punctuation">(</span><span class="tok-number">10000</span><span class="tok-punctuation">)</span>
 </code></pre>
 <p>エラトステネス法のオブジェクトを作成します。サイズ$n$を指定すると$n$未満の整数についての配列を作ります。
-これより大きい数についての下記のクエリが渡されたときは倍々に再構築されるので、範囲外アクセス等は気にせずに済みます。
-したがって、ならしコスト$O(n)$となりますが、使うサイズが決まっている場合は最初からそのサイズで構築した方がオーバーヘッドが少なくて済みます。</p>
+非負の有効な添字に対して必要なら領域を倍増します。指定値と厳密に同じ保存長になる保証ではありません。
+最大の確保長をMとすると構築・拡張の合計はO(M log log M)、領域はO(M)です。
+以降のO(1)は拡張が不要な場合です。上限が決まっていれば先に構築すると拡張回数を減らせます。</p>
 <h3 id="_3">素数判定</h3>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">isPrime</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span>
 </code></pre>
@@ -279,18 +284,39 @@ pre.nim-line-numbers .code-line::before {
 </code></pre>
 <p>$n$を素因数分解して素因数、指数の配列を返します</p>
 <p><strong><h4 class="doc-keyword">計算量</h4></strong>
-- 素因数の個数分の計算量がかかります</p>
+- 拡張を除き、重複度を含む素因数数に比例しO(log n)以下です。返す素因数の並び順は前提にしません。</p>
 <h3 id="_6">素数取得</h3>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">getPrime</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span>
 <span class="tok-identifier">es</span><span class="tok-punctuation">[</span><span class="tok-identifier">i</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span>
 </code></pre>
 <p>インデックス$i$の素数を返します。つまり、小さい方から$i+1$番目の素数が返ります。</p>
 <p><strong><h4 class="doc-keyword">計算量</h4></strong>
-- ならしコスト$O(1)$です。</p>
+- 既に列挙済みならO(1)です。拡張が必要なら、その篩の構築費用が追加されます。</p>
 <h3 id="_7">約数取得</h3>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>$n$の約数を返します。</p>
+<h2 id="example">最小限の使用例 / Example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">eratosthenes</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">es</span> <span class="tok-operator">=</span> <span class="tok-identifier">initEratosthenes</span><span class="tok-punctuation">(</span><span class="tok-number">8</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">isPrime</span><span class="tok-punctuation">(</span><span class="tok-number">101</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">factor</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">p</span> <span class="tok-operator">=</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">primeDivisor</span><span class="tok-punctuation">(</span><span class="tok-number">84</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-number">84</span> <span class="tok-keyword">mod</span> <span class="tok-identifier">p</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-number">12</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">6</span><span class="tok-punctuation">,</span> <span class="tok-number">12</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">primes</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">p</span> <span class="tok-keyword">in</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">enumPrime</span><span class="tok-punctuation">(</span><span class="tok-number">10</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">primes</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">p</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">primes</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">]</span></span></code></pre>
+<h2 id="contracts">契約と静的版の使い分け / Contracts</h2>
+<ul>
+<li><code>isPrime(n)</code>はn&gt;=0、<code>primeDivisor(n)</code>はn&gt;=2、<code>factor(n)</code>と<code>divisor(n)</code>はn&gt;=1を使います。
+  0の素因数分解を空列の数学的意味で保証するAPIではありません。</li>
+<li><code>primeDivisor</code>は素因数を一つ返します。<strong>最小素因数とは限りません</strong>。
+  現行実装は例えば12に3を返す場合があります。公開pdiv/prime/nの書換えは不変条件を壊します。</li>
+<li><code>divisor(n)</code>は昇順で、分解に加え約数数τのO(τ log τ)の整列費用があります。</li>
+<li><code>enumPrime(P)</code>はP以下を昇順で列挙します。有限の上限を指定し、必要なところでbreakできます。
+  最大領域までの篩と、上限まで奇数を調べる費用を含みます。</li>
+<li>動的版の取得操作は拡張するためvar receiverです。大きな64bit整数一つの判定に巨大な表を作らず、
+  <a href="factorization.html">素因数分解</a>との使い分けを検討します。</li>
+<li>表はint32を使います。添字、倍増、p*p等の中間値が表現可能で、領域を確保できる範囲が必要です。</li>
+<li><code>static_eratosthenes</code>は<code>initEratosthenes(N)</code>のNがコンパイル時定数で、0..Nの固定配列を持ちます。
+  動的版と同じ型名があるので、両方を使うときはmoduleを別名importし、factoryを修飾してください。</li>
+</ul>
+<p><code>tests/documentation/sieve_selection.nim</code>は128個の正整数について素因数・約数を素朴な計算と照合し、
+動的／静的の使い分けと列挙上限を確認します。大きな整数幅の全境界を認証する試験ではありません。</p>
+<p><a href="../../guide/number_theory.html">数論の選び方</a> ·
+<a href="https://info.atcoder.jp/entry/algorithm_lectures/prime_sieve" target="_blank" rel="noopener">AAL 素数篩</a></p>
   </main>
 </body>
 </html>

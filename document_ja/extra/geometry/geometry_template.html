@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Geometry Template</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="geometry-template">Geometry Template</h1>
 <p><code>geometry_template</code> は、二次元幾何で使う基本型と基本関数を提供します。</p>
 <p>点、直線、線分、円、外積・内積、ccw、交差判定、距離、交点などを扱えます。</p>
@@ -354,6 +358,15 @@ pre.nim-line-numbers .code-line::before {
 <li>浮動小数点比較には許容誤差付き比較が使われます。</li>
 <li>厳密幾何ではなく、競技プログラミング向けの実用的な geometry template です。</li>
 </ul>
+<h2 id="line-predicate">未統合の既知問題 / Line predicate</h2>
+<p>現時点の<code>intersect(Line,Line)</code>（facadeの<code>intersects</code>を含む）は、符号付きcrossを使う条件に
+不具合があります。例えばx軸と(0,2)→(0,1)の直線は交わりますがfalseを返します。
+離れた平行線をtrueとする場合もあり、これを利用する直線間distanceにも影響します。
+絶対値・共線条件だけを直す独立候補で検証中であり、この統合ブランチの本体へは未反映です。
+直線の端点が異なり有限な値でも起こるため、退化入力や契約外入力として扱いません。</p>
+<p>同じ本体の<code>intersect(Line,Segment)</code>も、非退化な線分の端点接触や共線の場合にfalseを返します。
+<code>&lt;~</code>を<code>&lt;=~</code>へ直す1文字の独立候補で、元のproduct&lt;EPSの契約を検証中です。
+直線間候補とは別branchで評価し、この本体にはまだ取り込んでいません。</p>
   </main>
 </body>
 </html>

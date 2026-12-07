@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ベルマンフォード法</title>
+  <title>Bellman–Ford法</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,57 +245,41 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="_1">ベルマンフォード法</h1>
-<p>重みが任意のグラフの単一始点最短距離を計算します。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">d</span> <span class="tok-operator">=</span> <span class="tok-identifier">bellman_ford</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">:</span><span class="tok-identifier">Graph</span><span class="tok-punctuation">,</span> <span class="tok-identifier">s</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span> <span class="tok-keyword">or</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">U</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>グラフ$g$の頂点$s$を始点とするベルマンフォード法を実行。
-$s$はseqでも指定することができます。その場合は複数始点($s$の元はすべて距離0)で実行できます。
-$d$は内部的にはBellmanFordResultというobjectで渡されていて、下記のような呼び出しが可能である。</p>
-<h2 id="_2">距離の取得</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-identifier">u</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>$s$から$u$までの距離を返します。</p>
-<h2 id="_3">直前ノードの取得</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">prev</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span>
-</code></pre>
-<p>$s$から$u$までの最短経路上で$u$の前のノード(の1つ)を返します。</p>
-<h2 id="_4">最短経路の取得</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">path</span><span class="tok-punctuation">(</span><span class="tok-identifier">t</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">U</span><span class="tok-punctuation">]</span>
-</code></pre>
-<p>頂点$t$までの最短経路を取得。
-戻り値は$s$で始まり$t$で終わるノード列となる。(Edge[T]で返すべきか。。。)</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>$0 \leq n \leq 10^8$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<p>追加した辺の本数を $m$ として
-- $O(n * m)$だと思う(たぶん)</p>
-<h2 id="_5">基本例</h2>
-<p><code>bellman_ford(g, s)</code> は負辺を含む graph に対して、始点 <code>s</code> からの最短距離を計算します。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span>
-<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">bellman_ford</span>
-
-<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<h1 id="bellmanford">Bellman–Ford法</h1>
+<p>負辺を含むグラフの最短距離と、始点から到達可能な負閉路の影響を調べます。</p>
+<h2 id="_1">最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">graph_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">bellman_ford</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">inf</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
-
-<span class="tok-keyword">let</span> <span class="tok-identifier">d</span> <span class="tok-operator">=</span> <span class="tok-identifier">bellman_ford</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span>
-
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-operator">-</span><span class="tok-number">1</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">2</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">d</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">bellman_ford</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-keyword">not</span> <span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">negative_cycle</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-operator">-</span><span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">2</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">path</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-identifier">int</span><span class="tok-operator">.</span><span class="tok-identifier">inf</span>
+
 </code></pre>
+<h2 id="api">APIと境界</h2>
+<p><code>bellman_ford(g,s)</code>のsは単一始点または始点のseqです。<code>d[v]</code> / 公開<code>d.dist</code>が距離、<code>d.prev</code>は前頂点の<strong>seqフィールド</strong>です。<code>d.prev(v)</code>というメソッドではありません。<code>d.negative_cycle</code>は始点から到達できる負閉路を検出したかを表します。</p>
+<p>未到達は<code>T.inf</code>、到達できる負閉路から影響を受ける頂点は<code>-T.inf</code>です。到達不能な成分の負閉路は検出対象外です。例では整数頂点と明示的な隣接リストを使います。genericなGraphという型制約だけで、全ての暗黙/非整数頂点形式の負閉路伝播まで保証するものではありません。</p>
+<p><code>path(t)</code>は前頂点を辿る旧APIです。<strong>有限距離で到達でき、前頂点が始点まで辿れる場合だけ</strong>呼んでください。未到達について空pathを返す実装ではなく、負閉路上では停止しない可能性があります。DijkstraResultの安全な未到達path契約と混同しないでください。</p>
+<p>辺重みの加算と番兵を含む中間値が型に収まり、有限距離の絶対値が番兵未満である必要があります。各V回の全頂点・全隣接走査を行うため、時間O(V(V+E))、結果領域O(V)。負閉路検出時も伝播の全走査を追加します。通常の連結入力ではO(VE)と表すこともできます。</p>
+<p>非負辺だけなら<a href="dijkstra.html">Dijkstra</a>、全点対なら<a href="warshall_floyd.html">Warshall–Floyd</a>を選びます。</p>
   </main>
 </body>
 </html>

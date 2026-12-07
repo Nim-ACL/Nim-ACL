@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>maxflow_lowerbound</title>
+  <title>流量下限つき最大流（試験的）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,35 +65,38 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="maxflow_lowerbound">maxflow_lowerbound</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/graph/maxflow_lowerbound
+  <main id="content">
+<span class="legacy-reference-anchor" id="maxflow_lowerbound" aria-hidden="true"></span>
+<h1 id="_1">流量下限つき最大流（試験的）</h1>
+<blockquote>
+<p>v0.5.3では構築時に診断出力が出るため、標準出力の一致が必要な提出には注意してください。</p>
+</blockquote>
+<p>流量の下限と上限を指定した辺を持つグラフで、始点から終点への最大流を求める試験的な実装です。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">options</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">maxflow_lowerbound</span>
+
+<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initMaxFlowLowerBound</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">max_flow</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">get</span> <span class="tok-operator">==</span> <span class="tok-number">5</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_EXTRA_GRAPH_MAXFLOW_LOWERBOUND_HPP* = 1
-type MaxFlowLowerBound*[Cap] = object
-proc initMaxFlowLowerBound*[Cap](V:int):MaxFlowLowerBound[Cap] =
-proc add_edge*[Cap](self: var MaxFlowLowerBound[Cap], src, dst:int, low, high: Cap) =
-proc build*[Cap](self: var MaxFlowLowerBound[Cap]) =
-proc can_flow*[Cap](self: var MaxFlowLowerBound[Cap]):bool =
-proc can_flow*[Cap](self: var MaxFlowLowerBound[Cap], s, t:int):bool =
-proc max_flow*[Cap](self: var MaxFlowLowerBound[Cap], s, t:int):Option[Cap] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="api">APIと前提</h2>
+<p><code>initMaxFlowLowerBound[Cap](n)</code> で初期化し、<code>add_edge(u, v, low, high)</code> を追加します。頂点は 0 始まりで自己ループを使わず、<code>0 &lt;= low &lt;= high</code> とします。容量差・頂点の収支には符号付き整数型を使い、中間値を範囲内に収めてください。</p>
+<p>新しいグラフに辺を追加してから、<code>max_flow(s, t)</code> を一度呼ぶ使い方を対象とします。内部で可否判定と残余グラフでの最大流を実行します。判定と計算は残余容量を変更するため、<code>build</code> や <code>can_flow</code> を事前に別呼び出ししたり、別クエリを同じ状態で実行したりしないでください。終点から始点に追加する補助辺の容量は <code>Cap.high div 10</code> です。これが必要なフローを制限する入力は対象外です。</p>
+<p>補助頂点2個と O(V) 本の辺を加え、<a href="../../maxflow.html">ACL MaxFlow</a> を最大2回呼びます。下限がなければ直接ACL MaxFlowを使います。指定された需給での可否判定や費用最小化が目的なら <a href="bflow.html">最小費用B-flow</a> を使います。</p>
   </main>
 </body>
 </html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>既存APIで短く書く実例</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">本文へ移動</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="api">既存APIで短く書く実例</h1>
+<blockquote>
+<p>最短路の例はNim 2.2系で使用してください。</p>
+<p>v0.5.3では、到達性の判定には距離を使い、到達不能な頂点に <code>path</code> を呼ばないでください。</p>
+</blockquote>
+<p>このページは公開済みv0.5.3のAPIを扱います。版の範囲は<a href="development_status.html">開発状態</a>、コンパイラごとの差は<a href="version_compatibility.html">互換性</a>を参照してください。
+新しい別名を追加する前に、既にある型推論・UFCS・結果オブジェクトを利用します。</p>
+<h2 id="_1">行列累乗をベクトルへ適用する</h2>
+<p>ABC199 Fの「遷移行列をK回適用する」処理を小さな決定的な例にしたものです。元の解答は変更していません。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">matrix</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint1000000007</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">MT</span> <span class="tok-operator">=</span> <span class="tok-identifier">DynamicMatrixType</span><span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">MT</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">for</span> <span class="tok-identifier">i</span> <span class="tok-keyword">in</span> <span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">2</span><span class="tok-punctuation">:</span>
+  <span class="tok-keyword">for</span> <span class="tok-identifier">j</span> <span class="tok-keyword">in</span> <span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">2</span><span class="tok-punctuation">:</span> <span class="tok-identifier">a</span><span class="tok-punctuation">[</span><span class="tok-identifier">i</span><span class="tok-punctuation">,</span> <span class="tok-identifier">j</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">inv</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">v</span> <span class="tok-operator">=</span> <span class="tok-identifier">MT</span><span class="tok-operator">.</span><span class="tok-identifier">initVector</span><span class="tok-punctuation">(</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">answer</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span><span class="tok-identifier">a</span> <span class="tok-operator">^</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span> <span class="tok-operator">*</span> <span class="tok-identifier">v</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">answer</span> <span class="tok-operator">==</span> <span class="tok-identifier">MT</span><span class="tok-operator">.</span><span class="tok-identifier">initVector</span><span class="tok-punctuation">(</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
+</code></pre>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">書き方</th>
+<th role="columnheader" scope="col">意味と費用</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="書き方" role="cell"><code>(a ^ k) * v</code></td>
+<td data-label="意味と費用" role="cell">既存の行列累乗と行列・ベクトル積を組み合わせる</td>
+</tr>
+</tbody>
+</table>
+<p><code>MatrixType</code> や <code>^=</code> を使う過去の解答は、この基準HEADのAPIと同一ではありません。
+その歴史的差分を今回の回帰と混同せず、現在の <code>DynamicMatrixType</code> / <code>StaticMatrixType</code> と <code>^</code> を参照してください。
+正方性・次元・代数構造の契約は<a href="../extra/math/matrix.html">Matrix</a>を参照してください。</p>
+<h2 id="_2">最短距離と経路を一度の探索で得る</h2>
+<p>ABC191 Eのように各始点から距離を使う処理を、経路も必要な場合へ拡張した例です。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">graph_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">dijkstra</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">9</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">shortest</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">dijkstra</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">shortest</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">5</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">shortest</span><span class="tok-operator">.</span><span class="tok-identifier">path</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span>
+</code></pre>
+<p>距離は <code>shortest[v]</code>、到達可能性は有限距離かどうか、経路は <code>path(v)</code> で取得します。
+<code>prev(v)</code> を辿って反転する定型処理は既存の <code>path</code> で省略できます。探索をやり直す必要はありません。
+過去のtuple形式を想定した <code>g.dijkstra(s)[0]</code> は、現在は頂点0の距離を意味します。
+無条件の置換や別名追加ではなく、解答が前提とする版を確認してください。
+Dijkstraは非負の辺を扱います。負辺・負閉路には<a href="shortest_paths.html">最短路ガイド</a>の選択肢を使います。</p>
+<h2 id="fps">FPSの必要な係数だけ求める</h2>
+<p>ABC179 Dのような区間遷移DPにも母関数を利用できますが、単純なDPが十分なら置き換える必要はありません。
+以下は打切り次数の意味を確かめる小さな例です。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">fps</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">f</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">coefficients</span> <span class="tok-operator">=</span> <span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">inv</span><span class="tok-punctuation">(</span><span class="tok-number">8</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">coefficients</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">8</span>
+</code></pre>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">書き方</th>
+<th role="columnheader" scope="col">評価</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="書き方" role="cell"><code>f.inv(8)</code></td>
+<td data-label="評価" role="cell">必要な係数数を直接指定できる既存API。通常はこちらを優先</td>
+</tr>
+<tr role="row">
+<td data-label="書き方" role="cell"><code>useFPS(Mint{x}, F, prec = 8)</code> の後で <code>(F(1) / F([1,-1,-1])).pre(8)</code></td>
+<td data-label="評価" role="cell">式として書けるが、<code>prec</code> はコンストラクタの既定長。演算全体を自動で8項へ打ち切る指定ではない</td>
+</tr>
+</tbody>
+</table>
+<p>係数数8は次数0から7までを意味します。<code>pre(n)</code> で結果を切り出すことと、演算そのものを必要な精度で行うことを区別してください。
+有限体、定数項、指数、積分可能な次数等の条件は<a href="../extra/math/formal_power_series.html">FPS</a>を参照してください。</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">区間指定と初期化</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">操作</th>
+<th role="columnheader" scope="col">既存の推奨表記</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="操作" role="cell">Fenwickの一点加算・半開区間和</td>
+<td data-label="既存の推奨表記" role="cell"><code>bit.add(i, x)</code> / <code>bit.sum(l ..&lt; r)</code></td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell">Segment Treeの一点代入・区間積</td>
+<td data-label="既存の推奨表記" role="cell"><code>seg.set(i, x)</code> または <code>seg[i] = x</code> / <code>seg.prod(l ..&lt; r)</code></td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell">Lazy Segment Treeの区間作用</td>
+<td data-label="既存の推奨表記" role="cell"><code>seg.apply(l ..&lt; r, f)</code></td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell">型を決めた後の構築</td>
+<td data-label="既存の推奨表記" role="cell"><code>Type.init(...)</code> と既存 <code>initXxx(...)</code> を用途に応じて選ぶ</td>
+</tr>
+</tbody>
+</table>
+<p>NimのSliceを使うUIを維持します。<code>l ..&lt; r</code> は半開区間、<code>l .. r</code> は両端を含みます。
+異なる代数条件を持つ2D構造まで同じ型へ統合したり、全モジュールへ同義の別名を増やしたりしません。
+所有権、コピー、snapshotは<a href="../extra/other/itertools.html">Itertools</a>等の個別契約を確認してください。</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AHC探索と独立候補</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">本文へ移動</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="ahc">AHC探索と独立候補</h1>
+<h2 id="_1">目的から選ぶ</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">目的</th>
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col">選ぶ条件</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="目的" role="cell">既存の山登り・焼きなまし</td>
+<td data-label="ライブラリ" role="cell">通常のNimループ・AHC候補</td>
+<td data-label="選ぶ条件" role="cell">統合済みの汎用SA moduleはない。新候補は独立保存。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">乱数</td>
+<td data-label="ライブラリ" role="cell"><code>std/random</code></td>
+<td data-label="選ぶ条件" role="cell">同じseedだけでなく乱数消費順も固定する。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">前提条件と使い分け</h2>
+<p>新AHC候補は小さな温度・予算・採否・乱択・beam選別・Zobrist部品と任意runnerの二層です。正式な時間・RSS認証が未完了のため、この統合索引の公開APIには追加していません。候補ブランチのexamples/heuristicに手書き・部品・runnerの使用例があります。整数スコアは整数のまま最良解を比較し、raw deltaの最大化・最小化の向きを明示します。cloneは独立した最良解、undoは状態とキャッシュの復元を保証する必要があります。</p>
+<h2 id="_3">使用例と詳細仕様</h2>
+<p>各リンク先の最小例・型指定・計算量を参照してください。</p>
+<p><a href="../index.html">ライブラリ索引</a></p>
+  </main>
+</body>
+</html>

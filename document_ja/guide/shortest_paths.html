@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>最短路アルゴリズムの選び方</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">本文へ移動</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="_1">最短路アルゴリズムの選び方</h1>
+<blockquote>
+<p>下のGraph例はNim 2.2系で使用してください。Nim 1.6.20ではマクロの型解決が失敗します。</p>
+<p>v0.5.3では、到達性の判定には距離を使い、到達不能な頂点に <code>path</code> を呼ばないでください。</p>
+</blockquote>
+<h2 id="_2">目的から選ぶ</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">目的</th>
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col">選ぶ条件</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="目的" role="cell">重みなし</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/dijkstra.html">dijkstra01</a></td>
+<td data-label="選ぶ条件" role="cell">重みを1としてdijkstra01を使う。O(V+E)。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">重みが0または1</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/dijkstra.html">dijkstra01</a></td>
+<td data-label="選ぶ条件" role="cell">dijkstra01は0/1重みと複数始点に対応。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">非負重み</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/dijkstra.html">Dijkstra</a></td>
+<td data-label="選ぶ条件" role="cell">負辺は契約外。距離の加算が型の範囲に収まること。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">負辺を含む単一始点</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/bellman_ford.html">Bellman-Ford</a></td>
+<td data-label="選ぶ条件" role="cell">負閉路と到達不能を区別する。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">全点対・小さい頂点数</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/warshall_floyd.html">Floyd-Warshall</a></td>
+<td data-label="選ぶ条件" role="cell">O(V³)時間、O(V²)領域。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">構築後に変更しないグラフ</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/static_graph.html">CSR / StaticGraph</a></td>
+<td data-label="選ぶ条件" role="cell">Graph facadeとは別にdirect importする。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">前提条件と使い分け</h2>
+<p>経路復元は距離と親の情報を一緒に保持する既存APIを使います。同距離の経路が複数ある場合、辞書順最小を自動で保証するとは限りません。複数始点は初期化契約を確認し、仮想始点を追加する場合は重みを変えないようにします。</p>
+<h2 id="_4">使用例と詳細仕様</h2>
+<p>各リンク先の最小例・型指定・計算量を参照してください。</p>
+<p><a href="../index.html">ライブラリ索引</a></p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_5">距離と経路を同じ探索で求める</h2>
+<p>0/1辺の例です。非負でも0/1以外の辺があれば dijkstra を選びます。
+0/1の条件は各辺の重みに掛かり、経路全体の距離は1を超えることがあります。
+始点から届かない頂点は path が空になります。距離を使う前に到達可能性を確認してください。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">graph_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">dijkstra</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">shortest</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">dijkstra01</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">shortest</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">shortest</span><span class="tok-operator">.</span><span class="tok-identifier">path</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span>
+</code></pre>
+<p>この経路復元例はNim 2.2系で動作確認済みです。Nim 1.6.20のC++・ORCでは型検査中のFieldDefectを確認しました。</p>
+  </main>
+</body>
+</html>

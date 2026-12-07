@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Geometry Template</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="geometry-template">Geometry Template</h1>
 <p><code>geometry_template</code> provides basic types and functions for two-dimensional geometry.</p>
 <p>It supports points, lines, segments, circles, cross products, dot products, ccw classification, intersection tests, distances, and intersection points.</p>
@@ -334,6 +338,18 @@ pre.nim-line-numbers .code-line::before {
 <li>Floating-point comparisons use tolerant comparisons.</li>
 <li>This is a practical competitive-programming geometry template, not an exact geometry package.</li>
 </ul>
+<h2 id="known-unintegrated-line-predicate-issue">Known unintegrated line-predicate issue</h2>
+<p>The current <code>intersect(Line,Line)</code>, including the facade's <code>intersects</code>, uses
+incorrect signed-cross conditions. For example, the x-axis and the line through
+(0,2) and(0,1) meet, but the predicate returns false. It can also return true for
+disjoint parallel lines, affecting line-to-line distance. A minimal independent
+candidate is under validation; the library body on this consolidation branch
+is unchanged. Distinct finite endpoints still reproduce the defect, so this
+is not a degenerate-input or out-of-contract case.</p>
+<p>The current <code>intersect(Line,Segment)</code> also returns false for ordinary endpoint
+contact or a collinear nondegenerate segment. A separate one-character candidate
+changes <code>&lt;~</code> to <code>&lt;=~</code> to restore product&lt;EPS. It is being validated independently
+from the line-line candidate and has not been integrated into this source body.</p>
   </main>
 </body>
 </html>

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>グラフのテンプレート</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -61,266 +63,106 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-
-<style id="nim-acl-highlight-style-v1">
-:root {
-  --nim-code-background: #f6f8fa;
-  --nim-code-foreground: #24292f;
-  --nim-code-border: #d0d7de;
-  --nim-code-line-number: #8c959f;
-  --nim-code-line-number-border: #d8dee4;
-
-  --nim-token-keyword: #8250df;
-  --nim-token-string: #0a7f37;
-  --nim-token-escape: #116329;
-  --nim-token-number: #0550ae;
-  --nim-token-comment: #6e7781;
-  --nim-token-operator: #cf222e;
-  --nim-token-punctuation: #57606a;
-  --nim-token-identifier: #24292f;
-  --nim-token-directive: #953800;
-  --nim-token-hyperlink: #0969da;
-  --nim-token-other: #24292f;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --nim-code-background: #161b22;
-    --nim-code-foreground: #c9d1d9;
-    --nim-code-border: #30363d;
-    --nim-code-line-number: #7d8590;
-    --nim-code-line-number-border: #30363d;
-
-    --nim-token-keyword: #d2a8ff;
-    --nim-token-string: #a5d6ff;
-    --nim-token-escape: #79c0ff;
-    --nim-token-number: #79c0ff;
-    --nim-token-comment: #8b949e;
-    --nim-token-operator: #ff7b72;
-    --nim-token-punctuation: #c9d1d9;
-    --nim-token-identifier: #c9d1d9;
-    --nim-token-directive: #ffa657;
-    --nim-token-hyperlink: #58a6ff;
-    --nim-token-other: #c9d1d9;
-  }
-}
-
-html[data-theme="dark"],
-html.dark,
-body.dark,
-body[data-theme="dark"] {
-  --nim-code-background: #161b22;
-  --nim-code-foreground: #c9d1d9;
-  --nim-code-border: #30363d;
-  --nim-code-line-number: #7d8590;
-  --nim-code-line-number-border: #30363d;
-
-  --nim-token-keyword: #d2a8ff;
-  --nim-token-string: #a5d6ff;
-  --nim-token-escape: #79c0ff;
-  --nim-token-number: #79c0ff;
-  --nim-token-comment: #8b949e;
-  --nim-token-operator: #ff7b72;
-  --nim-token-punctuation: #c9d1d9;
-  --nim-token-identifier: #c9d1d9;
-  --nim-token-directive: #ffa657;
-  --nim-token-hyperlink: #58a6ff;
-  --nim-token-other: #c9d1d9;
-}
-
-pre.nim-code {
-  position: relative;
-  overflow: auto;
-  box-sizing: border-box;
-  tab-size: 2;
-
-  background: var(--nim-code-background);
-  color: var(--nim-code-foreground);
-  border: 1px solid var(--nim-code-border);
-  border-radius: 7px;
-}
-
-pre.nim-code code {
-  display: block;
-  box-sizing: border-box;
-  min-width: max-content;
-
-  color: var(--nim-code-foreground);
-  background: transparent;
-  font-family:
-    ui-monospace,
-    SFMono-Regular,
-    SF Mono,
-    Menlo,
-    Monaco,
-    Consolas,
-    Liberation Mono,
-    monospace;
-  line-height: 1.55;
-}
-
-pre.nim-line-numbers code {
-  counter-reset: nim-code-line;
-}
-
-pre.nim-line-numbers .code-line {
-  display: block;
-  position: relative;
-  min-height: 1.55em;
-  padding-left: 4.25rem;
-  padding-right: 1rem;
-  white-space: pre;
-}
-
-pre.nim-line-numbers .code-line::before {
-  counter-increment: nim-code-line;
-  content: counter(nim-code-line);
-
-  position: absolute;
-  left: 0;
-  top: 0;
-  box-sizing: border-box;
-  width: 3.25rem;
-  padding-right: 0.75rem;
-
-  color: var(--nim-code-line-number);
-  border-right: 1px solid var(--nim-code-line-number-border);
-  text-align: right;
-
-  user-select: none;
-  -webkit-user-select: none;
-  pointer-events: none;
-}
-
-.tok-keyword {
-  color: var(--nim-token-keyword);
-  font-weight: 650;
-}
-
-.tok-string {
-  color: var(--nim-token-string);
-}
-
-.tok-escape {
-  color: var(--nim-token-escape);
-  font-weight: 600;
-}
-
-.tok-number {
-  color: var(--nim-token-number);
-}
-
-.tok-comment {
-  color: var(--nim-token-comment);
-  font-style: italic;
-}
-
-.tok-operator {
-  color: var(--nim-token-operator);
-}
-
-.tok-punctuation {
-  color: var(--nim-token-punctuation);
-}
-
-.tok-identifier {
-  color: var(--nim-token-identifier);
-}
-
-.tok-directive {
-  color: var(--nim-token-directive);
-  font-weight: 600;
-}
-
-.tok-hyperlink {
-  color: var(--nim-token-hyperlink);
-  text-decoration: underline;
-}
-
-.tok-other {
-  color: var(--nim-token-other);
-}
-</style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="_1">グラフのテンプレート</h1>
-<h2 id="_2">コンストラクタ</h2>
-<p>グラフを作成します。ノードの型を$U$, 重みの型を$T$としています。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">T</span><span class="tok-punctuation">:</span><span class="tok-identifier">typedesc</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>頂点数$n$, 重みの型が$T$のグラフを作成。第2引数の$T$は省略可能で省略した場合はintとなります。この呼び方においてはノードの型Uはintが自動で指定されます。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">id</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">T</span><span class="tok-punctuation">:</span><span class="tok-identifier">typedesc</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>頂点数$n$, ノードの型が$U$, 重み型が$T$のグラフを作成します。
-第2引数のidは$U$からint($n$未満の非負整数)を返す関数で異なるノード$U$ごとに違う値を返さなければなりません。
-id関数は最短路問題等でノードに紐付けられたデータを一次元の配列として扱うためのもので必須です。
-$U$の型はid関数によって特定されます。第3引数の$T$は省略可能で省略した場合はintとなります。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">id</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">adj</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-keyword">tuple</span><span class="tok-punctuation">[</span><span class="tok-identifier">dst</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">,</span> <span class="tok-identifier">weight</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
-<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">id</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">adj</span><span class="tok-punctuation">:</span><span class="tok-keyword">iterator</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-keyword">tuple</span><span class="tok-punctuation">[</span><span class="tok-identifier">dst</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">,</span> <span class="tok-identifier">weight</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>隣接点をprocやiterator(adj)で指定できます。この場合、各アルゴリズムで隣接点探索をする際にadjが呼び出されます。
-iteratorはclosureでなくてはなりません。
-この呼び方でグラフを作った場合、辺はadj procやadj iteratorで決められるので、下記のaddEdge関数は使えません。</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>$0 \leq n \leq 10^8$</li>
-</ul>
-<h2 id="_3">辺の追加</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">,</span> <span class="tok-identifier">v</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">,</span> <span class="tok-identifier">w</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>頂点$u$から頂点$v$へ重み$w$の有向辺を追加する。
-$w$は省略可能。省略した場合はT(1)と解釈される。</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>$0 \leq u, v &lt; n$</li>
-</ul>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">,</span> <span class="tok-identifier">v</span><span class="tok-punctuation">:</span><span class="tok-identifier">U</span><span class="tok-punctuation">,</span> <span class="tok-identifier">w</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>頂点$u$と頂点$v$を結ぶ重み$w$の無向辺を追加
-$w$は省略可能。省略した場合は1と解釈される。</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>$0 \leq u, v &lt; n$</li>
-</ul>
-<h2 id="_4">配列指定によるグラフ作成</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">initDirectedGraph</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">a</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">w</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>aの長さを$m$としたとき、各$i = 0, 1, \ldots, m - 1$について、a[i]からb[i]へ重み$w[i]$の辺を持つ有向グラフを作成。a, b, wは0-basedでなくてはならないことに注意。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">initUnDirectedGraph</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">a</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">w</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>aの長さを$m$としたとき、各$i = 0, 1, \ldots, m - 1$について、a[i]とb[i]を結ぶ重み$w[i]$の辺を持つ無向グラフを作成。a, b, wは0-basedでなくてはならないことに注意。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>$O(n + m)$</li>
-</ul>
-<h2 id="_5">基本例</h2>
-<p><code>initGraph(n)</code> で隣接リスト形式の graph を作れます。<code>addEdge</code> は有向辺、<code>addBiEdge</code> は両方向の辺を追加します。</p>
+<blockquote>
+<p>v0.5.3では重み付き辺リストの一括構築より、<code>initGraph</code> と <code>addEdge</code>／<code>addBiEdge</code> を使う例を推奨します。</p>
+</blockquote>
+<p>有向・無向辺を追加できる隣接リストを作ります。頂点は通常 <code>0..&lt;n</code> の整数、重みは省略すると <code>int</code> です。非整数ラベルや、関数で隣接辺を作る表現も選べます。</p>
+<h2 id="_2">最小例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span>
-
-<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span>
-
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">weight</span> <span class="tok-operator">==</span> <span class="tok-number">5</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">graph</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">weight</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">rev</span> <span class="tok-operator">==</span> <span class="tok-number">0</span> <span class="tok-keyword">and</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">rev</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
+<span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">9</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">2</span> <span class="tok-keyword">and</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">rev</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">values</span> <span class="tok-operator">=</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">initNodeArray</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">9</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">values</span><span class="tok-operator">.</span><span class="tok-identifier">contains</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-keyword">and</span> <span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-operator">-</span><span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">9</span>
 </code></pre>
-<p>辺の列から graph を作る場合は <code>initDirectedGraph</code> / <code>initUndirectedGraph</code> を使えます。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">let</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">]</span>
-<span class="tok-keyword">let</span> <span class="tok-identifier">b</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span>
-<span class="tok-keyword">let</span> <span class="tok-identifier">c</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">]</span>
-
-<span class="tok-keyword">let</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initDirectedGraph</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">,</span> <span class="tok-identifier">c</span><span class="tok-punctuation">)</span>
-
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">weight</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>
+<h2 id="api">推奨API</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">操作</th>
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col">意味</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="操作" role="cell">整数頂点のグラフ</td>
+<td data-label="API" role="cell"><code>initGraph(n)</code> / <code>initGraph(n, int64)</code></td>
+<td data-label="意味" role="cell">空の隣接リストを確保</td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell">有向辺</td>
+<td data-label="API" role="cell"><code>g.addEdge(u, v, w)</code></td>
+<td data-label="意味" role="cell"><code>u</code> の隣接列へ1本追加</td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell">無向辺</td>
+<td data-label="API" role="cell"><code>g.addBiEdge(u, v, w)</code></td>
+<td data-label="意味" role="cell">通常は両向きに追加</td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell">辺の列挙</td>
+<td data-label="API" role="cell"><code>for e in g[u]</code></td>
+<td data-label="意味" role="cell"><code>e.src</code>, <code>e.dst</code>, <code>e.weight</code>, <code>e.rev</code></td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell">辺配列から構築</td>
+<td data-label="API" role="cell"><code>initGraph</code> に辺を順次追加</td>
+<td data-label="意味" role="cell"><code>addEdge</code>／<code>addBiEdge</code> を使う</td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell">頂点ごとの作業領域</td>
+<td data-label="API" role="cell"><code>g.initNodeArray(defaultValue)</code></td>
+<td data-label="意味" role="cell">必要な添字まで伸びる領域</td>
+</tr>
+</tbody>
+</table>
+<p>重みの既定値は1です。有効な端点を選んで順次辺を追加してください。</p>
+<h2 id="_3">仕様・前提条件・計算量</h2>
+<p><code>initGraph(n)</code> の構築は $O(n)$、追加は償却 $O(1)$、隣接列の走査は出次数に比例します。配列構築は $O(n+m)$、記憶量は $O(n+m)$ です。頂点数は非負で、実際に配列を確保できる大きさが必要です。<code>Edge[T,U]</code> の <code>T</code> は重み、<code>U</code> は頂点型です。<code>initEdge</code> は辺を作り、<code>@edge</code> は重みを返し、辺の <code>&lt;</code> は重みで比較します。</p>
+<p><code>addEdge</code> の <code>rev</code> は通常 <code>-1</code> です。<code>addBiEdge</code> の <code>rev</code> は相手側の<strong>隣接列内の添字</strong>で、全グラフ共通の辺IDではありません。自己ループは1本だけ保存され、その <code>rev</code> は自分自身の添字です。多重辺は別々に保存されます。逆辺に依存するアルゴリズムには、適切な <code>addBiEdge</code> で作った表現を渡してください。直接 <code>g.adj</code> を書き換えて逆辺対応を壊さないでください。</p>
+<h3 id="_4">非整数の頂点</h3>
+<p><code>initGraph(n, id, T)</code> は <code>id: proc(u: U): int</code> から頂点型を推論します。<code>id</code> は有効頂点を <code>0..&lt;n</code> へ単射に対応させ、構築・探索中に対応を変えないでください。アルゴリズムの配列型作業領域もこの対応を使います。</p>
+<p><code>initGraph(T, U)</code> は辞書型の隣接リストを作ります。呼び出し側で <code>std/tables</code> をimportする必要がある場合があります。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">tables</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">named</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">string</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">named</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;start&quot;</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;goal&quot;</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">named</span><span class="tok-punctuation">[</span><span class="tok-string">&quot;start&quot;</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;goal&quot;</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">named</span><span class="tok-punctuation">[</span><span class="tok-string">&quot;start&quot;</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">weight</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">named</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
 </code></pre>
+<p>辞書版の <code>len</code> は発見済み頂点数を数えず0のままです。<code>g[u]</code> は未知キーなら空の隣接列を挿入します。ハッシュ・等値比較・ラベルのコピー費用が加わり、整数版の計算量をそのまま保証しません。各アルゴリズムがこの表現を受け取れるかも確認してください。</p>
+<h3 id="_5">隣接辺を生成する関数</h3>
+<p><code>initGraph(n, id, adj)</code> の <code>adj</code> に <code>proc(u:U):seq[(U,T)]</code>、またはclosure iteratorを渡す形式があります。<code>initGraph(adj)</code> のようにIDなしでも構築できます。その形式の <code>len</code> も0です。隣接辺は呼び出し時に生成するので <code>addEdge</code> / <code>addBiEdge</code> で変更しません。生成費用は探索の費用に加算されます。iterator版の <code>adj</code> は保存したiteratorをコピーして列挙し、<code>adj_by_id</code> は内部添字による列挙を提供します。表現ごとの列挙方法と利用側アルゴリズムの型制約を確認し、状態が探索途中で変わらないようにしてください。</p>
+<h3 id="nodearray">NodeArrayの注意</h3>
+<p><code>a[u]</code> は要素へのポインタを返すため、読み書きは <code>a[u][]</code> とします。整数/ID版は初めは長さ0で、省略可能な <code>len</code> 引数で初期長を指定できます。未確保の添字までアクセスすると間を既定値で埋めます。<code>u in a</code> は<strong>領域を確保済みか</strong>であり、探索で訪問したかではありません。負の添字は使えません。後の拡張で確保先が変わるため、取得したポインタを拡張をまたいで保持しないでください。<code>ref</code> 等の既定値は通常の代入規則で共有され、各頂点で独立した深いコピーを作る機能ではありません。</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_6">使い分けと練習</h2>
+<p>通常はこのモジュールを使います。<a href="static_graph.html">StaticGraph</a> は無向辺を先に集めて一度 <code>build()</code> するCSRで、<code>rev</code> は全体配列の添字です。両者を混同しないでください。<a href="graph.html">Graph facade</a> は既存の主要アルゴリズムもまとめてimportします。<a href="graph_concept.html">GraphC</a> は読み取り用の型制約ですが、この通常版Graphの <code>len</code> フィールドだけでは <code>len(g)</code> の条件を満たしません。詳しくはconceptの制限を参照してください。</p>
+<p><a href="dijkstra.html">Dijkstra</a> は非負重みの最短路、<a href="lowlink.html">LowLink</a> は無向グラフの橋・関節点に使います。<a href="https://atcoder.jp/contests/abc191/tasks/abc191_e" target="_blank" rel="noopener">ABC191 E</a> は有向グラフの各頂点に戻る最短閉路を扱う練習問題です。グラフ表現を作るだけで各アルゴリズムの前提が満たされるわけではありません。</p>
   </main>
 </body>
 </html>

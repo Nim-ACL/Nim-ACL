@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>simplex</title>
+  <title>線形計画の二段階単体法（係数型の制約あり）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,30 +65,37 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="simplex">simplex</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/math/simplex
+  <main id="content">
+<span class="legacy-reference-anchor" id="simplex" aria-hidden="true"></span>
+<h1 id="_1">線形計画の二段階単体法（係数型の制約あり）</h1>
+<p><code>twoStageSimplex(A, b, c)</code> は非負の変数に対する等式 <code>A x = b</code> を満たし、<code>c・x</code> を最小化する実装です。返り値は状態・最適値・解の組です。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">コンパイル失敗の再現</h2>
+<blockquote>
+<p><strong>既知の不具合の再現</strong> v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">simplex</span>
+
+<span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">status</span><span class="tok-punctuation">,</span> <span class="tok-identifier">optimum</span><span class="tok-punctuation">,</span> <span class="tok-identifier">x</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">twoStageSimplex</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1.0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3.0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">2.0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">abs</span><span class="tok-punctuation">(</span><span class="tok-identifier">optimum</span> <span class="tok-operator">-</span> <span class="tok-number">6.0</span><span class="tok-punctuation">)</span> <span class="tok-operator">&lt;</span> <span class="tok-number">1e-8</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">abs</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">-</span> <span class="tok-number">3.0</span><span class="tok-punctuation">)</span> <span class="tok-operator">&lt;</span> <span class="tok-number">1e-8</span>
+<span class="tok-identifier">echo</span> <span class="tok-identifier">status</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_EXTRA_MATH_SIMPLEX_HPP* = 1
-type TwoStageSimplexResult* = enum
-proc twoStageSimplex*[T](A: seq[seq[T]], b, c:seq[T]):tuple[status:TwoStageSimplexResult, v:T ,x:seq[T]] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">仕様と使い分け</h2>
+<p>Aは少なくとも1行の長方形行列とし、bの長さを行数、cの長さを列数に合わせます。補助変数を含む表の構築にO(N(M+N))の空間が必要です。実行時間はピボット回数に依存します。係数型には演算のほか <code>getEps</code> と <code>clone</code> が必要です。下の通常のfloat64の呼び出しは3版でコンパイルに失敗しました。Nim-ACLで動作確認済みの一般float64向け代替APIは確認していません。</p>
+<p>公開版で正常動作する代替の線形計画例は掲載していません。 <a href="../../guide/development_status.html">公開版の制約</a></p>
   </main>
 </body>
 </html>

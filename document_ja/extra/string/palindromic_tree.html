@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>PalindromicTree / Eertree</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="palindromictree-eertree">PalindromicTree / Eertree</h1>
 <p><code>PalindromicTree</code> は、文字列に含まれる異なる回文 substring を状態として管理する data structure です。<code>Eertree</code> とも呼ばれます。</p>
 <p>Manacher が各中心の回文半径を求めるのに対し、Palindromic Tree は「異なる回文そのもの」と suffix relation を管理します。</p>
@@ -290,7 +294,7 @@ pre.nim-line-numbers .code-line::before {
 <h2 id="_5">使用例</h2>
 <!-- nim-line-numbers -->
 
-<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">pt</span> <span class="tok-operator">=</span> <span class="tok-identifier">initPalindromicTree</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;ababa&quot;</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">distinctPalindromeCount</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">totalPalindromeOccurrences</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">longestPalindromeLength</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">p</span> <span class="tok-keyword">in</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">palindromes</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">echo</span> <span class="tok-identifier">p</span></span></code></pre>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">string</span><span class="tok-operator">/</span><span class="tok-identifier">palindromic_tree</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">pt</span> <span class="tok-operator">=</span> <span class="tok-identifier">initPalindromicTree</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;ababa&quot;</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">distinctPalindromeCount</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">totalPalindromeOccurrences</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">longestPalindromeLength</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">p</span> <span class="tok-keyword">in</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">palindromes</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">echo</span> <span class="tok-identifier">p</span></span></code></pre>
 <h2 id="manacher">Manacher との使い分け</h2>
 <ul>
 <li>回文判定や中心ごとの半径が欲しい: <code>Manacher</code></li>
@@ -304,7 +308,7 @@ pre.nim-line-numbers .code-line::before {
 </ul>
 <h2 id="_7">関連資料・他言語ライブラリ</h2>
 <ul>
-<li><a href="https://cp-algorithms.com/string/eertree.html" target="_blank" rel="noopener">cp-algorithms: Palindromic Tree</a></li>
+<li><a href="https://arxiv.org/abs/1506.04862" target="_blank" rel="noopener">Rubinchik・Shur「EERTREE」</a></li>
 <li>Nyaan Library: Palindromic Tree</li>
 <li>ei1333 Library: Palindromic Tree</li>
 </ul>

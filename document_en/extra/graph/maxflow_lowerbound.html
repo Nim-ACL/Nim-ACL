@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Maximum flow with lower bounds (experimental)</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="maxflow-lowerbound" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="maxflow_lowerbound" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<h1 id="maximum-flow-with-lower-bounds-experimental">Maximum flow with lower bounds (experimental)</h1>
+<blockquote>
+<p>The v0.5.3 build path produces diagnostic output. This can affect judges that require exact stdout.</p>
+</blockquote>
+<p>This implementation handles source-to-sink maximum flow with lower and upper edge bounds.</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
+<h2 id="minimal-example">Minimal example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">options</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">maxflow_lowerbound</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initMaxFlowLowerBound</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">max_flow</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">get</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span></code></pre>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="api-and-requirements">API and requirements</h2>
+<p>Initialize with <code>initMaxFlowLowerBound[Cap](n)</code> and add edges with <code>add_edge(u, v, low, high)</code>. Use zero-based vertices, no self-loops, and <code>0 &lt;= low &lt;= high</code>. Use a signed integer type because intermediate vertex balances can be negative, and keep intermediate quantities representable.</p>
+<p>Use <code>max_flow(s, t)</code> once on a fresh graph after adding all edges. It checks feasibility and then runs a residual maximum-flow computation. Both operations mutate residual capacities. Avoid calling <code>build</code> or <code>can_flow</code> separately beforehand or reusing the graph for unrelated queries. The auxiliary edge from sink to source has capacity <code>Cap.high div 10</code>; it must not restrict the required flow.</p>
+<p>The reduction adds two vertices and O(V) edges and invokes <a href="../../maxflow.html">ACL MaxFlow</a> up to twice. Use ACL MaxFlow directly if there are no lower bounds. For prescribed supplies and demands or costs, see <a href="bflow.html">minimum-cost B-flow</a>.</p>
+  </main>
+</body>
+</html>

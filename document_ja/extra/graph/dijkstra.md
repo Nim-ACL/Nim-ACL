@@ -1,114 +1,40 @@
-# ダイクストラ法
+# Dijkstra法と0–1 BFS
 
-重みが非負のグラフの単一始点最短距離を計算します。
+> v0.5.3では、到達性の判定には距離を使い、到達不能な頂点に `path` を呼ばないでください。
 
-## 通常のダイクストラ法
+非負重みの最短距離と、同じ探索結果からの経路復元を行います。複数始点も利用できます。
 
-```nim
-var d = dijkstra(g:Graph, s:U or seq[U])
-```
+## 最小例
 
-グラフ$g$の頂点$s$を始点とするダイクストラ法を実行。
-$s$はseqでも指定することができます。その場合は複数始点($s$の元はすべて距離0)で実行できます。
-$d$は内部的にはDijkstraResultというobjectで渡されていて、下記のような呼び出しが可能である。
-
-### 距離の取得
-```nim
-d[u:int]:T
-```
-$s$から$u$までの距離を返します。
-### 直前ノードの取得
-```nim
-d.prev(u):U
-```
-$s$から$u$までの最短経路上で$u$の前のノード(の1つ)を返します。
-### 最短経路の取得
-```nim
-d.path(t:int):seq[int]
-```
-頂点$t$までの最短経路を取得。
-戻り値は$s$で始まり$t$で終わるノード列となる。(Edge[T]で返すべきか。。。)
-
-
-
-**@{keyword.constraints}**
-
-- $0 \leq n \leq 10^8$
-
-**@{keyword.complexity}**
-
-追加した辺の本数を $m$ として
-- $O((n + m) \log n)$だと思う(たぶん)
-
-## 01ダイクストラ法
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。
 
 ```nim
-var d = dijkstra01(g:Graph, s:U or seq[U])
-```
-
-辺の重みが0または1であるグラフ$g$の頂点$s$を始点とする最短距離と直前ノードを計算
-0, 1以外の辺の重みがある場合は未定義である。
-戻り値の型はDijkstraResult型であり、呼び出し方法は上に同じです。
-
-**@{keyword.constraints}**
-
-- $0 \leq n \leq 10^8$
-
-**@{keyword.complexity}**
-
-追加した辺の本数を $m$ として
-- $O(n + m)$だと思う(たぶん)
-
-## Radix-Heapを用いたダイクストラ法
-
-```nim
-var d = dijkstra_radix_heap(g:Graph, s:U or seq[U])
-```
-
-Radix Heapを用いたDijkstra法です。距離が小さいときは高速化が期待されます。
-戻り値の型はDijkstraResult型であり、呼び出し方法は上に同じです。
-
-**@{keyword.constraints}**
-
-- $0 \leq n \leq 10^8$
-
-**@{keyword.complexity}**
-
-追加した辺の本数を $m$ として
-- $O((n + m) \log n)$だと思う(たぶん)
-
-**@{keyword.complexity}**
-
-- $O(n)$
-
-## 基本例
-
-`dijkstra(g, s)` は、始点 `s` からの最短距離を返します。結果は `d[v]` で距離、`d.path(v)` で復元パスを取得できます。
-
-```nim
-import atcoder/extra/graph/graph_template
-import atcoder/extra/graph/dijkstra
-
-var g = initGraph(4)
+import atcoder/extra/graph/[graph_template, dijkstra]
+import atcoder/extra/other/inf
+var g = initGraph(5)
 g.addEdge(0, 1, 2)
-g.addEdge(0, 2, 5)
 g.addEdge(1, 2, 1)
 g.addEdge(2, 3, 1)
-
-var d = dijkstra(g, 0)
-
+g.addEdge(0, 2, 5)
+var d = g.dijkstra(0)
 doAssert d[3] == 4
 doAssert d.path(3) == @[0, 1, 2, 3]
+doAssert d[4] == int.inf
+var multiple = g.dijkstra(@[0, 3])
+doAssert multiple[3] == 0
+
 ```
 
-辺重みが `0` または `1` の場合は `dijkstra01(g, s)` も使えます。
+## 推奨API
 
-```nim
-var h = initGraph(3)
-h.addEdge(0, 1, 0)
-h.addEdge(1, 2, 1)
+`var d = g.dijkstra(s)`は二分heap、`var d = g.dijkstra01(s)`はdequeによる0–1 BFSです。sは単一頂点または頂点のseqで、複数始点はすべて距離0になります。上の例は0始まりの明示的な整数頂点グラフです。通常Dijkstraのgと、結果の距離・経路にアクセスするdはvarにします。
 
-var e = dijkstra01(h, 0)
+`d[v]`は距離、`d.prev(v)`は前頂点、`d.path(v)`は頂点列です。到達不能の距離は重み型の `T.inf` です。有限距離の場合だけ `path` を呼びます。始点自身のpathは1頂点。前頂点の未設定値と、到達済み始点の自己参照を区別してください。詳細は[DijkstraResult](dijkstra_result.html)へ。同距離の経路の辞書順や辺IDは保証しません。
 
-doAssert e[2] == 1
-```
+## 前提と計算量
+
+通常Dijkstraは非負辺、0–1 BFSは重み0または1だけが有効です。距離の加算が型に収まり、有限の答えが`T.inf`より小さい必要があります。空グラフに有効な始点はありません。負辺は[Bellman–Ford](bellman_ford.html)、全点対は[Warshall–Floyd](warshall_floyd.html)を選びます。
+
+明示的なグラフでV頂点・E隣接辺とすると、単一始点のheap版はO(V + E log(E+1))時間、距離とheapにO(V+E)領域です。始点seqの長さをKとする一般の場合はO(V + (E+K) log(E+K+1))時間・O(V+E+K)領域です。多重辺や重複始点のqueue要素も数えます。0–1 BFSはO(V+E+K)。暗黙グラフでは隣接生成・hash・ID変換の費用も加わります。
+
+Radix Heap版は別module[dijkstra_radix_heap](dijkstra_radix_heap.html)です。このimportだけで利用できる関数とは説明していません。最短路の選び方は[ガイド](../../guide/shortest_paths.html)へ。

@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>floor_sum_general</title>
+  <title>床関数のべき和（旧実装）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,38 +65,35 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="floor_sum_general">floor_sum_general</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/math/floor_sum_general
+  <main id="content">
+<span class="legacy-reference-anchor" id="floor_sum_general" aria-hidden="true"></span>
+<h1 id="_1">床関数のべき和（旧実装）</h1>
+<p>xのべきと床関数のべきの積を区間で総和する旧実装。通常のimportはコンパイル未対応。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">コンパイル失敗の再現</h2>
+<blockquote>
+<p><strong>既知の不具合の再現</strong> v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">floor_sum_general</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">counts</span> <span class="tok-operator">=</span> <span class="tok-identifier">floor_sum_of_linear_polynomial</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">0.</span><span class="tok-operator">.</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">counts</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">4</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_FLOOR_SUM_GENERAL_HPP* = 1
-proc monoid_pow*[Monoid, U](x: Monoid, exp: U): Monoid =
-proc floor_monoid_product*[Monoid; X, U](x, y: X, N, a, b, m:U):X =
-let d = (m * c - b - 1) div a + 1
-type MonoidForFloorSum*[T; K1, K2: static[int]] = object
-proc op*[CLASS: MonoidForFloorSum](class: typedesc[CLASS], a, b: CLASS):CLASS =
-proc unit*[CLASS: MonoidForFloorSum](class: typedesc[CLASS]): CLASS =
-proc to_x*[CLASS: MonoidForFloorSum](class: typedesc[CLASS]):CLASS =
-proc to_y*[CLASS: MonoidForFloorSum](class: typedesc[CLASS]):CLASS =
-proc floor_sum_of_linear_polynomial_nonnegative*[T;K1, K2: static[int]; U](N, a, b, md: U): array[K1 + 1, array[K2 + 1, T]] =
-proc floor_sum_of_linear_polynomial*[T;K1, K2: static[int];I](rg: Slice[I], a, b, md: I): array[K1 + 1, array[K2 + 1, T]] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">仕様と使い分け</h2>
+<p><code>floor_sum_of_linear_polynomial</code> は各i,jについて <code>x^i floor((ax+b)/m)^j</code> を区間で足す設計です。mを正にし、積ax+bが中間整数型に収まることを前提とします。ユークリッド型の縮約とモノイド累乗を使いますが、通常のimportでは <code>Int128</code> の解決に3版で失敗したため、動作例と計算量の確証は保留です。一次の床関数の和だけなら <a href="../../math.html">floor_sum</a> を使えます。</p>
+<p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="../../math.html">標準のfloor_sum</a></p>
   </main>
 </body>
 </html>

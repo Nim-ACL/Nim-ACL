@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>PartiallyPersistentDSU</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="partiallypersistentdsu">PartiallyPersistentDSU</h1>
 <p><code>PartiallyPersistentDSU</code> is a Union-Find data structure that can answer connectivity and component-size queries for past times.</p>
 <p>You merge vertices with a timestamp <code>t</code>, and query the state at any timestamp.</p>
@@ -288,6 +292,7 @@ pre.nim-line-numbers .code-line::before {
 <li><code>leader</code>, <code>same</code>: almost <code>O(α(n))</code></li>
 <li><code>size</code>: <code>O(log n)</code></li>
 </ul>
+<p><a href="../../guide/trees.html">Choosing how to query changing graphs and past connectivity</a></p>
   </main>
 </body>
 </html>

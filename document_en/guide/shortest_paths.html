@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Choosing shortest path algorithms</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="choosing-shortest-path-algorithms">Choosing shortest path algorithms</h1>
+<blockquote>
+<p>Use Nim 2.2 for the Graph example below. Macro type resolution fails with Nim 1.6.20.</p>
+<p>For v0.5.3, use the distance to test reachability. Call <code>path</code> only on reached vertices.</p>
+</blockquote>
+<h2 id="choose-by-task">Choose by task</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Task</th>
+<th role="columnheader" scope="col">Library</th>
+<th role="columnheader" scope="col">Conditions</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Task" role="cell">Unweighted</td>
+<td data-label="Library" role="cell"><a href="../extra/graph/dijkstra.html">dijkstra01</a></td>
+<td data-label="Conditions" role="cell">Use dijkstra01 with every weight equal to one, in O(V+E).</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Weights zero or one</td>
+<td data-label="Library" role="cell"><a href="../extra/graph/dijkstra.html">dijkstra01</a></td>
+<td data-label="Conditions" role="cell">dijkstra01 supports 0/1 weights and multiple sources.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Nonnegative weights</td>
+<td data-label="Library" role="cell"><a href="../extra/graph/dijkstra.html">Dijkstra</a></td>
+<td data-label="Conditions" role="cell">Negative edges are outside the contract; avoid distance overflow.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Single source with negative edges</td>
+<td data-label="Library" role="cell"><a href="../extra/graph/bellman_ford.html">Bellman-Ford</a></td>
+<td data-label="Conditions" role="cell">Distinguish reachable negative cycles from unreachable vertices.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">All pairs on small graphs</td>
+<td data-label="Library" role="cell"><a href="../extra/graph/warshall_floyd.html">Floyd-Warshall</a></td>
+<td data-label="Conditions" role="cell">O(V³) time and O(V²) space.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Immutable adjacency after construction</td>
+<td data-label="Library" role="cell"><a href="../extra/graph/static_graph.html">CSR / StaticGraph</a></td>
+<td data-label="Conditions" role="cell">Import directly; the Graph facade does not export this module.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="preconditions-and-tradeoffs">Preconditions and tradeoffs</h2>
+<p>Use the existing distance and predecessor result for path restoration. Equal-distance paths do not imply lexicographically minimal restoration. Check multi-source initialization or add a virtual source without changing path costs.</p>
+<h2 id="examples-and-detailed-contracts">Examples and detailed contracts</h2>
+<p>Follow the references above for minimal examples, type parameters and complexity.</p>
+<p><a href="../index.html">Library index</a></p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="get-distance-and-path-from-the-same-search">Get distance and path from the same search</h2>
+<p>This graph has only zero-cost and unit-cost edges. For arbitrary nonnegative edge weights, use dijkstra.
+With dijkstra01, the bound applies to individual edge weights. Total distances can exceed one.</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">graph_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">dijkstra</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">shortest</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">dijkstra01</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">shortest</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">shortest</span><span class="tok-operator">.</span><span class="tok-identifier">path</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span>
+</code></pre>
+<p>This path reconstruction example runs on the tested Nim 2.2 releases. Nim 1.6.20 with C++ and ORC reports a FieldDefect while checking it.</p>
+  </main>
+</body>
+</html>

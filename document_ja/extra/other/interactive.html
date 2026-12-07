@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>interactive</title>
+  <title>対話問題の出力と模擬応答</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,29 +65,38 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="interactive">interactive</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/other/interactive
+  <main id="content">
+<span class="legacy-reference-anchor" id="interactive" aria-hidden="true"></span>
+<h1 id="_1">対話問題の出力と模擬応答</h1>
+<blockquote>
+<p>v0.5.3で利用できる既存インターフェースを使ってください。索引の非収録項目は利用できません。</p>
+</blockquote>
+<p>質問を即座にflushし、テスト時はJudge節から応答を返す。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">出力を確認した最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">strutils</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">interactive</span>
+
+<span class="tok-keyword">const</span> <span class="tok-identifier">DO_TEST</span> <span class="tok-operator">=</span> <span class="tok-identifier">false</span>
+<span class="tok-identifier">solveInteractive</span> <span class="tok-identifier">query</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span>
+  <span class="tok-identifier">askEcho</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;? &quot;</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+
+<span class="tok-identifier">query</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_INTERACTIVE_HPP* = 1
-macro solveInteractive*(head, body:untyped) =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">仕様と使い分け</h2>
+<p><code>solveInteractive</code> は <code>askEcho</code> を定義します。質問の値を連結し、改行とflushを行うので、空白が必要な位置には明示します。<code>DO_TEST</code> が真なら <code>Judge</code> 節を展開し、POSIX pipeで標準入力を差し替えます。下の例は本番モードの出力だけを確認しました。費用は出力文字数と対話ラウンド数に依存します。入力を1トークンずつ扱うだけなら <a href="interactive_reader.html">Interactive Reader</a> を選べます。</p>
   </main>
 </body>
 </html>

@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>operator</title>
+  <title>演算をまとめる既存のOperator tuple</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,40 +65,34 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="operator">operator</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/other/operator
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_OPERATOR_HPP* = 1
-macro getOperator*(head:typedesc, body: untyped):untyped =
-type OperatorType*[hZ, Z, hU, U, hA, A, hS, S, hM, M, hD, D, hIZ, IZ] = tuple[
-template zero*(p: OperatorType):auto =
-template unit*(p: OperatorType):auto =
-template add*[T](p: OperatorType, a, b:T):T =
-template subt*[T](p: OperatorType, a, b:T):T =
-template mult*[T](p: OperatorType, a, b:T):T =
-template `div`*[T](p: OperatorType, a, b:T):T =
-template isZero*[T](p: OperatorType, a:T):bool =
-template getDefaultOperator*(T:typedesc):tuple =
-proc mult(a, b:T):T = a * b
-template getDefaultOperator*(T:typedesc; z, u:T):tuple =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+  <main id="content">
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="operator" aria-hidden="true"></span>
+<h1 id="operator-tuple">演算をまとめる既存のOperator tuple</h1>
+<blockquote>
+<p>浮動小数の零判定の修正は未収録です。負の係数を扱う演算でその判定を使う場合は注意してください。</p>
+</blockquote>
+<p>行列などが使う零・単位元・算術演算を、型付きのtupleへまとめます。</p>
+<h2 id="_1">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">operator</span></span><span class="code-line"><span class="tok-keyword">const</span> <span class="tok-identifier">infinity</span> <span class="tok-operator">=</span> <span class="tok-number">1_000_000</span></span><span class="code-line"><span class="tok-keyword">const</span> <span class="tok-identifier">minPlus</span> <span class="tok-operator">=</span> <span class="tok-identifier">getOperator</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">infinity</span></span><span class="code-line">  <span class="tok-identifier">unit</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line">  <span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">min</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span></span><span class="code-line">  <span class="tok-identifier">mult</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">min</span><span class="tok-punctuation">(</span><span class="tok-identifier">infinity</span><span class="tok-punctuation">,</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">minPlus</span><span class="tok-operator">.</span><span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">infinity</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">minPlus</span><span class="tok-operator">.</span><span class="tok-identifier">unit</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">minPlus</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">9</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">4</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">minPlus</span><span class="tok-operator">.</span><span class="tok-identifier">mult</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">9</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">13</span></span></code></pre>
+<h2 id="api">推奨API</h2>
+<p><code>const p=getOperator(T): ...</code>で必要な演算を定義します。DSLの推奨名はzero/unit/add/subt/mult/divide/isZeroで、getterはp.zero(),p.unit(),p.add(a,b),p.subt(a,b),p.mult(a,b),p.div(a,b),p.isZero(a)です。getDefaultOperator(T)と(T,zero,unit)も既存の入口です。</p>
+<h2 id="_2">前提条件・注意</h2>
+<p>未定義の演算を使うとstaticな検査で拒否します。tupleの構築は結合則・分配則・逆元の存在を証明しません。行列積/累乗には適切なsemiring、消去法には非零pivotが可逆なfieldが必要です。整数の除算をTへcastできても体にはなりません。</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">計算量・使い分け</h2>
+<p>各getterは対応する演算を呼ぶtemplateで、費用はその演算次第です。defaultのfloat isZeroはabs(x)&lt;1e-7で、floatutilsの変更可能なEPSとは独立です。Monoidのe/opとは要求する演算が違い、同じ型体系へ無理に統合しません。</p>
+<p><a href="../../guide/api_examples.html">既存APIの使用例</a> · <a href="../../guide/version_compatibility.html">バージョンの検証範囲</a></p>
   </main>
 </body>
 </html>

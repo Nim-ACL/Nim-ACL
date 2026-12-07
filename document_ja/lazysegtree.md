@@ -15,6 +15,26 @@
 
 また、このライブラリはオラクルとして`op, e, mapping, composition, id`を使用しますが、これらが定数時間で動くものと仮定したときの計算量を記述します。オラクル内部の計算量が $O(f(n))$ である場合はすべての計算量が $O(f(n))$ 倍となります。
 
+## 最小実行例
+
+```nim
+import atcoder/lazysegtree
+type Node = tuple[sum, len: int]
+proc op(a, b: Node): Node = (a.sum + b.sum, a.len + b.len)
+proc e(): Node = (0, 0)
+proc mapping(f: int, x: Node): Node = (x.sum + f * x.len, x.len)
+proc composition(newer, older: int): int = newer + older
+proc identity(): int = 0
+var seg = initLazySegTree[Node, int](
+  @[(sum: 1, len: 1), (sum: 2, len: 1), (sum: 3, len: 1)],
+  op, e, mapping, composition, identity)
+seg.apply(0 ..< 2, 5)
+doAssert seg[1].sum == 7
+doAssert seg.prod(0 ..< 3).sum == 16
+seg[2] = (sum: 10, len: 1)
+doAssert seg.all_prod().sum == 23
+```
+
 ## コンストラクタ
 
 ```nim
@@ -31,7 +51,7 @@
 - $e$ を返す関数 `e():S`
 - 写像の型 `F`
 - $f(x)$ を返す関数 `mapping(f:F, x:S):S`
-- $f \circ g$ を返す関数 `composition(f:F, f:F):F`
+- $f \circ g$ を返す関数 `composition(f:F, g:F):F`
 - $id$ を返す関数 `id():F`
 
 を定義する必要があります。
@@ -215,3 +235,7 @@ var tree = RangeAddMax.initLazySegTree(values)
 callback constructorも維持されます。
 
 <!-- NIM_ACL_LAZY_MONOID_SEGTREE_FACADE_END -->
+
+## 初期化と作用順の注意
+
+`composition(f,g)`はf after gです。get/prod等も遅延作用をpushするためvarの木が必要です。長さconstructorは全葉をe()で初期化します。Sが(sum,len)を持つ場合、本当の零要素が必要なら各葉を(0,1)にしたseqから構築してください。n個の(0,0)を自動で長さ1へ変更する機能ではありません。

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Monoid SegTree facade</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="monoid-segtree-facade">Monoid SegTree facade</h1>
 <h2 id="_1">概要</h2>
 <p><code>monoid_segtree</code>は、Monoid記述子から<code>SegTree</code>と<code>LazySegTree</code>を
@@ -257,6 +261,9 @@ pre.nim-line-numbers .code-line::before {
 <p>既存のcallback constructorやcore moduleは変更しません。
 新しい記述子形式を追加するため、従来のコードもそのまま利用できます。</p>
 <h2 id="import">import</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">monoid_segtree</span>
 </code></pre>
 <p>このimportから次をまとめて利用できます。</p>
@@ -401,33 +408,33 @@ facadeは記述子を既存callback形式へ変換する薄い層です。</p>
 </ul>
 <h2 id="_5">計算量</h2>
 <p>facadeは既存実装へ委譲するため、計算量は変わりません。</p>
-<table>
-<thead>
-<tr>
-<th>操作</th>
-<th style="text-align: right;">計算量</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">操作</th>
+<th role="columnheader" scope="col" style="text-align: right;">計算量</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>構築</td>
-<td style="text-align: right;"><code>O(n)</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="操作" role="cell">構築</td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(n)</code></td>
 </tr>
-<tr>
-<td><code>set</code></td>
-<td style="text-align: right;"><code>O(log n)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>set</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log n)</code></td>
 </tr>
-<tr>
-<td><code>get</code></td>
-<td style="text-align: right;">既存core契約</td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>get</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;">既存core契約</td>
 </tr>
-<tr>
-<td><code>prod</code></td>
-<td style="text-align: right;"><code>O(log n)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>prod</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log n)</code></td>
 </tr>
-<tr>
-<td>LazySegTreeの<code>apply</code></td>
-<td style="text-align: right;"><code>O(log n)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell">LazySegTreeの<code>apply</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log n)</code></td>
 </tr>
 </tbody>
 </table>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Polynomial evaluation at geometric points (Chirp Z)</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="chirp-z" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="chirp_z" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<h1 id="polynomial-evaluation-at-geometric-points-chirp-z">Polynomial evaluation at geometric points (Chirp Z)</h1>
+<blockquote>
+<p>In v0.5.3 a standalone import can leave a required name unresolved. See <a href="multipoint_evaluation_slow.html">multipoint evaluation</a> for the general problem.</p>
+</blockquote>
+<p>Given a polynomial f, first point A, and ratio W, evaluate f(A), f(AW), …, f(AW^(N−1)) in that order.</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
+<h2 id="minimal-example">Minimal example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">algorithm</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">fps</span><span class="tok-punctuation">,</span> <span class="tok-identifier">chirp_z</span><span class="tok-punctuation">]</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">f</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-comment"># f(2), f(6), f(18)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">ChirpZ</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span></span><span class="code-line">  <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">7</span><span class="tok-punctuation">,</span> <span class="tok-number">43</span><span class="tok-punctuation">,</span> <span class="tok-number">343</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">ChirpZ</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span></span><span class="code-line">  <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">7</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">f</span> <span class="tok-operator">==</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span></code></pre>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="usage-and-requirements">Usage and requirements</h2>
+<p><code>ChirpZ(f, W, N, A)</code> returns N values. Omitting A selects A=1. Omit N or pass −1 to use the length of f. Otherwise N must be nonnegative. N=0 returns an empty sequence, and an empty coefficient sequence gives N zeros. With W=0, the first point is A and the remaining points are zero.</p>
+<p>For W≠0, W must be invertible and the coefficient type, modulus and transform length must support the required <a href="../../convolution.html">convolution</a>. For M coefficients, preparation uses O(M+N) work and one convolution of lengths M and M+N. For evaluation points that do not follow a geometric progression, see <a href="multipoint_evaluation.html">multipoint evaluation</a>.</p>
+<p>The example was checked under refc and ORC on all three supported Nim versions. A separate, longer input produces an incorrect result under Nim 1.6.20 ORC both before and after the import fix.</p>
+  </main>
+</body>
+</html>

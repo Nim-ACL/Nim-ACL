@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>reader</title>
+  <title>整数・実数・文字列の逐次入出力（Reader）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,34 +65,42 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="reader">reader</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/other/reader
+  <main id="content">
+<h1 id="reader">整数・実数・文字列の逐次入出力（Reader）</h1>
+<blockquote>
+<p>v0.5.3ではFile入力の最後のトークンの後に改行または空白が必要です。</p>
+</blockquote>
+<p>標準入力やファイルから、区切り文字で分けたトークンを一つずつ読みます。<code>nextInt</code>、<code>nextFloat</code>、<code>nextString</code> で読み取る型を選べます。標準出力には、値を区切って書く <code>print</code> と <code>print0</code> も用意しています。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_1">最小例</h2>
+<blockquote>
+<p><strong>入力・実行環境</strong> 例の入力はコード内の文字列です。 一括実行検証では対象外です。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">streams</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">reader</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">input</span> <span class="tok-operator">=</span> <span class="tok-identifier">newStringStream</span><span class="tok-punctuation">(</span><span class="tok-string">&quot; -42 word 2.5 &quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">input</span><span class="tok-operator">.</span><span class="tok-identifier">nextInt</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">-</span><span class="tok-number">42</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">input</span><span class="tok-operator">.</span><span class="tok-identifier">nextString</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;word&quot;</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">input</span><span class="tok-operator">.</span><span class="tok-identifier">nextFloat</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">2.5</span>
+<span class="tok-identifier">input</span><span class="tok-operator">.</span><span class="tok-identifier">close</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_EXTRA_OTHER_READER_HPP* = 1
-proc nextString*(f:auto = stdin): string =
-proc nextInt*(f:auto = stdin): int = parseInt(f.nextString)
-proc nextFloat*(f:auto = stdin): float = parseFloat(f.nextString)
-proc toStr*[T](v:T):string =
-proc print0*(x: varargs[string, toStr]; sep:string):string{.discardable.} =
-var print*:proc(x: varargs[string, toStr]) print = proc(x: varargs[string, toStr]) =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_2">仕様と前提</h2>
+<p><code>Stream</code> は <code>readChar</code> がEOFでNULを返します。最後の非空トークンは読めますが、トークンがない状態で再度読むと終了しないため、件数が明確な入力に使ってください。対話入力で明示した <code>File</code> の契約が必要な場合は <a href="interactive_reader.html">interactive_reader</a> を参照してください。</p>
+<p>トークン読み取りは、読み飛ばす区切りとトークンの長さに比例します。<code>print0</code> は区切りを指定でき、末尾に改行を付けて書き込んだ文字列を返します。</p>
   </main>
 </body>
 </html>

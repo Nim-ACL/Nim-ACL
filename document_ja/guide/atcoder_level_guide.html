@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AtCoder 色別ライブラリガイド</title>
   <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,40 +245,42 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../index.html">
       <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="atcoder">AtCoder 色別ライブラリガイド</h1>
 <p>このページでは、Nim-ACL のライブラリを AtCoder のおおまかな色帯に合わせて分類します。</p>
 <p>分類は絶対的なものではありません。同じアルゴリズムでも、問題への気づき方や他の技法との組み合わせによって難易度は大きく変わります。</p>
 <p>ここでは、次の目安を使います。</p>
-<table>
-<thead>
-<tr>
-<th>区分</th>
-<th>色の目安</th>
-<th>想定</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">区分</th>
+<th role="columnheader" scope="col">色の目安</th>
+<th role="columnheader" scope="col">想定</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>初級</td>
-<td>灰・茶・緑以下</td>
-<td>ABC の A〜D、基本的な E</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="区分" role="cell">初級</td>
+<td data-label="色の目安" role="cell">灰・茶・緑以下</td>
+<td data-label="想定" role="cell">ABC の A〜D、基本的な E</td>
 </tr>
-<tr>
-<td>中級</td>
-<td>水・青以下</td>
-<td>ABC E〜F、ARC の基本問題</td>
+<tr role="row">
+<td data-label="区分" role="cell">中級</td>
+<td data-label="色の目安" role="cell">水・青以下</td>
+<td data-label="想定" role="cell">ABC E〜F、ARC の基本問題</td>
 </tr>
-<tr>
-<td>上級</td>
-<td>黄以上</td>
-<td>ARC 上位、AGC、CF Div.1、Library Checker 上級</td>
+<tr role="row">
+<td data-label="区分" role="cell">上級</td>
+<td data-label="色の目安" role="cell">黄以上</td>
+<td data-label="想定" role="cell">ARC 上位、AGC、CF Div.1、Library Checker 上級</td>
 </tr>
 </tbody>
 </table>
@@ -304,87 +308,87 @@ AtCoder Algorithm Lectures の難易度 1〜9 とは別の指標です。</p>
 </ol>
 <p>ことが重要です。</p>
 <h2 id="_3">最初に覚えたいもの</h2>
-<table>
-<thead>
-<tr>
-<th>分野</th>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">分野</th>
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>配列</td>
-<td><a href="../extra/algorithm/coordinate_compression.html">Coordinate Compression</a></td>
-<td style="text-align: right;">必須</td>
-<td>大きい座標を <code>0 ..&lt; k</code> に圧縮</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="分野" role="cell">配列</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/algorithm/coordinate_compression.html">Coordinate Compression</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">大きい座標を <code>0 ..&lt; k</code> に圧縮</td>
 </tr>
-<tr>
-<td>配列</td>
-<td><a href="../extra/algorithm/run_length_encoding.html">Run-Length Encoding</a></td>
-<td style="text-align: right;">必須</td>
-<td>連続する同値要素を run にまとめる</td>
+<tr role="row">
+<td data-label="分野" role="cell">配列</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/algorithm/run_length_encoding.html">Run-Length Encoding</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">連続する同値要素を run にまとめる</td>
 </tr>
-<tr>
-<td>集合</td>
-<td><a href="../extra/structure/mex_set.html">MexSet</a></td>
-<td style="text-align: right;">推奨</td>
-<td>動的な mex</td>
+<tr role="row">
+<td data-label="分野" role="cell">集合</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/mex_set.html">MexSet</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">動的な mex</td>
 </tr>
-<tr>
-<td>集合</td>
-<td><a href="../extra/structure/sorted_set_map.html">SortedSet / SortedMap</a></td>
-<td style="text-align: right;">推奨</td>
-<td>順序付き集合・写像</td>
+<tr role="row">
+<td data-label="分野" role="cell">集合</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/sorted_set_map.html">SortedSet / SortedMap</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">順序付き集合・写像</td>
 </tr>
-<tr>
-<td>graph</td>
-<td>Dijkstra</td>
-<td style="text-align: right;">必須</td>
-<td>非負辺の最短路</td>
+<tr role="row">
+<td data-label="分野" role="cell">graph</td>
+<td data-label="ライブラリ" role="cell">Dijkstra</td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">非負辺の最短路</td>
 </tr>
-<tr>
-<td>graph</td>
-<td>0-1 BFS / Dijkstra01</td>
-<td style="text-align: right;">推奨</td>
-<td>重みが 0/1 の最短路</td>
+<tr role="row">
+<td data-label="分野" role="cell">graph</td>
+<td data-label="ライブラリ" role="cell">0-1 BFS / Dijkstra01</td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">重みが 0/1 の最短路</td>
 </tr>
-<tr>
-<td>graph</td>
-<td>Topological Sort</td>
-<td style="text-align: right;">必須</td>
-<td>DAG の順序・DP</td>
+<tr role="row">
+<td data-label="分野" role="cell">graph</td>
+<td data-label="ライブラリ" role="cell">Topological Sort</td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">DAG の順序・DP</td>
 </tr>
-<tr>
-<td>graph</td>
-<td>Cycle Detection</td>
-<td style="text-align: right;">推奨</td>
-<td>graph の cycle 判定</td>
+<tr role="row">
+<td data-label="分野" role="cell">graph</td>
+<td data-label="ライブラリ" role="cell">Cycle Detection</td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">graph の cycle 判定</td>
 </tr>
-<tr>
-<td>graph</td>
-<td>Kruskal / Prim</td>
-<td style="text-align: right;">推奨</td>
-<td>最小全域木</td>
+<tr role="row">
+<td data-label="分野" role="cell">graph</td>
+<td data-label="ライブラリ" role="cell">Kruskal / Prim</td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">最小全域木</td>
 </tr>
-<tr>
-<td>graph</td>
-<td><a href="../extra/graph/functional_graph.html">Functional Graph / Doubling</a></td>
-<td style="text-align: right;">推奨</td>
-<td>写像を <code>k</code> 回適用</td>
+<tr role="row">
+<td data-label="分野" role="cell">graph</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/functional_graph.html">Functional Graph / Doubling</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">写像を <code>k</code> 回適用</td>
 </tr>
-<tr>
-<td>文字列</td>
-<td><a href="../extra/string/kmp.html">KMP / Prefix Function</a></td>
-<td style="text-align: right;">推奨</td>
-<td>pattern 検索・周期</td>
+<tr role="row">
+<td data-label="分野" role="cell">文字列</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/string/kmp.html">KMP / Prefix Function</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">pattern 検索・周期</td>
 </tr>
-<tr>
-<td>幾何</td>
-<td><a href="../extra/geometry/geometry.html">Geometry facade</a></td>
-<td style="text-align: right;">発展</td>
-<td>点・直線・円の基本操作</td>
+<tr role="row">
+<td data-label="分野" role="cell">幾何</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/geometry/geometry.html">Geometry facade</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">点・直線・円の基本操作</td>
 </tr>
 </tbody>
 </table>
@@ -434,49 +438,49 @@ AtCoder Algorithm Lectures の難易度 1〜9 とは別の指標です。</p>
 <li>KMP</li>
 </ol>
 <h2 id="_5">初級の逆引き</h2>
-<table>
-<thead>
-<tr>
-<th>問題文の特徴</th>
-<th>候補</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">問題文の特徴</th>
+<th role="columnheader" scope="col">候補</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>値が <code>10^9</code> だが種類数は少ない</td>
-<td>Coordinate Compression</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="問題文の特徴" role="cell">値が <code>10^9</code> だが種類数は少ない</td>
+<td data-label="候補" role="cell">Coordinate Compression</td>
 </tr>
-<tr>
-<td>同じ文字・値が連続している</td>
-<td>Run-Length Encoding</td>
+<tr role="row">
+<td data-label="問題文の特徴" role="cell">同じ文字・値が連続している</td>
+<td data-label="候補" role="cell">Run-Length Encoding</td>
 </tr>
-<tr>
-<td><code>k</code> 回移動し、<code>k</code> が非常に大きい</td>
-<td>Functional Graph / Doubling</td>
+<tr role="row">
+<td data-label="問題文の特徴" role="cell"><code>k</code> 回移動し、<code>k</code> が非常に大きい</td>
+<td data-label="候補" role="cell">Functional Graph / Doubling</td>
 </tr>
-<tr>
-<td>連結成分を追加しながら管理</td>
-<td>DSU</td>
+<tr role="row">
+<td data-label="問題文の特徴" role="cell">連結成分を追加しながら管理</td>
+<td data-label="候補" role="cell">DSU</td>
 </tr>
-<tr>
-<td>prefix sum を更新したい</td>
-<td>Fenwick Tree</td>
+<tr role="row">
+<td data-label="問題文の特徴" role="cell">prefix sum を更新したい</td>
+<td data-label="候補" role="cell">Fenwick Tree</td>
 </tr>
-<tr>
-<td>pattern の全出現位置</td>
-<td>KMP</td>
+<tr role="row">
+<td data-label="問題文の特徴" role="cell">pattern の全出現位置</td>
+<td data-label="候補" role="cell">KMP</td>
 </tr>
-<tr>
-<td>mex を追加・削除付きで求める</td>
-<td>MexSet</td>
+<tr role="row">
+<td data-label="問題文の特徴" role="cell">mex を追加・削除付きで求める</td>
+<td data-label="候補" role="cell">MexSet</td>
 </tr>
-<tr>
-<td>最短路、辺重みが非負</td>
-<td>Dijkstra</td>
+<tr role="row">
+<td data-label="問題文の特徴" role="cell">最短路、辺重みが非負</td>
+<td data-label="候補" role="cell">Dijkstra</td>
 </tr>
-<tr>
-<td>依存関係・先行順序</td>
-<td>Topological Sort</td>
+<tr role="row">
+<td data-label="問題文の特徴" role="cell">依存関係・先行順序</td>
+<td data-label="候補" role="cell">Topological Sort</td>
 </tr>
 </tbody>
 </table>
@@ -492,192 +496,192 @@ AtCoder Algorithm Lectures の難易度 1〜9 とは別の指標です。</p>
 </ul>
 <p>を見分けます。</p>
 <h2 id="query">区間 query・集合</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/structure/sparse_table.html">Sparse Table</a></td>
-<td style="text-align: right;">推奨</td>
-<td>静的・冪等な区間 query</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/sparse_table.html">Sparse Table</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">静的・冪等な区間 query</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/disjoint_sparse_table.html">Disjoint Sparse Table</a></td>
-<td style="text-align: right;">推奨</td>
-<td>静的・結合的な区間 query</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/disjoint_sparse_table.html">Disjoint Sparse Table</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">静的・結合的な区間 query</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/fast_set.html">FastSet</a></td>
-<td style="text-align: right;">推奨</td>
-<td>successor / predecessor</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/fast_set.html">FastSet</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">successor / predecessor</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/binary_trie.html">Binary Trie</a></td>
-<td style="text-align: right;">必須</td>
-<td>XOR 最小・最大</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/binary_trie.html">Binary Trie</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">XOR 最小・最大</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/wavelet_matrix.html">Wavelet Matrix</a></td>
-<td style="text-align: right;">発展</td>
-<td>区間 k-th、頻度、rank</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/wavelet_matrix.html">Wavelet Matrix</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">区間 k-th、頻度、rank</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/segtree_2d.html">SegTree2D</a></td>
-<td style="text-align: right;">発展</td>
-<td>二次元点・矩形 query</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/segtree_2d.html">SegTree2D</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">二次元点・矩形 query</td>
 </tr>
-<tr>
-<td><a href="../extra/algorithm/mo.html">Mo's Algorithm</a></td>
-<td style="text-align: right;">推奨</td>
-<td>offline range query</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/algorithm/mo.html">Mo's Algorithm</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">offline range query</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/cartesian_tree.html">Cartesian Tree</a></td>
-<td style="text-align: right;">発展</td>
-<td>RMQ、単調 stack、木への変換</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/cartesian_tree.html">Cartesian Tree</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">RMQ、単調 stack、木への変換</td>
 </tr>
 </tbody>
 </table>
 <h2 id="dp">最適化 DP・直線集合</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/structure/convex_hull_trick_add_monotone.html">Convex Hull Trick Add Monotone</a></td>
-<td style="text-align: right;">発展</td>
-<td>傾きが単調な一次関数 DP</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/convex_hull_trick_add_monotone.html">Convex Hull Trick Add Monotone</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">傾きが単調な一次関数 DP</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/li_chao_tree.html">Li Chao Tree</a></td>
-<td style="text-align: right;">発展</td>
-<td>一般的な一次関数最小値 query</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/li_chao_tree.html">Li Chao Tree</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">一般的な一次関数最小値 query</td>
 </tr>
-<tr>
-<td>Lazy Segment Tree</td>
-<td style="text-align: right;">必須</td>
-<td>区間更新・区間 query</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Lazy Segment Tree</td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">区間更新・区間 query</td>
 </tr>
-<tr>
-<td>Dual Fenwick Tree</td>
-<td style="text-align: right;">推奨</td>
-<td>区間更新・点取得</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Dual Fenwick Tree</td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">区間更新・点取得</td>
 </tr>
 </tbody>
 </table>
 <h2 id="xor">XOR・数学</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/math/xor_basis.html">XOR Basis</a></td>
-<td style="text-align: right;">推奨</td>
-<td>subset XOR、cycle XOR</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/math/xor_basis.html">XOR Basis</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">subset XOR、cycle XOR</td>
 </tr>
-<tr>
-<td>Binary Trie</td>
-<td style="text-align: right;">必須</td>
-<td>集合内の値との XOR 最適化</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Binary Trie</td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">集合内の値との XOR 最適化</td>
 </tr>
-<tr>
-<td>modint</td>
-<td style="text-align: right;">必須</td>
-<td>mod 計算</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">modint</td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">mod 計算</td>
 </tr>
-<tr>
-<td>convolution</td>
-<td style="text-align: right;">発展</td>
-<td>多項式積・数え上げ</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">convolution</td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">多項式積・数え上げ</td>
 </tr>
 </tbody>
 </table>
 <h2 id="_7">文字列</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/string/manacher.html">Manacher</a></td>
-<td style="text-align: right;">推奨</td>
-<td>回文半径・回文判定</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/string/manacher.html">Manacher</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">回文半径・回文判定</td>
 </tr>
-<tr>
-<td><a href="../extra/string/aho_corasick.html">Aho-Corasick</a></td>
-<td style="text-align: right;">推奨</td>
-<td>複数 pattern matching</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/string/aho_corasick.html">Aho-Corasick</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">複数 pattern matching</td>
 </tr>
-<tr>
-<td><a href="../extra/string/minimum_rotation.html">Minimum Rotation / Booth</a></td>
-<td style="text-align: right;">発展</td>
-<td>最小巡回表現</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/string/minimum_rotation.html">Minimum Rotation / Booth</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">最小巡回表現</td>
 </tr>
-<tr>
-<td>Rolling Hash</td>
-<td style="text-align: right;">推奨</td>
-<td>substring 比較・LCP</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Rolling Hash</td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">substring 比較・LCP</td>
 </tr>
-<tr>
-<td>Suffix Array / LCP</td>
-<td style="text-align: right;">推奨</td>
-<td>substring の順序・検索</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Suffix Array / LCP</td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">substring の順序・検索</td>
 </tr>
 </tbody>
 </table>
 <h2 id="dp_1">木 DP</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/graph/rerooting_dp.html">Rerooting DP</a></td>
-<td style="text-align: right;">必須</td>
-<td>全頂点を root とした木 DP</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/rerooting_dp.html">Rerooting DP</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">全頂点を root とした木 DP</td>
 </tr>
-<tr>
-<td>Heavy-Light Decomposition</td>
-<td style="text-align: right;">発展</td>
-<td>木上の path query</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Heavy-Light Decomposition</td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">木上の path query</td>
 </tr>
-<tr>
-<td>LCA / Binary Lifting</td>
-<td style="text-align: right;">必須</td>
-<td>ancestor、距離、path</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">LCA / Binary Lifting</td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">ancestor、距離、path</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/euler_tour.html">Euler Tour</a></td>
-<td style="text-align: right;">推奨</td>
-<td>subtree を区間へ変換</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/euler_tour.html">Euler Tour</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">subtree を区間へ変換</td>
 </tr>
-<tr>
-<td>Weighted Union Find</td>
-<td style="text-align: right;">推奨</td>
-<td>差分制約・potential</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Weighted Union Find</td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">差分制約・potential</td>
 </tr>
 </tbody>
 </table>
@@ -697,80 +701,80 @@ AtCoder Algorithm Lectures の難易度 1〜9 とは別の指標です。</p>
 <li>Li Chao Tree</li>
 </ol>
 <h2 id="data-structure">区間 data structure の使い分け</h2>
-<table>
-<thead>
-<tr>
-<th>条件</th>
-<th>選ぶもの</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">条件</th>
+<th role="columnheader" scope="col">選ぶもの</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>静的、min/max/gcd</td>
-<td>Sparse Table</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="条件" role="cell">静的、min/max/gcd</td>
+<td data-label="選ぶもの" role="cell">Sparse Table</td>
 </tr>
-<tr>
-<td>静的、sum/product/concat</td>
-<td>Disjoint Sparse Table</td>
+<tr role="row">
+<td data-label="条件" role="cell">静的、sum/product/concat</td>
+<td data-label="選ぶもの" role="cell">Disjoint Sparse Table</td>
 </tr>
-<tr>
-<td>点更新あり</td>
-<td>Segment Tree</td>
+<tr role="row">
+<td data-label="条件" role="cell">点更新あり</td>
+<td data-label="選ぶもの" role="cell">Segment Tree</td>
 </tr>
-<tr>
-<td>区間更新あり</td>
-<td>Lazy Segment Tree</td>
+<tr role="row">
+<td data-label="条件" role="cell">区間更新あり</td>
+<td data-label="選ぶもの" role="cell">Lazy Segment Tree</td>
 </tr>
-<tr>
-<td>offline、add/remove が軽い</td>
-<td>Mo</td>
+<tr role="row">
+<td data-label="条件" role="cell">offline、add/remove が軽い</td>
+<td data-label="選ぶもの" role="cell">Mo</td>
 </tr>
-<tr>
-<td>区間 k-th / rank / frequency</td>
-<td>Wavelet Matrix</td>
+<tr role="row">
+<td data-label="条件" role="cell">区間 k-th / rank / frequency</td>
+<td data-label="選ぶもの" role="cell">Wavelet Matrix</td>
 </tr>
-<tr>
-<td>二次元座標</td>
-<td>SegTree2D</td>
+<tr role="row">
+<td data-label="条件" role="cell">二次元座標</td>
+<td data-label="選ぶもの" role="cell">SegTree2D</td>
 </tr>
 </tbody>
 </table>
 <h2 id="_9">文字列の使い分け</h2>
-<table>
-<thead>
-<tr>
-<th>欲しいもの</th>
-<th>選ぶもの</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">欲しいもの</th>
+<th role="columnheader" scope="col">選ぶもの</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>1 pattern の検索</td>
-<td>KMP</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="欲しいもの" role="cell">1 pattern の検索</td>
+<td data-label="選ぶもの" role="cell">KMP</td>
 </tr>
-<tr>
-<td>多数 pattern の検索</td>
-<td>Aho-Corasick</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">多数 pattern の検索</td>
+<td data-label="選ぶもの" role="cell">Aho-Corasick</td>
 </tr>
-<tr>
-<td>substring の hash 比較</td>
-<td>Rolling Hash</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">substring の hash 比較</td>
+<td data-label="選ぶもの" role="cell">Rolling Hash</td>
 </tr>
-<tr>
-<td>回文判定・回文半径</td>
-<td>Manacher</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">回文判定・回文半径</td>
+<td data-label="選ぶもの" role="cell">Manacher</td>
 </tr>
-<tr>
-<td>最小巡回表現</td>
-<td>Minimum Rotation</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">最小巡回表現</td>
+<td data-label="選ぶもの" role="cell">Minimum Rotation</td>
 </tr>
-<tr>
-<td>substring の辞書順</td>
-<td>Suffix Array</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">substring の辞書順</td>
+<td data-label="選ぶもの" role="cell">Suffix Array</td>
 </tr>
-<tr>
-<td>異なる substring の状態</td>
-<td>Suffix Automaton</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">異なる substring の状態</td>
+<td data-label="選ぶもの" role="cell">Suffix Automaton</td>
 </tr>
 </tbody>
 </table>
@@ -786,264 +790,264 @@ AtCoder Algorithm Lectures の難易度 1〜9 とは別の指標です。</p>
 </ul>
 <p>が必要になります。</p>
 <h2 id="graphrollback">動的 graph・rollback</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/structure/rollback_dsu.html">Rollback DSU</a></td>
-<td style="text-align: right;">必須</td>
-<td>DSU の状態を巻き戻す</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/rollback_dsu.html">Rollback DSU</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">DSU の状態を巻き戻す</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/offline_dynamic_connectivity.html">Offline Dynamic Connectivity</a></td>
-<td style="text-align: right;">必須</td>
-<td>辺追加・削除付き連結性</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/offline_dynamic_connectivity.html">Offline Dynamic Connectivity</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">辺追加・削除付き連結性</td>
 </tr>
-<tr>
-<td>Partially Persistent DSU</td>
-<td style="text-align: right;">発展</td>
-<td>過去時刻の DSU query</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Partially Persistent DSU</td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">過去時刻の DSU query</td>
 </tr>
 </tbody>
 </table>
 <h3 id="dsu_1">DSU の使い分け</h3>
-<table>
-<thead>
-<tr>
-<th>問題</th>
-<th>選ぶもの</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">問題</th>
+<th role="columnheader" scope="col">選ぶもの</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>現在の連結状態だけ</td>
-<td>DSU</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="問題" role="cell">現在の連結状態だけ</td>
+<td data-label="選ぶもの" role="cell">DSU</td>
 </tr>
-<tr>
-<td>DFS / 分割統治で状態を戻す</td>
-<td>Rollback DSU</td>
+<tr role="row">
+<td data-label="問題" role="cell">DFS / 分割統治で状態を戻す</td>
+<td data-label="選ぶもの" role="cell">Rollback DSU</td>
 </tr>
-<tr>
-<td>各辺の有効時間区間がある</td>
-<td>Offline Dynamic Connectivity</td>
+<tr role="row">
+<td data-label="問題" role="cell">各辺の有効時間区間がある</td>
+<td data-label="選ぶもの" role="cell">Offline Dynamic Connectivity</td>
 </tr>
-<tr>
-<td>過去時刻の状態を直接 query</td>
-<td>Partially Persistent DSU</td>
+<tr role="row">
+<td data-label="問題" role="cell">過去時刻の状態を直接 query</td>
+<td data-label="選ぶもの" role="cell">Partially Persistent DSU</td>
 </tr>
 </tbody>
 </table>
 <h2 id="subtree-query">木の圧縮・subtree query</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/graph/virtual_tree.html">Virtual Tree</a></td>
-<td style="text-align: right;">必須</td>
-<td>指定頂点集合だけの圧縮木</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/virtual_tree.html">Virtual Tree</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">指定頂点集合だけの圧縮木</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/dsu_on_tree.html">DSU on Tree</a></td>
-<td style="text-align: right;">必須</td>
-<td>各 subtree の頻度集計</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/dsu_on_tree.html">DSU on Tree</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">各 subtree の頻度集計</td>
 </tr>
-<tr>
-<td>Rerooting DP</td>
-<td style="text-align: right;">必須</td>
-<td>全 root に対する木 DP</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Rerooting DP</td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">全 root に対する木 DP</td>
 </tr>
-<tr>
-<td>Link-Cut Tree</td>
-<td style="text-align: right;">内部・高度</td>
-<td>動的 forest</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Link-Cut Tree</td>
+<td data-label="重要度" role="cell" style="text-align: right;">内部・高度</td>
+<td data-label="典型的な用途" role="cell">動的 forest</td>
 </tr>
 </tbody>
 </table>
 <h2 id="graph">無向 graph 分解</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/graph/undirected_decomposition.html">Undirected Graph Decomposition</a></td>
-<td style="text-align: right;">必須</td>
-<td>Low-link 分解の共通 API</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/undirected_decomposition.html">Undirected Graph Decomposition</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">Low-link 分解の共通 API</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/biconnected_components.html">Biconnected Components</a></td>
-<td style="text-align: right;">推奨</td>
-<td>関節点で分かれる block</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/biconnected_components.html">Biconnected Components</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">関節点で分かれる block</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/two_edge_connected_components.html">Two-Edge-Connected Components</a></td>
-<td style="text-align: right;">推奨</td>
-<td>橋を除いた component</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/two_edge_connected_components.html">Two-Edge-Connected Components</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">橋を除いた component</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/block_cut_tree.html">Block-Cut Tree</a></td>
-<td style="text-align: right;">発展</td>
-<td>block と articulation の木</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/graph/block_cut_tree.html">Block-Cut Tree</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">block と articulation の木</td>
 </tr>
 </tbody>
 </table>
 <h3 id="low-link">Low-link 系の使い分け</h3>
-<table>
-<thead>
-<tr>
-<th>欲しいもの</th>
-<th>選ぶもの</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">欲しいもの</th>
+<th role="columnheader" scope="col">選ぶもの</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>bridge / articulation point</td>
-<td>LowLink</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="欲しいもの" role="cell">bridge / articulation point</td>
+<td data-label="選ぶもの" role="cell">LowLink</td>
 </tr>
-<tr>
-<td>関節点で分かれる component</td>
-<td>Biconnected Components</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">関節点で分かれる component</td>
+<td data-label="選ぶもの" role="cell">Biconnected Components</td>
 </tr>
-<tr>
-<td>bridge で分かれる component</td>
-<td>Two-Edge-Connected Components</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">bridge で分かれる component</td>
+<td data-label="選ぶもの" role="cell">Two-Edge-Connected Components</td>
 </tr>
-<tr>
-<td>component を木として DP</td>
-<td>Block-Cut Tree</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">component を木として DP</td>
+<td data-label="選ぶもの" role="cell">Block-Cut Tree</td>
 </tr>
 </tbody>
 </table>
 <h2 id="_11">高度な文字列</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/string/suffix_automaton.html">Suffix Automaton</a></td>
-<td style="text-align: right;">推奨</td>
-<td>異なる substring・出現回数</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/string/suffix_automaton.html">Suffix Automaton</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">異なる substring・出現回数</td>
 </tr>
-<tr>
-<td><a href="../extra/string/palindromic_tree.html">Palindromic Tree / Eertree</a></td>
-<td style="text-align: right;">発展</td>
-<td>異なる回文・回文 suffix DP</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/string/palindromic_tree.html">Palindromic Tree / Eertree</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">異なる回文・回文 suffix DP</td>
 </tr>
-<tr>
-<td>Aho-Corasick</td>
-<td style="text-align: right;">推奨</td>
-<td>automaton 上の文字列 DP</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Aho-Corasick</td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">automaton 上の文字列 DP</td>
 </tr>
-<tr>
-<td>Suffix Array / LCP</td>
-<td style="text-align: right;">必須</td>
-<td>substring の順序構造</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Suffix Array / LCP</td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">substring の順序構造</td>
 </tr>
 </tbody>
 </table>
 <h3 id="algorithm">回文 algorithm の使い分け</h3>
-<table>
-<thead>
-<tr>
-<th>欲しいもの</th>
-<th>選ぶもの</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">欲しいもの</th>
+<th role="columnheader" scope="col">選ぶもの</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>各中心の回文半径</td>
-<td>Manacher</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="欲しいもの" role="cell">各中心の回文半径</td>
+<td data-label="選ぶもの" role="cell">Manacher</td>
 </tr>
-<tr>
-<td>substring が回文か</td>
-<td>Manacher</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">substring が回文か</td>
+<td data-label="選ぶもの" role="cell">Manacher</td>
 </tr>
-<tr>
-<td>異なる回文の一覧</td>
-<td>Palindromic Tree</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">異なる回文の一覧</td>
+<td data-label="選ぶもの" role="cell">Palindromic Tree</td>
 </tr>
-<tr>
-<td>回文ごとの出現回数</td>
-<td>Palindromic Tree</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">回文ごとの出現回数</td>
+<td data-label="選ぶもの" role="cell">Palindromic Tree</td>
 </tr>
-<tr>
-<td>回文 suffix を使う DP</td>
-<td>Palindromic Tree</td>
+<tr role="row">
+<td data-label="欲しいもの" role="cell">回文 suffix を使う DP</td>
+<td data-label="選ぶもの" role="cell">Palindromic Tree</td>
 </tr>
 </tbody>
 </table>
 <h2 id="_12">多項式・高度な数学</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/math/fps.html">FPS facade</a></td>
-<td style="text-align: right;">発展</td>
-<td>形式的冪級数</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/math/fps.html">FPS facade</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">形式的冪級数</td>
 </tr>
-<tr>
-<td>convolution / NTT</td>
-<td style="text-align: right;">必須</td>
-<td>多項式積</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">convolution / NTT</td>
+<td data-label="重要度" role="cell" style="text-align: right;">必須</td>
+<td data-label="典型的な用途" role="cell">多項式積</td>
 </tr>
-<tr>
-<td>Arbitrary Mod Combination</td>
-<td style="text-align: right;">推奨</td>
-<td>合成数 mod の組合せ</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">Arbitrary Mod Combination</td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">合成数 mod の組合せ</td>
 </tr>
-<tr>
-<td>XOR Basis</td>
-<td style="text-align: right;">推奨</td>
-<td>GF(2) 線形代数</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell">XOR Basis</td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">GF(2) 線形代数</td>
 </tr>
 </tbody>
 </table>
 <h2 id="data-structure_1">高度な静的・永続区間 data structure</h2>
-<table>
-<thead>
-<tr>
-<th>ライブラリ</th>
-<th style="text-align: right;">重要度</th>
-<th>典型的な用途</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col" style="text-align: right;">重要度</th>
+<th role="columnheader" scope="col">典型的な用途</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/structure/sqrt_tree.html">Sqrt Tree</a></td>
-<td style="text-align: right;">発展</td>
-<td>静的モノイド列の大量区間 query</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/sqrt_tree.html">Sqrt Tree</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">発展</td>
+<td data-label="典型的な用途" role="cell">静的モノイド列の大量区間 query</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/persistent_segment_tree.html">Persistent Segment Tree</a></td>
-<td style="text-align: right;">推奨</td>
-<td>過去 version の区間 query</td>
+<tr role="row">
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/persistent_segment_tree.html">Persistent Segment Tree</a></td>
+<td data-label="重要度" role="cell" style="text-align: right;">推奨</td>
+<td data-label="典型的な用途" role="cell">過去 version の区間 query</td>
 </tr>
 </tbody>
 </table>
@@ -1076,153 +1080,153 @@ AtCoder Algorithm Lectures の難易度 1〜9 とは別の指標です。</p>
 <hr>
 <h1 id="_14">目的別の逆引き</h1>
 <h2 id="xor_1">XOR</h2>
-<table>
-<thead>
-<tr>
-<th>問題</th>
-<th>ライブラリ</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">問題</th>
+<th role="columnheader" scope="col">ライブラリ</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>集合中の値との XOR 最大・最小</td>
-<td>Binary Trie</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="問題" role="cell">集合中の値との XOR 最大・最小</td>
+<td data-label="ライブラリ" role="cell">Binary Trie</td>
 </tr>
-<tr>
-<td>subset XOR で作れる値</td>
-<td>XOR Basis</td>
+<tr role="row">
+<td data-label="問題" role="cell">subset XOR で作れる値</td>
+<td data-label="ライブラリ" role="cell">XOR Basis</td>
 </tr>
-<tr>
-<td>区間 XOR basis</td>
-<td>Segment Tree + XOR Basis</td>
+<tr role="row">
+<td data-label="問題" role="cell">区間 XOR basis</td>
+<td data-label="ライブラリ" role="cell">Segment Tree + XOR Basis</td>
 </tr>
-<tr>
-<td>graph の cycle XOR</td>
-<td>XOR Basis</td>
+<tr role="row">
+<td data-label="問題" role="cell">graph の cycle XOR</td>
+<td data-label="ライブラリ" role="cell">XOR Basis</td>
 </tr>
 </tbody>
 </table>
 <h2 id="_15">回文</h2>
-<table>
-<thead>
-<tr>
-<th>問題</th>
-<th>ライブラリ</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">問題</th>
+<th role="columnheader" scope="col">ライブラリ</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>最長回文 substring</td>
-<td>Manacher</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="問題" role="cell">最長回文 substring</td>
+<td data-label="ライブラリ" role="cell">Manacher</td>
 </tr>
-<tr>
-<td>多数の回文判定</td>
-<td>Manacher</td>
+<tr role="row">
+<td data-label="問題" role="cell">多数の回文判定</td>
+<td data-label="ライブラリ" role="cell">Manacher</td>
 </tr>
-<tr>
-<td>異なる回文数</td>
-<td>Palindromic Tree</td>
+<tr role="row">
+<td data-label="問題" role="cell">異なる回文数</td>
+<td data-label="ライブラリ" role="cell">Palindromic Tree</td>
 </tr>
-<tr>
-<td>回文出現回数</td>
-<td>Palindromic Tree</td>
+<tr role="row">
+<td data-label="問題" role="cell">回文出現回数</td>
+<td data-label="ライブラリ" role="cell">Palindromic Tree</td>
 </tr>
 </tbody>
 </table>
 <h2 id="_16">木</h2>
-<table>
-<thead>
-<tr>
-<th>問題</th>
-<th>ライブラリ</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">問題</th>
+<th role="columnheader" scope="col">ライブラリ</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>subtree query を全頂点で</td>
-<td>DSU on Tree</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="問題" role="cell">subtree query を全頂点で</td>
+<td data-label="ライブラリ" role="cell">DSU on Tree</td>
 </tr>
-<tr>
-<td>root を全頂点に変える</td>
-<td>Rerooting DP</td>
+<tr role="row">
+<td data-label="問題" role="cell">root を全頂点に変える</td>
+<td data-label="ライブラリ" role="cell">Rerooting DP</td>
 </tr>
-<tr>
-<td>指定頂点だけが重要</td>
-<td>Virtual Tree</td>
+<tr role="row">
+<td data-label="問題" role="cell">指定頂点だけが重要</td>
+<td data-label="ライブラリ" role="cell">Virtual Tree</td>
 </tr>
-<tr>
-<td>path query</td>
-<td>Heavy-Light Decomposition</td>
+<tr role="row">
+<td data-label="問題" role="cell">path query</td>
+<td data-label="ライブラリ" role="cell">Heavy-Light Decomposition</td>
 </tr>
-<tr>
-<td>動的 forest</td>
-<td>Link-Cut Tree</td>
+<tr role="row">
+<td data-label="問題" role="cell">動的 forest</td>
+<td data-label="ライブラリ" role="cell">Link-Cut Tree</td>
 </tr>
 </tbody>
 </table>
 <h2 id="graph-connectivity">graph connectivity</h2>
-<table>
-<thead>
-<tr>
-<th>問題</th>
-<th>ライブラリ</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">問題</th>
+<th role="columnheader" scope="col">ライブラリ</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>辺追加のみ</td>
-<td>DSU</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="問題" role="cell">辺追加のみ</td>
+<td data-label="ライブラリ" role="cell">DSU</td>
 </tr>
-<tr>
-<td>辺追加・削除を offline</td>
-<td>Offline Dynamic Connectivity</td>
+<tr role="row">
+<td data-label="問題" role="cell">辺追加・削除を offline</td>
+<td data-label="ライブラリ" role="cell">Offline Dynamic Connectivity</td>
 </tr>
-<tr>
-<td>状態を DFS 中に戻す</td>
-<td>Rollback DSU</td>
+<tr role="row">
+<td data-label="問題" role="cell">状態を DFS 中に戻す</td>
+<td data-label="ライブラリ" role="cell">Rollback DSU</td>
 </tr>
-<tr>
-<td>bridge / articulation</td>
-<td>LowLink</td>
+<tr role="row">
+<td data-label="問題" role="cell">bridge / articulation</td>
+<td data-label="ライブラリ" role="cell">LowLink</td>
 </tr>
-<tr>
-<td>component へ分解</td>
-<td>BCC / 2ECC</td>
+<tr role="row">
+<td data-label="問題" role="cell">component へ分解</td>
+<td data-label="ライブラリ" role="cell">BCC / 2ECC</td>
 </tr>
-<tr>
-<td>component tree で DP</td>
-<td>Block-Cut Tree</td>
+<tr role="row">
+<td data-label="問題" role="cell">component tree で DP</td>
+<td data-label="ライブラリ" role="cell">Block-Cut Tree</td>
 </tr>
 </tbody>
 </table>
 <h2 id="_17">文字列検索</h2>
-<table>
-<thead>
-<tr>
-<th>問題</th>
-<th>ライブラリ</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">問題</th>
+<th role="columnheader" scope="col">ライブラリ</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>1 pattern</td>
-<td>KMP</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="問題" role="cell">1 pattern</td>
+<td data-label="ライブラリ" role="cell">KMP</td>
 </tr>
-<tr>
-<td>多数 pattern</td>
-<td>Aho-Corasick</td>
+<tr role="row">
+<td data-label="問題" role="cell">多数 pattern</td>
+<td data-label="ライブラリ" role="cell">Aho-Corasick</td>
 </tr>
-<tr>
-<td>hash で substring 比較</td>
-<td>Rolling Hash</td>
+<tr role="row">
+<td data-label="問題" role="cell">hash で substring 比較</td>
+<td data-label="ライブラリ" role="cell">Rolling Hash</td>
 </tr>
-<tr>
-<td>全 substring の状態</td>
-<td>Suffix Automaton</td>
+<tr role="row">
+<td data-label="問題" role="cell">全 substring の状態</td>
+<td data-label="ライブラリ" role="cell">Suffix Automaton</td>
 </tr>
-<tr>
-<td>substring の辞書順</td>
-<td>Suffix Array</td>
+<tr role="row">
+<td data-label="問題" role="cell">substring の辞書順</td>
+<td data-label="ライブラリ" role="cell">Suffix Array</td>
 </tr>
 </tbody>
 </table>

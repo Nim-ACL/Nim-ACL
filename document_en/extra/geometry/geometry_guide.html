@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Geometry Guide</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="geometry-guide">Geometry Guide</h1>
 <p>Nim-ACL's geometry library keeps existing competitive-programming shorthand APIs while also providing a readable facade module.</p>
 <p>For new code, start with:</p>
@@ -285,49 +289,49 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-keyword">proc</span> <span class="tok-identifier">initCircle</span><span class="tok-punctuation">[</span><span class="tok-identifier">Real</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">center</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Point</span><span class="tok-punctuation">[</span><span class="tok-identifier">Real</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">radius</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Real</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Circle</span><span class="tok-punctuation">[</span><span class="tok-identifier">Real</span><span class="tok-punctuation">]</span>
 </code></pre>
 <h2 id="name-mapping">Name mapping</h2>
-<table>
-<thead>
-<tr>
-<th>facade</th>
-<th>original name</th>
-<th>meaning</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">facade</th>
+<th role="columnheader" scope="col">original name</th>
+<th role="columnheader" scope="col">meaning</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>point(x, y)</code></td>
-<td><code>initPoint[Real](x, y)</code></td>
-<td>point</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="facade" role="cell"><code>point(x, y)</code></td>
+<td data-label="original name" role="cell"><code>initPoint[Real](x, y)</code></td>
+<td data-label="meaning" role="cell">point</td>
 </tr>
-<tr>
-<td><code>line(a, b)</code></td>
-<td><code>initLine(a, b)</code></td>
-<td>line</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>line(a, b)</code></td>
+<td data-label="original name" role="cell"><code>initLine(a, b)</code></td>
+<td data-label="meaning" role="cell">line</td>
 </tr>
-<tr>
-<td><code>segment(a, b)</code></td>
-<td><code>initSegment(a, b)</code></td>
-<td>segment</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>segment(a, b)</code></td>
+<td data-label="original name" role="cell"><code>initSegment(a, b)</code></td>
+<td data-label="meaning" role="cell">segment</td>
 </tr>
-<tr>
-<td><code>circle(p, r)</code></td>
-<td><code>initCircle(p, r)</code></td>
-<td>circle</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>circle(p, r)</code></td>
+<td data-label="original name" role="cell"><code>initCircle(p, r)</code></td>
+<td data-label="meaning" role="cell">circle</td>
 </tr>
-<tr>
-<td><code>dist(a, b)</code></td>
-<td><code>distance(a, b)</code></td>
-<td>distance</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>dist(a, b)</code></td>
+<td data-label="original name" role="cell"><code>distance(a, b)</code></td>
+<td data-label="meaning" role="cell">distance</td>
 </tr>
-<tr>
-<td><code>intersects(a, b)</code></td>
-<td><code>intersect(a, b)</code></td>
-<td>intersection predicate</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>intersects(a, b)</code></td>
+<td data-label="original name" role="cell"><code>intersect(a, b)</code></td>
+<td data-label="meaning" role="cell">intersection predicate</td>
 </tr>
-<tr>
-<td><code>intersection(a, b)</code></td>
-<td><code>crosspoint(a, b)</code></td>
-<td>intersection point</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>intersection(a, b)</code></td>
+<td data-label="original name" role="cell"><code>crosspoint(a, b)</code></td>
+<td data-label="meaning" role="cell">intersection point</td>
 </tr>
 </tbody>
 </table>

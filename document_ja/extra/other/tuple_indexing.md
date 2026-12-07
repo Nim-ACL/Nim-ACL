@@ -1,26 +1,13 @@
-# tuple_indexing
+# 添字tupleによる入れ子配列の操作
 
-このページは自動生成された下書きです。
+公開版では値だけを並べた添字リテラルを使います。名前付き添字や評価回数の保証は、v0.5.3の例として扱いません。代入の安全な既存表記は `a[i][j] = value` です。深さdに対して標準添字演算をd回行います。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
-
-    import atcoder/extra/other/tuple_indexing
-
-## 公開 API
-
-    macro `[]`*(a: typed, p: untyped): untyped =
-    macro `[]=`*(a: typed, p: tuple, value: typed): untyped =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+```nim
+import atcoder/extra/other/tuple_indexing
+var a = @[@[1, 2], @[3, 4]]
+doAssert a[(0, 1)] == 2
+a[1][0] = 9
+doAssert a[(1, 0)] == 9
+```

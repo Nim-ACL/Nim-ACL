@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>`sparse_range_fenwicktree_2d`</title>
+  <title>SparseRangeFenwickTree2D</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,17 +245,35 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="sparse_range_fenwicktree_2d"><code>sparse_range_fenwicktree_2d</code></h1>
+  <main id="content">
+<span class="legacy-reference-anchor" id="sparse_range_fenwicktree_2d" aria-hidden="true"></span>
+<h1 id="sparserangefenwicktree2d">SparseRangeFenwickTree2D</h1>
+<p>固定格子の矩形加算・矩形和・一点取得です。構築は(height,width)、矩形は(rowBegin,rowEnd,colBegin,colEnd)で、[rowBegin,rowEnd)×[colBegin,colEnd)を表します。空矩形の更新は何もせず、空矩形の和はT(0)。逆転した範囲は契約外です。</p>
+<p>Tには零、加減算、座標による整数倍が必要です。中間の係数演算・添字を表現可能にしてください。4本のFenwickを使い、矩形更新/照会はO(log(H+1)log(W+1))の係数演算です。</p>
+<p>疎な版は4つのhash tableを使い、初期化O(1)、操作は期待対数時間です。読み取りは節点を増やしません。K回の更新で内部節点数はO(min(HW,K log(H+1)log(W+1)))です。</p>
+<p>dense/sparseは内部の四隅係数・prefix式・検査だけを共通templateから展開します。格納法、構築、節点移動、公開型は独立です。追加の実行時ラッパーや作業bufferへ置き換えていません。</p>
+<h2 id="_1">最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sparse_range_fenwicktree_2d</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSparseRangeFenwickTree2D</span><span class="tok-punctuation">[</span><span class="tok-identifier">int64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4&#39;i64</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">16</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">4</span>
+</code></pre>
+<h2 id="_2">使い分け・検証</h2>
+<p><a href="../../guide/range_queries.html">区間クエリの選択ガイド</a>と<code>tests/extra/structure/sparse_range_fenwicktree_2d_contract.nim</code>を参照してください。既存の正当性結果はsource同一性を確認して再利用し、Library Checkerでの新しいACとは扱いません。</p>
+<h2 id="_3">格納方式の詳細</h2>
+<h2 id="_4">既存の詳細リファレンス</h2>
 <p><code>atcoder/extra/structure/sparse_range_fenwicktree_2d</code> の公開 API リファレンスです。
 このページの API 一覧は、現在の source の export 宣言から構成しています。</p>
-<h2 id="_1">インポート</h2>
+<h2 id="_5">インポート</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sparse_range_fenwicktree_2d</span>
 </code></pre>
 <h2 id="2d-api">2D API 規約</h2>
@@ -264,34 +284,34 @@ pre.nim-line-numbers .code-line::before {
 <code>sum(rowBegin, rowEnd, colBegin, colEnd)</code>、<code>get(row, col)</code> を使います。
 矩形は半開区間です。空範囲への加算は何もせず、空範囲の和は <code>T(0)</code> です。
 公開型は別々で、相互変換や型の別名化は行いません。</p>
-<table>
-<thead>
-<tr>
-<th>特性</th>
-<th>dense 版</th>
-<th>sparse 版</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">特性</th>
+<th role="columnheader" scope="col">dense 版</th>
+<th role="columnheader" scope="col">sparse 版</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>内部格納</td>
-<td>二次元配列 4 本</td>
-<td>ハッシュテーブル 4 個</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="特性" role="cell">内部格納</td>
+<td data-label="dense 版" role="cell">二次元配列 4 本</td>
+<td data-label="sparse 版" role="cell">ハッシュテーブル 4 個</td>
 </tr>
-<tr>
-<td>初期化</td>
-<td>O((H+1)(W+1))</td>
-<td>O(1)</td>
+<tr role="row">
+<td data-label="特性" role="cell">初期化</td>
+<td data-label="dense 版" role="cell">O((H+1)(W+1))</td>
+<td data-label="sparse 版" role="cell">O(1)</td>
 </tr>
-<tr>
-<td>矩形加算・矩形和・一点取得</td>
-<td>O(log(H+1) log(W+1))</td>
-<td>期待 O(log(H+1) log(W+1))</td>
+<tr role="row">
+<td data-label="特性" role="cell">矩形加算・矩形和・一点取得</td>
+<td data-label="dense 版" role="cell">O(log(H+1) log(W+1))</td>
+<td data-label="sparse 版" role="cell">期待 O(log(H+1) log(W+1))</td>
 </tr>
-<tr>
-<td>メモリ</td>
-<td>4(H+1)(W+1) 個の T と行管理領域</td>
-<td>更新で触れた内部節点分。ハッシュ管理領域を含む</td>
+<tr role="row">
+<td data-label="特性" role="cell">メモリ</td>
+<td data-label="dense 版" role="cell">4(H+1)(W+1) 個の T と行管理領域</td>
+<td data-label="sparse 版" role="cell">更新で触れた内部節点分。ハッシュ管理領域を含む</td>
 </tr>
 </tbody>
 </table>
@@ -307,50 +327,50 @@ Fenwick 木の節点移動は各バックエンドに残しています。
 テンプレートは既存 proc の本体へ展開され、追加の作業バッファや実行時の呼び出し層は作りません。
 数値型 T の演算順序と変換順序も従来どおりです。共通化による速度向上は目的としていません。</p>
 <h2 id="api">公開 API</h2>
-<table>
-<thead>
-<tr>
-<th>種別</th>
-<th>シンボル</th>
-<th style="text-align: right;">source line</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">種別</th>
+<th role="columnheader" scope="col">シンボル</th>
+<th role="columnheader" scope="col" style="text-align: right;">source line</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>type</code></td>
-<td><code>SparseRangeFenwickTree2D</code></td>
-<td style="text-align: right;">8</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="種別" role="cell"><code>type</code></td>
+<td data-label="シンボル" role="cell"><code>SparseRangeFenwickTree2D</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">8</td>
 </tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>initSparseRangeFenwickTree2D</code></td>
-<td style="text-align: right;">16</td>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>initSparseRangeFenwickTree2D</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">16</td>
 </tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>add</code></td>
-<td style="text-align: right;">65</td>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>add</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">65</td>
 </tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>sum</code></td>
-<td style="text-align: right;">75</td>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>sum</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">75</td>
 </tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>get</code></td>
-<td style="text-align: right;">84</td>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>get</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">84</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_2">検証</h2>
+<h2 id="_6">検証</h2>
 <p>関連する tracked test / contract:</p>
 <ul>
 <li><code>tests/extra/structure/sparse_range_fenwicktree_2d_contract.nim</code></li>
 <li><code>tests/test_range_fenwick_2d_shared.nim</code></li>
 <li><code>tests/test_extra_range_fenwick_2d_coexistence.nim</code></li>
 </ul>
-<h2 id="_3">ソース</h2>
+<h2 id="_7">ソース</h2>
 <ul>
 <li><code>src/atcoder/extra/structure/sparse_range_fenwicktree_2d.nim</code></li>
 </ul>

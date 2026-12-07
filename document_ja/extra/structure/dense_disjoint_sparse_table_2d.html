@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>二次元Disjoint Sparse Table</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">本文へ移動</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="dense-disjoint-sparse-table-2d" aria-hidden="true"></span>
+<h1 id="disjoint-sparse-table">二次元Disjoint Sparse Table</h1>
+<p>静的な長方形配列の矩形を、重ならないブロックに分けて集約します。和のように冪等でない演算も扱えます。</p>
+<h2 id="_1">最小例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">dense_disjoint_sparse_table_2d</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span><span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span><span class="tok-operator">+</span><span class="tok-identifier">b</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span> <span class="tok-operator">=</span> <span class="tok-number">0</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Sum</span> <span class="tok-operator">=</span> <span class="tok-identifier">CommutativeMonoidOf</span><span class="tok-punctuation">(</span><span class="tok-identifier">int64</span><span class="tok-punctuation">,</span><span class="tok-identifier">plus</span><span class="tok-punctuation">,</span><span class="tok-identifier">zero</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">values</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3&#39;i64</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">7</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">4&#39;i64</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">9</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">table</span> <span class="tok-operator">=</span> <span class="tok-identifier">initDenseDisjointSparseTable2D</span><span class="tok-punctuation">[</span><span class="tok-identifier">Sum</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">values</span><span class="tok-punctuation">,</span><span class="tok-identifier">Sum</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">table</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-number">26</span> <span class="tok-keyword">and</span> <span class="tok-identifier">table</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">9</span>
+</code></pre>
+<h2 id="api">推奨APIと契約</h2>
+<p><code>initDenseDisjointSparseTable2D[CM](values,CM)</code> または <code>(height,width,CM)</code> で構築します。寸法指定は単位元で初期化します。<code>prod(rowBegin,rowEnd,colBegin,colEnd)</code>, <code>allProd()</code>, <code>get(row,col)</code> / <code>table[row,col]</code>, <code>height()</code> / <code>width()</code> を提供します。可換モノイドを使い、冪等性は不要です。二次元の分割順によらないための可換性が必要で、非可換な一次元DSTと同じ契約にはしません。</p>
+<p>範囲は <code>[rowBegin,rowEnd) × [colBegin,colEnd)</code> で、端点を寸法内の昇順にします。空矩形は単位元、二重seqは長方形です。0行で正の幅を持つ場合は寸法コンストラクタを使います。更新APIはなく、値のコピーは通常のNimの規則に従います。</p>
+<h2 id="_2">実装の費用</h2>
+<p>正のH,Wに対し、構築・記憶量は $O(HW\log(H+1)\log(W+1))$ です。矩形の結合演算は最大3回です。ただし、<strong>現行の最高bit探索はshiftのループ</strong>であり、level選択には $O(\log(H+1)+\log(W+1))$ 回のステップを使います。固定幅intでは型のbit数で制限されますが、全問い合わせが無条件に定数ステップの実装だとは説明しません。一点・寸法取得は $O(1)$ です。全内部サイズと演算を型・メモリに収めてください。</p>
+<h2 id="_3">使い分け</h2>
+<p>min/max等なら <a href="dense_sparse_table_2d.html">DenseSparseTable2D</a> も比較します。静的な和だけなら二次元累積和、更新が必要なら <a href="dense_segtree_2d.html">DenseSegTree2D</a> を使います。一般の静的な可換モノイドがこの構造の対象です。回帰: <code>tests/extra/structure/dense_disjoint_sparse_table_2d_contract.nim</code>。</p>
+<h2 id="_4">バージョンと検証範囲</h2>
+<p>この例はNim 2.2.4/2.2.10のC++/refc/checkedで確認します。Nim 1.6.20は既存Monoidのimport/overload曖昧性があるため、この変更で再対応したとは扱いません。既知の同一sourceの失敗を繰り返さず、今回の例の1.6実行はSKIPとします。ライブラリ本体は変更していません。</p>
+<p>行列要素の型がCMに依存するため、この例では既存の明示的な <code>[CM]</code> 指定を使います。単なる <code>(...,CM)</code> からの推論を前提にしません。</p>
+  </main>
+</body>
+</html>

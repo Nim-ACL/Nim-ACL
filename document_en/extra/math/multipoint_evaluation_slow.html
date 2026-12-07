@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reusable ProductTree evaluation</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="multipoint-evaluation-slow" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="multipoint_evaluation_slow" aria-hidden="true"></span>
+<h1 id="reusable-producttree-evaluation">Reusable ProductTree evaluation</h1>
+<blockquote>
+<p>This example fails its expected-value check with Nim 1.6.20 and ORC. Use Nim 2.2.</p>
+<p>Import <code>std/sequtils</code> explicitly when needed by v0.5.3 generic instantiations.</p>
+</blockquote>
+<p>Build a product tree for evaluation, switching to Horner evaluation for small remainders.</p>
+<h2 id="minimal-example">Minimal example</h2>
+<blockquote>
+<p><strong>Nim version or configuration restriction</strong> The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">sequtils</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">ntt</span><span class="tok-punctuation">,</span> <span class="tok-identifier">formal_power_series</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">multipoint_evaluation_slow</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">f</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">xs</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">multipointEvaluation</span><span class="tok-punctuation">(</span><span class="tok-identifier">xs</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">6</span><span class="tok-punctuation">,</span> <span class="tok-number">17</span><span class="tok-punctuation">,</span> <span class="tok-number">6</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initProductTree</span><span class="tok-punctuation">(</span><span class="tok-identifier">xs</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">multipointEvaluationImpl</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">,</span> <span class="tok-identifier">xs</span><span class="tok-punctuation">,</span> <span class="tok-identifier">tree</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">multipointEvaluation</span><span class="tok-punctuation">(</span><span class="tok-identifier">xs</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">multipointEvaluation</span><span class="tok-punctuation">(</span><span class="tok-identifier">newSeq</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span></code></pre>
+<h2 id="recommended-api">Recommended API</h2>
+<p>Normally use <code>f.multipointEvaluation(xs)</code>. For repeated evaluation on the same points, existing APIs are <code>let tree=initProductTree(xs)</code> and <code>multipointEvaluationImpl(f,xs,tree)</code>. Infer the private ProductTree type instead of naming it in user code.</p>
+<h2 id="preconditions-and-limitations">Preconditions and limitations</h2>
+<p>This example uses Modint satisfying FiniteFieldElem and an NTT backend. Keep xs identical to the points used to build the tree; do not combine it with another point set. The wrapper returns empty for empty xs and xs.len zeros for empty f. The lower-level Impl requires a matching valid tree. Field concepts do not prove field axioms or primality.</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="complexity-and-choosing-an-alternative">Complexity and choosing an alternative</h2>
+<p>With a fast backend the product tree costs O(M(m) log m), storing O(m log m) coefficients. The word slow does not establish a performance ranking. These examples check the existing API; they do not retry a previously rejected performance study.</p>
+<p><a href="../../guide/polynomials.html">Convolution/FPS/recurrence guide</a> · <a href="../../guide/library_checker_coverage.html">Verification-problem mapping</a></p>
+  </main>
+</body>
+</html>

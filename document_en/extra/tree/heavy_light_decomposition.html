@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Heavy-Light Decomposition</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="heavy-light-decomposition">Heavy-Light Decomposition</h1>
+<blockquote>
+<p>Use ordinary indexable adjacency lists to construct HLD with v0.5.3.</p>
+</blockquote>
+<h2 id="what-it-does">What it does</h2>
+<p>Split a tree path into a small number of contiguous ranges, then use an existing
+Segment Tree or another range structure. The decomposition does not store the
+application's values or updates.</p>
+<h2 id="minimal-example">Minimal example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">tree</span><span class="tok-operator">/</span><span class="tok-identifier">heavy_light_decomposition</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">segtree</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">6</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">edge</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">hld</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">initHeavyLightDecomposition</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">values</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">,</span><span class="tok-number">6</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">ordered</span> <span class="tok-operator">=</span> <span class="tok-identifier">newSeq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">v</span> <span class="tok-keyword">in</span> <span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">:</span> <span class="tok-identifier">ordered</span><span class="tok-punctuation">[</span><span class="tok-identifier">hld</span><span class="tok-operator">.</span><span class="tok-identifier">in_a</span><span class="tok-punctuation">[</span><span class="tok-identifier">v</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-identifier">v</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span><span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span><span class="tok-operator">+</span><span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">segment</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">ordered</span><span class="tok-punctuation">,</span><span class="tok-identifier">plus</span><span class="tok-punctuation">,</span><span class="tok-identifier">zero</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">rangeSum</span><span class="tok-punctuation">(</span><span class="tok-identifier">l</span><span class="tok-punctuation">,</span><span class="tok-identifier">r</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">segment</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-identifier">l</span> <span class="tok-operator">..&lt;</span> <span class="tok-identifier">r</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">hld</span><span class="tok-operator">.</span><span class="tok-identifier">query</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-identifier">rangeSum</span><span class="tok-punctuation">,</span><span class="tok-identifier">plus</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">16</span></span><span class="code-line"></span></code></pre>
+<h2 id="recommended-apis">Recommended APIs</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="API" role="cell"><code>g.initHeavyLightDecomposition(s=0)</code></td>
+<td data-label="Meaning" role="cell">Decompose from root s; infer the returned type</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>in_a[v]</code>, <code>out_a[v]</code></td>
+<td data-label="Meaning" role="cell">Half-open subtree interval <code>[in_a[v],out_a[v])</code></td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>rev[i]</code>, <code>head[v]</code>, <code>par[v]</code></td>
+<td data-label="Meaning" role="cell">Vertex at a position, heavy-chain head, parent</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>la(v,k)</code></td>
+<td data-label="Meaning" role="cell">Ancestor k edges above v;0&lt;=k&lt;=depth(v)</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>lca(u,v)</code>, <code>dist(u,v)</code></td>
+<td data-label="Meaning" role="cell">LCA and distance measured in edges</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>query(u,v,unit,q,combine,edge=false)</code></td>
+<td data-label="Meaning" role="cell">Aggregate half-open q(l,r) ranges</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>query(u,v,unit,q,f,s,edge=false)</code></td>
+<td data-label="Meaning" role="cell">Existing form with intermediate f and final s</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>add(u,v,q,edge=false)</code></td>
+<td data-label="Meaning" role="cell">Invoke q(l,r) for each half-open range</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>get_heavy_path(g,u)</code></td>
+<td data-label="Meaning" role="cell">Heavy vertices/light-child lists from a chain head u</td>
+</tr>
+</tbody>
+</table>
+<p><code>sz</code>, <code>heavy_child</code>, <code>heavy_path</code> and <code>light_child</code> are also public. Direct
+mutation can violate invariants. The internal returned type need not be named.</p>
+<h2 id="contracts-and-complexity">Contracts and complexity</h2>
+<p>Use a nonempty connected tree, vertices0..&lt;N and a valid root. Rebuild after
+changing edges. Cycles, disconnection and invalid roots are outside the input
+contract. Construction uses recursive DFS, so deep trees remain subject to
+process-stack limits.</p>
+<p>Construction/storage are O(N); lca/la take O(log N). A path has O(log N)
+ranges, and query/add include the caller's callback cost. O(log N) range
+operations give O(log² N) path operations. A subtree is a single range.</p>
+<p>The example uses a commutative sum. Simply passing string concatenation does
+not automatically preserve the requested u-to-v direction. Design forward and
+backward aggregates and the existing f/s combination rules explicitly.</p>
+<p>With <code>edge=true</code>, exclude the LCA position and store each edge at its child
+vertex. <code>dist</code> counts edges, not weights. <code>get_heavy_path</code> allocates output
+lists and visits the chain's vertices and adjacent edges.</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="alternatives-and-learning">Alternatives and learning</h2>
+<p>Use <a href="doubling_lowest_common_ancestor.html">Doubling LCA</a> for ancestor/LCA-only
+queries, or <a href="../graph/euler_tour.html">Euler Tour</a> for subtree-only operations.
+See the <a href="../../guide/trees.html">tree guide</a>. HLD <code>la(v,k)</code> uses an edge count;
+Doubling <code>ancestor(v,h)</code> instead uses an absolute depth.</p>
+<p><a href="https://info.atcoder.jp/entry/algorithm_lectures/heavy_light_decomposition" target="_blank" rel="noopener">Lecture</a> ·
+<a href="https://judge.yosupo.jp/problem/vertex_add_path_sum" target="_blank" rel="noopener">Vertex Add Path Sum</a></p>
+<p><code>tests/documentation/tree_queries.nim</code> checks36 pairs against independent paths,
+callback vertex sets, LCA, distances and ancestors. Existing heavy-path tests
+are retained.</p>
+  </main>
+</body>
+</html>

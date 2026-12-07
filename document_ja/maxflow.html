@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MaxFlow</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,23 +245,27 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="maxflow">MaxFlow</h1>
 <p><a href="https://ja.wikipedia.org/wiki/%E6%9C%80%E5%A4%A7%E3%83%95%E3%83%AD%E3%83%BC%E5%95%8F%E9%A1%8C" target="_blank" rel="noopener">最大フロー問題</a> を解くライブラリです。</p>
-<h2 id="_1">コンストラクタ</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">graph</span> <span class="tok-operator">=</span> <span class="tok-identifier">init_mf_graph</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span>
+<h2 id="_1">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">maxflow</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">graph</span> <span class="tok-operator">=</span> <span class="tok-identifier">init_mf_graph</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">first</span> <span class="tok-operator">=</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">2</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>  <span class="tok-comment"># additional flow</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">edge</span> <span class="tok-operator">=</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">get_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">first</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">edge</span><span class="tok-operator">.</span><span class="tok-identifier">src</span> <span class="tok-operator">==</span> <span class="tok-number">0</span> <span class="tok-keyword">and</span> <span class="tok-identifier">edge</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-number">1</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">edge</span><span class="tok-operator">.</span><span class="tok-identifier">cap</span> <span class="tok-operator">==</span> <span class="tok-number">3</span> <span class="tok-keyword">and</span> <span class="tok-identifier">edge</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">edges</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">min_cut</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">true</span><span class="tok-punctuation">,</span> <span class="tok-identifier">false</span><span class="tok-punctuation">,</span> <span class="tok-identifier">false</span><span class="tok-punctuation">,</span> <span class="tok-identifier">false</span><span class="tok-punctuation">]</span></span></code></pre>
+<h2 id="_2">コンストラクタ</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">graph</span> <span class="tok-operator">=</span> <span class="tok-identifier">init_mf_graph</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">)</span>
 </code></pre>
 <p><code>n</code> 頂点 $0$ 辺のグラフを作る。<code>Cap</code>は容量の型。</p>
 <p><strong><h4 class="doc-keyword">制約</h4></strong></p>
 <ul>
 <li>$0 \leq n \leq 10^8$</li>
-<li><code>Cap</code> は <code>int</code>, <code>ll</code></li>
+<li><code>Cap</code> はNimの <code>int</code> や <code>int64</code> などの整数型。組込みの <code>ll</code> 別名はない。</li>
 </ul>
 <p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
 <ul>
@@ -268,7 +274,7 @@ pre.nim-line-numbers .code-line::before {
 <h2 id="add_edge">add_edge</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">src</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">dst</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cap</span><span class="tok-punctuation">:</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span>
 </code></pre>
-<p><code>from</code>から<code>to</code>へ最大容量<code>cap</code>、流量 $0$ の辺を追加し、何番目に追加された辺かを返す。</p>
+<p><code>src</code>から<code>dst</code>へ最大容量<code>cap</code>、流量 $0$ の辺を追加し、何番目に追加された辺かを返す。</p>
 <p><strong><h4 class="doc-keyword">制約</h4></strong></p>
 <ul>
 <li>$0 \leq \mathrm{from}, \mathrm{to} \lt n$</li>
@@ -308,12 +314,10 @@ pre.nim-line-numbers .code-line::before {
 <li>$O(n + m)$</li>
 </ul>
 <h2 id="get_edge-edges">get_edge / edges</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">edge_info</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-keyword">object</span>
-  <span class="tok-identifier">src</span><span class="tok-punctuation">,</span> <span class="tok-identifier">dst</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span>
-  <span class="tok-identifier">cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">flow</span><span class="tok-punctuation">:</span><span class="tok-identifier">Cap</span>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">MFEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">]</span>  <span class="tok-comment"># 公開フィールド src, dst: int; cap, flow: Cap</span>
 
-<span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">get_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">edge_info</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">]</span>
-<span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">edges</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">edge_info</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span>
+<span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">get_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">MFEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">]</span>
+<span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">edges</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">MFEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span>
 </code></pre>
 <ul>
 <li>今の内部の辺の状態を返す</li>
@@ -327,7 +331,7 @@ pre.nim-line-numbers .code-line::before {
 <li>(2): $O(m)$</li>
 </ul>
 <h2 id="change_edge">change_edge</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">change_cap</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">new_cap</span><span class="tok-punctuation">:</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">new_flow</span><span class="tok-punctuation">:</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">void</span>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">change_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-punctuation">,</span> <span class="tok-identifier">new_cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">new_flow</span><span class="tok-punctuation">)</span>
 </code></pre>
 <p>$i$ 番目に変更された辺の容量、流量を<code>new_cap</code>, <code>new_flow</code>に変更する。他の辺の容量、流量は変更しない。詳細は <a href="./appendix.html">Appendix</a> を参照してください</p>
 <p><strong><h4 class="doc-keyword">制約</h4></strong></p>
@@ -338,8 +342,8 @@ pre.nim-line-numbers .code-line::before {
 <ul>
 <li>$O(1)$</li>
 </ul>
-<h2 id="_2">使用例</h2>
-<p class="example-caption">AC code of <a href="https://atcoder.jp/contests/practice2/tasks/practice2_d" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_d</a></p>
+<h2 id="_3">使用例</h2>
+<p class="example-caption">練習問題: <a href="https://atcoder.jp/contests/practice2/tasks/practice2_d" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_d</a></p>
 <div class="sample-code">include atcoder/header
 import atcoder/maxflow
 
@@ -402,6 +406,10 @@ for e in edges:
     grid[i0][j0] = &#x27;&gt;&#x27;; grid[i1][j1] = &#x27;&lt;&#x27;
 
 echo grid.join(&quot;\n&quot;)</div>
+
+<h2 id="nim">Nimでの契約と使い分け</h2>
+<p>APIのシグネチャは説明用で、最小実行例はそのままコンパイルできるコードです。既存の <code>initMaxFlow[Cap](n)</code> も使えます。辺番号は追加順の0始まりで、多重辺と自己ループも区別します。<code>flow</code> は残余容量を変更し、今回<strong>追加した流量</strong>を返します。同じ始点・終点への反復呼出しが可能です。有効な頂点、異なる始点と終点、非負の容量・上限が前提で、全中間値と合計流量がCapに収まる必要があります。構築はO(n)、保持領域はO(n+m)、flowの作業配列はO(n)で、再帰DFSは深さO(n)になり得ます。</p>
+<p><code>change_edge</code> は <code>0 &lt;= new_flow &lt;= new_cap</code> を検査し、1本の正逆辺を更新します。他の頂点の流量保存則まで直す操作ではありません。再計算する際は実行可能なフローを保ってください。<code>min_cut</code> は常に残余グラフの到達可能性を返し、同じ始点・終点の最大流を流し切った場合に最小カットの証明になります。費用がある場合は下の最小費用流、無向の連結判定だけなら<a href="./dsu.html">DSU</a>を選びます。</p>
   </main>
 </body>
 </html>

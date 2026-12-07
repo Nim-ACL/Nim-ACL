@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>CompressedFenwickTree2D</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,27 +245,55 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="compressedfenwicktree2d">CompressedFenwickTree2D</h1>
-<h2 id="_1">概要</h2>
+<p>更新点をすべて事前登録し、座標圧縮したFenwickで点加算・矩形和を処理します。点は(x,y)、四端点は(xLeft,xRight,yLeft,yRight)で半開矩形です。未知の点へオンライン追加する構造ではありません。重複登録は正規化され、空の登録集合も有効です。</p>
+<p>CommutativeGroupが必要です。<code>initCompressedFenwickTree2D(points,Group)</code>またはbuilderのaddPoint/registerPoint/addPoints→buildで構築します。<code>containsPoint</code>、<code>pointCount</code>、<code>add</code>、<code>prefixSum</code>、<code>sum</code>、<code>get</code>/<code>[]</code>、<code>allSum</code>を提供します。更新は登録済みの座標だけで、queryの境界は任意の順序付き整数です。</p>
+<p>P登録点に対して構築はO(P log²(P+1))以下、領域O(P log(P+1))、通常の更新/照会はO(log²(P+1))。単位元・結合則・逆元だけでなく、分割順に依存しない可換性を利用者が保証します。compilerは代数公理を証明しません。一般の集約・点代入が必要ならCompressedSegTree2Dを選びます。</p>
+<h2 id="_1">最小例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">compressed_fenwicktree_2d</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int64</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int64</span> <span class="tok-operator">=</span> <span class="tok-number">0</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">negate</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int64</span> <span class="tok-operator">=</span> <span class="tok-operator">-</span><span class="tok-identifier">a</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Sum</span> <span class="tok-operator">=</span> <span class="tok-identifier">CommutativeGroupOf</span><span class="tok-punctuation">(</span><span class="tok-identifier">int64</span><span class="tok-punctuation">,</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">,</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">,</span> <span class="tok-identifier">negate</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initCompressedFenwickTree2D</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-identifier">y</span><span class="tok-punctuation">:</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-identifier">y</span><span class="tok-punctuation">:</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Sum</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">7&#39;i64</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
+</code></pre>
+<h2 id="_2">使い分け・検証</h2>
+<p><a href="../../guide/range_queries.html">区間クエリの選択ガイド</a>と<code>tests/extra/structure/compressed_fenwicktree_2d_contract.nim</code>を参照してください。既存の正当性結果はsource同一性を確認して再利用し、Library Checkerでの新しいACとは扱いません。</p>
+<p>このfactory例のNim1.6は既知のMonoid overload/typedesc非対応のためSKIPし、過去のFAILを保持します。本体・Nim1.6用候補はここでは変更していません。</p>
+<h2 id="_3">従来の詳細な宣言・説明</h2>
+<h2 id="_4">既存の詳細リファレンス</h2>
+<h2 id="_5">概要</h2>
 <p><code>CompressedFenwickTree2D</code> は、事前に登録した疎な二次元座標に対して、
 オンラインの一点加算と矩形和を行う二次元 Fenwick tree です。</p>
 <p>使用する座標は初期化時にすべて登録します。構築後に未知の座標を追加する
 fully dynamic な構造ではありません。</p>
 <h2 id="import">Import</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">compressed_fenwicktree_2d</span>
 </code></pre>
-<h2 id="_2">代数的要件</h2>
+<h2 id="_6">代数的要件</h2>
 <p>任意の矩形を四つの prefix 値から復元するため、値の演算には
 <strong>可換群 (commutative group)</strong> を要求します。単位元、結合則、逆元に加えて、
 二次元分割順序に依存しない可換性を呼び出し側の contract として与えます。</p>
-<h2 id="_3">座標と矩形</h2>
+<h2 id="_7">座標と矩形</h2>
 <ul>
 <li>座標順は常に <code>(x, y)</code> です。</li>
 <li>矩形は半開区間 <code>[x1, x2) × [y1, y2)</code> です。</li>
@@ -272,7 +302,7 @@ fully dynamic な構造ではありません。</p>
 <li>登録点の重複は内部の座標構築時に正規化されます。</li>
 <li>空の登録集合も有効です。</li>
 </ul>
-<h2 id="_4">操作</h2>
+<h2 id="_8">操作</h2>
 <ul>
 <li><code>add</code>: 登録済み座標 <code>(x, y)</code> の値に差分を加えます。</li>
 <li><code>prefixSum</code>: 原点側の半開矩形に対する累積値を返します。</li>
@@ -400,11 +430,11 @@ fully dynamic な構造ではありません。</p>
       <span class="tok-identifier">y</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span>
   <span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">CG</span><span class="tok-operator">.</span><span class="tok-identifier">value_type</span> <span class="tok-punctuation">{</span><span class="tok-operator">.</span><span class="tok-identifier">inline</span><span class="tok-operator">.</span><span class="tok-punctuation">}</span> <span class="tok-operator">=</span>
 </code></pre>
-<h2 id="_5">計算量</h2>
+<h2 id="_9">計算量</h2>
 <p>登録点数を <code>P</code> とすると、通常の一点更新、prefix query、矩形 query は
 圧縮された各軸に対して対数時間で動作し、典型的には <code>O(log² P)</code> です。
 内部メモリは各 Fenwick node が保持する圧縮済み <code>y</code> 座標列と値配列の総和です。</p>
-<h2 id="_6">注意</h2>
+<h2 id="_10">注意</h2>
 <p>この構造は一点加算・矩形和用です。一般の segment-tree interface が必要な場合は
 <code>CompressedSegTree2D</code> を使用してください。</p>
   </main>

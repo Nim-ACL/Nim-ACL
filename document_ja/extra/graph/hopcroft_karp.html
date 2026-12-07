@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>二部グラフの最大マッチング・最小頂点被覆</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,47 +245,34 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_6" aria-hidden="true"></span>
 <h1 id="_1">二部グラフの最大マッチング・最小頂点被覆</h1>
-<p>Hopcroft-Karp法によって二部グラフの最大マッチングを求めます。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">initHopcroftKarp</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">,</span> <span class="tok-identifier">m</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>二部グラフの左側の頂点数を$n$, 右側の頂点数を$m$としたグラフを作ります。</p>
-<h2 id="_2">頂点の追加</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">,</span> <span class="tok-identifier">v</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>左の頂点$u$と右の頂点$v$を結ぶ辺を追加します。</p>
-<h2 id="_3">最大マッチング</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">maximum_maching</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
-</code></pre>
-<p>最大マッチングの一例を表すタプルの配列を返します</p>
-<h2 id="_4">最小頂点被覆</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">minimum_vertex_cover</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-punctuation">(</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>最小頂点被覆、すなわち頂点集合$S$であってどの辺をとってもいずれかの端点が$S$に含まれるようなものの最小の頂点集合を返します。返り値の1つめの要素は最小頂点被覆に選ぶべき左の頂点集合、2つめの要素は右の頂点集合です。</p>
-<h2 id="_5">最小独立集合</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">minimum_stable_set</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-punctuation">(</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>最小独立集合、すなわち頂点の集合であって任意の2つの頂点が辺で結ばれていない最小のものを返します。</p>
-<h2 id="_6">最小辺被覆</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">minimum_edge_cover</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
-</code></pre>
-<p>最小辺被覆、すなわち辺の集合$S$であって、どの頂点をとっても$S$のいずれかの端点になっているようなものの最小のものを返します。</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>$0 \leq n, m \leq 10^8$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>最大マッチング: 頂点数を$V$, 辺数を$E$として$O(E\sqrt(V))$</li>
-<li>最大マッチング以外の計算量は$O(E)$</li>
-</ul>
+<p>左側と右側の頂点を重複して使わずに、できるだけ多くの辺を選びます。辺の重みを最適化する<a href="hungarian.html">割当問題</a>とは異なります。</p>
+<h2 id="_2">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">hopcroft_karp</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">matching</span> <span class="tok-operator">=</span> <span class="tok-identifier">initHopcroftKarp</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">edge</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">matching</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">pairs</span> <span class="tok-operator">=</span> <span class="tok-identifier">matching</span><span class="tok-operator">.</span><span class="tok-identifier">maximum_matching</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pairs</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">cover</span> <span class="tok-operator">=</span> <span class="tok-identifier">matching</span><span class="tok-operator">.</span><span class="tok-identifier">minimum_vertex_cover</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">cover</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">+</span> <span class="tok-identifier">cover</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-identifier">pairs</span><span class="tok-operator">.</span><span class="tok-identifier">len</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">stable</span> <span class="tok-operator">=</span> <span class="tok-identifier">matching</span><span class="tok-operator">.</span><span class="tok-identifier">maximum_stable_set</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">stable</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">+</span> <span class="tok-identifier">stable</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">6</span> <span class="tok-operator">-</span> <span class="tok-identifier">pairs</span><span class="tok-operator">.</span><span class="tok-identifier">len</span></span></code></pre>
+<h2 id="api">推奨API</h2>
+<p><code>initHopcroftKarp(n,m)</code> は左n頂点・右m頂点を作り、<code>add_edge(u,v)</code> で左0..&lt;nと右0..&lt;mを結びます。各端点は自分の側の添字です。すべての辺を追加してから問い合わせてください。最大マッチング等の結果をキャッシュするため、問い合わせ後の辺追加による増分更新は契約にしません。</p>
+<p><code>maximum_matching()</code> は最大マッチングの一例を <code>(左,右)</code> のseqで返します。昔の説明にあった <code>maximum_maching</code> は誤記です。複数の最適解があるときの選び方には依存しないでください。</p>
+<p><code>minimum_vertex_cover()</code> は全辺の少なくとも片方の端点を含む最小の頂点集合を、<code>(左seq,右seq)</code> で返します。大きさは最大マッチングの辺数に等しくなります。</p>
+<p><code>maximum_stable_set()</code> はその頂点被覆の補集合で、辺で結ばれた二頂点を同時に含まない<strong>最大</strong>独立集合を返します。旧説明の「最小独立集合」と <code>minimum_stable_set</code> は実装と一致しません。</p>
+<h2 id="api_1">追加API・前提条件</h2>
+<p><code>minimum_edge_cover()</code> も公開されていますが、ソースには未テストとの注記が残っています。辺被覆が存在するには孤立頂点がないことが必要です。この関数が孤立頂点をエラーとして報告する保証はなく、今回の最小例の検証範囲にも含めません。頂点被覆と辺被覆を取り違えないでください。</p>
+<p>空の両側、孤立頂点はマッチング・頂点被覆・独立集合では扱えます。多重辺はマッチング数を増やしません。探索は再帰DFSを使うため、スタック上限にも注意します。型の大きさとは別に、実際に確保できる頂点・辺数を使ってください。旧記載の10^8を実用的な最大値として保証しません。</p>
+<h2 id="_3">計算量と使い分け</h2>
+<p>V=n+m、Eを辺数とします。構築はO(V)、辺追加は償却O(1)、保存領域はO(V+E)。Hopcroft–Karpの最大マッチングはO((V+E)√V)の標準的な上界です。問い合わせがまだなら、頂点被覆等には先にマッチングの費用がかかります。マッチング後の最小頂点被覆はO(V+E)です。</p>
+<p><code>maximum_stable_set()</code> は現行実装でseqへの所属判定を繰り返すため、最悪O(n²+m²+E)です。すべての追加APIを一律O(E)とはしません。返却列の値コピーにも通常の費用があります。</p>
+<p>容量や流量を含めてモデル化するなら<a href="../../maxflow.html">MaxFlow</a>、重み付き全割当なら<a href="hungarian.html">Hungarian</a>を選びます。最小例と辺の被覆条件、空グラフを3バージョンで確認します。未テストの辺被覆を検証済みに変更する更新ではありません。</p>
   </main>
 </body>
 </html>

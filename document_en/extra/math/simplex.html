@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Two-phase simplex for linear programming (coefficient requirements)</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="simplex" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="simplex_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<h1 id="two-phase-simplex-for-linear-programming-coefficient-requirements">Two-phase simplex for linear programming (coefficient requirements)</h1>
+<p><code>twoStageSimplex(A, b, c)</code> is designed to minimize <code>c·x</code> under <code>A x = b</code> with nonnegative variables. It returns a status, objective and assignment.</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
+<h2 id="compile-failure-reproducer">Compile-failure reproducer</h2>
+<blockquote>
+<p><strong>Known library failure</strong> The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10.</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">simplex</span>
+
+<span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">status</span><span class="tok-punctuation">,</span> <span class="tok-identifier">optimum</span><span class="tok-punctuation">,</span> <span class="tok-identifier">x</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">twoStageSimplex</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1.0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3.0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">2.0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">abs</span><span class="tok-punctuation">(</span><span class="tok-identifier">optimum</span> <span class="tok-operator">-</span> <span class="tok-number">6.0</span><span class="tok-punctuation">)</span> <span class="tok-operator">&lt;</span> <span class="tok-number">1e-8</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">abs</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">-</span> <span class="tok-number">3.0</span><span class="tok-punctuation">)</span> <span class="tok-operator">&lt;</span> <span class="tok-number">1e-8</span>
+<span class="tok-identifier">echo</span> <span class="tok-identifier">status</span>
+</code></pre>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="contract-and-alternatives">Contract and alternatives</h2>
+<p>Use a rectangular A with at least one row. Match b to its rows and c to its columns. The solver allocates a tableau including auxiliary variables, using O(N(M+N)) space. Runtime depends on pivot count. The coefficient type needs arithmetic, <code>getEps</code> and <code>clone</code>. The ordinary float64 example below fails to compile on all three tested Nim versions. A general float64 alternative in Nim-ACL has yet to be verified.</p>
+<p>This release guide has no equivalent runnable linear-programming example. <a href="../../guide/development_status.html">release limitations</a></p>
+  </main>
+</body>
+</html>

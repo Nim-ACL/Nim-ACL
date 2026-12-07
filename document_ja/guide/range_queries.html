@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>区間クエリの選び方</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">本文へ移動</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="_1">区間クエリの選び方</h1>
+<h2 id="_2">目的から選ぶ</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">目的</th>
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col">選ぶ条件</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="目的" role="cell">一点加算・区間和</td>
+<td data-label="ライブラリ" role="cell"><a href="../fenwicktree.html">Fenwick Tree</a></td>
+<td data-label="選ぶ条件" role="cell">可換な加算群。差を取る区間和には逆元が必要。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">一点代入・区間集約</td>
+<td data-label="ライブラリ" role="cell"><a href="../segtree.html">Segment Tree</a></td>
+<td data-label="選ぶ条件" role="cell">結合則と単位元。非可換演算も区間の順序を保つ。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">区間更新・区間集約</td>
+<td data-label="ライブラリ" role="cell"><a href="../lazysegtree.html">Lazy Segment Tree</a></td>
+<td data-label="選ぶ条件" role="cell">作用の合成順序とmappingの整合性を確認する。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">更新なし・冪等な区間集約</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/sparse_table.html">Sparse Table</a></td>
+<td data-label="選ぶ条件" role="cell">min/max等。同じ値を重複して集約できる演算。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">更新なし・一般の区間集約</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/disjoint_sparse_table.html">Disjoint Sparse Table</a></td>
+<td data-label="選ぶ条件" role="cell">冪等性は不要。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">先頭を除き、末尾に足す窓の集約</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/sliding_window_aggregation.html">SWAG</a></td>
+<td data-label="選ぶ条件" role="cell">区間の左右端が前へ進む場合。任意位置の変更は不要。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">密な二次元の一点更新・矩形集約</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/dense_segtree_2d.html">DenseSegTree2D</a></td>
+<td data-label="選ぶ条件" role="cell">二次元版は可換モノイドを要求する。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">疎な二次元の一点加算・矩形和</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/compressed_fenwicktree_2d.html">CompressedFenwickTree2D</a></td>
+<td data-label="選ぶ条件" role="cell">更新座標を先に登録する。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">二次元の矩形加算・一点取得</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/structure/compressed_dual_fenwicktree_2d.html">CompressedDualFenwickTree2D</a></td>
+<td data-label="選ぶ条件" role="cell">可換群。更新矩形を先に登録する。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">同じ集約でも更新方法で選ぶ</h2>
+<ul>
+<li>数列が固定で、和のように二つのprefixの差を取れるなら累積和を使います。一点に差分を足す操作が加わる場合はFenwick木の <code>add(i, delta)</code> と <code>sum(l ..&lt; r)</code> を使います。</li>
+<li>各点を<strong>置き換える</strong>場合や逆元を持たない集約にはSegment Treeの <code>set</code> と <code>prod</code> を使います。区間全体の更新が必要ならLazy Segment Treeで、集約への作用と作用の合成も定義します。</li>
+<li>静的な最小値ならSparse Tableの <code>prod(l ..&lt; r)</code> を使います。更新がなく、結合的だが冪等でない演算ならDisjoint Sparse Tableの <code>prod(l, r)</code> を選びます。どちらも右端は含みません。</li>
+<li>窓が末尾追加と先頭削除だけで動くなら、SWAGの <code>push</code>、<code>pop</code>、<code>fold_all</code> を使います。窓以外の任意区間に移るクエリはSegment Treeや静的表の方が自然です。</li>
+</ul>
+<p>同じデータをランダムアクセスの区間和として更新する例と、順序を保つ窓として集約する例です。文字列連結は順序に依存するため、SWAGの左右が逆になる誤りを検出できます。実行時間は連結する文字数にも依存します。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">fenwicktree</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sliding_window_aggregation</span>
+
+<span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFenwickTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">1</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">1</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">8</span>
+
+<span class="tok-keyword">proc</span> <span class="tok-identifier">concat</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span><span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">string</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">string</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">&amp;</span> <span class="tok-identifier">b</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">emptyText</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">string</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;&quot;</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">window</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSlidingWindowAggregation</span><span class="tok-punctuation">(</span><span class="tok-identifier">concat</span><span class="tok-punctuation">,</span> <span class="tok-identifier">emptyText</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">window</span><span class="tok-operator">.</span><span class="tok-identifier">push</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;ab&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">window</span><span class="tok-operator">.</span><span class="tok-identifier">push</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;c&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">window</span><span class="tok-operator">.</span><span class="tok-identifier">fold_all</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;abc&quot;</span>
+<span class="tok-identifier">window</span><span class="tok-operator">.</span><span class="tok-identifier">pop</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">window</span><span class="tok-operator">.</span><span class="tok-identifier">push</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;d&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">window</span><span class="tok-operator">.</span><span class="tok-identifier">fold_all</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;cd&quot;</span>
+</code></pre>
+<h2 id="_4">前提条件と使い分け</h2>
+<p>添字は0始まりです。Nim-ACLのSegment Tree／Lazy Segment Treeでは <code>prod(l ..&lt; r)</code> のように半開Sliceを渡します。閉区間 <code>l .. r</code> や末尾相対添字は個別仕様を確認してください。木の所有権やsnapshotは実装ごとに異なり、代入を永続化やdeep copyとみなしてはいけません。</p>
+<p>更新のない数列で区間和だけなら累積和、更新が一点加算なら Fenwick 木が第一候補です。一点への代入や、順序を保つ行列積のような集約にはセグメント木を選びます。静的な最小値には Sparse Table、静的な一般のモノイドには Disjoint Sparse Table を使えます。どちらも前処理後は区間を定数回の演算で集約します。右端への追加と左端からの削除だけなら、SWAG の各操作は償却 O(1) 回の演算で済みます。Lazy Segment Tree は区間更新があり、集約値への作用と作用同士の合成を定義できるときに使います。</p>
+<h2 id="_5">使用例と詳細仕様</h2>
+<p>各リンク先の最小例・型指定・計算量を参照してください。</p>
+<p><a href="../index.html">ライブラリ索引</a></p>
+<p><a href="penalty_dp.html">個数制約付きDPとAlien Trickの学習例</a></p>
+<h2 id="_6">作用を設計する：区間アフィン変換・区間和</h2>
+<p><a href="https://atcoder.jp/contests/practice2/tasks/practice2_k" target="_blank" rel="noopener">AtCoder practice2 K</a>では、
+各要素への <code>x -&gt; a*x+b</code> と区間和を扱います。集約値Sには和だけでなく要素数を保存します。
+区間全体へbを加える効果は <code>b*len</code> になるためです。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">lazysegtree</span><span class="tok-punctuation">,</span> <span class="tok-identifier">modint</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">type</span>
+  <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+  <span class="tok-identifier">S</span> <span class="tok-operator">=</span> <span class="tok-keyword">tuple</span><span class="tok-punctuation">[</span><span class="tok-identifier">sum</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">,</span> <span class="tok-identifier">len</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
+  <span class="tok-identifier">F</span> <span class="tok-operator">=</span> <span class="tok-keyword">tuple</span><span class="tok-punctuation">[</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">op</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">,</span> <span class="tok-identifier">y</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span> <span class="tok-operator">+</span> <span class="tok-identifier">y</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">,</span> <span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">+</span> <span class="tok-identifier">y</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">e</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">mapping</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">:</span> <span class="tok-identifier">F</span><span class="tok-punctuation">,</span> <span class="tok-identifier">x</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">a</span> <span class="tok-operator">*</span> <span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span> <span class="tok-operator">+</span> <span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">b</span> <span class="tok-operator">*</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">composition</span><span class="tok-punctuation">(</span><span class="tok-identifier">newer</span><span class="tok-punctuation">,</span> <span class="tok-identifier">older</span><span class="tok-punctuation">:</span> <span class="tok-identifier">F</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">F</span> <span class="tok-operator">=</span>
+  <span class="tok-punctuation">(</span><span class="tok-identifier">newer</span><span class="tok-operator">.</span><span class="tok-identifier">a</span> <span class="tok-operator">*</span> <span class="tok-identifier">older</span><span class="tok-operator">.</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">newer</span><span class="tok-operator">.</span><span class="tok-identifier">a</span> <span class="tok-operator">*</span> <span class="tok-identifier">older</span><span class="tok-operator">.</span><span class="tok-identifier">b</span> <span class="tok-operator">+</span> <span class="tok-identifier">newer</span><span class="tok-operator">.</span><span class="tok-identifier">b</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">id</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">F</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+
+<span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initLazySegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">,</span> <span class="tok-identifier">F</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span>
+  <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span>
+  <span class="tok-identifier">op</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">,</span> <span class="tok-identifier">mapping</span><span class="tok-punctuation">,</span> <span class="tok-identifier">composition</span><span class="tok-punctuation">,</span> <span class="tok-identifier">id</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">apply</span><span class="tok-punctuation">(</span><span class="tok-number">1</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span> <span class="tok-operator">==</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">22</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">apply</span><span class="tok-punctuation">(</span><span class="tok-number">2</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span> <span class="tok-operator">==</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">62</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">2</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">e</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+</code></pre>
+<p><code>composition(newer, older)</code> は「古い作用の後で新しい作用を適用」です。
+例では <code>2*x+1</code> の後に <code>3*x+4</code> を適用すると <code>6*x+7</code>、逆順では <code>6*x+9</code> です。
+非可換な作用で順序を確認してください。Sの結合則・単位元、Fの合成・恒等作用に加え、
+<code>mapping(f, op(x,y)) == op(mapping(f,x), mapping(f,y))</code> が必要です。
+この例のa=0も代入作用として有効で、逆元は必要ありません。</p>
+<p>構築O(N)、更新・集約O(log N)、記憶領域O(N)です。係数演算をO(1)としています。
+<code>tests/documentation/range_affine_sum.nim</code> は同じ例に32回の更新と480個の
+素朴配列との集約比較を加えています。これはローカルの使用例検証で、オンラインACや
+Nim 1.6における全Monoid／2D APIの対応宣言とは区別します。</p>
+  </main>
+</body>
+</html>

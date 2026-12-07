@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>UInt256 / Int256</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,18 +245,30 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="uint256-int256">UInt256 / Int256</h1>
 <p>256 bit符号なし整数<code>UInt256</code>と、2の補数表現による256 bit符号付き整数<code>Int256</code>を提供する。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">numeric</span><span class="tok-operator">/</span><span class="tok-identifier">int256</span>
 </code></pre>
-<h2 id="_1">概要</h2>
+<h2 id="_1">最小例</h2>
+<p>2⁶⁴を超える積と、最大値に1を足したときの桁あふれを確認します。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">numeric</span><span class="tok-operator">/</span><span class="tok-identifier">int256</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">n</span> <span class="tok-operator">=</span> <span class="tok-identifier">parseUInt256</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;18446744073709551616&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-operator">$</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span> <span class="tok-operator">*</span> <span class="tok-identifier">toUInt256</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;36893488147419103232&quot;</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">check</span> <span class="tok-operator">=</span> <span class="tok-identifier">overflowingAdd</span><span class="tok-punctuation">(</span><span class="tok-identifier">parseUInt256</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;115792089237316195423570985008687907853269984665640564039457584007913129639935&quot;</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">toUInt256</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">check</span><span class="tok-operator">.</span><span class="tok-identifier">overflow</span> <span class="tok-keyword">and</span> <span class="tok-identifier">check</span><span class="tok-operator">.</span><span class="tok-identifier">value</span> <span class="tok-operator">==</span> <span class="tok-identifier">toUInt256</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">floorDiv</span><span class="tok-punctuation">(</span><span class="tok-identifier">parseInt256</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;-7&quot;</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">toInt256</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">toInt256</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+</code></pre>
+<h2 id="_2">概要</h2>
 <p><code>UInt256</code>と<code>Int256</code>はいずれも32 byteの値型である。</p>
 <p>内部表現は4個の64 bit limbであり、fieldは非公開である。通常はconstructor、変換関数、算術演算子を通して利用する。</p>
 <p>Nimの識別子はstyle-insensitiveであるため、<code>UInt256</code>は<code>Uint256</code>という綴りでも参照できる。明示的な別aliasは定義していない。</p>
@@ -265,7 +279,7 @@ pre.nim-line-numbers .code-line::before {
 <li>overflowを検出したい場合は<code>overflowingAdd</code>などを使う。</li>
 <li>上限または下限へ固定したい場合は<code>saturatingAdd</code>などを使う。</li>
 </ul>
-<h2 id="_2">値域</h2>
+<h2 id="_3">値域</h2>
 <p><code>UInt256</code>の値域は次のとおりである。</p>
 <pre><code class="language-text">0
 ...
@@ -276,7 +290,7 @@ pre.nim-line-numbers .code-line::before {
 ...
 57896044618658097711785492504343953926634992332820282019728792003956564819967
 </code></pre>
-<h2 id="_3">生成</h2>
+<h2 id="_4">生成</h2>
 <h3 id="fromuint64words"><code>fromUInt64Words</code></h3>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">func</span> <span class="tok-identifier">fromUInt64Words</span><span class="tok-punctuation">(</span>
   <span class="tok-identifier">word3</span><span class="tok-punctuation">,</span>
@@ -338,7 +352,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-keyword">func</span> <span class="tok-identifier">word64</span><span class="tok-punctuation">(</span><span class="tok-identifier">value</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Int256</span><span class="tok-punctuation">,</span> <span class="tok-identifier">index</span><span class="tok-punctuation">:</span> <span class="tok-identifier">range</span><span class="tok-punctuation">[</span><span class="tok-number">0</span> <span class="tok-operator">..</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">uint64</span>
 </code></pre>
 <p>64 bit wordを取得する。index 0が最下位word、index 3が最上位wordである。</p>
-<h2 id="_4">比較</h2>
+<h2 id="_5">比較</h2>
 <p>次の比較を利用できる。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">cmp</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">a</span> <span class="tok-operator">==</span> <span class="tok-identifier">b</span>
@@ -348,7 +362,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-identifier">a</span> <span class="tok-operator">&gt;=</span> <span class="tok-identifier">b</span>
 </code></pre>
 <p><code>Int256</code>では符号付き整数として比較する。</p>
-<h2 id="_5">算術演算</h2>
+<h2 id="_6">算術演算</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span>
 <span class="tok-identifier">a</span> <span class="tok-operator">-</span> <span class="tok-identifier">b</span>
 <span class="tok-operator">-</span><span class="tok-identifier">a</span>
@@ -450,13 +464,13 @@ pre.nim-line-numbers .code-line::before {
 </code></pre>
 <p>通常は絶対値を返す。</p>
 <p>最小値の絶対値は正の<code>Int256</code>に収まらないため、wrapping semanticsにより最小値のままとなる。</p>
-<h3 id="_6">小さい整数への変換</h3>
+<h3 id="_7">小さい整数への変換</h3>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">toInt</span><span class="tok-punctuation">(</span><span class="tok-identifier">value</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">toInt32</span><span class="tok-punctuation">(</span><span class="tok-identifier">value</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">toUInt</span><span class="tok-punctuation">(</span><span class="tok-identifier">value</span><span class="tok-punctuation">)</span>
 </code></pre>
 <p>下位wordを利用する切り詰め変換である。値域検査は行わない。</p>
-<h3 id="_7">更新演算</h3>
+<h3 id="_8">更新演算</h3>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">inc</span> <span class="tok-identifier">value</span>
 <span class="tok-identifier">dec</span> <span class="tok-identifier">value</span>
 

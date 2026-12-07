@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Heuristic search and independent candidates</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="heuristic-search-and-independent-candidates">Heuristic search and independent candidates</h1>
+<h2 id="choose-by-task">Choose by task</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Task</th>
+<th role="columnheader" scope="col">Library</th>
+<th role="columnheader" scope="col">Conditions</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Task" role="cell">Existing hill climbing and annealing</td>
+<td data-label="Library" role="cell">Ordinary Nim loop / AHC candidate</td>
+<td data-label="Conditions" role="cell">There is no integrated general SA module; the new candidate is independent.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Randomness</td>
+<td data-label="Library" role="cell"><code>std/random</code></td>
+<td data-label="Conditions" role="cell">Fix random-consumption order as well as the seed.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="preconditions-and-tradeoffs">Preconditions and tradeoffs</h2>
+<p>The unpublished AHC candidate is separate from v0.5.3 and separates temperature, budgets, acceptance, randomness, beam selection and Zobrist parts from optional runners. It is not added to the integrated API index because formal time/RSS certification is pending. Candidate examples/heuristic compares manual loops, components and runners. Compare integer best scores exactly; distinguish raw delta from maximize/minimize orientation. Clone must save an independent best state; undo must restore state and caches.</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="examples-and-detailed-contracts">Examples and detailed contracts</h2>
+<p>Follow the references above for minimal examples, type parameters and complexity.</p>
+<p><a href="../index.html">Library index</a></p>
+  </main>
+</body>
+</html>

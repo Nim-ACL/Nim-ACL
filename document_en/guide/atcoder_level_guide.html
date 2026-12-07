@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AtCoder Level-Based Library Guide</title>
   <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,35 +245,37 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="../index.html">
       <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="atcoder-level-based-library-guide">AtCoder Level-Based Library Guide</h1>
 <p>This page groups Nim-ACL modules by approximate AtCoder color level.</p>
 <p>The classification is only a guideline. The difficulty of a problem depends heavily on recognizing the technique and combining it with other ideas.</p>
-<table>
-<thead>
-<tr>
-<th>Level</th>
-<th>Approximate colors</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Level</th>
+<th role="columnheader" scope="col">Approximate colors</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Beginner</td>
-<td>Gray, brown, green</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Level" role="cell">Beginner</td>
+<td data-label="Approximate colors" role="cell">Gray, brown, green</td>
 </tr>
-<tr>
-<td>Intermediate</td>
-<td>Cyan, blue</td>
+<tr role="row">
+<td data-label="Level" role="cell">Intermediate</td>
+<td data-label="Approximate colors" role="cell">Cyan, blue</td>
 </tr>
-<tr>
-<td>Advanced</td>
-<td>Yellow and above</td>
+<tr role="row">
+<td data-label="Level" role="cell">Advanced</td>
+<td data-label="Approximate colors" role="cell">Yellow and above</td>
 </tr>
 </tbody>
 </table>
@@ -284,49 +288,49 @@ for the official cross-reference.</p>
 <h1 id="beginner">Beginner</h1>
 <p>Focus on basic transformations, graph traversal, prefix aggregation, and standard data structures.</p>
 <h2 id="recommended-modules">Recommended modules</h2>
-<table>
-<thead>
-<tr>
-<th>Area</th>
-<th>Module</th>
-<th>Typical use</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Area</th>
+<th role="columnheader" scope="col">Module</th>
+<th role="columnheader" scope="col">Typical use</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Array</td>
-<td><a href="../extra/algorithm/coordinate_compression.html">Coordinate Compression</a></td>
-<td>Large sparse coordinates</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Area" role="cell">Array</td>
+<td data-label="Module" role="cell"><a href="../extra/algorithm/coordinate_compression.html">Coordinate Compression</a></td>
+<td data-label="Typical use" role="cell">Large sparse coordinates</td>
 </tr>
-<tr>
-<td>Array</td>
-<td><a href="../extra/algorithm/run_length_encoding.html">Run-Length Encoding</a></td>
-<td>Consecutive equal groups</td>
+<tr role="row">
+<td data-label="Area" role="cell">Array</td>
+<td data-label="Module" role="cell"><a href="../extra/algorithm/run_length_encoding.html">Run-Length Encoding</a></td>
+<td data-label="Typical use" role="cell">Consecutive equal groups</td>
 </tr>
-<tr>
-<td>Set</td>
-<td><a href="../extra/structure/mex_set.html">MexSet</a></td>
-<td>Dynamic mex</td>
+<tr role="row">
+<td data-label="Area" role="cell">Set</td>
+<td data-label="Module" role="cell"><a href="../extra/structure/mex_set.html">MexSet</a></td>
+<td data-label="Typical use" role="cell">Dynamic mex</td>
 </tr>
-<tr>
-<td>Set</td>
-<td><a href="../extra/structure/sorted_set_map.html">SortedSet / SortedMap</a></td>
-<td>Ordered containers</td>
+<tr role="row">
+<td data-label="Area" role="cell">Set</td>
+<td data-label="Module" role="cell"><a href="../extra/structure/sorted_set_map.html">SortedSet / SortedMap</a></td>
+<td data-label="Typical use" role="cell">Ordered containers</td>
 </tr>
-<tr>
-<td>Graph</td>
-<td><a href="../extra/graph/functional_graph.html">Functional Graph / Doubling</a></td>
-<td>Apply a function many times</td>
+<tr role="row">
+<td data-label="Area" role="cell">Graph</td>
+<td data-label="Module" role="cell"><a href="../extra/graph/functional_graph.html">Functional Graph / Doubling</a></td>
+<td data-label="Typical use" role="cell">Apply a function many times</td>
 </tr>
-<tr>
-<td>String</td>
-<td><a href="../extra/string/kmp.html">KMP</a></td>
-<td>Single-pattern matching</td>
+<tr role="row">
+<td data-label="Area" role="cell">String</td>
+<td data-label="Module" role="cell"><a href="../extra/string/kmp.html">KMP</a></td>
+<td data-label="Typical use" role="cell">Single-pattern matching</td>
 </tr>
-<tr>
-<td>Geometry</td>
-<td><a href="../extra/geometry/geometry.html">Geometry facade</a></td>
-<td>Basic geometry</td>
+<tr role="row">
+<td data-label="Area" role="cell">Geometry</td>
+<td data-label="Module" role="cell"><a href="../extra/geometry/geometry.html">Geometry facade</a></td>
+<td data-label="Typical use" role="cell">Basic geometry</td>
 </tr>
 </tbody>
 </table>
@@ -351,306 +355,306 @@ for the official cross-reference.</p>
 <h1 id="intermediate">Intermediate</h1>
 <p>Intermediate problems require selecting a structure based on static/dynamic, online/offline, and algebraic properties.</p>
 <h2 id="range-queries">Range queries</h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Use</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Module</th>
+<th role="columnheader" scope="col">Use</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/structure/sparse_table.html">Sparse Table</a></td>
-<td>Static idempotent queries</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/structure/sparse_table.html">Sparse Table</a></td>
+<td data-label="Use" role="cell">Static idempotent queries</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/disjoint_sparse_table.html">Disjoint Sparse Table</a></td>
-<td>Static associative queries</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/structure/disjoint_sparse_table.html">Disjoint Sparse Table</a></td>
+<td data-label="Use" role="cell">Static associative queries</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/fast_set.html">FastSet</a></td>
-<td>Successor / predecessor</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/structure/fast_set.html">FastSet</a></td>
+<td data-label="Use" role="cell">Successor / predecessor</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/binary_trie.html">Binary Trie</a></td>
-<td>XOR optimization</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/structure/binary_trie.html">Binary Trie</a></td>
+<td data-label="Use" role="cell">XOR optimization</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/wavelet_matrix.html">Wavelet Matrix</a></td>
-<td>Rank, frequency, k-th</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/structure/wavelet_matrix.html">Wavelet Matrix</a></td>
+<td data-label="Use" role="cell">Rank, frequency, k-th</td>
 </tr>
-<tr>
-<td><a href="../extra/algorithm/mo.html">Mo</a></td>
-<td>Offline range queries</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/algorithm/mo.html">Mo</a></td>
+<td data-label="Use" role="cell">Offline range queries</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/cartesian_tree.html">Cartesian Tree</a></td>
-<td>RMQ and monotonic stack structure</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/structure/cartesian_tree.html">Cartesian Tree</a></td>
+<td data-label="Use" role="cell">RMQ and monotonic stack structure</td>
 </tr>
 </tbody>
 </table>
 <h2 id="strings">Strings</h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Use</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Module</th>
+<th role="columnheader" scope="col">Use</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/string/manacher.html">Manacher</a></td>
-<td>Palindrome radii</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/string/manacher.html">Manacher</a></td>
+<td data-label="Use" role="cell">Palindrome radii</td>
 </tr>
-<tr>
-<td><a href="../extra/string/aho_corasick.html">Aho-Corasick</a></td>
-<td>Multiple-pattern matching</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/string/aho_corasick.html">Aho-Corasick</a></td>
+<td data-label="Use" role="cell">Multiple-pattern matching</td>
 </tr>
-<tr>
-<td><a href="../extra/string/minimum_rotation.html">Minimum Rotation</a></td>
-<td>Canonical cyclic rotation</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/string/minimum_rotation.html">Minimum Rotation</a></td>
+<td data-label="Use" role="cell">Canonical cyclic rotation</td>
 </tr>
-<tr>
-<td>Rolling Hash</td>
-<td>Substring comparison</td>
+<tr role="row">
+<td data-label="Module" role="cell">Rolling Hash</td>
+<td data-label="Use" role="cell">Substring comparison</td>
 </tr>
-<tr>
-<td>Suffix Array</td>
-<td>Lexicographic substring structure</td>
+<tr role="row">
+<td data-label="Module" role="cell">Suffix Array</td>
+<td data-label="Use" role="cell">Lexicographic substring structure</td>
 </tr>
 </tbody>
 </table>
 <h2 id="trees-and-dp">Trees and DP</h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Use</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Module</th>
+<th role="columnheader" scope="col">Use</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/graph/rerooting_dp.html">Rerooting DP</a></td>
-<td>Tree DP for every root</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/graph/rerooting_dp.html">Rerooting DP</a></td>
+<td data-label="Use" role="cell">Tree DP for every root</td>
 </tr>
-<tr>
-<td>Heavy-Light Decomposition</td>
-<td>Path queries</td>
+<tr role="row">
+<td data-label="Module" role="cell">Heavy-Light Decomposition</td>
+<td data-label="Use" role="cell">Path queries</td>
 </tr>
-<tr>
-<td>LCA</td>
-<td>Ancestor and distance queries</td>
+<tr role="row">
+<td data-label="Module" role="cell">LCA</td>
+<td data-label="Use" role="cell">Ancestor and distance queries</td>
 </tr>
 </tbody>
 </table>
 <h2 id="static-and-persistent-range-structures">Static and persistent range structures</h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Use</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Module</th>
+<th role="columnheader" scope="col">Use</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/structure/sqrt_tree.html">Sqrt Tree</a></td>
-<td>Static monoid range products</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/structure/sqrt_tree.html">Sqrt Tree</a></td>
+<td data-label="Use" role="cell">Static monoid range products</td>
 </tr>
-<tr>
-<td><a href="../extra/structure/persistent_segment_tree.html">Persistent Segment Tree</a></td>
-<td>Queries over old versions</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/structure/persistent_segment_tree.html">Persistent Segment Tree</a></td>
+<td data-label="Use" role="cell">Queries over old versions</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/euler_tour.html">Euler Tour</a></td>
-<td>Convert subtrees to intervals</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/graph/euler_tour.html">Euler Tour</a></td>
+<td data-label="Use" role="cell">Convert subtrees to intervals</td>
 </tr>
 </tbody>
 </table>
 <h1 id="advanced">Advanced</h1>
 <p>Advanced problems frequently combine offline processing, rollback, tree compression, and graph decomposition.</p>
 <h2 id="dynamic-connectivity">Dynamic connectivity</h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Use</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Module</th>
+<th role="columnheader" scope="col">Use</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/structure/rollback_dsu.html">Rollback DSU</a></td>
-<td>Undo DSU merges</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/structure/rollback_dsu.html">Rollback DSU</a></td>
+<td data-label="Use" role="cell">Undo DSU merges</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/offline_dynamic_connectivity.html">Offline Dynamic Connectivity</a></td>
-<td>Edge insertion/deletion offline</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/graph/offline_dynamic_connectivity.html">Offline Dynamic Connectivity</a></td>
+<td data-label="Use" role="cell">Edge insertion/deletion offline</td>
 </tr>
-<tr>
-<td>Partially Persistent DSU</td>
-<td>Queries about past states</td>
+<tr role="row">
+<td data-label="Module" role="cell">Partially Persistent DSU</td>
+<td data-label="Use" role="cell">Queries about past states</td>
 </tr>
 </tbody>
 </table>
 <h2 id="advanced-tree-techniques">Advanced tree techniques</h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Use</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Module</th>
+<th role="columnheader" scope="col">Use</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/graph/virtual_tree.html">Virtual Tree</a></td>
-<td>Compress important vertices</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/graph/virtual_tree.html">Virtual Tree</a></td>
+<td data-label="Use" role="cell">Compress important vertices</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/dsu_on_tree.html">DSU on Tree</a></td>
-<td>Subtree frequency queries</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/graph/dsu_on_tree.html">DSU on Tree</a></td>
+<td data-label="Use" role="cell">Subtree frequency queries</td>
 </tr>
-<tr>
-<td>Rerooting DP</td>
-<td>All-root tree DP</td>
+<tr role="row">
+<td data-label="Module" role="cell">Rerooting DP</td>
+<td data-label="Use" role="cell">All-root tree DP</td>
 </tr>
-<tr>
-<td>Link-Cut Tree</td>
-<td>Dynamic forests</td>
+<tr role="row">
+<td data-label="Module" role="cell">Link-Cut Tree</td>
+<td data-label="Use" role="cell">Dynamic forests</td>
 </tr>
 </tbody>
 </table>
 <h2 id="undirected-graph-decomposition">Undirected graph decomposition</h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Use</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Module</th>
+<th role="columnheader" scope="col">Use</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/graph/undirected_decomposition.html">Undirected Graph Decomposition</a></td>
-<td>Shared low-link interface</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/graph/undirected_decomposition.html">Undirected Graph Decomposition</a></td>
+<td data-label="Use" role="cell">Shared low-link interface</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/biconnected_components.html">Biconnected Components</a></td>
-<td>Articulation-based blocks</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/graph/biconnected_components.html">Biconnected Components</a></td>
+<td data-label="Use" role="cell">Articulation-based blocks</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/two_edge_connected_components.html">Two-Edge-Connected Components</a></td>
-<td>Bridge-based components</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/graph/two_edge_connected_components.html">Two-Edge-Connected Components</a></td>
+<td data-label="Use" role="cell">Bridge-based components</td>
 </tr>
-<tr>
-<td><a href="../extra/graph/block_cut_tree.html">Block-Cut Tree</a></td>
-<td>Tree of blocks and articulations</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/graph/block_cut_tree.html">Block-Cut Tree</a></td>
+<td data-label="Use" role="cell">Tree of blocks and articulations</td>
 </tr>
 </tbody>
 </table>
 <h2 id="advanced-strings">Advanced strings</h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Use</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Module</th>
+<th role="columnheader" scope="col">Use</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/string/suffix_automaton.html">Suffix Automaton</a></td>
-<td>Distinct substrings and occurrences</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/string/suffix_automaton.html">Suffix Automaton</a></td>
+<td data-label="Use" role="cell">Distinct substrings and occurrences</td>
 </tr>
-<tr>
-<td><a href="../extra/string/palindromic_tree.html">Palindromic Tree</a></td>
-<td>Distinct palindromes</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/string/palindromic_tree.html">Palindromic Tree</a></td>
+<td data-label="Use" role="cell">Distinct palindromes</td>
 </tr>
-<tr>
-<td>Aho-Corasick</td>
-<td>Automaton DP</td>
+<tr role="row">
+<td data-label="Module" role="cell">Aho-Corasick</td>
+<td data-label="Use" role="cell">Automaton DP</td>
 </tr>
-<tr>
-<td>Suffix Array / LCP</td>
-<td>Substring ordering</td>
+<tr role="row">
+<td data-label="Module" role="cell">Suffix Array / LCP</td>
+<td data-label="Use" role="cell">Substring ordering</td>
 </tr>
 </tbody>
 </table>
 <h2 id="advanced-mathematics">Advanced mathematics</h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Use</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Module</th>
+<th role="columnheader" scope="col">Use</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><a href="../extra/math/fps.html">FPS</a></td>
-<td>Formal power series</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/math/fps.html">FPS</a></td>
+<td data-label="Use" role="cell">Formal power series</td>
 </tr>
-<tr>
-<td>Convolution / NTT</td>
-<td>Polynomial multiplication</td>
+<tr role="row">
+<td data-label="Module" role="cell">Convolution / NTT</td>
+<td data-label="Use" role="cell">Polynomial multiplication</td>
 </tr>
-<tr>
-<td><a href="../extra/math/xor_basis.html">XOR Basis</a></td>
-<td>GF(2) linear basis</td>
+<tr role="row">
+<td data-label="Module" role="cell"><a href="../extra/math/xor_basis.html">XOR Basis</a></td>
+<td data-label="Use" role="cell">GF(2) linear basis</td>
 </tr>
 </tbody>
 </table>
 <h1 id="quick-selection-guide">Quick selection guide</h1>
-<table>
-<thead>
-<tr>
-<th>Problem shape</th>
-<th>Candidate</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Problem shape</th>
+<th role="columnheader" scope="col">Candidate</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Large values, few distinct coordinates</td>
-<td>Coordinate Compression</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Problem shape" role="cell">Large values, few distinct coordinates</td>
+<td data-label="Candidate" role="cell">Coordinate Compression</td>
 </tr>
-<tr>
-<td>Apply a mapping <code>k</code> times</td>
-<td>Functional Graph</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Apply a mapping <code>k</code> times</td>
+<td data-label="Candidate" role="cell">Functional Graph</td>
 </tr>
-<tr>
-<td>Max/min XOR with an element</td>
-<td>Binary Trie</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Max/min XOR with an element</td>
+<td data-label="Candidate" role="cell">Binary Trie</td>
 </tr>
-<tr>
-<td>Representable subset XOR</td>
-<td>XOR Basis</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Representable subset XOR</td>
+<td data-label="Candidate" role="cell">XOR Basis</td>
 </tr>
-<tr>
-<td>Multiple patterns</td>
-<td>Aho-Corasick</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Multiple patterns</td>
+<td data-label="Candidate" role="cell">Aho-Corasick</td>
 </tr>
-<tr>
-<td>Palindrome range checks</td>
-<td>Manacher</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Palindrome range checks</td>
+<td data-label="Candidate" role="cell">Manacher</td>
 </tr>
-<tr>
-<td>Distinct palindromes</td>
-<td>Palindromic Tree</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Distinct palindromes</td>
+<td data-label="Candidate" role="cell">Palindromic Tree</td>
 </tr>
-<tr>
-<td>Every-root tree DP</td>
-<td>Rerooting</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Every-root tree DP</td>
+<td data-label="Candidate" role="cell">Rerooting</td>
 </tr>
-<tr>
-<td>Subtree frequency queries</td>
-<td>DSU on Tree</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Subtree frequency queries</td>
+<td data-label="Candidate" role="cell">DSU on Tree</td>
 </tr>
-<tr>
-<td>Important vertex subset on a tree</td>
-<td>Virtual Tree</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Important vertex subset on a tree</td>
+<td data-label="Candidate" role="cell">Virtual Tree</td>
 </tr>
-<tr>
-<td>Offline edge deletion</td>
-<td>Offline Dynamic Connectivity</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Offline edge deletion</td>
+<td data-label="Candidate" role="cell">Offline Dynamic Connectivity</td>
 </tr>
-<tr>
-<td>Bridges and articulation points</td>
-<td>Low-link decomposition</td>
+<tr role="row">
+<td data-label="Problem shape" role="cell">Bridges and articulation points</td>
+<td data-label="Candidate" role="cell">Low-link decomposition</td>
 </tr>
 </tbody>
 </table>

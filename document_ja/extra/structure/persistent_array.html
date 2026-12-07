@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>永続配列</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,48 +245,27 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
 <h1 id="_1">永続配列</h1>
-<p>通常の配列の機能と同様、<code>=</code>演算子で、ある時点での配列変数を「コピー」してそれぞれ別の配列として更新が可能です。</p>
-<p>通常の配列でこの機能を実装すると配列のすべてのデータをコピーして時間がかかりますが、永続配列はそうならないような実装となっています。</p>
-<h2 id="_2">コンストラクタ</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">initPersistentArray</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">v</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">PersistentArray</span>
-</code></pre>
-<p>$v$を初期値とする配列を作成する</p>
-<h2 id="_3">値の代入</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">a</span><span class="tok-punctuation">[</span><span class="tok-identifier">k</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-identifier">val</span>
-</code></pre>
-<p>通常の配列と同様, $a$のインデックス$k$にvalに更新します。</p>
-<h2 id="_4">値の参照</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">x</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span><span class="tok-punctuation">[</span><span class="tok-identifier">k</span><span class="tok-punctuation">]</span>
-</code></pre>
-<p>通常の配列と同様, $a$のインデックス$k$を参照可能である。</p>
-<h2 id="_5">配列のコピー</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">b</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span>
-</code></pre>
-<p>通常の配列でこれを行うと<code>a</code>の全要素がコピーされて<code>b</code>が作成されますが、永続配列の場合はそれを行わずに実現し、<code>b</code>に対しても<code>a</code>とは独立に更新や参照が可能です。
-以下のように代入前に$a$を$b$にコピー(実際はコピーしていない)しておくと<code>b[k]</code>の値は更新されず、更新後も<code>b</code>によって更新前の値が保持され<code>b</code>に対して別の更新をすることも可能です。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">initPersistentArray</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
-<span class="tok-keyword">var</span> <span class="tok-identifier">b</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-comment"># 実際にはaのすべての要素をコピーしているわけではない</span>
-<span class="tok-identifier">a</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">7</span>
-<span class="tok-identifier">echo</span> <span class="tok-identifier">a</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-comment"># 7</span>
-<span class="tok-identifier">echo</span> <span class="tok-identifier">b</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-comment"># 4</span>
-<span class="tok-identifier">echo</span> <span class="tok-identifier">b</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-comment"># 1</span>
-<span class="tok-identifier">b</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">9</span>
-<span class="tok-identifier">echo</span> <span class="tok-identifier">b</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-comment"># 9</span>
-<span class="tok-identifier">echo</span> <span class="tok-identifier">a</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-comment"># 1</span>
-</code></pre>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<p>配列のサイズを$N$として</p>
-<ul>
-<li>$O(\log_3 N)$</li>
-</ul>
+<p>更新前の版を残し、過去の版から別の更新を分岐できます。</p>
+<h2 id="_2">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">persistent_array</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">first</span> <span class="tok-operator">=</span> <span class="tok-identifier">initPersistentArray</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">second</span> <span class="tok-operator">=</span> <span class="tok-identifier">first</span></span><span class="code-line"><span class="tok-identifier">first</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">7</span></span><span class="code-line"><span class="tok-identifier">second</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">9</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">first</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">7</span> <span class="tok-keyword">and</span> <span class="tok-identifier">second</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">4</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">first</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">second</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span><span class="code-line"><span class="tok-comment"># Snapshot retains references inside T; it is not a recursive deep copy.</span></span><span class="code-line"><span class="tok-keyword">type</span> <span class="tok-identifier">Payload</span> <span class="tok-operator">=</span> <span class="tok-keyword">ref</span> <span class="tok-keyword">object</span></span><span class="code-line">  <span class="tok-identifier">value</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">payload</span> <span class="tok-operator">=</span> <span class="tok-identifier">Payload</span><span class="tok-punctuation">(</span><span class="tok-identifier">value</span><span class="tok-punctuation">:</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">refs</span> <span class="tok-operator">=</span> <span class="tok-identifier">initPersistentArray</span><span class="tok-punctuation">[</span><span class="tok-identifier">Payload</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">payload</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">snapshot</span> <span class="tok-operator">=</span> <span class="tok-identifier">refs</span></span><span class="code-line"><span class="tok-identifier">payload</span><span class="tok-operator">.</span><span class="tok-identifier">value</span> <span class="tok-operator">=</span> <span class="tok-number">8</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">refs</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">value</span> <span class="tok-operator">==</span> <span class="tok-number">8</span> <span class="tok-keyword">and</span> <span class="tok-identifier">snapshot</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">value</span> <span class="tok-operator">==</span> <span class="tok-number">8</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">sparse</span> <span class="tok-operator">=</span> <span class="tok-identifier">initPersistentArray</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">sparse</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-operator">.</span><span class="tok-identifier">high</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">42</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">sparse</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-operator">.</span><span class="tok-identifier">high</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">42</span></span></code></pre>
+<h2 id="api">推奨API・所有権</h2>
+<p><code>initPersistentArray[T](seq)</code>、<code>a[k]</code>、<code>a[k]=value</code>を使います。<code>var b=a</code>はrootをO(1)で共有し、更新時に必要な経路だけをcopyするため、bを別に更新してもaの値は変わりません。T内部のref/ptrを再帰的に複製する機能ではなく、payloadを直接変更すれば両版から見えます。公開root/nodeを直接書き換えると永続性の保証を破ります。</p>
+<h2 id="_3">前提条件・計算量</h2>
+<p>長さは保持しません。非負添字への書込みは必要な経路を作り、初期seq外も更新できます。未構築位置の読出しはnil参照になりえます。負添字は契約外です。通常の連続配列として使う場合は初期seqの0..&lt;lenを管理してください。空seqでも書込みから開始できます。</p>
+<p>分岐数8（LOG=3）のtrieです。構築はO(n log n)時間/O(n)node、参照・更新はO(log_8(k+1)+1)。更新ごとにその経路分のnodeを確保します。版の保持自体はrootを持つだけでO(1)。古い「log_3」との記載は分岐数と一致しないため修正しました。</p>
+<h2 id="_4">使い分け</h2>
+<p>過去の版へ分岐する配列に向きます。最新状態だけならseq、区間集約が必要なら永続Segment Tree等を検討します。</p>
   </main>
 </body>
 </html>

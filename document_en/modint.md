@@ -1,261 +1,108 @@
 # Modint
 
-It is the struct that treats the modular arithmetic. All the remaining parts of AC Library works without modint, so you don't necessarily read this to use the remaining parts.
-
-For most of the problems, it is sufficient to use `modint998244353`, `modint1000000007`, or `modint`, which can be used as follows.
-
-```cpp
-#include <atcoder/modint>
-#include <iostream>
-
-using namespace std;
-using namespace atcoder;
-
-using mint = modint998244353;
-// or: typedef modint998244353 mint;
-
-int main() {
-    // print sum of array (mod 998244353)
-    int n;
-    cin >> n;
-    mint sum = 0;
-    for (int i = 0; i < n; i++) {
-        int x;
-        cin >> x;
-        sum += x;
-    }
-    cout << sum.val() << endl;
-}
-```
-
-If the mod is not fixed, you can use `modint` as follows.
-
-```cpp
-#include <atcoder/modint>
-#include <iostream>
-
-using namespace std;
-
-using mint = modint;
-// or: typedef modint mint;
-
-int main() {
-    // print sum of array (input mod)
-    int n, mod;
-    cin >> n >> mod;
-    mint::set_mod(mod);
-    mint sum = 0;
-    for (int i = 0; i < n; i++) {
-        int x;
-        cin >> x;
-        sum += x;
-    }
-    cout << sum.val() << endl;
-}
-```
-
-All the functions except `set_mod` work for all three of them.
+`StaticModInt[M]` and `DynamicModInt[Id]` store an integer modulo a positive modulus. Import `atcoder/modint`; a full contest header is optional.
 
 ## Constructor
 
-```cpp
-(1) modint x()
-(2) modint x<T>(T y)
+Use `Mint.init(integer)` to reduce a signed or unsigned integer modulo `Mint.mod`. A default variable (`var x: Mint`) stores zero. `init` also accepts a value of the same Modint type. `char` and `bool` require an explicit conversion to an integer.
+
+```nim
+import atcoder/modint
+
+type Mint = modint998244353
+var total = Mint.init(0)
+for x in [1, -2, 5]: total += x
+doAssert total.val == 4
+doAssert Mint.init(-1).val == 998244352
+doAssert Mint.mod == 998244353
 ```
 
-- (1) It is the default constructor of modint. $0$ will be stored.
-- (2) It is the constructor for the integer type `T`(`int, char, ull, bool, ...`). `y` is stored in modint after taking mod.
+The built-in types are `modint998244353`, `modint1000000007`, and `modint` (`DynamicModInt[-1]`). They also provide an implicit converter from Nim `int`; `Mint.init` works without declaring a converter for a custom type. `useStaticModInt(Name, M)` / `useDynamicModInt(Name, Id)` declare a type and its `int` converter when needed.
 
 ## set_mod
 
-```cpp
-void modint::set_mod(int m)
+`Mint.setMod(m)` sets a dynamic modulus in O(1). The shared ACL contract is `1 <= m <= 2_000_001_000`. Set it before constructing values, and do not reuse old values after changing it. Each `Id` has independent state. Static moduli are compile-time positive integer parameters within the ACL range.
+
+```nim
+import atcoder/modint
+
+type Mint = DynamicModInt[0]
+Mint.setMod(11)
+let x = Mint.init(10)
+doAssert (x * 1234).val == 9
+doAssert Mint.getMod.int == 11
 ```
-
-It sets the mod. It must be called first.
-
-**@{keyword.constraints}**
-
-- $1 \leq m \leq 2 \times 10^9 + 1000$
-
-**@{keyword.complexity}**
-
-- $O(1)$
 
 ## mod
 
-```cpp
-int modint::mod()
-```
-
-It returns the mod.
+`Mint.mod` returns the modulus as Nim `int`. `getMod` is also available; its return type is `int` for static types and `uint32` for dynamic types.
 
 ## val
 
-```cpp
-int x.val();
-```
-
-It returns the value that is stored in `x`.
+`x.val` returns the canonical residue as Nim `int`, in `0 ..< Mint.mod`. `$x` formats that value. These operations take O(1).
 
 ## Operations
 
-The following operations work.
+Unary `-`, binary `+`, `-`, `*`, `/`, comparisons `==` / `!=`, and assignment operators `+=`, `-=`, `*=`, `/=` are available. Integers can occur on either side. Use `inc` / `dec` (or the existing `++` / `--` aliases) for increment and decrement. Nim has no C++ postfix increment syntax.
 
-```cpp
--modint;
+Division `a / b` requires `gcd(b.val, Mint.mod) == 1`, including composite moduli. Modint is not a field when the modulus is composite. Division takes O(log mod); other arithmetic takes O(1).
 
-modint++;
-modint--;
-++modint;
---modint;
+```nim
+import atcoder/modint
 
-modint + modint;
-modint - modint;
-modint * modint;
-modint / modint;
-
-modint += modint;
-modint -= modint;
-modint *= modint;
-modint /= modint;
-
-modint == modint;
-modint != modint;
+type Mint = modint998244353
+var x = Mint.init(3)
+x += 2
+x *= 4
+x -= 1
+x /= 19
+doAssert x == 1
+x.inc
+x.dec
+doAssert (2 + x).val == 3
+doAssert (-x + x).val == 0
+doAssert Mint.init(3).pow(5).val == 243
+doAssert Mint.init(3).inv() * 3 == 1
+doAssert Mint.init(0).pow(0) == 1
 ```
-
-The following also works, because it is interpreted as `modint(1) + x`.
-
-```cpp
-modint x = 10;
-1 + x;
-```
-
-The following also works, because it is interpreted as `y * modint(z)`.
-
-```cpp
-modint::set_mod(11);
-modint y = 10;
-int z = 1234;
-y * z;
-```
-
-**@{keyword.constraints}**
-
-- `gcd(b.val(), mod) == 1` should be satisfied when evaluating `a / b` (or `a /= b`).
-
-**@{keyword.complexity}**
-
-- $O(1)$ (all operations except division)
-- $O(\log \mathrm{mod})$ (division)
 
 ## pow
 
-```cpp
-modint x.pow(ll n)
-```
-
-It returns $x^n$.
-
-**@{keyword.constraints}**
-
-- $0 \le n$
-
-**@{keyword.complexity}**
-
-- $O(\log n)$
+`x.pow(k)` (also `x ^ k`) computes a power in O(log k) for nonnegative integer `k`; `0^0` is one, reduced modulo the modulus. The existing Nim extension accepts a negative exponent when `x` is invertible and `-k` is representable. ACL's shared contract uses nonnegative exponents.
 
 ## inv
 
-```cpp
-modint x.inv()
-```
-
-It returns $y$ with $xy \equiv 1$.
-
-**@{keyword.constraints}**
-
-- `gcd(x.val(), mod) = 1`
-
-**@{keyword.complexity}**
-
-- $O(\log \mathrm{mod})$
+`x.inv()` requires `gcd(x.val, Mint.mod) == 1` and takes O(log mod). The implementation does not diagnose every non-unit input. A returned value outside this precondition is not an inverse guarantee.
 
 ## raw
 
-```cpp
-modint modint::raw(int x)
+`Mint.raw(x.uint32)` skips reduction for an already-reduced integer variable. The current implementation requires this explicit conversion when the variable is not `uint32`. The caller must ensure `0 <= x < Mint.mod`; this precondition is not checked. Use `init` when the value is not already reduced.
+
+```nim
+import atcoder/modint
+
+type Mint = modint1000000007
+var sum = Mint.init(0)
+for i in 0 ..< 100: sum += Mint.raw(i.uint32)
+doAssert sum.val == 4950
 ```
 
-It returns `modint(x)` without taking mod. It is the function for constant-factor speedup.
+## Tips (other mod / multiple mods)
 
-For example, the following code works even if `i` is greater than or equal to mod, because mod is automatically taken.
+```nim
+import atcoder/modint
 
-```cpp
-modint a;
-int i;
-a += i;
+type Other = StaticModInt[1000000009]
+type A = DynamicModInt[0]
+type B = DynamicModInt[1]
+A.setMod(11)
+B.setMod(13)
+doAssert A.init(12).val == 1
+doAssert B.init(12).val == 12
+doAssert Other.init(1000000010).val == 1
 ```
 
-However, in the following code, it is ensured that `i` is less than mod.
-
-```cpp
-int main() {
-    modint::set_mod(1000000007);
-    modint a = 1;
-    for (int i = 1; i < 100000; i++) {
-        a += i;
-    }
-}
-```
-
-In such a situation, we can decrease the number of mod operations as follows.
-
-```cpp
-int main() {
-    modint::set_mod(1000000007);
-    modint a = 1;
-    for (int i = 1; i < 100000; i++) {
-        a += modint::raw(i);
-    }
-}
-```
-
-When the value more than or equal to mod is assigned to `modint::raw(x)`, the behavior is undefined.
-
-**@{keyword.constraints}**
-
-- $0 \leq x \lt \mathrm{mod}$
-
-## Tips (other mod)
-
-You can use the other fixed mod like `1000000009` as follows.
-
-```cpp
-using mint = static_modint<1000000009>;
-```
-
-`modint998244353` (resp. `modint1000000007`) is the alias of `static_modint<998244353>` (resp. `static_modint<1000000007>`).
-
-```cpp
-using modint998244353 = static_modint<998244353>;
-using modint1000000007 = static_modint<1000000007>;
-```
-
-## Tips (multiple mods)
-
-You can use multiple mods as follows.
-
-```cpp
-using mint0 = dynamic_modint<0>;
-using mint1 = dynamic_modint<1>;
-```
-
-`modint` is the alias of `dynamic_modint<-1>`.
-
-```cpp
-using modint = dynamic_modint<-1>;
-```
+The arithmetic contract follows [ACL Modint](https://atcoder.github.io/ac-library/production/document_en/modint.html). Nim names, construction, integer conversion, and `getMod` types follow this implementation.
 
 ## @{keyword.examples}
 

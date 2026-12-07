@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AtCoder Algorithm Lectures coverage</title>
+  <title>AtCoder Algorithm Lectures and Library Checker coverage</title>
   <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,26 +65,412 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="../index.html">
       <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="atcoder-algorithm-lectures-coverage">AtCoder Algorithm Lectures coverage</h1>
-<p>Checked: 2026-07-11</p>
-<p>This page maps the official AtCoder Algorithm Lectures catalog to Nim-ACL implementations and documentation.</p>
-<p>It does not reproduce lecture text, figures, or source code. Only titles, difficulty metadata, links, and original Nim-ACL status assessments are included.</p>
+  <main id="content">
+<span class="legacy-reference-anchor" id="atcoder-algorithm-lectures-coverage" aria-hidden="true"></span>
+<h1 id="atcoder-algorithm-lectures-and-library-checker-coverage">AtCoder Algorithm Lectures and Library Checker coverage</h1>
+<p>Reviewed / 確認日: 2026-12-03</p>
+<p><a href="https://info.atcoder.jp/entry/algorithm_lectures/index" target="_blank" rel="noopener">AAL</a> · <a href="https://info.atcoder.jp/entry/algorithm_lectures/history_2026" target="_blank" rel="noopener">2026 history</a> · <a href="https://judge.yosupo.jp/" target="_blank" rel="noopener">Library Checker</a> · <a href="library_checker_coverage.html">Problem inventory</a></p>
+<p>LC source: <a href="https://github.com/yosupo06/library-checker-problems/commit/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3" target="_blank" rel="noopener"><code>6a94d97d96c5857de0c4b2a96ff85b49062ce9d3</code></a>.</p>
+<p>This independent source review links to official explanations without reproducing their text, figures or code. Unclassified does not mean missing or failed. Local tests are distinct from online AC.</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Class</th>
+<th role="columnheader" scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Class" role="cell">A</td>
+<td data-label="Meaning" role="cell">Implemented</td>
+</tr>
+<tr role="row">
+<td data-label="Class" role="cell">B</td>
+<td data-label="Meaning" role="cell">Implemented; improve examples</td>
+</tr>
+<tr role="row">
+<td data-label="Class" role="cell">C</td>
+<td data-label="Meaning" role="cell">Partially implemented</td>
+</tr>
+<tr role="row">
+<td data-label="Class" role="cell">D</td>
+<td data-label="Meaning" role="cell">Compose existing parts</td>
+</tr>
+<tr role="row">
+<td data-label="Class" role="cell">E</td>
+<td data-label="Meaning" role="cell">Missing and valuable</td>
+</tr>
+<tr role="row">
+<td data-label="Class" role="cell">F</td>
+<td data-label="Meaning" role="cell">Prefer explanation</td>
+</tr>
+</tbody>
+</table>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Lecture / task</th>
+<th role="columnheader" scope="col">Class</th>
+<th role="columnheader" scope="col">Existing module / API</th>
+<th role="columnheader" scope="col">Scope</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/prufer_code" target="_blank" rel="noopener">Prüfer code</a></td>
+<td data-label="Class" role="cell">C</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/other/random_tree</code><br>pruefer_decode / random_tree / enumerate_tree</td>
+<td data-label="Scope" role="cell">Decoding and generation exist in the integration base. Separate n=2 termination and O(N) encoding candidates pass their24-profile correctness matrices; formal performance and integration remain pending.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/matching_on_path" target="_blank" rel="noopener">Weighted matching on a path</a></td>
+<td data-label="Class" role="cell">D</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/matrix</code><br>Handwritten path DP; max-plus matrices when needed</td>
+<td data-label="Scope" role="cell">Unconstrained matching uses a linear DP. The cardinality-constrained O(N log S) learning example is distinct from the lecture’s stronger linear-time and range-query algorithms.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/alien_trick" target="_blank" rel="noopener">Alien Trick</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/other/binary_search</code><br>minLeft / maxRight</td>
+<td data-label="Scope" role="cell">Penalty DP, cardinality tie rules and monotonicity proofs are problem-specific. A <a href="penalty_dp.html">tested learning example</a> is provided; no extra binary-search wrapper is added.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design" target="_blank" rel="noopener">Monoid design</a></td>
+<td data-label="Class" role="cell">B</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/monoid/monoid</code><br>MonoidOf / GroupOf / ActedMonoidOf</td>
+<td data-label="Scope" role="cell">Monoids and actions exist. Explain commutativity, inverses and composition order; isolate the Nim 1.6 compatibility issue.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/line_segment_circle" target="_blank" rel="noopener">Vectors, lines, segments and circles</a></td>
+<td data-label="Class" role="cell">C</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/geometry/geometry</code><br>Point2 / Line2 / Segment2 / Circle2 / dist / intersects</td>
+<td data-label="Scope" role="cell">Existing point/shape types and distance routines are present. Ordinary valid line-line and line-segment predicate defects were reproduced; independent fixes are under validation, not integrated.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/dot_cross_product_2d" target="_blank" rel="noopener">Dot and cross products</a></td>
+<td data-label="Class" role="cell">B</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/geometry/geometry_template</code><br>dot / cross</td>
+<td data-label="Scope" role="cell">Existing point/vector operations cover these primitives. Explain exact integer versus floating-point arithmetic.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/prime_sieve" target="_blank" rel="noopener">Prime sieve</a></td>
+<td data-label="Class" role="cell">B</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/eratosthenes</code><br>initEratosthenes / isPrime / factor / enumPrime</td>
+<td data-label="Scope" role="cell">A sieve, primality lookup and factorization are implemented. Explain preprocessing limits and static versus dynamic variants.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/hook_length_formula" target="_blank" rel="noopener">Hook-length formula</a></td>
+<td data-label="Class" role="cell">D</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/combination_table</code><br>fact / C</td>
+<td data-label="Scope" role="cell">Tree subtree sizes, factorials and inverses can be composed. Young-diagram hooks require a distinct input model.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/todd_coxeter" target="_blank" rel="noopener">Todd–Coxeter</a></td>
+<td data-label="Class" role="cell">E</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">Coset enumeration is missing. Specify resource limits and termination behavior before implementing it.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/lex_min_string_concatenation" target="_blank" rel="noopener">String reordering and lexicographic minimization</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/string</code><br>suffix_array / lcp_array / z_algorithm</td>
+<td data-label="Scope" role="cell">Most constrained reorderings are problem-specific. Prefer exchange arguments and standard sorting examples.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence_kth_term" target="_blank" rel="noopener">Linear recurrences and the K-th term</a></td>
+<td data-label="Class" role="cell">B</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/coef_of_generating_function</code><br>RationalFormalPowerSeries / // / []</td>
+<td data-label="Scope" role="cell">Rational-series coefficient extraction implements a Bostan–Mori-style algorithm. Matrix and kitamasa are additional existing choices.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/bostan_mori_advanced" target="_blank" rel="noopener">Advanced Bostan–Mori</a></td>
+<td data-label="Class" role="cell">C</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/coef_of_generating_function</code><br>(P // Q)[k]</td>
+<td data-label="Scope" role="cell">Ordinary coefficient extraction exists; this does not certify every advanced technique in the lecture.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence_reconstruction" target="_blank" rel="noopener">Recovering a recurrence</a></td>
+<td data-label="Class" role="cell">A</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/berlekamp_massey</code><br>berlekampMassey</td>
+<td data-label="Scope" role="cell">Field-based Berlekamp–Massey exists, with the finite-prefix contract and regression tests.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence_reconstruction_mod" target="_blank" rel="noopener">Recurrence recovery modulo composite m</a></td>
+<td data-label="Class" role="cell">E</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/berlekamp_massey</code><br>The ordinary field algorithm is insufficient</td>
+<td data-label="Scope" role="cell">The ordinary field implementation is insufficient. A dedicated algorithm such as Reeds–Sloane is missing.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell">Dirichlet convolution and inverse (LC / related)</td>
+<td data-label="Class" role="cell">E</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">Divisor utilities and subset transforms do not implement Dirichlet convolution/inversion with prefix sums.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell">Pfaffian (LC / related)</td>
+<td data-label="Class" role="cell">E</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/matrix</code><br>A determinant does not provide the signed Pfaffian</td>
+<td data-label="Scope" role="cell">No dedicated implementation in the integration base. An independent pfaffian(matrix) candidate reuses FieldElem and passes24-profile direct tests plus local OJ-format checks; it remains unintegrated.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell">Permutation groups (LC / related)</td>
+<td data-label="Class" role="cell">E</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/other/itertools</code><br>permutations enumerates values; it does not compute group order</td>
+<td data-label="Scope" role="cell">Permutation enumeration does not compute a generated group order. A group-order algorithm is missing.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell">Minimum Steiner Tree (LC / related)</td>
+<td data-label="Class" role="cell">E</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/graph/dijkstra</code><br>Shortest paths provide only a building block</td>
+<td data-label="Scope" role="cell">Shortest paths are building blocks; terminal-subset DP is missing. A minimum spanning tree is a different problem.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell">Incremental minimum spanning forest (LC / related)</td>
+<td data-label="Class" role="cell">C</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/structure/link_cut_tree</code><br>link / cut / evert</td>
+<td data-label="Scope" role="cell">Link-Cut Tree and Kruskal exist, but no integrated edge-replacement API is present.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell">Bivariate FPS (LC / related)</td>
+<td data-label="Class" role="cell">C</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/fft2d</code><br>fft2d / multiply2d</td>
+<td data-label="Scope" role="cell">Two-dimensional convolution exists. Bivariate inverse, exponential and composition require additional algorithms and precision contracts.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/heavy_light_decomposition" target="_blank" rel="noopener">Heavy-Light Decomposition</a></td>
+<td data-label="Class" role="cell">A</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/tree/heavy_light_decomposition</code><br>initHeavyLightDecomposition / query / lca</td>
+<td data-label="Scope" role="cell">Implementation and reference exist. Correct the old table that marked it undetected.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/euler_tour_technique" target="_blank" rel="noopener">Euler-tour technique</a></td>
+<td data-label="Class" role="cell">A</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/graph/euler_tour</code><br>initEulerTour / subtreeRange</td>
+<td data-label="Scope" role="cell">Tree flattening exists and differs from an Euler trail through all graph edges.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/linear_time_lca" target="_blank" rel="noopener">Linear-time LCA</a></td>
+<td data-label="Class" role="cell">C</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/tree/doubling_lowest_common_ancestor</code><br>lca</td>
+<td data-label="Scope" role="cell">Doubling LCA exists; its preprocessing complexity differs from the lecture target.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/sparse_table" target="_blank" rel="noopener">Sparse Table</a></td>
+<td data-label="Class" role="cell">A</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/structure/sparse_table</code><br>initSparseTable / prod</td>
+<td data-label="Scope" role="cell">Implemented for the appropriate idempotent operations.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/disjoint_sparse_table" target="_blank" rel="noopener">Disjoint Sparse Table</a></td>
+<td data-label="Class" role="cell">A</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/structure/disjoint_sparse_table</code><br>initDisjointSparseTable / prod</td>
+<td data-label="Scope" role="cell">Implemented; idempotence is unnecessary.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/sqrt_tree" target="_blank" rel="noopener">Sqrt Tree</a></td>
+<td data-label="Class" role="cell">A</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/structure/sqrt_tree</code><br>initSqrtTree / prod</td>
+<td data-label="Scope" role="cell">Implementation and documentation exist.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/static_range_product" target="_blank" rel="noopener">Static range products</a></td>
+<td data-label="Class" role="cell">D</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/structure/disjoint_sparse_table</code><br>prod</td>
+<td data-label="Scope" role="cell">Use existing disjoint sparse tables where suitable. Do not equate one implementation with all lecture techniques.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/wavelet_matrix_advanced" target="_blank" rel="noopener">Wavelet Matrix</a></td>
+<td data-label="Class" role="cell">B</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/structure/wavelet_matrix</code><br>rank / kth_smallest / range_freq</td>
+<td data-label="Scope" role="cell">Existing basic and advanced queries need clearer examples; weighted and two-dimensional contracts differ.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/persistent_segment_tree" target="_blank" rel="noopener">Persistent Segment Tree</a></td>
+<td data-label="Class" role="cell">A</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/structure/persistent_segment_tree</code><br>initialVersion / set / prod</td>
+<td data-label="Scope" role="cell">Implemented. Retain the version and ownership contracts.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/chinese_remainder_theorem" target="_blank" rel="noopener">Chinese remainder theorem</a></td>
+<td data-label="Class" role="cell">A</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/math</code><br>crt</td>
+<td data-label="Scope" role="cell">The ACL-compatible API and boundary regressions exist.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/primitive_root" target="_blank" rel="noopener">Primitive roots</a></td>
+<td data-label="Class" role="cell">B</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/internal_math</code><br>primitive_root</td>
+<td data-label="Scope" role="cell">An internal implementation exists; it is not automatically a stable public API.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/subset_zeta_mobius" target="_blank" rel="noopener">Subset zeta/Möbius transforms</a></td>
+<td data-label="Class" role="cell">C</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/zeta_transform</code><br>zeta_subset / movius_subset</td>
+<td data-label="Scope" role="cell">Subset/superset APIs exist, but Nim2 import failure and missing movius_subset callback forwarding were reproduced. Fixes remain independent candidates; the integration source is unchanged.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/division_free_xor_convolution" target="_blank" rel="noopener">Division-free XOR convolution</a></td>
+<td data-label="Class" role="cell">C</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/bitwise_convolution</code><br>AndConvolution / OrConvolution</td>
+<td data-label="Scope" role="cell">AND/OR convolution does not certify division-free XOR over arbitrary coefficient rings.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/min_plus_convolution" target="_blank" rel="noopener">Convex min-plus convolution</a></td>
+<td data-label="Class" role="cell">A</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/min_plus_convolution</code><br>minPlusConvolutionConvexArbitrary</td>
+<td data-label="Scope" role="cell">The convexity-specific implementation exists; correct the previous undetected status.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/faulhaber_formula" target="_blank" rel="noopener">Power-sum formulas</a></td>
+<td data-label="Class" role="cell">D</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/lagrange_polynomial</code><br>lagrange_polynomial</td>
+<td data-label="Scope" role="cell">Compose interpolation and modular arithmetic under the degree and field constraints.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/color_coding" target="_blank" rel="noopener">Color-Coding</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell">—<br>Random sampling plus problem-specific DP</td>
+<td data-label="Scope" role="cell">Random coloring alone is a weak abstraction. Explain the problem-specific DP and success probability.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/unionfind_complexity" target="_blank" rel="noopener">Union-Find complexity</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/dsu</code><br>merge / leader</td>
+<td data-label="Scope" role="cell">The DSU exists. Prefer a theory reference rather than another public API.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/basic_terms" target="_blank" rel="noopener">Basic contest terminology</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">An explanatory topic, not a missing data structure.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/randomtest" target="_blank" rel="noopener">Randomized testing</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">Reuse deterministic seeds, independent oracles and saved counterexamples; a universal testing framework is unnecessary.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/complete_graph_edge_coloring" target="_blank" rel="noopener">Edge coloring complete graphs</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">Prefer a small educational construction. Existing bipartite edge coloring solves a different graph class.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/degree_sequence" target="_blank" rel="noopener">Degree sequences</a></td>
+<td data-label="Class" role="cell">E</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">No dedicated degree-sequence recognition/construction API was identified. Validate against brute-force small graphs before adding one.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/tournament" target="_blank" rel="noopener">Tournaments</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/graph/graph_template</code><br>Existing building blocks</td>
+<td data-label="Scope" role="cell">The representation exists; structural theorems are better taught with examples than hidden behind a generic wrapper.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/modular_arithmetic" target="_blank" rel="noopener">Modular arithmetic basics</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/modint</code><br>Existing building blocks</td>
+<td data-label="Scope" role="cell">The arithmetic exists. Explain congruences and invertibility before introducing more aliases.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/euclidean_algorithm" target="_blank" rel="noopener">Euclidean algorithm</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">Use the language standard gcd where sufficient; explain extended identities separately.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/prime" target="_blank" rel="noopener">Properties of primes</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/eratosthenes</code><br>Existing building blocks</td>
+<td data-label="Scope" role="cell">Existing sieve and factorization are tools; they do not replace the mathematical explanation.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/polynomial_over_Fp" target="_blank" rel="noopener">Polynomials over a prime field</a></td>
+<td data-label="Class" role="cell">D</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/fps</code><br>Existing building blocks</td>
+<td data-label="Scope" role="cell">Compose Modint, convolution and FPS operations while checking characteristic and precision bounds.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/prime_related_complexity" target="_blank" rel="noopener">Bounds involving primes</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">A mathematical analysis topic rather than another sieve API.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/eigenfunction" target="_blank" rel="noopener">DP optimization by eigenfunctions</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">The transition and transform design depend on the problem. Prefer a worked derivation.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/sperner_theorem" target="_blank" rel="noopener">Sperner theorem</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">A combinatorial theorem; prioritize explanation and examples.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/transposition_principle" target="_blank" rel="noopener">Transposition principle</a></td>
+<td data-label="Class" role="cell">C</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/power_projection</code><br>Existing building blocks</td>
+<td data-label="Scope" role="cell">Existing power projection is a related application, not a general automatic transposition engine.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/parking_function" target="_blank" rel="noopener">Parking functions</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/math/combination_table</code><br>Existing building blocks</td>
+<td data-label="Scope" role="cell">Existing arithmetic supports the formulas; the correspondence and proof deserve a guide.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/cycle_lemma" target="_blank" rel="noopener">Cycle Lemma</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell">—<br>—</td>
+<td data-label="Scope" role="cell">Prefer a proof and problem examples over a formula-only wrapper.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/undirected_vertex_geography" target="_blank" rel="noopener">Undirected vertex geography</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/graph/gabow_edmonds</code><br>Existing building blocks</td>
+<td data-label="Scope" role="cell">Matching is an existing building block. Explain the game reduction before proposing a separate API.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/algebra_terms" target="_blank" rel="noopener">Algebra terminology</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/extra/monoid/monoid</code><br>Existing building blocks</td>
+<td data-label="Scope" role="cell">Explain laws independently of the available monoid constructors.</td>
+</tr>
+<tr role="row">
+<td data-label="Lecture / task" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/ackermann_function" target="_blank" rel="noopener">Ackermann and inverse Ackermann</a></td>
+<td data-label="Class" role="cell">F</td>
+<td data-label="Existing module / API" role="cell"><code>atcoder/dsu</code><br>Existing building blocks</td>
+<td data-label="Scope" role="cell">Prefer complexity explanations; no numerical Ackermann API is needed for ordinary DSU use.</td>
+</tr>
+</tbody>
+</table>
+<span class="legacy-reference-anchor" id="evaluation-policy" aria-hidden="true"></span>
+<h2 id="priorities-and-corrected-detection">Priorities and corrected detection</h2>
+<p>Reuse HLD, field-based BM, rational-series Bostan–Mori, subset transforms and convex min-plus convolution. Improve discoverability and version compatibility first. Consider Prüfer boundaries, Dirichlet operations, Pfaffians and few-terminal Steiner DP as independent candidates.</p>
+<h2 id="retained-lecture-links">Retained lecture links</h2>
 <ul>
-<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/index" target="_blank" rel="noopener">Official AtCoder Algorithm Lectures index</a></li>
-</ul>
-<p>The detailed coverage table is maintained in the <a href="../../document_ja/guide/atcoder_algorithm_lectures_coverage.html">Japanese page</a>.</p>
-<h2 id="evaluation-policy">Evaluation policy</h2>
-<ul>
-<li>Official difficulty is treated as reference metadata, not an AtCoder color.</li>
-<li>Nim-ACL implementation priority also considers contest frequency, Library Checker coverage, maintenance cost, and API quality.</li>
-<li>External lecture contents are linked rather than copied.</li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/algebra_terms" target="_blank" rel="noopener">algebra terms</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/degree_sequence" target="_blank" rel="noopener">degree sequence</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/euclidean_algorithm" target="_blank" rel="noopener">euclidean algorithm</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/graph_terms" target="_blank" rel="noopener">graph terms</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/index" target="_blank" rel="noopener">index</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence" target="_blank" rel="noopener">linearly recurrent sequence</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/modular_arithmetic" target="_blank" rel="noopener">modular arithmetic</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/polynomial_over_Fp" target="_blank" rel="noopener">polynomial over Fp</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/prime" target="_blank" rel="noopener">prime</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/wavelet_matrix_basic" target="_blank" rel="noopener">wavelet matrix basic</a></li>
 </ul>
   </main>
 </body>

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Range utilities</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="range-utilities">Range utilities</h1>
 <h2 id="_1">概要</h2>
 <p><code>rangeutils</code>はNimの<code>Slice</code>、<code>HSlice</code>、<code>BackwardsIndex</code>を、
@@ -267,64 +271,64 @@ Rolling Hashなどで共通利用されています。</p>
   <span class="tok-identifier">Slice</span><span class="tok-punctuation">[</span><span class="tok-identifier">BackwardsIndex</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>長さ8のcontainerでは、次のように正規化されます。</p>
-<table>
-<thead>
-<tr>
-<th>表記</th>
-<th>意味</th>
-<th><code>[l, r)</code></th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">表記</th>
+<th role="columnheader" scope="col">意味</th>
+<th role="columnheader" scope="col"><code>[l, r)</code></th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>2 .. 4</code></td>
-<td>両端を含む</td>
-<td><code>[2, 5)</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="表記" role="cell"><code>2 .. 4</code></td>
+<td data-label="意味" role="cell">両端を含む</td>
+<td data-label="[l, r)" role="cell"><code>[2, 5)</code></td>
 </tr>
-<tr>
-<td><code>2 ..&lt; 5</code></td>
-<td>右端を含まない</td>
-<td><code>[2, 5)</code></td>
+<tr role="row">
+<td data-label="表記" role="cell"><code>2 ..&lt; 5</code></td>
+<td data-label="意味" role="cell">右端を含まない</td>
+<td data-label="[l, r)" role="cell"><code>[2, 5)</code></td>
 </tr>
-<tr>
-<td><code>2 .. ^1</code></td>
-<td>index 2から末尾まで</td>
-<td><code>[2, 8)</code></td>
+<tr role="row">
+<td data-label="表記" role="cell"><code>2 .. ^1</code></td>
+<td data-label="意味" role="cell">index 2から末尾まで</td>
+<td data-label="[l, r)" role="cell"><code>[2, 8)</code></td>
 </tr>
-<tr>
-<td><code>^3 .. ^1</code></td>
-<td>末尾相対index同士</td>
-<td><code>[5, 8)</code></td>
+<tr role="row">
+<td data-label="表記" role="cell"><code>^3 .. ^1</code></td>
+<td data-label="意味" role="cell">末尾相対index同士</td>
+<td data-label="[l, r)" role="cell"><code>[5, 8)</code></td>
 </tr>
-<tr>
-<td><code>^3 .. 6</code></td>
-<td>末尾相対の左端</td>
-<td><code>[5, 7)</code></td>
+<tr role="row">
+<td data-label="表記" role="cell"><code>^3 .. 6</code></td>
+<td data-label="意味" role="cell">末尾相対の左端</td>
+<td data-label="[l, r)" role="cell"><code>[5, 7)</code></td>
 </tr>
-<tr>
-<td><code>^3 ..&lt; 7</code></td>
-<td>末尾相対の左端・半開</td>
-<td><code>[5, 7)</code></td>
+<tr role="row">
+<td data-label="表記" role="cell"><code>^3 ..&lt; 7</code></td>
+<td data-label="意味" role="cell">末尾相対の左端・半開</td>
+<td data-label="[l, r)" role="cell"><code>[5, 7)</code></td>
 </tr>
-<tr>
-<td><code>^3 ..&lt; 5</code></td>
-<td>空区間</td>
-<td><code>[5, 5)</code></td>
+<tr role="row">
+<td data-label="表記" role="cell"><code>^3 ..&lt; 5</code></td>
+<td data-label="意味" role="cell">空区間</td>
+<td data-label="[l, r)" role="cell"><code>[5, 5)</code></td>
 </tr>
-<tr>
-<td><code>0 ..&lt; ^0</code></td>
-<td>全区間</td>
-<td><code>[0, 8)</code></td>
+<tr role="row">
+<td data-label="表記" role="cell"><code>0 ..&lt; ^0</code></td>
+<td data-label="意味" role="cell">全区間</td>
+<td data-label="[l, r)" role="cell"><code>[0, 8)</code></td>
 </tr>
-<tr>
-<td><code>^0 ..&lt; ^0</code></td>
-<td>末尾の空区間</td>
-<td><code>[8, 8)</code></td>
+<tr role="row">
+<td data-label="表記" role="cell"><code>^0 ..&lt; ^0</code></td>
+<td data-label="意味" role="cell">末尾の空区間</td>
+<td data-label="[l, r)" role="cell"><code>[8, 8)</code></td>
 </tr>
-<tr>
-<td><code>0 .. ^0</code></td>
-<td>clampしないclosed range</td>
-<td><code>[0, 9)</code></td>
+<tr role="row">
+<td data-label="表記" role="cell"><code>0 .. ^0</code></td>
+<td data-label="意味" role="cell">clampしないclosed range</td>
+<td data-label="[l, r)" role="cell"><code>[0, 9)</code></td>
 </tr>
 </tbody>
 </table>
@@ -360,8 +364,10 @@ Rolling Hashなどで共通利用されています。</p>
 </code></pre>
 <h2 id="_2">データ構造での使用例</h2>
 <pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">fenwicktree</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">rangeutils</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFenwickTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">8</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">i</span> <span class="tok-keyword">in</span> <span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">8</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-punctuation">,</span> <span class="tok-identifier">i</span> <span class="tok-operator">+</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">2</span> <span class="tok-operator">..</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">12</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">2</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">12</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">2</span> <span class="tok-operator">..</span> <span class="tok-operator">^</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">33</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-operator">^</span><span class="tok-number">3</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">7</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">13</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-operator">^</span><span class="tok-number">0</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">36</span></span></code></pre>
-<p>既存の<code>sum(l, r)</code>や<code>prod(l, r)</code>などの<code>(l, r)</code>形式も
-引き続き利用できます。</p>
+<p>このNim版のFenwick Tree、Segment Tree、Lazy Segment Treeでは、
+<code>sum(l ..&lt; r)</code> / <code>prod(l ..&lt; r)</code>のように1個のrange引数を渡します。
+ACL C++版の<code>sum(l, r)</code> / <code>prod(l, r)</code>とは呼び出し形式が異なります。
+モジュールごとの公開シグネチャを確認してください。</p>
 <h2 id="_3">境界条件</h2>
 <ul>
 <li>正規化は<code>O(1)</code>です。</li>
@@ -375,26 +381,29 @@ Rolling Hashなどで共通利用されています。</p>
 <li>overflow checkが有効なbuildでは、<code>high(int) + 1</code>は拒否されます。</li>
 <li>実際のデータ構造が要求する<code>0 &lt;= l &lt;= r &lt;= len</code>を満たす必要があります。</li>
 </ul>
+<p><code>halfOpenEndpoints</code>はtemplateです。現在の実装はrange式を2回参照し、
+container式もBackwardsIndexのある端点ごとに参照します。
+引数に副作用がある場合の評価回数は契約が未確定であり、今回の監査では変更していません。</p>
 <h2 id="_4">計算量</h2>
-<table>
-<thead>
-<tr>
-<th>操作</th>
-<th style="text-align: right;">計算量</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">操作</th>
+<th role="columnheader" scope="col" style="text-align: right;">計算量</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>整数endpointの正規化</td>
-<td style="text-align: right;"><code>O(1)</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="操作" role="cell">整数endpointの正規化</td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(1)</code></td>
 </tr>
-<tr>
-<td><code>BackwardsIndex</code>の正規化</td>
-<td style="text-align: right;"><code>O(1)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>BackwardsIndex</code>の正規化</td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(1)</code></td>
 </tr>
-<tr>
-<td>追加領域</td>
-<td style="text-align: right;"><code>O(1)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell">追加領域</td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(1)</code></td>
 </tr>
 </tbody>
 </table>

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Persistent Segment Tree（永続セグメント木）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,20 +245,24 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="persistent-segment-tree">Persistent Segment Tree（永続セグメント木）</h1>
 <p>1個の木がすべてのノードを管理し、<code>PersistentVersion</code>が各時点の
 根を表します。</p>
 <p>数列をコピーするときは要素を複製せず、versionを代入します。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">versions</span><span class="tok-punctuation">[</span><span class="tok-identifier">x</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-identifier">versions</span><span class="tok-punctuation">[</span><span class="tok-identifier">y</span><span class="tok-punctuation">]</span>
 </code></pre>
-<h2 id="_1">初期化</h2>
+<h2 id="_1">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">persistent_segment_tree</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">op</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">e</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">type</span> <span class="tok-identifier">SumTree</span> <span class="tok-operator">=</span> <span class="tok-identifier">PersistentSegTreeType</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">op</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">SumTree</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">before</span> <span class="tok-operator">=</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">initialVersion</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">after</span> <span class="tok-operator">=</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">set</span><span class="tok-punctuation">(</span><span class="tok-identifier">before</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-identifier">before</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">6</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-identifier">after</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span></code></pre>
+<h2 id="_2">初期化</h2>
 <p>一般形は次のとおりです。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">type</span> <span class="tok-identifier">Tree</span> <span class="tok-operator">=</span>
   <span class="tok-identifier">PersistentSegTreeType</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span>
@@ -315,7 +321,7 @@ pre.nim-line-numbers .code-line::before {
   <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">initialVersion</span>
 </code></pre>
 <p><code>version</code>は軽量なroot番号です。</p>
-<h2 id="_2">一点更新</h2>
+<h2 id="_3">一点更新</h2>
 <p>一般形は次のとおりです。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">newVersion</span> <span class="tok-operator">=</span>
   <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">set</span><span class="tok-punctuation">(</span>
@@ -344,7 +350,7 @@ pre.nim-line-numbers .code-line::before {
 <p>または、</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">tree</span><span class="tok-punctuation">[</span><span class="tok-identifier">version</span><span class="tok-punctuation">,</span> <span class="tok-identifier">position</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-identifier">value</span>
 </code></pre>
-<h2 id="_3">一点取得</h2>
+<h2 id="_4">一点取得</h2>
 <p>一般形は次のとおりです。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">value</span> <span class="tok-operator">=</span>
   <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-punctuation">(</span>
@@ -362,7 +368,7 @@ pre.nim-line-numbers .code-line::before {
 <p>または、</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">value</span> <span class="tok-operator">=</span> <span class="tok-identifier">tree</span><span class="tok-punctuation">[</span><span class="tok-identifier">version</span><span class="tok-punctuation">,</span> <span class="tok-identifier">position</span><span class="tok-punctuation">]</span>
 </code></pre>
-<h2 id="_4">区間積</h2>
+<h2 id="_5">区間積</h2>
 <p>一般形は次のとおりです。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">answer</span> <span class="tok-operator">=</span>
   <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span>
@@ -388,13 +394,13 @@ pre.nim-line-numbers .code-line::before {
 <p>または、</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">answer</span> <span class="tok-operator">=</span> <span class="tok-identifier">tree</span><span class="tok-punctuation">[</span><span class="tok-identifier">version</span><span class="tok-punctuation">,</span> <span class="tok-identifier">left</span> <span class="tok-operator">..&lt;</span> <span class="tok-identifier">right</span><span class="tok-punctuation">]</span>
 </code></pre>
-<h2 id="_5">全体積</h2>
+<h2 id="_6">全体積</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">answer</span> <span class="tok-operator">=</span>
   <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">allProd</span><span class="tok-punctuation">(</span>
     <span class="tok-identifier">version</span>
   <span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="_6">配列への復元</h2>
+<h2 id="_7">配列への復元</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">values</span> <span class="tok-operator">=</span>
   <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">toSeq</span><span class="tok-punctuation">(</span>
     <span class="tok-identifier">version</span>
@@ -430,7 +436,7 @@ pre.nim-line-numbers .code-line::before {
 Nimが後のprocにも最初のprocを再利用する場合があります。</p>
 <p>通常は<code>PersistentSegTreeType</code>または
 <code>initPersistentSegmentTree</code>を使用してください。</p>
-<h2 id="_7">計算量</h2>
+<h2 id="_8">計算量</h2>
 <ul>
 <li>初期化: <code>O(n)</code></li>
 <li>versionのコピー: <code>O(1)</code></li>

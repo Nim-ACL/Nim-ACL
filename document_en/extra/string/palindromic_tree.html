@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>PalindromicTree / Eertree</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="palindromictree-eertree">PalindromicTree / Eertree</h1>
 <p><code>PalindromicTree</code>, also called <code>Eertree</code>, stores each distinct palindromic substring as a state.</p>
 <p>Manacher computes palindrome radii around centers, while a Palindromic Tree represents distinct palindromes and their suffix relations.</p>
@@ -262,6 +266,9 @@ pre.nim-line-numbers .code-line::before {
 <li>longest palindromic substring</li>
 </ul>
 <h2 id="import-and-construction">Import and construction</h2>
+<blockquote>
+<p><strong>Code fragment</strong> This snippet illustrates the API. Standalone execution was outside the test scope.</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">string</span><span class="tok-operator">/</span><span class="tok-identifier">palindromic_tree</span>
 
 <span class="tok-keyword">proc</span> <span class="tok-identifier">initPalindromicTree</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">PalindromicTree</span>
@@ -279,7 +286,7 @@ pre.nim-line-numbers .code-line::before {
 <h2 id="example">Example</h2>
 <!-- nim-line-numbers -->
 
-<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">pt</span> <span class="tok-operator">=</span> <span class="tok-identifier">initPalindromicTree</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;ababa&quot;</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">distinctPalindromeCount</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">totalPalindromeOccurrences</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">longestPalindromeLength</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span></code></pre>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">string</span><span class="tok-operator">/</span><span class="tok-identifier">palindromic_tree</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">pt</span> <span class="tok-operator">=</span> <span class="tok-identifier">initPalindromicTree</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;ababa&quot;</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">distinctPalindromeCount</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">totalPalindromeOccurrences</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">pt</span><span class="tok-operator">.</span><span class="tok-identifier">longestPalindromeLength</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span></code></pre>
 <h2 id="manacher-or-palindromic-tree">Manacher or Palindromic Tree?</h2>
 <ul>
 <li>palindrome radii and range checks: <code>Manacher</code></li>
@@ -290,6 +297,10 @@ pre.nim-line-numbers .code-line::before {
 <li>build: expected <code>O(n)</code></li>
 <li>nodes: at most <code>n+2</code></li>
 <li>memory: <code>O(n)</code></li>
+</ul>
+<h2 id="reference">Reference</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1506.04862" target="_blank" rel="noopener">Rubinchik and Shur, EERTREE</a></li>
 </ul>
   </main>
 </body>

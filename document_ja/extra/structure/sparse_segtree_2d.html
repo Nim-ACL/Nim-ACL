@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>`sparse_segtree_2d`</title>
+  <title>疎2D Segment Tree</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,102 +245,36 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="sparse_segtree_2d"><code>sparse_segtree_2d</code></h1>
-<p><code>atcoder/extra/structure/sparse_segtree_2d</code> の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。</p>
-<h2 id="_1">インポート</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sparse_segtree_2d</span>
-</code></pre>
-<h2 id="2d-api">2D API 規約</h2>
-<p>二次元サイズは <code>(height, width)</code>、添字・範囲は <code>(row, col)</code> の順で扱います。</p>
-<h2 id="api">公開 API</h2>
-<table>
-<thead>
-<tr>
-<th>種別</th>
-<th>シンボル</th>
-<th style="text-align: right;">source line</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>const</code></td>
-<td><code>ATCODER_EXTRA_STRUCTURE_SPARSE_SEGTREE_2D_HPP</code></td>
-<td style="text-align: right;">2</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>initSparseSegTree2D</code></td>
-<td style="text-align: right;">607</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>height</code></td>
-<td style="text-align: right;">636</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>width</code></td>
-<td style="text-align: right;">645</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>set</code></td>
-<td style="text-align: right;">698</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>get</code></td>
-<td style="text-align: right;">734</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>prod</code></td>
-<td style="text-align: right;">804</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>allProd</code></td>
-<td style="text-align: right;">847</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>[]</code></td>
-<td style="text-align: right;">861</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>[]=</code></td>
-<td style="text-align: right;">875</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>debugOuterNodeCount</code></td>
-<td style="text-align: right;">895</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>debugTotalInnerNodeCount</code></td>
-<td style="text-align: right;">906</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_2">検証</h2>
-<p>関連する tracked test / contract:</p>
-<ul>
-<li><code>tests/extra/structure/sparse_segtree_2d_contract.nim</code></li>
-</ul>
-<h2 id="_3">ソース</h2>
-<ul>
-<li><code>src/atcoder/extra/structure/sparse_segtree_2d.nim</code></li>
-</ul>
+  <main id="content">
+<span class="legacy-reference-anchor" id="sparse_segtree_2d" aria-hidden="true"></span>
+<h1 id="2d-segment-tree">疎2D Segment Tree</h1>
+<p>広い固定格子に必要な部分だけ木を作り、一点置換と矩形集約を行います。</p>
+<h2 id="_1">最小実行例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sparse_segtree_2d</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">type</span> <span class="tok-identifier">Sum</span> <span class="tok-operator">=</span> <span class="tok-identifier">CommutativeMonoidOf</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">,</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSparseSegTree2D</span><span class="tok-punctuation">(</span><span class="tok-number">1_000_000</span><span class="tok-punctuation">,</span> <span class="tok-number">1_000_000</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Sum</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">tree</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">900</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">7</span></span><span class="code-line"><span class="tok-identifier">tree</span><span class="tok-punctuation">[</span><span class="tok-number">8</span><span class="tok-punctuation">,</span> <span class="tok-number">900</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">2</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">,</span> <span class="tok-number">800</span><span class="tok-punctuation">,</span> <span class="tok-number">1000</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">901</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">allProd</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span></code></pre>
+<h2 id="api">推奨API</h2>
+<p><code>initSparseSegTree2D(height,width,CM)</code>で固定した非負サイズを指定します。<code>set(row,col,x)</code>、<code>get(row,col)</code>、<code>tree[row,col]</code>、<code>tree[row,col]=x</code>、<code>prod(rowBegin,rowEnd,colBegin,colEnd)</code>、<code>allProd()</code>、<code>height</code>、<code>width</code>を使います。点の座標を事前登録する必要はなく、未更新点は単位元です。</p>
+<h2 id="2d-api">2D API規約・前提条件</h2>
+<p>順序はサイズが(height,width)、添字が(row,col)、矩形が<code>[rowBegin,rowEnd) × [colBegin,colEnd)</code>です。CMは可換モノイドを指定します。可換性をコンパイラが証明するわけではありません。</p>
+<p>負のサイズはValueError、格子外の点や逆転・範囲外の矩形はIndexDefectとなる明示チェックがあります。いずれかのサイズが0でも構築・空矩形取得は可能ですが、有効な点はありません。空矩形は単位元です。格子のサイズを構築後に変更するAPIはありません。値の加算等が整数型の範囲に収まるかは別途確認します。</p>
+<h2 id="_2">記憶領域・現在のコピー費用</h2>
+<p>構築はO(1)で、読取りによるnode追加はありません。更新では行木の経路ごとに列木を持ち、構造上の訪問数と新node数はO(log(H+1) log(W+1))です。K回の更新によるnode数の上限はO(K log(H+1) log(W+1))で、実際には同じ経路を共有します。</p>
+<p><strong>現在の実装を無条件に対数時間とは扱えません。</strong> 内部readPayloadが列arenaを値として返し、そのseq全体のコピーを生む経路があります。Nim 2.2.4/2.2.10のC++ refc checkedで、コピーを計数するpayloadを使うと、1・8・64点に対するallProd/getがそれぞれ12・23・132回のpayloadコピーを行いました。生成C++にもその配列コピーを確認しています。これは正式な時間・RSS測定ではありません。</p>
+<p>訪問した行nodeの列arenaをコピーする費用を、構造の探索費用へ加算する必要があります。特にallProdは現在rootの列arenaをコピーする経路を通るためO(1)とは保証しません。大きなオンライン入力ではこの費用を確認し、事前登録できるなら座標圧縮型も比較してください。コピー削減は既存API・所有権・例外時の挙動を維持して別候補で検証する課題です。</p>
+<h2 id="_3">使い分け・検証</h2>
+<p>密な格子には<a href="dense_segtree_2d.html">DenseSegTree2D</a>、更新位置が既知なら<a href="compressed_segtree_2d.html">CompressedSegTree2D</a>が候補です。<a href="../../guide/range_queries.html">区間クエリガイド</a>で用途を比較できます。代入を永続snapshotの作成APIとは扱わず、payload内部のrefの共有は通常のNimの意味に従います。</p>
+<p>関連契約は<code>tests/extra/structure/sparse_segtree_2d_contract.nim</code>、sourceは<code>src/atcoder/extra/structure/sparse_segtree_2d.nim</code>です。<code>-d:naclSparseSegTree2DContract</code>時の<code>debugOuterNodeCount</code>・<code>debugTotalInnerNodeCount</code>は検証用で、通常の利用APIではありません。</p>
+<p>Nim 1.6.20では既存Monoid依存のimportにoverload曖昧性があります。上の使用例のNim 2.2.4/2.2.10での実行確認と区別します。</p>
   </main>
 </body>
 </html>

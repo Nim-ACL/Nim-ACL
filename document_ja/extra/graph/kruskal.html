@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>kruskal</title>
+  <title>Kruskal：最小全域森</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,52 +245,39 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="kruskal">kruskal</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/graph/kruskal
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_KRUSKAL_HPP* = 1
-proc kruskal*[G:Graph](g:G):(G.T, seq[Edge[G.T, G.U]]) =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
-<h2 id="_4">基本例</h2>
-<p><code>kruskal(g)</code> は最小全域木の重み合計と、選ばれた辺の列を返します。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span>
-<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">kruskal</span>
-
-<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
-
-<span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">cost</span><span class="tok-punctuation">,</span> <span class="tok-identifier">es</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">kruskal</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">)</span>
-
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">cost</span> <span class="tok-operator">==</span> <span class="tok-number">4</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>
-</code></pre>
+  <main id="content">
+<h1 id="kruskal">Kruskal：最小全域森</h1>
+<h2 id="_1">何ができるか</h2>
+<p>無向グラフの全連結成分について最小全域森を求めます。非連結でも全成分を処理します。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">最小限の使用例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">graph_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">kruskal</span><span class="tok-punctuation">,</span> <span class="tok-identifier">prim</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">edge</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">7</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-operator">-</span><span class="tok-number">100</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">forestCost</span><span class="tok-punctuation">,</span> <span class="tok-identifier">forestEdges</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">kruskal</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">componentCost</span><span class="tok-punctuation">,</span> <span class="tok-identifier">componentEdges</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">prim</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">forestCost</span> <span class="tok-operator">==</span> <span class="tok-number">6</span> <span class="tok-keyword">and</span> <span class="tok-identifier">forestEdges</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">componentCost</span> <span class="tok-operator">==</span> <span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">componentEdges</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">2</span></span></code></pre>
+<span class="legacy-reference-anchor" id="api_1" aria-hidden="true"></span>
+<h2 id="api">推奨API</h2>
+<p><code>let (cost, edges) = g.kruskal()</code> は重みの合計と採用辺のseqを返します。
+N頂点・C成分なら辺数はN-Cです。返るEdgeは元の隣接表の値で、新しいGraphではありません。
+同じ最小重みの森が複数ある場合、選ばれる辺の組や順序は固定しません。</p>
+<h2 id="_3">仕様・前提条件・計算量</h2>
+<p>0..&lt;g.lenの整数頂点を持つ無向GraphTemplateを使います。通常は <code>addBiEdge</code> で構築します。
+重み型は0から構築でき、比較・加算できる必要があります。整数の合計が型に収まること、
+浮動小数ならNaN等を含まない順序のある重みを使うことが前提です。</p>
+<p>負辺、多重辺、self-loopに対応し、self-loopは選ばれません。空グラフはコスト0・空の辺列です。
+格納arc数をAとするとsortにO(A log(A+1))、DSUにO(A alpha(V))、記憶領域O(V+A)です。
+無向辺を2arcで保存する表現ではA=2Eです。重みを変更したら再計算します。</p>
+<h2 id="_4">使い分け・検証</h2>
+<p><a href="prim.html">Prim</a>は指定始点の成分だけを返します。有向最小全域木は別の問題です。
+<code>tests/documentation/graph_selection.nim</code> は非連結、負辺、並行辺、self-loop、空入力を確認し、
+全辺部分集合を使う過去のGraph Phase1 MST oracleも保持しています。</p>
 <!-- NIM_ACL_JAPANESE_FACADE_V1 -->
-<h2 id="api_1">日本語API（試験的）</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-string">&quot;atcoder/extra/ja/graph/最小全域木&quot;</span>
-
-<span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">重み合計</span><span class="tok-punctuation">,</span> <span class="tok-identifier">辺集合</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">最小全域木</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p><a href="../ja/index.html">日本語APIの一覧</a>も参照してください。</p>
+<p><a href="../ja/graph/最小全域木.html">日本語API <code>最小全域木</code></a>も同じ最小全域森を返します。</p>
 <!-- /NIM_ACL_JAPANESE_FACADE_V1 -->
   </main>
 </body>

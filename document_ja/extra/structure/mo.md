@@ -5,6 +5,8 @@
 
 ## importとAPI
 
+> **コード断片** 使い方を示す断片です。単独実行の検証対象外です。
+
 ~~~nim
 import atcoder/extra/structure/mo
 
@@ -28,10 +30,10 @@ queries.insert(0, 3)
 queries.insert(1, 5)
 var total = 0
 var answers = newSeq[int](2)
-proc add(i: int) = total += i + 1
-proc remove(i: int) = total -= i + 1
+proc includeIndex(i: int) = total += i + 1
+proc excludeIndex(i: int) = total -= i + 1
 proc save(id: int) = answers[id] = total
-queries.run(add, add, remove, remove, save)
+queries.run(includeIndex, includeIndex, excludeIndex, excludeIndex, save)
 doAssert answers == @[6, 14]
 ~~~
 
@@ -42,3 +44,5 @@ block幅Bに対し `O(Q log Q + Q B + N^2 / B)` 回程度の処理
 新規コードでは[algorithm/mo](../algorithm/mo.html)を推奨します。
 新APIの `initMo(n, blockSize)` は第2引数の意味が異なります。
 両入口をimportするときは `Q = ...` / `blockSize = ...` を指定してください。
+
+Nim 1.6.20では、generic callbackへ渡す`add`がsystem.addのoverload群と曖昧になる場合があります。この例はcallbackをincludeIndex/excludeIndexと名づけ、3版で同じコードを使います。callbackが維持する集約状態はrun開始前に空区間の状態へ初期化してください。

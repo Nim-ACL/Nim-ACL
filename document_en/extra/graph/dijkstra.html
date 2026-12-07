@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dijkstra and 0–1 BFS</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="01" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_6" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="dijkstra" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="radix-heap" aria-hidden="true"></span>
+<h1 id="dijkstra-and-01-bfs">Dijkstra and 0–1 BFS</h1>
+<blockquote>
+<p>For v0.5.3, use the distance to test reachability. Call <code>path</code> only on reached vertices.</p>
+</blockquote>
+<p>Compute shortest distances with nonnegative weights and reconstruct paths from the same search result. Multiple sources are supported.</p>
+<h2 id="minimal-example">Minimal example</h2>
+<blockquote>
+<p><strong>Nim version or configuration restriction</strong> The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">graph_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">dijkstra</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">inf</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">d</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">dijkstra</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">4</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">path</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-identifier">int</span><span class="tok-operator">.</span><span class="tok-identifier">inf</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">multiple</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">dijkstra</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">multiple</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span><span class="code-line"></span></code></pre>
+<h2 id="api">API</h2>
+<p><code>var d = g.dijkstra(s)</code> uses a binary heap; <code>g.dijkstra01(s)</code> uses a deque for weights zero or one. s may be a vertex or a sequence of sources, all initialized with distance zero. The example uses explicit zero-based integer vertices. Ordinary Dijkstra takes a mutable graph, and result access also needs a mutable result variable.</p>
+<p><code>d[v]</code> is the distance, <code>d.prev(v)</code> the predecessor, and <code>d.path(v)</code> a vertex sequence. Check that a distance is below <code>T.inf</code> before calling <code>path</code>. A source's path contains that source. Unset predecessors are distinct from source self-links; see <a href="dijkstra_result.html">DijkstraResult</a>. Equal-distance paths have no lexicographic or edge-ID ordering guarantee.</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="preconditions-and-cost">Preconditions and cost</h2>
+<p>Heap Dijkstra requires nonnegative edge weights; 0–1 BFS requires exactly zero or one. Distance addition must fit and finite answers must remain below <code>T.inf</code>. An empty graph has no valid source. Use <a href="bellman_ford.html">Bellman–Ford</a> for negative edges or <a href="warshall_floyd.html">Warshall–Floyd</a> for all pairs.</p>
+<p>For an explicit graph with V vertices and E adjacency entries, single-source heap Dijkstra costs O(V + E log(E+1)) time and O(V+E) extra space. For a source sequence of length K the general bound is O(V + (E+K) log(E+K+1)) time and O(V+E+K) space, accounting for parallel edges and duplicate sources. The deque implementation costs O(V+E+K). Implicit adjacency generation, hashing and ID conversion have their own costs.</p>
+<p>The <a href="dijkstra_radix_heap.html">Radix Heap variant</a> is a separate module, not an API supplied by this import. See the <a href="../../guide/shortest_paths.html">selection guide</a>.</p>
+  </main>
+</body>
+</html>

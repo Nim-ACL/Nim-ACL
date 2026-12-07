@@ -49,7 +49,7 @@ reverse(sequence, slice)
 
 ## setUnion
 
-昇順の2列の和集合を返します。
+昇順の2列を併合し、各値の出現回数を二列の大きい方に揃えます。重複を全て除くsetではありません。例えばsetUnion(@[1,1,3], @[1,2,2])は@[1,1,2,2,3]です。
 
 ## 境界条件
 
@@ -65,7 +65,7 @@ reverse(sequence, slice)
 |---|---:|
 | `permutation` | 出力件数 × `O(n)` |
 | `combination` | 出力件数 × `O(r)` |
-| `nth_element` | 平均的に線形時間 |
+| `nth_element` | 平均的に線形時間、最悪O(n²) |
 | `setUnion` | `O(len(u) + len(v))` |
 
 ## 関連

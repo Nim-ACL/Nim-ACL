@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Slice utilities</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_6" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_7" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_8" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="index" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="slice-utilities_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="step" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="step_1" aria-hidden="true"></span>
+<h1 id="slice-utilities">Slice utilities</h1>
+<blockquote>
+<p>For v0.5.3 avoid stepped ranges at the limits of <code>int</code>.</p>
+</blockquote>
+<p>Iterate a slice backward or by a step, and assign selected sequence positions.</p>
+<h2 id="minimal-example">Minimal example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">sliceutils</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">positions</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">i</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">(</span><span class="tok-punctuation">(</span><span class="tok-number">1.</span><span class="tok-operator">.</span><span class="tok-number">8</span><span class="tok-punctuation">)</span> <span class="tok-operator">&lt;&lt;</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">positions</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">positions</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">7</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">reversed</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">i</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">(</span><span class="tok-number">1.</span><span class="tok-operator">.</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">rev</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">reversed</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">reversed</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">values</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-number">0.</span><span class="tok-operator">.</span><span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">&gt;&gt;</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">10</span><span class="tok-punctuation">,</span><span class="tok-number">20</span><span class="tok-punctuation">,</span><span class="tok-number">30</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">values</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">10</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">20</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">30</span><span class="tok-punctuation">]</span></span></code></pre>
+<h2 id="recommended-api">Recommended API</h2>
+<p><code>values.index</code> returns the closed valid-index slice, or <code>0..-1</code> for an empty array/sequence. Iterate backward with <code>rev(a..b)</code> or <code>(a..b).rev()</code>; use the parentheses in UFCS form. <code>for i in n</code> yields 0..&lt;n.</p>
+<p><code>(a..b) &gt;&gt; d</code> and <code>(a..b) &lt;&lt; d</code> construct lazy step views. d must be nonzero. A positive &gt;&gt; moves upward; positive &lt;&lt; moves downward. A negative d reverses those directions. Positions are aligned from <strong>a</strong>, so <code>(1..8)&lt;&lt;3</code> is 7,4,1 rather than 8,5,2. The implementation's view types need not be named by callers.</p>
+<p><code>low(view)</code> is the original lower endpoint, and <code>high(view)</code> the largest aligned position. Reversed endpoint slices enumerate nothing. Supported built-in signed integer steps include the minimum negative value and small boundary-near slices; enumerating an enormous full domain is still impractical. Unsigned step enumeration remains unsupported.</p>
+<h2 id="array-access-assignment-and-ownership">Array access, assignment and ownership</h2>
+<p><code>values[l..r]</code> returns a sequence of those closed-range elements. <code>values[(l..r)&gt;&gt;d]=rhs</code> writes in enumeration order. Keep all indices within the underlying array and match rhs length to the number of selected positions. The assignment does not resize the destination.</p>
+<p>An rhs openArray may alias the destination. Earlier writes can then affect later reads; this is sequential assignment, not a snapshot operation. Make an independent temporary when the original rhs values must be preserved. Reference payloads retain ordinary Nim sharing semantics.</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="complexity-and-alternatives">Complexity and alternatives</h2>
+<p>Index/view construction is O(1), enumeration and assignment O(k) for k positions, and extraction takes O(k) time plus O(k) result storage, counting element copies as O(1). Iteration itself uses O(1) state.</p>
+  </main>
+</body>
+</html>

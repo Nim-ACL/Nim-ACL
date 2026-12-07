@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Minimum Arborescence（Directed MST／最小全域有向木）</title>
+  <title>最小全域有向木（Chu–Liu/Edmonds）</title>
   <link rel="stylesheet" href="../../../lib/main.css">
+  <link rel="stylesheet" href="../../../lib/catalog.css">
+  <script defer src="../../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,24 +245,37 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../../index.html">
       <img class="site-logo" src="../../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="minimum-arborescencedirected-mst">Minimum Arborescence（Directed MST／最小全域有向木）</h1>
-<p>指定した根から全頂点へ到達する、重み最小の全域有向木を求めます。</p>
-<p><code>Minimum Arborescence</code>または<code>Directed MST</code>と呼ばれます。このページは既存の日本語API<code>最小全域有向木</code>を説明します。</p>
-<h2 id="import">import</h2>
+  <main id="content">
+<span class="legacy-reference-anchor" id="minimum-arborescencedirected-mst" aria-hidden="true"></span>
+<h1 id="chuliuedmonds">最小全域有向木（Chu–Liu/Edmonds）</h1>
+<p>指定した根から全頂点へ到達するように、根以外の各頂点に入る辺を1本ずつ選び、その重み合計を最小にします。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_1">最小例</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">options</span>
-<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">ja</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">最小全域有向木</span>
+<span class="tok-keyword">import</span> <span class="tok-string">&quot;atcoder/extra/ja/graph/最小全域有向木&quot;</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">es</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Edges</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span>
+  <span class="tok-identifier">initEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span>
+  <span class="tok-identifier">initEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span>
+  <span class="tok-identifier">initEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span>
+<span class="tok-punctuation">]</span>
+<span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">重み合計</span><span class="tok-punctuation">,</span> <span class="tok-identifier">親</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">最小全域有向木</span><span class="tok-punctuation">(</span><span class="tok-identifier">es</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">get</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">重み合計</span> <span class="tok-operator">==</span> <span class="tok-number">2</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">親</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">最小全域有向木</span><span class="tok-punctuation">(</span><span class="tok-identifier">es</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">isNone</span>
 </code></pre>
-<h2 id="_1">使用例</h2>
-<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">result</span> <span class="tok-operator">=</span> <span class="tok-identifier">最小全域有向木</span><span class="tok-punctuation">(</span></span><span class="code-line">  <span class="tok-identifier">edges</span><span class="tok-punctuation">,</span></span><span class="code-line">  <span class="tok-identifier">vertexCount</span><span class="tok-punctuation">,</span></span><span class="code-line">  <span class="tok-identifier">root</span><span class="tok-punctuation">,</span></span><span class="code-line"><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">if</span> <span class="tok-identifier">result</span><span class="tok-operator">.</span><span class="tok-identifier">isSome</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">重み合計</span><span class="tok-punctuation">,</span> <span class="tok-identifier">選択結果</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">result</span><span class="tok-operator">.</span><span class="tok-identifier">get</span></span><span class="code-line">  <span class="tok-identifier">echo</span> <span class="tok-identifier">重み合計</span></span><span class="code-line">  <span class="tok-identifier">echo</span> <span class="tok-identifier">選択結果</span></span></code></pre>
-<p>存在しない場合は<code>none</code>を返します。頂点番号と根は0-indexedです。</p>
-<h2 id="_2">このライブラリが使える問題</h2>
+<h2 id="_2">契約・計算量</h2>
+<p><code>最小全域有向木(es, vertexCount, root)</code> は <code>minimumArborescence</code> と同じ処理です。頂点と根は 0 始まり。返り値は <code>Option[(T, seq[int])]</code> で、存在するときは重み合計と親の列を返し、根の親は根自身です。どこかの頂点へ根から到達できなければ <code>none</code> です。負の辺重みも使えますが、重みの加減算と合計が型に収まる必要があります。</p>
+<p>この実装の計算量の目安は、頂点数 V と辺数 E に対して O(E log V) です。日本語名の代わりに <a href="../../graph/minimum_arborescence.html">minimumArborescence</a> を使えます。根を指定せず重み付き無向グラフを結ぶ場合は <a href="最小全域木.html">最小全域木</a> を使います。</p>
+<h2 id="_3">このライブラリが使える問題</h2>
 <details class="problem-examples">
 <summary>問題例を表示する（解法のネタバレを含む可能性があります）</summary>
 <ul>

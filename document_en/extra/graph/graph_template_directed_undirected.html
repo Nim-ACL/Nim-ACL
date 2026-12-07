@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Graph with direction encoded in its type (experimental)</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="graph-template-directed-undirected" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="graph_template_directed_undirected" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<h1 id="graph-with-direction-encoded-in-its-type-experimental">Graph with direction encoded in its type (experimental)</h1>
+<p>This alternate adjacency-list implementation distinguishes directed and undirected graphs through a type parameter. This page documents an existing experimental API. Prefer the regular <a href="graph_template.html">GraphTemplate</a> for new general-purpose solutions.</p>
+<h2 id="verified-basic-example">Verified basic example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template_directed_undirected</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">directed</span> <span class="tok-operator">=</span> <span class="tok-identifier">initDirectedGraph</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">directed</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">directed</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">directed</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">weight</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">undirected</span> <span class="tok-operator">=</span> <span class="tok-identifier">initUndirectedGraph</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">undirected</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">7</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">undirected</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">undirected</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span></code></pre>
+<h2 id="apis-and-complexity">APIs and complexity</h2>
+<p><code>initDirectedGraph[T](n)</code> builds a directed graph; <code>initUndirectedGraph[T](n)</code> builds an undirected graph. Both use <code>addEdge(u,v,w)</code>, which also inserts the reverse edge in the undirected form. The default weight is1. Integer vertices must lie in <code>0..&lt;n</code>, and a nonnegative vertex count must fit memory. The undirected example uses distinct endpoints.</p>
+<p><code>Graph[T,directed]</code> is a sequence of adjacency sequences. Edges expose <code>src</code>, <code>dst</code>, <code>weight</code>, and, only in the undirected form, <code>rev</code>. <code>initEdge</code> and weight-based <code>&lt;</code> are also defined. Internally the direction tags are <code>int</code> for directed and <code>void</code> for undirected; the example lets constructors infer those tags.</p>
+<p>Ordinary adjacency-list bounds apply: $O(n)$ construction, amortized $O(1)$ insertion, degree-proportional traversal, and $O(n+m)$ storage. An undirected <code>rev</code> is intended to index the opposite adjacency list, but its current values have a bug.</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="compatibility-and-limits">Compatibility and limits</h2>
+<p>The similarly named regular graph APIs have different types and insertion semantics: regular <code>addEdge</code> inserts one direction, and regular <code>addBiEdge</code> inserts an undirected edge. Do not mechanically replace an undirected insertion between these modules. Importing both may also cause name collisions; prefer the regular implementation or separate the modules.</p>
+<p><strong>Reverse-index bug:</strong> after inserting one edge0–1 in an empty three-vertex graph, <code>g[1][0].rev</code> is1 instead of0. Do not use this representation for reverse-edge traversal. The basic adjacency example succeeds separately from the reverse-index regression, which fails on all three tested versions.</p>
+<p>Array constructors exist in the source, but an earlier audit recorded inconsistent generic arguments in the undirected form. They are not recommended or requalified here. Only basic constructors and explicit insertions are verified by this example. It does not certify self-loops, compatibility with every algorithm, or every generic instantiation. Sample graph-building statements at the module tail also run on import. The implementation is retained for compatibility.</p>
+<p>For edge lists, initialize a graph and add edges one by one. <a href="static_graph.html">CSR</a> is another representation with a separate build-then-read contract.</p>
+  </main>
+</body>
+</html>

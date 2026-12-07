@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AtCoder Algorithm Lectures 対応表</title>
+  <title>AtCoder Algorithm Lectures・Library Checker 対応表</title>
   <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,364 +65,419 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../index.html">
       <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="atcoder-algorithm-lectures">AtCoder Algorithm Lectures 対応表</h1>
-<p>確認日: 2026-07-11</p>
-<p>このページは AtCoder 公式の Algorithm Lectures と、Nim-ACL の実装・ドキュメント状況を対応付けた独自の棚卸しです。</p>
-<h2 id="_1">著作権・参照方針</h2>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_6" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_7" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_8" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="atcoder-algorithm-lectures" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="fps" aria-hidden="true"></span>
+<h1 id="atcoder-algorithm-lectureslibrary-checker">AtCoder Algorithm Lectures・Library Checker 対応表</h1>
+<p>Reviewed / 確認日: 2026-12-03</p>
+<p><a href="https://info.atcoder.jp/entry/algorithm_lectures/index" target="_blank" rel="noopener">AAL</a> · <a href="https://info.atcoder.jp/entry/algorithm_lectures/history_2026" target="_blank" rel="noopener">2026 history</a> · <a href="https://judge.yosupo.jp/" target="_blank" rel="noopener">Library Checker</a> · <a href="library_checker_coverage.html">Problem inventory</a></p>
+<p>LC source: <a href="https://github.com/yosupo06/library-checker-problems/commit/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3" target="_blank" rel="noopener"><code>6a94d97d96c5857de0c4b2a96ff85b49062ce9d3</code></a>.</p>
+<p>公式の本文・図・コードを転載せず、既存実装との対応を独自に評価しています。未分類を未実装やFAILとみなしません。ローカル試験とオンラインACは区別します。</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">区分</th>
+<th role="columnheader" scope="col">意味</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="区分" role="cell">A</td>
+<td data-label="意味" role="cell">十分に実装済み</td>
+</tr>
+<tr role="row">
+<td data-label="区分" role="cell">B</td>
+<td data-label="意味" role="cell">実装済み、説明・例を補強</td>
+</tr>
+<tr role="row">
+<td data-label="区分" role="cell">C</td>
+<td data-label="意味" role="cell">部分的に実装済み</td>
+</tr>
+<tr role="row">
+<td data-label="区分" role="cell">D</td>
+<td data-label="意味" role="cell">既存部品の組合せで対応</td>
+</tr>
+<tr role="row">
+<td data-label="区分" role="cell">E</td>
+<td data-label="意味" role="cell">未実装、追加価値あり</td>
+</tr>
+<tr role="row">
+<td data-label="区分" role="cell">F</td>
+<td data-label="意味" role="cell">APIより解説を優先</td>
+</tr>
+</tbody>
+</table>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">講座・課題</th>
+<th role="columnheader" scope="col">区分</th>
+<th role="columnheader" scope="col">既存module・API</th>
+<th role="columnheader" scope="col">対応範囲</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/prufer_code" target="_blank" rel="noopener">Prüfer code</a></td>
+<td data-label="区分" role="cell">C</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/other/random_tree</code><br>pruefer_decode / random_tree / enumerate_tree</td>
+<td data-label="対応範囲" role="cell">本体は復号・生成を実装済み。n=2終端修正とO(N)符号化を独立候補へ保存し、24構成の正当性を確認。正式性能・統合は未完了。 P1: 候補の採否、API例と境界契約</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/matching_on_path" target="_blank" rel="noopener">パス上の重み付きマッチング</a></td>
+<td data-label="区分" role="cell">D</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/matrix</code><br>通常のパスDPは手書き＋必要ならmax-plus行列</td>
+<td data-label="対応範囲" role="cell">制約なしは線形DPで対応。個数制約のO(N log S)学習例を追加。講座のより強い線形時間・区間クエリ実装とは区別する。 P1: 解説、個数制約版は独立候補</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/alien_trick" target="_blank" rel="noopener">Alien Trick</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/other/binary_search</code><br>minLeft / maxRight</td>
+<td data-label="対応範囲" role="cell">ペナルティ付きDP、個数の同点規則、単調性の証明は問題依存。<a href="penalty_dp.html">動く学習例</a>を追加。binary searchラッパーは増やさない。 P1: callbackと捕捉なし版の使い分け</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design" target="_blank" rel="noopener">区間クエリのためのモノイド設計</a></td>
+<td data-label="区分" role="cell">B</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/monoid/monoid</code><br>MonoidOf / GroupOf / ActedMonoidOf</td>
+<td data-label="対応範囲" role="cell">モノイド・作用は実装済み。可換性・逆元・合成順序の説明とNim1.6互換性の切り分けを優先。 P0: 契約と使い分け</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/line_segment_circle" target="_blank" rel="noopener">平面ベクトル・直線・線分・円</a></td>
+<td data-label="区分" role="cell">C</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/geometry/geometry</code><br>Point2 / Line2 / Segment2 / Circle2 / dist / intersects</td>
+<td data-label="対応範囲" role="cell">点・図形の型や距離等は既存。直線間と直線–線分の判定で通常の有効入力の不具合を確認し、独立候補で修正を検証中。統合本体は未修正。 P0: 既存幾何facadeの利用例</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/dot_cross_product_2d" target="_blank" rel="noopener">平面ベクトルの内積と外積</a></td>
+<td data-label="区分" role="cell">B</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/geometry/geometry_template</code><br>dot / cross</td>
+<td data-label="対応範囲" role="cell">点・ベクトル実装あり。整数と浮動小数点の使い分けを説明する。 P1: 学習ガイド</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/prime_sieve" target="_blank" rel="noopener">素数篩</a></td>
+<td data-label="区分" role="cell">B</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/eratosthenes</code><br>initEratosthenes / isPrime / factor / enumPrime</td>
+<td data-label="対応範囲" role="cell">素数篩と素因数テーブルによる分解が実装済み。static版との使い分けを説明する。 P0: 上限と領域のガイド</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/hook_length_formula" target="_blank" rel="noopener">フック長の公式</a></td>
+<td data-label="区分" role="cell">D</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/combination_table</code><br>fact / C</td>
+<td data-label="対応範囲" role="cell">根付き木の部分木サイズと階乗・逆元で木の線形拡張を数えられる。Young図形のhook構成などは入力モデルに依存。 P2: 定理を説明するサンプル</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/todd_coxeter" target="_blank" rel="noopener">Todd–Coxeter法</a></td>
+<td data-label="区分" role="cell">E</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">剰余類列挙は未実装。任意の有限群列挙は組合せ爆発し、停止と資源上限の契約が必要。 P3: 仕様・検証器から設計</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/lex_min_string_concatenation" target="_blank" rel="noopener">文字列の並べ替えと辞書順最小化</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/string</code><br>suffix_array / lcp_array / z_algorithm</td>
+<td data-label="対応範囲" role="cell">一般の並べ替えは問題固有。連結文字列の順序比較などは解説と標準sortの例を優先する。 P1: 交換法則の学習例</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence_kth_term" target="_blank" rel="noopener">線形漸化的数列・第K項</a></td>
+<td data-label="区分" role="cell">B</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/coef_of_generating_function</code><br>RationalFormalPowerSeries / // / []</td>
+<td data-label="対応範囲" role="cell">有理型母関数の係数抽出はBostan–Mori型。kitamasaとMatrixも既存。未検出という旧表を修正する。 P0: 係数順序と最小例</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/bostan_mori_advanced" target="_blank" rel="noopener">Bostan–Mori（発展）</a></td>
+<td data-label="区分" role="cell">C</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/coef_of_generating_function</code><br>(P // Q)[k]</td>
+<td data-label="対応範囲" role="cell">通常の係数抽出を実装済み。講座の全発展的応用まで同一APIが保証するわけではない。 P1: 通常版と発展範囲の区別</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence_reconstruction" target="_blank" rel="noopener">線形漸化式の復元</a></td>
+<td data-label="区分" role="cell">A</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/berlekamp_massey</code><br>berlekampMassey</td>
+<td data-label="対応範囲" role="cell">体上の最短漸化式復元を実装済み。有限prefixに関する契約と回帰が存在する。 P1: 係数抽出への接続例</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence_reconstruction_mod" target="_blank" rel="noopener">線形漸化式の復元（mod m）</a></td>
+<td data-label="区分" role="cell">E</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/berlekamp_massey</code><br>通常の体版では代替不可</td>
+<td data-label="対応範囲" role="cell">合成数mod用のReeds–Sloane等は未実装。既存BMの分母を非可逆にしてはいけない。 P2: 専用アルゴリズムとoracle</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell">Dirichlet Convolution / Inverse (LC / related)</td>
+<td data-label="区分" role="cell">E</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">約数・素因数・集合変換はあるが、Dirichlet畳み込みとprefix sumsの専用機能は未実装。 P1: 小さいNの素朴oracleから</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell">Pfaffian (LC / related)</td>
+<td data-label="区分" role="cell">E</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/matrix</code><br>行列式では一般に符号付き平方根を代替できない</td>
+<td data-label="対応範囲" role="cell">統合本体に専用実装なし。FieldElemを再利用する独立候補pfaffian(matrix)を保存。有限体・標数2・浮動小数点の24構成とローカルOJ形式を確認。未統合。 P1: C++ Expander・独立レビュー・正式性能</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell">置換群 (LC / related)</td>
+<td data-label="区分" role="cell">E</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/other/itertools</code><br>permutationsは列挙であり群の位数計算ではない</td>
+<td data-label="対応範囲" role="cell">Schreier–Sims等による群の位数計算は未実装。順列列挙との誤検出を避ける。 P2: LC対照可能な候補</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell">Minimum Steiner Tree (LC / related)</td>
+<td data-label="区分" role="cell">E</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/graph/dijkstra</code><br>最短路は部分部品</td>
+<td data-label="対応範囲" role="cell">端点数に指数的なsubset DP等の専用処理は未実装。MSTとは異なる。 P1: 少数terminalのDP候補</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell">Incremental Minimum Spanning Forest (LC / related)</td>
+<td data-label="区分" role="cell">C</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/structure/link_cut_tree</code><br>link / cut / evert</td>
+<td data-label="対応範囲" role="cell">Link-Cut TreeとKruskalはあるが、辺追加に対する最大辺置換の統合APIは未実装。 P2: LCT契約と辺IDの回帰から</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell">Bivariate FPS (LC / related)</td>
+<td data-label="区分" role="cell">C</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/fft2d</code><br>fft2d / multiply2d</td>
+<td data-label="対応範囲" role="cell">二次元畳み込みはあるが、二変数FPSの逆数・指数・合成等は未実装。 P2: 精度形状と係数環を先に決める</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/heavy_light_decomposition" target="_blank" rel="noopener">重軽分解（HLD）</a></td>
+<td data-label="区分" role="cell">A</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/tree/heavy_light_decomposition</code><br>initHeavyLightDecomposition / query / lca</td>
+<td data-label="対応範囲" role="cell">実装・個別docsあり。旧表の未検出を訂正。 既存APIを利用</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/euler_tour_technique" target="_blank" rel="noopener">オイラーツアーテクニック</a></td>
+<td data-label="区分" role="cell">A</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/graph/euler_tour</code><br>initEulerTour / subtreeRange</td>
+<td data-label="対応範囲" role="cell">木の平坦化が実装済み。Euler路とは区別。 既存APIを利用</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/linear_time_lca" target="_blank" rel="noopener">線形時間LCA</a></td>
+<td data-label="区分" role="cell">C</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/tree/doubling_lowest_common_ancestor</code><br>lca</td>
+<td data-label="対応範囲" role="cell">doubling版あり。線形前処理LCAとは異なる計算量。 P2: 必要性と頻度を先に確認</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/sparse_table" target="_blank" rel="noopener">スパーステーブル</a></td>
+<td data-label="区分" role="cell">A</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/structure/sparse_table</code><br>initSparseTable / prod</td>
+<td data-label="対応範囲" role="cell">実装・docs・冪等演算の回帰あり。 既存APIを利用</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/disjoint_sparse_table" target="_blank" rel="noopener">Disjoint Sparse Table</a></td>
+<td data-label="区分" role="cell">A</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/structure/disjoint_sparse_table</code><br>initDisjointSparseTable / prod</td>
+<td data-label="対応範囲" role="cell">実装済み。冪等性不要。 既存APIを利用</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/sqrt_tree" target="_blank" rel="noopener">Sqrt Tree</a></td>
+<td data-label="区分" role="cell">A</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/structure/sqrt_tree</code><br>initSqrtTree / prod</td>
+<td data-label="対応範囲" role="cell">実装と説明あり。 既存APIを利用</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/static_range_product" target="_blank" rel="noopener">静的な列の区間積</a></td>
+<td data-label="区分" role="cell">D</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/structure/disjoint_sparse_table</code><br>prod</td>
+<td data-label="対応範囲" role="cell">結合則だけでDSTを選べる。講座中の全手法を一つの実装と同一視しない。 使い分けガイド</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/wavelet_matrix_advanced" target="_blank" rel="noopener">Wavelet Matrix（基礎・発展）</a></td>
+<td data-label="区分" role="cell">B</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/structure/wavelet_matrix</code><br>rank / kth_smallest / range_freq</td>
+<td data-label="対応範囲" role="cell">実装済み。weighted / 2D等の対応範囲を個別ページで区別。 P1: 問い合わせ別の例</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/persistent_segment_tree" target="_blank" rel="noopener">永続セグメント木</a></td>
+<td data-label="区分" role="cell">A</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/structure/persistent_segment_tree</code><br>initialVersion / set / prod</td>
+<td data-label="対応範囲" role="cell">実装済み。versionとコピーの契約を保持。 既存APIを利用</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/chinese_remainder_theorem" target="_blank" rel="noopener">中国剰余定理</a></td>
+<td data-label="区分" role="cell">A</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/math</code><br>crt</td>
+<td data-label="対応範囲" role="cell">ACL互換APIと境界回帰あり。 既存APIを利用</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/primitive_root" target="_blank" rel="noopener">原始根</a></td>
+<td data-label="区分" role="cell">B</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/internal_math</code><br>primitive_root</td>
+<td data-label="対応範囲" role="cell">実装は内部API。公開された安定APIと同一視しない。 P2: public化の必要性を確認</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/subset_zeta_mobius" target="_blank" rel="noopener">ゼータ・メビウス変換</a></td>
+<td data-label="区分" role="cell">C</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/zeta_transform</code><br>zeta_subset / movius_subset</td>
+<td data-label="対応範囲" role="cell">subset/supersetの既存APIはあるが、Nim2のimport失敗とmovius_subsetのcallback未転送を確認。修正は独立候補で、統合本体は未修正。 P0: 既存有効入力の不具合修正と3版互換性</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/division_free_xor_convolution" target="_blank" rel="noopener">XOR畳み込み（除算なし）</a></td>
+<td data-label="区分" role="cell">C</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/bitwise_convolution</code><br>AndConvolution / OrConvolution</td>
+<td data-label="対応範囲" role="cell">AND/OR版と一般のFFTだけでは除算なしXORを保証しない。 P2: 対応係数環の仕様から</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/min_plus_convolution" target="_blank" rel="noopener">凸数列のmin-plus畳み込み</a></td>
+<td data-label="区分" role="cell">A</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/min_plus_convolution</code><br>minPlusConvolutionConvexArbitrary</td>
+<td data-label="対応範囲" role="cell">凸性を前提とする既存APIを確認。旧未検出を訂正。 既存APIを利用</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/faulhaber_formula" target="_blank" rel="noopener">べき乗和の公式</a></td>
+<td data-label="区分" role="cell">D</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/lagrange_polynomial</code><br>lagrange_polynomial</td>
+<td data-label="対応範囲" role="cell">補間とmodintの組合せで対応可能。素数modと次数条件を確認。 学習サンプル</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/color_coding" target="_blank" rel="noopener">Color-Coding</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell">—<br>乱択＋問題固有DP</td>
+<td data-label="対応範囲" role="cell">色の割当だけのラッパーは利点が小さい。DP設計と成功確率を説明する。 P2: 学習ガイド</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/unionfind_complexity" target="_blank" rel="noopener">Union-Findの計算量上界</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/dsu</code><br>merge / leader</td>
+<td data-label="対応範囲" role="cell">実装はある。講座の理論はAPI追加より解説を優先。 公式解説への案内</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/basic_terms" target="_blank" rel="noopener">競技プログラミング基本用語集</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/randomtest" target="_blank" rel="noopener">ランダムテストによるデバッグ</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/complete_graph_edge_coloring" target="_blank" rel="noopener">完全グラフの辺彩色数</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/degree_sequence" target="_blank" rel="noopener">単純無向グラフの次数列</a></td>
+<td data-label="区分" role="cell">E</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">対応範囲と追加価値を独立に検証する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/tournament" target="_blank" rel="noopener">トーナメント</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/graph/graph_template</code><br>既存部品 / existing building blocks</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/modular_arithmetic" target="_blank" rel="noopener">合同式の基礎</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/modint</code><br>既存部品 / existing building blocks</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/euclidean_algorithm" target="_blank" rel="noopener">Euclidの互除法</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/prime" target="_blank" rel="noopener">素数の性質</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/eratosthenes</code><br>既存部品 / existing building blocks</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/polynomial_over_Fp" target="_blank" rel="noopener">素数を法とする多項式</a></td>
+<td data-label="区分" role="cell">D</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/fps</code><br>既存部品 / existing building blocks</td>
+<td data-label="対応範囲" role="cell">対応範囲と追加価値を独立に検証する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/prime_related_complexity" target="_blank" rel="noopener">素数に関する評価</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/eigenfunction" target="_blank" rel="noopener">固有関数によるdp高速化</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/sperner_theorem" target="_blank" rel="noopener">Spernerの定理</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/transposition_principle" target="_blank" rel="noopener">転置原理入門</a></td>
+<td data-label="区分" role="cell">C</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/power_projection</code><br>既存部品 / existing building blocks</td>
+<td data-label="対応範囲" role="cell">対応範囲と追加価値を独立に検証する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/parking_function" target="_blank" rel="noopener">Parking Function</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/math/combination_table</code><br>既存部品 / existing building blocks</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/cycle_lemma" target="_blank" rel="noopener">Cycle Lemma</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell">—<br>—</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/undirected_vertex_geography" target="_blank" rel="noopener">未訪問頂点へ進むグラフゲーム</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/graph/gabow_edmonds</code><br>既存部品 / existing building blocks</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/algebra_terms" target="_blank" rel="noopener">代数構造用語集</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/extra/monoid/monoid</code><br>既存部品 / existing building blocks</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+<tr role="row">
+<td data-label="講座・課題" role="cell"><a href="https://info.atcoder.jp/entry/algorithm_lectures/ackermann_function" target="_blank" rel="noopener">アッカーマン関数・逆関数</a></td>
+<td data-label="区分" role="cell">F</td>
+<td data-label="既存module・API" role="cell"><code>atcoder/dsu</code><br>既存部品 / existing building blocks</td>
+<td data-label="対応範囲" role="cell">専用APIの追加より、講座と既存部品の使い方を確認する。 P2: 説明と小さい対照を優先</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">優先順位と誤検出の訂正</h2>
+<p>HLD、体上のBM、有理型母関数のBostan–Mori型処理、集合変換、凸min-plusを再利用します。先に既存APIの説明とバージョン互換性を改善し、Prüfer境界、Dirichlet、Pfaffian、少数terminal Steinerを独立候補として検討します。</p>
+<h2 id="_2">既存の講座リンク</h2>
 <ul>
-<li>公式講座の本文・図・コードは転載しません。</li>
-<li>掲載するのは講座名、難易度目安、リンク、および Nim-ACL 独自の状況評価です。</li>
-<li>アルゴリズム解説本文は Nim-ACL 側で独自に執筆します。</li>
-<li>
-<p>難易度目安や分類は公式側で変更される場合があります。</p>
-</li>
-<li>
-<p><a href="https://info.atcoder.jp/entry/algorithm_lectures/index" target="_blank" rel="noopener">AtCoder Algorithm Lectures 公式一覧</a></p>
-</li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/algebra_terms" target="_blank" rel="noopener">algebra terms</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/degree_sequence" target="_blank" rel="noopener">degree sequence</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/euclidean_algorithm" target="_blank" rel="noopener">euclidean algorithm</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/graph_terms" target="_blank" rel="noopener">graph terms</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/index" target="_blank" rel="noopener">index</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence" target="_blank" rel="noopener">linearly recurrent sequence</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/modular_arithmetic" target="_blank" rel="noopener">modular arithmetic</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/polynomial_over_Fp" target="_blank" rel="noopener">polynomial over Fp</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/prime" target="_blank" rel="noopener">prime</a></li>
+<li><a href="https://info.atcoder.jp/entry/algorithm_lectures/wavelet_matrix_basic" target="_blank" rel="noopener">wavelet matrix basic</a></li>
 </ul>
-<h2 id="_2">状態の意味</h2>
-<table>
-<thead>
-<tr>
-<th>状態</th>
-<th>意味</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>実装・docsあり</td>
-<td>対応 module と学習 docs を検出</td>
-</tr>
-<tr>
-<td>実装あり</td>
-<td>対応実装を検出したが docs を要確認</td>
-</tr>
-<tr>
-<td>関連実装あり</td>
-<td>完全一致ではないが関連する機能を検出</td>
-</tr>
-<tr>
-<td>未検出（候補）</td>
-<td>今後の追加候補</td>
-</tr>
-<tr>
-<td>理論・参照中心</td>
-<td>module より公式解説への案内を重視</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_3">データ構造</h2>
-<table>
-<thead>
-<tr>
-<th>公式講座</th>
-<th style="text-align: right;">難易度</th>
-<th>Nim-ACL 状態</th>
-<th>Nim-ACL docs</th>
-<th>次の対応</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/sparse_table" target="_blank" rel="noopener">スパーステーブル</a></td>
-<td style="text-align: right;">3</td>
-<td>実装・docsあり</td>
-<td><a href="../extra/structure/sparse_table.html">Nim-ACL</a></td>
-<td>公式講座への関連リンクを追加</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/disjoint_sparse_table" target="_blank" rel="noopener">Disjoint Sparse Table</a></td>
-<td style="text-align: right;">4</td>
-<td>実装・docsあり</td>
-<td><a href="../extra/structure/disjoint_sparse_table.html">Nim-ACL</a></td>
-<td>公式講座への関連リンクを追加</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/sqrt_tree" target="_blank" rel="noopener">Sqrt Tree</a></td>
-<td style="text-align: right;">5</td>
-<td>実装・docsあり</td>
-<td><a href="../extra/structure/sqrt_tree.html">Nim-ACL</a></td>
-<td>公式講座への関連リンクを追加済み</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/static_range_product" target="_blank" rel="noopener">静的な列の区間積クエリ</a></td>
-<td style="text-align: right;">7</td>
-<td>関連実装あり</td>
-<td>—</td>
-<td>公式講座との対応範囲を監査</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/unionfind_complexity" target="_blank" rel="noopener">Union-Find の計算量上界</a></td>
-<td style="text-align: right;">8</td>
-<td>理論・参照中心</td>
-<td>—</td>
-<td>Nim-ACL docs から公式解説を案内</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/wavelet_matrix_basic" target="_blank" rel="noopener">Wavelet Matrix（基礎）</a></td>
-<td style="text-align: right;">6</td>
-<td>実装・docsあり</td>
-<td><a href="../extra/structure/wavelet_matrix.html">Nim-ACL</a></td>
-<td>公式講座への関連リンクを追加</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/wavelet_matrix_advanced" target="_blank" rel="noopener">Wavelet Matrix（発展）</a></td>
-<td style="text-align: right;">7</td>
-<td>実装・docsあり</td>
-<td><a href="../extra/structure/wavelet_matrix.html">Nim-ACL</a></td>
-<td>公式講座への関連リンクを追加</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/persistent_segment_tree" target="_blank" rel="noopener">永続セグメント木</a></td>
-<td style="text-align: right;">7</td>
-<td>実装・docsあり</td>
-<td><a href="../extra/structure/persistent_segment_tree.html">Nim-ACL</a></td>
-<td>公式講座への関連リンクを追加済み</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_4">グラフ</h2>
-<table>
-<thead>
-<tr>
-<th>公式講座</th>
-<th style="text-align: right;">難易度</th>
-<th>Nim-ACL 状態</th>
-<th>Nim-ACL docs</th>
-<th>次の対応</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/euler_tour_technique" target="_blank" rel="noopener">オイラーツアーテクニック</a></td>
-<td style="text-align: right;">4</td>
-<td>実装・docsあり</td>
-<td><a href="../extra/graph/euler_tour.html">Nim-ACL</a></td>
-<td>公式講座への関連リンクを追加済み</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/heavy_light_decomposition" target="_blank" rel="noopener">重軽分解（HLD）</a></td>
-<td style="text-align: right;">4</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/linear_time_lca" target="_blank" rel="noopener">線形時間 LCA</a></td>
-<td style="text-align: right;">6</td>
-<td>関連実装あり</td>
-<td>—</td>
-<td>公式講座との対応範囲を監査</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/graph_terms" target="_blank" rel="noopener">グラフ理論用語集</a></td>
-<td style="text-align: right;">1</td>
-<td>理論・参照中心</td>
-<td>—</td>
-<td>Nim-ACL docs から公式解説を案内</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/degree_sequence" target="_blank" rel="noopener">単純無向グラフの次数列</a></td>
-<td style="text-align: right;">6</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_5">整数論</h2>
-<table>
-<thead>
-<tr>
-<th>公式講座</th>
-<th style="text-align: right;">難易度</th>
-<th>Nim-ACL 状態</th>
-<th>Nim-ACL docs</th>
-<th>次の対応</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/modular_arithmetic" target="_blank" rel="noopener">合同式の基礎</a></td>
-<td style="text-align: right;">1</td>
-<td>関連実装あり</td>
-<td>—</td>
-<td>公式講座との対応範囲を監査</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/euclidean_algorithm" target="_blank" rel="noopener">Euclid の互除法</a></td>
-<td style="text-align: right;">2</td>
-<td>理論・参照中心</td>
-<td>—</td>
-<td>Nim-ACL docs から公式解説を案内</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/prime" target="_blank" rel="noopener">素数の性質</a></td>
-<td style="text-align: right;">3</td>
-<td>理論・参照中心</td>
-<td>—</td>
-<td>Nim-ACL docs から公式解説を案内</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/polynomial_over_Fp" target="_blank" rel="noopener">素数を法とする多項式</a></td>
-<td style="text-align: right;">5</td>
-<td>関連実装あり</td>
-<td>—</td>
-<td>公式講座との対応範囲を監査</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/chinese_remainder_theorem" target="_blank" rel="noopener">中国剰余定理</a></td>
-<td style="text-align: right;">4</td>
-<td>実装あり</td>
-<td>—</td>
-<td>API・学習 docs を監査</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/primitive_root" target="_blank" rel="noopener">原始根</a></td>
-<td style="text-align: right;">6</td>
-<td>実装あり</td>
-<td>—</td>
-<td>API・学習 docs を監査</td>
-</tr>
-</tbody>
-</table>
-<h2 id="fps">多項式・FPS</h2>
-<table>
-<thead>
-<tr>
-<th>公式講座</th>
-<th style="text-align: right;">難易度</th>
-<th>Nim-ACL 状態</th>
-<th>Nim-ACL docs</th>
-<th>次の対応</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence" target="_blank" rel="noopener">線形漸化的数列</a></td>
-<td style="text-align: right;">6</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence_kth_term" target="_blank" rel="noopener">線形漸化的数列の第 K 項</a></td>
-<td style="text-align: right;">6</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/bostan_mori_advanced" target="_blank" rel="noopener">Bostan–Mori のアルゴリズム（発展）</a></td>
-<td style="text-align: right;">8</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence_reconstruction" target="_blank" rel="noopener">線形漸化式の復元</a></td>
-<td style="text-align: right;">7</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/linearly_recurrent_sequence_reconstruction_mod" target="_blank" rel="noopener">線形漸化式の復元（mod m）</a></td>
-<td style="text-align: right;">9</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/faulhaber_formula" target="_blank" rel="noopener">Faulhaber の公式</a></td>
-<td style="text-align: right;">6</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_6">集合変換</h2>
-<table>
-<thead>
-<tr>
-<th>公式講座</th>
-<th style="text-align: right;">難易度</th>
-<th>Nim-ACL 状態</th>
-<th>Nim-ACL docs</th>
-<th>次の対応</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/subset_zeta_mobius" target="_blank" rel="noopener">ゼータ・メビウス変換（部分集合関係）</a></td>
-<td style="text-align: right;">4</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/division_free_xor_convolution" target="_blank" rel="noopener">XOR 畳み込み（除算なし）</a></td>
-<td style="text-align: right;">8</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_7">その他</h2>
-<table>
-<thead>
-<tr>
-<th>公式講座</th>
-<th style="text-align: right;">難易度</th>
-<th>Nim-ACL 状態</th>
-<th>Nim-ACL docs</th>
-<th>次の対応</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/min_plus_convolution" target="_blank" rel="noopener">凸数列の min-plus 畳み込み</a></td>
-<td style="text-align: right;">4</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/color_coding" target="_blank" rel="noopener">Color-Coding</a></td>
-<td style="text-align: right;">5</td>
-<td>未検出（候補）</td>
-<td>—</td>
-<td>出題頻度・実装コストを評価</td>
-</tr>
-<tr>
-<td><a href="https://info.atcoder.jp/entry/algorithm_lectures/algebra_terms" target="_blank" rel="noopener">代数構造用語集</a></td>
-<td style="text-align: right;">6</td>
-<td>理論・参照中心</td>
-<td>—</td>
-<td>Nim-ACL docs から公式解説を案内</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_8">優先候補の見方</h2>
-<p>公式講座にあることだけで実装優先度を決めるわけではありません。
-次の要素を合わせて判断します。</p>
-<ol>
-<li>AtCoder / Codeforces / yukicoder での利用頻度</li>
-<li>Library Checker に検証問題があるか</li>
-<li>既存 Nim-ACL module との依存関係</li>
-<li>実装・テスト・保守コスト</li>
-<li>Nim の macro、template、operator で読みやすい API にできるか</li>
-</ol>
-<p>特に <code>未検出（候補）</code> のうち、Sqrt Tree、永続 Segment Tree、Euler Tour、線形漸化数列、Bostan–Mori、subset transform などは、追加候補として別途優先順位を付けます。</p>
   </main>
 </body>
 </html>

@@ -1,5 +1,7 @@
 # Cumulative Sum 2D
 
+> Keep update coordinates within the grid. The correction for out-of-range updates is unavailable.
+
 `CumulativeSum2D` is a two-dimensional cumulative-sum helper for rectangle-sum queries.
 
 ## Import

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MinCostFlow</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,30 +65,34 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="mincostflow">MinCostFlow</h1>
 <p>It solves <a href="https://en.wikipedia.org/wiki/Minimum-cost_flow_problem" target="_blank" rel="noopener">Minimum-cost flow problem</a>.</p>
+<h2 id="minimal-nim-example">Minimal Nim example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">mincostflow</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">graph</span> <span class="tok-operator">=</span> <span class="tok-identifier">initMCFGraph</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">first</span> <span class="tok-operator">=</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">discard</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">amount</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cost</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-punctuation">(</span><span class="tok-identifier">amount</span><span class="tok-punctuation">,</span><span class="tok-identifier">cost</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">6</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">get_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">first</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span> <span class="tok-operator">==</span> <span class="tok-number">2</span></span></code></pre>
 <h2 id="constructor">Constructor</h2>
-<pre><code class="language-cpp">mcf_graph&lt;Cap, Cost&gt; graph(int n);
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">graph</span> <span class="tok-operator">=</span> <span class="tok-identifier">initMCFGraph</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">)</span>
 </code></pre>
 <p>It creates a directed graph with $n$ vertices and $0$ edges. <code>Cap</code> and <code>Cost</code> are the type of the capacity and the cost, respectively.</p>
 <p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
 <ul>
 <li>$0 \leq n \leq 10^8$</li>
-<li><code>Cap</code> and <code>Cost</code> are <code>int</code> or <code>ll</code>.</li>
+<li>Use integer Cap and signed integer Cost, such as Nim int/int64; <code>ll</code> is not a Nim built-in alias.</li>
 </ul>
 <p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
 <ul>
-<li>$O(n)$</li>
+<li>O(1) for this constructor: it stores n and starts an empty edge sequence. Residual graph construction during flow/slope uses O(n+m).</li>
 </ul>
 <h2 id="add_edge">add_edge</h2>
-<pre><code class="language-cpp">int graph.add_edge(int from, int to, Cap cap, Cost cost);
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">src</span><span class="tok-punctuation">,</span> <span class="tok-identifier">dst</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cost</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span>
 </code></pre>
 <p>It adds an edge oriented from <code>from</code> to <code>to</code> with capacity <code>cap</code> and cost <code>cost</code>. It returns an integer $k$ such that this is the $k$-th edge that is added.</p>
 <p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
@@ -98,9 +104,10 @@
 <ul>
 <li>$O(1)$ amortized</li>
 </ul>
-<h2 id="min_cost_max_flow">min_cost_max_flow</h2>
-<pre><code class="language-cpp">(1) pair&lt;Cap, Cost&gt; graph.flow(int s, int t);
-(2) pair&lt;Cap, Cost&gt; graph.flow(int s, int t, Cap flow_limit);
+<span class="legacy-reference-anchor" id="min_cost_max_flow" aria-hidden="true"></span>
+<h2 id="flow">flow</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">,</span> <span class="tok-identifier">t</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-keyword">tuple</span><span class="tok-punctuation">[</span><span class="tok-identifier">cap</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cost</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">,</span> <span class="tok-identifier">t</span><span class="tok-punctuation">,</span> <span class="tok-identifier">flow_limit</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-keyword">tuple</span><span class="tok-punctuation">[</span><span class="tok-identifier">cap</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cost</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span>
 </code></pre>
 <ul>
 <li>It augments the flow from $s$ to $t$ as much as possible. It returns the amount of the flow and the cost.</li>
@@ -109,21 +116,22 @@
 </ul>
 <p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
 <ul>
-<li>same as <code>min_cost_slope</code>.</li>
+<li>same as <code>slope</code>.</li>
 </ul>
 <p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
 <ul>
-<li>same as <code>min_cost_slope</code>.</li>
+<li>same as <code>slope</code>.</li>
 </ul>
-<h2 id="min_cost_slope">min_cost_slope</h2>
-<pre><code class="language-cpp">vector&lt;pair&lt;Cap, Cost&gt;&gt; graph.slope(int s, int t);
-vector&lt;pair&lt;Cap, Cost&gt;&gt; graph.slope(int s, int t, Cap flow_limit);
+<span class="legacy-reference-anchor" id="min_cost_slope" aria-hidden="true"></span>
+<h2 id="slope">slope</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">slope</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">,</span> <span class="tok-identifier">t</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-keyword">tuple</span><span class="tok-punctuation">[</span><span class="tok-identifier">cap</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cost</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">slope</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">,</span> <span class="tok-identifier">t</span><span class="tok-punctuation">,</span> <span class="tok-identifier">flow_limit</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-keyword">tuple</span><span class="tok-punctuation">[</span><span class="tok-identifier">cap</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cost</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>Let $g$ be a function such that $g(x)$ is the cost of the minimum cost $s-t$ flow when the amount of the flow is exactly $x$. $g$ is known to be piecewise linear.
 It returns $g$ as the list of the changepoints, that satisfies the followings.</p>
 <ul>
 <li>The first element of the list is $(0, 0)$.</li>
-<li>Both of <code>.first</code> and <code>.second</code> are strictly increasing.</li>
+<li>The named <code>cap</code> coordinate strictly increases. The <code>cost</code> coordinate is nondecreasing; it can stay equal along a zero-cost segment.</li>
 <li>No three changepoints are on the same line.</li>
 <li>(1) The last element of the list is $(x, g(x))$, where $x$ is the maximum amount of the $s-t$ flow.</li>
 <li>(2) The last element of the list is $(y, g(y))$, where $y = \min(x, \mathrm{flow_limit})$.</li>
@@ -132,7 +140,7 @@ It returns $g$ as the list of the changepoints, that satisfies the followings.</
 <p>Let $x$ be the maximum cost among all edges.</p>
 <ul>
 <li>$s \neq t$</li>
-<li>You can't call <code>min_cost_slope</code> or <code>min_cost_max_flow</code> multiple times.</li>
+<li>Do not repeat <code>slope</code> / <code>flow</code> while carrying a previous flow; call <code>reset()</code> before a fresh solve.</li>
 <li>The total amount of the flow is in <code>Cap</code>.</li>
 <li>The total cost of the flow is in <code>Cost</code>.</li>
 <li>(Cost : <code>int</code>): $0 \leq nx \leq 2 \times 10^9 + 1000$</li>
@@ -143,14 +151,9 @@ It returns $g$ as the list of the changepoints, that satisfies the followings.</
 <li>$O(F (n + m) \log n)$, where $F$ is the amount of the flow and $m$ is the number of added edges.</li>
 </ul>
 <h2 id="edges">edges</h2>
-<pre><code class="language-cpp">struct edge&lt;Cap, Cost&gt; {
-    int from, to;
-    Cap cap, flow;
-    Cost cost;
-};
-
-(1) mcf_graph&lt;Cap, Cost&gt;::edge graph.get_edge(int i);
-(2) vector&lt;mcf_graph&lt;Cap, Cost&gt;::edge&gt; graph.edges();
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">MCFEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span>  <span class="tok-comment"># exported src, dst; cap, flow; cost</span>
+<span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">get_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">MCFEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">edges</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">MCFEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span>
 </code></pre>
 <ul>
 <li>It returns the current internal state of the edges.</li>
@@ -165,8 +168,10 @@ It returns $g$ as the list of the changepoints, that satisfies the followings.</
 <li>(1): $O(1)$</li>
 <li>(2): $O(m)$, where $m$ is the number of added edges.</li>
 </ul>
+<h2 id="updating-capacity-and-cost">Updating capacity and cost</h2>
+<p>v0.5.3 has a known limitation when changing an existing edge. Rebuild the graph to change those values.</p>
 <h2 id="examples">Examples</h2>
-<p class="example-caption">AC code of <a href="https://atcoder.jp/contests/practice2/tasks/practice2_e" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_e</a></p>
+<p class="example-caption">Practice problem: <a href="https://atcoder.jp/contests/practice2/tasks/practice2_e" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_e</a></p>
 <div class="sample-code">include atcoder/header
 import atcoder/mincostflow
 
@@ -197,6 +202,14 @@ for e in es:
 
 for i in 0..&lt;n:
   echo grid[i]</div>
+
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-reset-and-edge-updates" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="integer-and-storage-requirements">Integer and storage requirements</h2>
+<p>Require nonnegative original edge costs and capacities, valid vertices, distinct source/sink, a nonnegative limit, and intermediate reduced costs, potentials and products representable in Cost. Cost must be signed because the residual graph has negative reverse costs. The C++ int/ll bounds quoted above are upstream sufficient conditions, not a promise for arbitrary Nim generic types. <code>flow</code> / <code>slope</code> build O(n+m) residual storage; the constructor itself does not allocate an n-element adjacency list. Integer capacity is needed for the flow-dependent complexity bound.</p>
+<p>Use <code>get_edge</code> for a single record and <code>edges()</code> on a mutable graph for the insertion-ordered sequence. A returned record is not an update handle. See <a href="./maxflow.html">MaxFlow</a> when costs are irrelevant and <a href="./guide/shortest_paths.html">shortest paths</a> when there is no capacity coupling.</p>
   </main>
 </body>
 </html>

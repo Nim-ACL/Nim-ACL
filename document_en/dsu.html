@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>DSU</title>
+  <title>DSU (disjoint set union)</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,98 +245,46 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="dsu">DSU</h1>
-<p>Given an undirected graph, it processes the following queries in $O(\alpha(n))$ time (amortized).</p>
-<ul>
-<li>Edge addition</li>
-<li>Deciding whether given two vertices are in the same connected component</li>
-</ul>
-<p>Each connected component internally has a representative vertex.</p>
-<p>When two connected components are merged by edge addition, one of the two representatives of these connected components becomes the representative of the new connected component.</p>
-<h2 id="constructor">Constructor</h2>
-<pre><code class="language-cpp">dsu d(int n)
+  <main id="content">
+<span class="legacy-reference-anchor" id="constructor" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="dsu" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="examples" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="groups" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="leader" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="merge" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="same" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="size" aria-hidden="true"></span>
+<h1 id="dsu-disjoint-set-union">DSU (disjoint set union)</h1>
+<p>Merge sets, test connectivity and read component sizes. It can maintain connectivity while adding undirected edges, but does not store the edges themselves.</p>
+<h2 id="minimal-example">Minimal example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">dsu</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">d</span> <span class="tok-operator">=</span> <span class="tok-identifier">initDSU</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">discard</span> <span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">merge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">same</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-keyword">not</span> <span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">same</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">size</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">2</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">alias</span> <span class="tok-operator">=</span> <span class="tok-identifier">d</span></span><span class="code-line"><span class="tok-keyword">discard</span> <span class="tok-identifier">alias</span><span class="tok-operator">.</span><span class="tok-identifier">merge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">size</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">groups</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">2</span></span></code></pre>
+<h2 id="api-and-ownership">API and ownership</h2>
+<p><code>initDSU(n)</code> creates n singleton sets numbered 0..n-1. <code>merge(a,b)</code> returns the representative after merging and is discardable. If already connected, it returns that component's representative. <code>same(a,b)</code> tests connectivity, <code>leader(a)</code> returns a representative, and <code>size(a)</code> returns the component size. A representative need not be the smallest vertex and may change after merging.</p>
+<p><strong>DSU is a ref object.</strong> <code>let other = d</code> aliases the same structure rather than taking an independent snapshot. A let binding can mutate the DSU. Even leader/same/size queries can modify internal paths through compression. Persistence and rollback are separate APIs; consider Persistent DSU when those are required.</p>
+<p><code>groups()</code> returns one vertex sequence per component. Depend on neither inner nor outer ordering. A size-zero DSU returns an empty list.</p>
+<h2 id="preconditions-and-cost">Preconditions and cost</h2>
+<p>n must be nonnegative with O(n) storage available. Every vertex argument must be in 0..n-1. Construction takes O(n). Union by size and path compression give amortized O(α(n)) merge/same/leader/size operations. Groups traverses and compresses the fixed parent forest in O(n) time and uses O(n) additional/result space.</p>
+<h2 id="japanese-api-facade-experimental">Japanese API facade (experimental)</h2>
+<!-- NIM_ACL_JAPANESE_FACADE_V1 -->
+
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-string">&quot;atcoder/extra/ja/structure/素集合データ構造&quot;</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">uf</span> <span class="tok-operator">=</span> <span class="tok-identifier">素集合データ構造を初期化</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">discard</span> <span class="tok-identifier">uf</span><span class="tok-operator">.</span><span class="tok-identifier">併合</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">uf</span><span class="tok-operator">.</span><span class="tok-identifier">同じ集合か</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
 </code></pre>
-<ul>
-<li>It creates an undirected graph with $n$ vertices and $0$ edges.</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li>$0 \leq n \leq 10^8$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(n)$</li>
-</ul>
-<h2 id="merge">merge</h2>
-<pre><code class="language-cpp">int d.merge(int a, int b)
-</code></pre>
-<p>It adds an edge $(a, b)$.</p>
-<p>If the vertices $a$ and $b$ were in the same connected component, it returns the representative of this connected component. Otherwise, it returns the representative of the new connected component.</p>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li>$0 \leq a &lt; n$</li>
-<li>$0 \leq b &lt; n$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(\alpha(n))$ amortized</li>
-</ul>
-<h2 id="same">same</h2>
-<pre><code class="language-cpp">bool d.same(int a, int b)
-</code></pre>
-<p>It returns whether the vertices $a$ and $b$ are in the same connected component.</p>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li>$0 \leq a &lt; n$</li>
-<li>$0 \leq b &lt; n$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(\alpha(n))$ amortized</li>
-</ul>
-<h2 id="leader">leader</h2>
-<pre><code class="language-cpp">int d.leader(int a)
-</code></pre>
-<p>It returns the representative of the connected component that contains the vertex $a$.</p>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li>$0 \leq a &lt; n$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(\alpha(n))$ amortized</li>
-</ul>
-<h2 id="size">size</h2>
-<pre><code class="language-cpp">int d.size(int a)
-</code></pre>
-<p>It returns the size of the connected component that contains the vertex $a$.</p>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li>$0 \leq a &lt; n$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(\alpha(n))$ amortized</li>
-</ul>
-<h2 id="groups">groups</h2>
-<pre><code class="language-cpp">vector&lt;vector&lt;int&gt;&gt; d.groups()
-</code></pre>
-<p>It divides the graph into connected components and returns the list of them.</p>
-<p>More precisely, it returns the list of the "list of the vertices in a connected component".
-Both of the orders of the connected components and the vertices are undefined.</p>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(n)$</li>
-</ul>
-<h2 id="examples">Examples</h2>
-<p class="example-caption">AC code of <a href="https://atcoder.jp/contests/practice2/tasks/practice2_a" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_a</a></p>
+<p>The canonical <code>initDSU</code>, <code>merge</code>, <code>same</code>, <code>leader</code>, <code>size</code>, and <code>groups</code> APIs remain available.</p>
+<!-- /NIM_ACL_JAPANESE_FACADE_V1 -->
+
+<h2 id="existing-verification-example">Existing verification example</h2>
+<p class="example-caption">Practice problem: <a href="https://atcoder.jp/contests/practice2/tasks/practice2_a" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_a</a></p>
 <div class="sample-code">import atcoder/header
 import atcoder/dsu
 
@@ -349,19 +299,6 @@ for i in 0..&lt;q:
       echo 1
     else:
       echo 0</div>
-
-<!-- NIM_ACL_JAPANESE_FACADE_V1 -->
-<h2 id="japanese-api-facade-experimental">Japanese API facade (experimental)</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-string">&quot;atcoder/extra/ja/structure/素集合データ構造&quot;</span>
-
-<span class="tok-keyword">var</span> <span class="tok-identifier">uf</span> <span class="tok-operator">=</span> <span class="tok-identifier">素集合データ構造を初期化</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">)</span>
-
-<span class="tok-keyword">discard</span> <span class="tok-identifier">uf</span><span class="tok-operator">.</span><span class="tok-identifier">併合</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">uf</span><span class="tok-operator">.</span><span class="tok-identifier">同じ集合か</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>The canonical <code>initDSU</code>, <code>merge</code>, <code>same</code>,
-<code>leader</code>, <code>size</code>, and <code>groups</code> APIs remain available.</p>
-<!-- /NIM_ACL_JAPANESE_FACADE_V1 -->
   </main>
 </body>
 </html>

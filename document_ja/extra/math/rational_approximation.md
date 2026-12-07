@@ -1,26 +1,27 @@
-# rational_approximation
+# 分子・分母を制限した有理近似
 
-このページは自動生成された下書きです。
+Stern–Brocot木を使い、分子・分母の上限Nを満たす上下の有理近似を返します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import atcoder/extra/math/rational_approximation
+doAssert rational_approximation(5, 7, 3) == ((2, 1), (5, 2))
+doAssert rational_approximation(10, 7, 5) == ((7, 5), (7, 5))
+doAssert rational_approximation(5, 0, 3) == ((0, 1), (0, 1))
+doAssert rational_approximation(5, 1, 0) == ((1, 0), (1, 0))
+```
 
-    import atcoder/extra/math/rational_approximation
+## 推奨API
 
-## 公開 API
+`rational_approximation(N,num,den)` の返却値は `((p,q),(r,s))`。p/q<=num/den<=r/sで、下側は最大、上側は最小の候補です。既約な解を返す手続きで、有理数classではありません。
 
-    const ATCODER_RATIONAL_APPROXIMATION_HPP* = 1
-    proc rational_approximation*[T](N, num, den: T): ((T, T), (T, T)) =
+## 前提条件・注意
 
-## 概要
+N>=1、num/den>=0でnumとdenの少なくとも一方が正。整数型Tで計算します。0は0/1、正の無限大は1/0として両端に返します。有限な上側候補がない場合も1/0がsentinelです。このsentinelに普通の除算をしないでください。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 計算量・使い分け
 
-## 使用例
+連分数に沿ったEuclid型の反復で、算術演算数はO(log(num+den+1))、追加領域O(1)。負数・NaNを含む浮動小数点の丸めではありません。一般の単調判定ならbinary_searchを使います。
 
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+[畳み込み・FPS・線形漸化式のガイド](../../guide/polynomials.html) · [検証問題との対応](../../guide/library_checker_coverage.html)

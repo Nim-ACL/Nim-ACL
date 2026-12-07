@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>set_map_by_randomized_binary_search_tree</title>
+  <title>順序付き集合・辞書（旧RBST版）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,73 +65,36 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="set_map_by_randomized_binary_search_tree">set_map_by_randomized_binary_search_tree</h1>
+  <main id="content">
+<span class="legacy-reference-anchor" id="set_map_by_randomized_binary_search_tree" aria-hidden="true"></span>
+<h1 id="rbst">順序付き集合・辞書（旧RBST版）</h1>
+<p>キー順で集合や辞書を保持し、境界検索や順位取得を行う旧実装。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_1">型実体化失敗の再現</h2>
 <blockquote>
-<p>これは RBST backend による古い順序付き set / map 実装です。新規コードでは通常 <a href="./sorted_set_map.html">sorted_set_map</a> を推奨します。RBST 自体を直接使う場合は <a href="./tree_backends.html">Tree backends</a> を参照してください。</p>
+<p><strong>既知の不具合の再現</strong> v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。</p>
 </blockquote>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/structure/set_map_by_randomized_binary_search_tree
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">set_map_by_randomized_binary_search_tree</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">s</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSortedSet</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">incl</span> <span class="tok-number">4</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">contains</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_EXTRA_STRUCTURE_SET_MAP_BY_RANDOMIZED_BINARY_SEARCH_TREE_HPP* = 1
-type SortedMultiSet*[K, T] = object
-type SortedSet*[K, T] = object
-type SortedMultiMap*[K, T] = object
-type SortedMap*[K, T] = object
-template getType*(T:typedesc[anySet], K):typedesc =
-template getType*(T:typedesc[anyMap], K, V):typedesc =
-proc init*(T:typedesc[SetOrMap]):T =
-proc Begin*[T:SetOrMap](self: T):auto =
-proc initSortedMultiSet*[K]():auto = SortedMultiSet.getType(K).init()
-proc initSortedSet*[K]():auto = SortedSet.getType(K).init()
-proc initSortedMultiMap*[K, V]():auto = SortedMultiMap.getType(K, V).init()
-proc initSortedMap*[K, V]():auto = SortedMap.getType(K, V).init()
-proc getKey*[T:SetOrMap; Node:RBSTNode](self: T, t:Node):auto =
-proc `*`*[Node:RBSTNode](it:Node):auto = it.key
-proc lower_bound_index*[T:SetOrMap; Node:RBSTNode](self: var T, t:var Node, x:T.K):int {.inline.}=
-proc lower_bound_index*[T:SetOrMap](self:var T, x:T.K):int =
-proc upper_bound_index*[T:SetOrMap; Node:RBSTNode](self: var T, t:var Node, x:T.K):int =
-proc upper_bound_index*[T:SetOrMap](self: var T, x:T.K):int =
-proc lower_bound*[T:SetOrMap; Node:RBSTNode](self: var T, t:var Node, x:T.K):Node {.inline.}=
-proc lower_bound*[T:SetOrMap](self:var T, x:T.K):auto =
-proc upper_bound*[T:SetOrMap; Node:RBSTNode](self: var T, t:var Node, x:T.K):Node =
-proc upper_bound*[T:SetOrMap](self: var T, x:T.K):auto =
-proc findNode*[T:SetOrMap, Node:RBSTNode](self: var T, t:var Node, x:T.K):auto {.inline.}=
-proc findNode*[T:SetOrMap](self:var T, x:T.K):auto =
-proc contains*[T:SetOrMap](self: var T, x:T.K):bool =
-proc kth_element*[T:SetOrMap; Node:RBSTNode](self: var T, t:Node, k:int):T.T =
-proc kth_element*[T:SetOrMap](self: var T, k:int):T.T =
-proc `{}`*[T:SetOrMap](self: var T, k:int):T.T =
-proc insert*[T:SortedMultiSet](self: var T, x:T.K) =
-proc insert*[T:SortedMultiMap](self: var T, x:T.T) =
-proc count*[T:SetOrMap](self: var T, x:T.K):int =
-proc erase*[T:SetOrMap](self: var T, x:T.K) =
-proc erase*[T:SetOrMap](self: var T, t:RBSTNode) =
-proc find*[T:SetOrMap](self:var T, x:T.K):int =
-proc insert*[T:SortedSet](self: var T, x:T.K) =
-proc insert*[T:SortedMap](self: var T, x:T.T) =
-proc `[]`*[K, V](self: var SortedMap[K, tuple[K:K, V:V]], x:K):auto =
-proc `[]=`*[K, V](self: var SortedMap[K, tuple[K:K, V:V]], x:K, v:V) =
-proc len*(self:SetOrMap):int = self.rbst.len()
-proc empty*(self:var SetOrMap):bool = self.rbst.empty()
-proc check_tree*(self:SetOrMap) =
-proc `$`*(self: SetOrMap):string = self.rbst.to_string(self.rbst.root)
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_2">仕様と使い分け</h2>
+<p><code>initSortedSet</code>、<code>initSortedMap</code> と重複を許すMulti版があります。探索は木の高さに比例する設計です。現行コンパイラの3版では、下の初期化がRBST型の実体化で失敗しました。列を直接管理する <a href="randomized_binary_search_tree_with_parent.html">親参照付き二分木</a> の最小例は別に動作確認済みです。</p>
+<p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="sorted_set_map.html">順序付き集合</a></p>
   </main>
 </body>
 </html>

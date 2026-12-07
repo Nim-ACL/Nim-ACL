@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Offline rectangle addition and unit-cell sums</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="2d-api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="offline_rectangle_add_rectangle_sum" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="offline_rectangle_add_rectangle_sum_1" aria-hidden="true"></span>
+<h1 id="offline-rectangle-addition-and-unit-cell-sums">Offline rectangle addition and unit-cell sums</h1>
+<p>Apply additions to integer lattice unit cells and sum their values in query rectangles. This covers all integer-coordinate cells, rather than only a registered point set.</p>
+<h2 id="working-finite-group-example">Working finite-group example</h2>
+<p>This uses the additive group modulo10^9+7. Keep weights and operation results within <code>0..&lt;Modulus</code>. <code>negative</code> is the additive inverse, not a reciprocal.</p>
+<blockquote>
+<p><strong>Nim version or configuration restriction</strong> The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">offline_rectangle_add_rectangle_sum</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span></span><span class="code-line"><span class="tok-keyword">const</span> <span class="tok-identifier">Modulus</span><span class="tok-operator">=</span><span class="tok-number">1_000_000_007&#39;</span><span class="tok-identifier">u64</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span><span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">uint64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">uint64</span> <span class="tok-operator">=</span></span><span class="code-line">  <span class="tok-keyword">let</span> <span class="tok-identifier">value</span><span class="tok-operator">=</span><span class="tok-identifier">a</span><span class="tok-operator">+</span><span class="tok-identifier">b</span></span><span class="code-line">  <span class="tok-keyword">if</span> <span class="tok-identifier">value</span><span class="tok-operator">&gt;=</span><span class="tok-identifier">Modulus</span><span class="tok-punctuation">:</span><span class="tok-identifier">value</span><span class="tok-operator">-</span><span class="tok-identifier">Modulus</span> <span class="tok-keyword">else</span><span class="tok-punctuation">:</span><span class="tok-identifier">value</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">uint64</span> <span class="tok-operator">=</span> <span class="tok-number">0&#39;</span><span class="tok-identifier">u64</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">negative</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">:</span><span class="tok-identifier">uint64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">uint64</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span><span class="tok-keyword">if</span> <span class="tok-identifier">a</span><span class="tok-operator">==</span><span class="tok-number">0</span><span class="tok-punctuation">:</span><span class="tok-number">0&#39;</span><span class="tok-identifier">u64</span> <span class="tok-keyword">else</span><span class="tok-punctuation">:</span><span class="tok-identifier">Modulus</span><span class="tok-operator">-</span><span class="tok-identifier">a</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">type</span> <span class="tok-identifier">Add</span><span class="tok-operator">=</span><span class="tok-identifier">CommutativeGroupOf</span><span class="tok-punctuation">(</span><span class="tok-identifier">uint64</span><span class="tok-punctuation">,</span><span class="tok-identifier">plus</span><span class="tok-punctuation">,</span><span class="tok-identifier">zero</span><span class="tok-punctuation">,</span><span class="tok-identifier">negative</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">initial</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">xLeft</span><span class="tok-punctuation">:</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-identifier">xRight</span><span class="tok-punctuation">:</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-identifier">yLower</span><span class="tok-punctuation">:</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-identifier">yUpper</span><span class="tok-punctuation">:</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-identifier">weight</span><span class="tok-punctuation">:</span><span class="tok-number">7&#39;</span><span class="tok-identifier">u64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">solver</span><span class="tok-operator">=</span><span class="tok-identifier">initOfflineRectangleAddRectangleSum</span><span class="tok-punctuation">[</span><span class="tok-identifier">Add</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">initial</span><span class="tok-punctuation">,</span><span class="tok-identifier">Add</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">before</span><span class="tok-operator">=</span><span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">addRectangleQuery</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">addRectangle</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">,</span><span class="tok-number">5&#39;</span><span class="tok-identifier">u64</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">after</span><span class="tok-operator">=</span><span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">addRectangleQuery</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">empty</span><span class="tok-operator">=</span><span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">addRectangleQuery</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">answer</span><span class="tok-operator">=</span><span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">solve</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">answer</span><span class="tok-punctuation">[</span><span class="tok-identifier">before</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">42&#39;</span><span class="tok-identifier">u64</span> <span class="tok-keyword">and</span> <span class="tok-identifier">answer</span><span class="tok-punctuation">[</span><span class="tok-identifier">after</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">72&#39;</span><span class="tok-identifier">u64</span> <span class="tok-keyword">and</span> <span class="tok-identifier">answer</span><span class="tok-punctuation">[</span><span class="tok-identifier">empty</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">0&#39;</span><span class="tok-identifier">u64</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">queryCount</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-number">3</span> <span class="tok-keyword">and</span> <span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">solve</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-identifier">answer</span></span></code></pre>
+<h2 id="recommended-apis">Recommended APIs</h2>
+<p>Use <code>initOfflineRectangleAddRectangleSum[CG](initialRectangles,CG)</code>, <code>addRectangle(xLeft,xRight,yLower,yUpper,weight)</code>, <code>addRectangleQuery(xLeft,xRight,yLower,yUpper)</code>, <code>queryCount()</code> and <code>solve()</code>. Queries return answer IDs. The first rectangle in the example covers six cells of weight7, totaling42. An empty query returns the identity.</p>
+<h2 id="shared-contracts-and-ownership">Shared contracts and ownership</h2>
+<p>Rectangles are half-open <code>[xLeft,xRight) × [yLower,yUpper)</code>, with ordered endpoints on each axis. Initial rectangles are active before every event; later additions and queries follow registration order. Empty updates have no effect. <code>solve()</code> returns a new answer sequence indexed by query IDs, without consuming events. It can be repeated, including after more registrations, but recomputes from the beginning.</p>
+<p>CG is a commutative group whose <code>op</code>, <code>e</code> and <code>inv</code> represent addition, zero and the additive inverse. Do not confuse this inverse with a Modint's multiplicative reciprocal. Referenced values follow ordinary Nim copy semantics, without a generic independent deep clone.</p>
+<p>New Nim 1.6.20 execution of this example is SKIP because of the existing Monoid-module ambiguity. The working examples target Nim 2.2.4/2.2.10, C++/refc/checked. Library implementation is unchanged.</p>
+<h2 id="integer-and-compiler-limitations">Integer and compiler limitations</h2>
+<p>Internally, signed coordinates map to order-preserving uint ranks, then coefficients are scaled by repeated addition. Even coordinates near zero have ranks near2^(bit width−1). <strong>A representable final int64 answer is insufficient.</strong> A checked run with small coordinates, weight7 and answer42 overflows during int64 coefficient calculation. Use a group capable of representing every required intermediate. Disabling checks and relying on signed overflow is not recommended.</p>
+<p>A minimal <code>CommutativeGroupOf(modint998244353,...)</code> example with this nested coefficient type also produced a compiler SIGSEGV on Nim 2.2.4/2.2.10. This is not a claim that all Modint uses fail, and that example is not counted as PASS. The primitive uint64 group above, matching the existing regression's representation, executes successfully. Compiler source is unchanged.</p>
+<h2 id="complexity-and-alternatives">Complexity and alternatives</h2>
+<p>Let N count initial rectangles and all events, and B be the uint bit width. Natural-number scaling takes at most B steps. The total bound is $O(N\log^2(N+2)+NB)$ group operations and $O(N\log(N+2))$ space. B is fixed for a fixed-width target. Include value-operation and copying costs. Four-corner coefficients are processed by <a href="offline_point_add_rectangle_sum.html">OfflinePointAddRectangleSum</a>; no new ring or field interface is required.</p>
+<p>For point reads alone use <a href="offline_rectangle_add_point_get.html">OfflineRectangleAddPointGet</a>; for a static weighted point set use <a href="static_rectangle_sum.html">StaticRectangleSum</a>. Regression: <code>tests/extra/structure/offline_rectangle_add_rectangle_sum_contract.nim</code>. Its larger oracle and this small working example are separate validation scopes.</p>
+  </main>
+</body>
+</html>

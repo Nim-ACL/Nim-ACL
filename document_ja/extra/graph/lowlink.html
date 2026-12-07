@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>lowlink</title>
+  <title>LowLink：関節点と橋</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,44 +245,41 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="lowlink">lowlink</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/graph/lowlink
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_LOWLINK_HPP* = 1
-proc LowLink*(g:Graph):tuple[articulation:seq[int], bridge:seq[(int,int)]] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
-<h2 id="_4">基本例</h2>
-<p><code>LowLink(g)</code> は、無向 graph の関節点 <code>articulation</code> と橋 <code>bridge</code> を返します。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span>
-<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">lowlink</span>
-
-<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
-
-<span class="tok-keyword">let</span> <span class="tok-identifier">ll</span> <span class="tok-operator">=</span> <span class="tok-identifier">LowLink</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">)</span>
-
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">ll</span><span class="tok-operator">.</span><span class="tok-identifier">articulation</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-keyword">in</span> <span class="tok-identifier">ll</span><span class="tok-operator">.</span><span class="tok-identifier">bridge</span>
-</code></pre>
+  <main id="content">
+<h1 id="lowlink">LowLink：関節点と橋</h1>
+<h2 id="_1">何ができるか</h2>
+<p>無向グラフの関節点と橋を列挙します。GraphTemplateの既存APIは、共有の反復low-link実装を使います。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">最小限の使用例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">graph_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">lowlink</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">edge</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">cuts</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">LowLink</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">cuts</span><span class="tok-operator">.</span><span class="tok-identifier">articulation</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">2</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-number">2</span> <span class="tok-keyword">in</span> <span class="tok-identifier">cuts</span><span class="tok-operator">.</span><span class="tok-identifier">articulation</span> <span class="tok-keyword">and</span> <span class="tok-number">3</span> <span class="tok-keyword">in</span> <span class="tok-identifier">cuts</span><span class="tok-operator">.</span><span class="tok-identifier">articulation</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">cuts</span><span class="tok-operator">.</span><span class="tok-identifier">bridge</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">1</span></span></code></pre>
+<h2 id="api">推奨API</h2>
+<p><code>g.LowLink()</code> は <code>(articulation: seq[int], bridge: seq[(int,int)])</code> を返します。
+関節点は頂点番号、橋は端点の組です。永続的な辺IDの返り値ではありません。
+結果は昇順とは限らず、無向辺の向きに意味を持たせないでください。</p>
+<h2 id="_3">仕様・前提条件・計算量</h2>
+<p>頂点が0..&lt;g.lenの無向GraphTemplateを使います。通常は <code>addBiEdge</code> で構築します。
+手動で有向arcを入れる場合も、自己ループ以外は両方向の本数を対応させる必要があります。
+一方向だけの入力はこのAPIの有効な無向表現ではありません。</p>
+<p>非連結グラフと多重辺に対応します。GraphTemplateのself-loopは橋・関節点に影響しないため
+adapterで除外します。一方、専用 <code>UndirectedGraph.addEdge</code> はself-loopを拒否する別契約です。
+<code>rev == -1</code> の対応arcも端点から組にします。共有coreはparentの頂点全体でなくparent edgeだけを飛ばします。</p>
+<p>時間・追加記憶領域はO(V+E)です。端点を組にするtableは通常のhash-table費用を仮定します。
+coreは明示stackによる反復DFSで、このAPIの探索に再帰DFSの深さ制約を追加しません。
+空グラフは空の結果です。辺重みは判定に使いません。</p>
+<h2 id="_4">応用・使い分け・練習</h2>
+<p>二重連結成分や辺ID付きの分解には<a href="undirected_decomposition.html">Undirected Decomposition</a>を使います。
+<a href="../../scc.html">SCC</a>は有向グラフの強連結成分で別の問題です。
+GraphTemplateと専用無向表現を無理に一つの型へ統一しません。</p>
+<p><code>tests/documentation/graph_selection.nim</code> と保存済みGraph Phase1の独立oracleを参照してください。
+新しい使用例検証と、過去に完了した全体監査を区別します。</p>
   </main>
 </body>
 </html>

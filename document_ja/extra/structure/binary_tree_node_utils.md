@@ -1,46 +1,38 @@
-# binary_tree_node_utils
+# 二分木の走査と順位
 
-このページは自動生成された下書きです。
+左右の子と親を参照できる二分木で、中順の前後のノードや順位を求めます。自作の木で、探索結果から隣のノードへ移動したいときに使えます。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+頂点2個の木を作り、中順では左のノードが根の直前になることを確認します。
 
-    import atcoder/extra/structure/binary_tree_node_utils
+```nim
+import atcoder/extra/structure/binary_tree_node_utils
 
-## 公開 API
+type Node = ref object
+  l, r, p: Node
+  cnt: int
 
-    const ATCODER_BINARY_TREE_NODE_UTILS_HPP* = 1
-    type BinaryTreeNode* = concept x, type T
-    type BinaryTree* = concept x, type T
-    proc greater_func*[K](a,b:K):bool = a < b
-    proc isLeaf*[Node:BinaryTreeNode](self:Node):bool =
-    proc leftMost*[Node:BinaryTreeNode](self: Node):Node =
-    proc rightMost*[Node:BinaryTreeNode](self: Node): Node =
-    proc parentLeft*[Node:BinaryTreeNode](node: Node): Node =
-    proc parentRight*[Node:BinaryTreeNode](node: Node): Node =
-    proc front*[Tree:BinaryTree](self: Tree): Tree.Node = self.root.leftMost
-    proc tail*[Tree:BinaryTree](self: Tree): Tree.Node = self.root.rightMost
-    proc begin*[Tree:BinaryTree](self:Tree):Tree.Node = self.root.leftMost
-    proc succ*[Node:BinaryTreeNode](node: Node): Node =
-    proc pred*[Node:BinaryTreeNode](node: Node): Node =
-    proc inc*[Node:BinaryTreeNode](node: var Node) =
-    proc dec*[Node:BinaryTreeNode](node: var Node) =
-    proc `+=`*[Node:BinaryTreeNode](node: var Node, n:int) =
-    proc `-=`*[Node:BinaryTreeNode](node: var Node, n:int) =
-    proc index*[Node:BinaryTreeNode](t:Node):int =
-    proc distance*[Node:BinaryTreeNode](t1, t2:Node):int =
-    proc `*`*[Node:BinaryTreeNode](node:Node):auto = node.key
-    iterator items*[Node:BinaryTreeNode](s:Slice[Node]):Node =
+let leaf = Node()
+leaf.l = leaf
+leaf.r = leaf
+let root = Node(r: leaf, cnt: 2)
+let left = Node(l: leaf, r: leaf, p: root, cnt: 1)
+root.l = left
 
-## 概要
+doAssert root.leftMost() == left
+doAssert left.succ() == root
+doAssert root.pred() == left
+doAssert left.index() == 0
+doAssert root.index() == 1
+doAssert left.distance(root) == 1
+doAssert root.succ().isNil
+```
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 仕様と前提
 
-## 使用例
+実ノードの `l` と `r` は有効なノードまたは番兵を参照し、根の `p` は `nil` にします。番兵の `l` は自分自身を指します。`succ` と `pred` は前後にノードがなければ `nil` を返します。`index` と `distance` を使うには、各ノードの `cnt` を部分木の要素数に保ち、番兵の `cnt` を0にしてください。`distance(a,b)` は同じ木の順位の差 `b.index - a.index` です。
 
-TODO: 使用例を追加してください。
+## 計算量・使い分け
 
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+木の高さを `h` とすると、端点、前後のノード、順位は各 `O(h)` です。`+=` と `-=` は1ノードずつ進みます。移動先は有効範囲内にしてください。スライスの `items` は中順で先に現れるノードから、到達可能な終端までを両端込みで列挙します。このモジュールは木を構築・平衡化しません。順序付き集合が必要なら [Splay Tree](splay_tree.html) も参照してください。

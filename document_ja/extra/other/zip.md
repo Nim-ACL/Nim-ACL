@@ -1,27 +1,22 @@
-# zip
+# 複数配列のzipと式の反復評価
 
-このページは自動生成された下書きです。
+複数の配列をタプルのseqにまとめる`zip`と、タプル式をn回評価して列ごとのseqを作る`unzip`を提供します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/other/zip
+let xs = @[1, 2]
+let ys = @["a", "b"]
+doAssert zip(xs, ys) == @[(1, "a"), (2, "b")]
+let columns = unzip(3, (7, "x"))
+doAssert columns == (@[7, 7, 7], @["x", "x", "x"])
+```
 
-    import atcoder/extra/other/zip
+## API・前提条件
 
-## 公開 API
+`zip(a,b,...)`は第1引数のlenだけ列挙し、各位置のタプルを新しいseqへ保存します。引数は1つ以上、他の配列は第1引数以上の長さが必要です。最短長で切り詰めるAPIではありません。要素型には`a[0].type`を使うので、空のseqも利用できますが、長さ0の固定arrayなど型として添字0が認められないものは別途注意が必要です。
 
-    const ATCODER_EXTRA_OTHER_ZIP_HPP* = 1
-    macro zip*(v:varargs[untyped]):untyped =
-    macro unzip*(n:int, p:tuple):untyped =
+引数式はlenと各添字アクセスで繰り返し参照されます。副作用のある式は先にletへ保存してください。n要素・k列ならO(nk)時間と結果領域で、lazy iteratorではありません。反復だけなら標準`zip`等も検討してください。
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+`unzip(n, (expr1,expr2,...))`は既存のタプルseqを分解する関数ではありません。nを1回評価し、各exprを行ごと・列の順に評価して列別seqへ書き込みます。nは非負で必要な領域が確保できる必要があります。参照型の要素は深いcloneを行いません。

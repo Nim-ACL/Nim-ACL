@@ -53,3 +53,13 @@ facade全体と代表symbolは、Nim 2.2.10／2.2.4およびC／C++ backendでco
 - `MINIMUM_ARBORESCENCE`
 - `RAW_ADD_REMOVE_ODC_EVENT_BUILDER`
 - `GLOBAL_ALL_LIBRARY_FACADE`
+
+## Graph・CSR・最短路の選択
+
+GraphTemplateは`addEdge`（有向）と`addBiEdge`（無向）で逐次構築でき、配列constructorでは重み型を推論します。`rev`は相手頂点の隣接配列内の位置、自己ループは1本です。StaticGraphは無向CSRのbuilderで、全辺を追加後に一度`build()`し、その後は変更せず列挙します。自己ループも2本に展開し、`rev`は`g.elist`全体の添字です。追加時のIDと構築後のCSR位置は別物です。両表現を無理に統合しません。
+
+v0.5.3では `T.inf` と照合して到達性を判定します。経路を復元するのは到達済み頂点だけです。
+
+Bellman-Fordは負辺に対応し、到達可能な負閉路の影響下を`-T.inf`にします。そのpathとFloyd-Warshallの経路復元は有限の最短経路が存在する場合だけ使い、負閉路を通る復元はしないでください。Primは始点の連結成分の木、Kruskalは最小全域森です。非連結入力で同一視しません。LCA・HLD・Euler Tourは非空の連結な木と有効な根が条件です。LCAのdistは重みではなく辺数です。LCA/HLD前処理は再帰であり、プロセスのstack上限は残ります。
+
+facadeのexport範囲は維持します。StaticGraph・radix版・LCA・HLDは引き続き直接importします。別の有向/無向Graph型はGraphTemplateの互換置換ではありません。Table表現は利用側の`std/tables`が必要になる場合があり、その0-1 BFSは今回は資格未確認です。import負担を抑えたい場合は必要なmoduleを直接指定できます。

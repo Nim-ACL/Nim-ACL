@@ -1,129 +1,46 @@
-# DSU
+# DSU (disjoint set union)
 
-Given an undirected graph, it processes the following queries in $O(\alpha(n))$ time (amortized).
+Merge sets, test connectivity and read component sizes. It can maintain connectivity while adding undirected edges, but does not store the edges themselves.
 
-- Edge addition
-- Deciding whether given two vertices are in the same connected component
+## Minimal example
 
-Each connected component internally has a representative vertex.
-
-When two connected components are merged by edge addition, one of the two representatives of these connected components becomes the representative of the new connected component.
-
-## Constructor
-
-```cpp
-dsu d(int n)
+```nim
+import atcoder/dsu
+let d = initDSU(4)
+discard d.merge(0, 1)
+doAssert d.same(0, 1)
+doAssert not d.same(0, 2)
+doAssert d.size(0) == 2
+let alias = d
+discard alias.merge(1, 2)
+doAssert d.size(0) == 3
+doAssert d.groups().len == 2
 ```
 
-- It creates an undirected graph with $n$ vertices and $0$ edges.
+## API and ownership
 
-**@{keyword.constraints}**
+`initDSU(n)` creates n singleton sets numbered 0..n-1. `merge(a,b)` returns the representative after merging and is discardable. If already connected, it returns that component's representative. `same(a,b)` tests connectivity, `leader(a)` returns a representative, and `size(a)` returns the component size. A representative need not be the smallest vertex and may change after merging.
 
-- $0 \leq n \leq 10^8$
+**DSU is a ref object.** `let other = d` aliases the same structure rather than taking an independent snapshot. A let binding can mutate the DSU. Even leader/same/size queries can modify internal paths through compression. Persistence and rollback are separate APIs; consider Persistent DSU when those are required.
 
-**@{keyword.complexity}**
+`groups()` returns one vertex sequence per component. Depend on neither inner nor outer ordering. A size-zero DSU returns an empty list.
 
-- $O(n)$
+## Preconditions and cost
 
-## merge
+n must be nonnegative with O(n) storage available. Every vertex argument must be in 0..n-1. Construction takes O(n). Union by size and path compression give amortized O(α(n)) merge/same/leader/size operations. Groups traverses and compresses the fixed parent forest in O(n) time and uses O(n) additional/result space.
 
-```cpp
-int d.merge(int a, int b)
-```
-
-It adds an edge $(a, b)$.
-
-If the vertices $a$ and $b$ were in the same connected component, it returns the representative of this connected component. Otherwise, it returns the representative of the new connected component.
-
-**@{keyword.constraints}**
-
-- $0 \leq a < n$
-- $0 \leq b < n$
-
-**@{keyword.complexity}**
-
-- $O(\alpha(n))$ amortized
-
-## same
-
-```cpp
-bool d.same(int a, int b)
-```
-
-It returns whether the vertices $a$ and $b$ are in the same connected component.
-
-**@{keyword.constraints}**
-
-- $0 \leq a < n$
-- $0 \leq b < n$
-
-**@{keyword.complexity}**
-
-- $O(\alpha(n))$ amortized
-
-## leader
-
-```cpp
-int d.leader(int a)
-```
-
-It returns the representative of the connected component that contains the vertex $a$.
-
-**@{keyword.constraints}**
-
-- $0 \leq a < n$
-
-**@{keyword.complexity}**
-
-- $O(\alpha(n))$ amortized
-
-## size
-
-```cpp
-int d.size(int a)
-```
-
-It returns the size of the connected component that contains the vertex $a$.
-
-**@{keyword.constraints}**
-
-- $0 \leq a < n$
-
-**@{keyword.complexity}**
-
-- $O(\alpha(n))$ amortized
-
-## groups
-
-```cpp
-vector<vector<int>> d.groups()
-```
-
-It divides the graph into connected components and returns the list of them.
-
-More precisely, it returns the list of the "list of the vertices in a connected component".
-Both of the orders of the connected components and the vertices are undefined.
-
-**@{keyword.complexity}**
-
-- $O(n)$
-
-## @{keyword.examples}
-
-@{example.dsu_practice}
-
-<!-- NIM_ACL_JAPANESE_FACADE_V1 -->
 ## Japanese API facade (experimental)
 
+<!-- NIM_ACL_JAPANESE_FACADE_V1 -->
 ~~~nim
 import "atcoder/extra/ja/structure/素集合データ構造"
-
-var uf = 素集合データ構造を初期化(n)
-
-discard uf.併合(a, b)
-doAssert uf.同じ集合か(a, b)
+var uf = 素集合データ構造を初期化(4)
+discard uf.併合(0, 1)
+doAssert uf.同じ集合か(0, 1)
 ~~~
-
-The canonical `initDSU`, `merge`, `same`,
-`leader`, `size`, and `groups` APIs remain available.
+The canonical `initDSU`, `merge`, `same`, `leader`, `size`, and `groups` APIs remain available.
 <!-- /NIM_ACL_JAPANESE_FACADE_V1 -->
+
+## Existing verification example
+
+@{example.dsu_practice}

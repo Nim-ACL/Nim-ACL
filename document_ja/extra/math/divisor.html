@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>約数列挙</title>
+  <title>約数列挙と試し割り</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,37 +245,36 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="_1">約数列挙</h1>
-<p>約数を列挙したりします。基本$O(\sqrt n)$の計算量がかかります。
-扱う整数$n$が100万程度と小さく、$O(n)$の計算量と空間をかけていいのであれば、エラトステネス法の利用をおすすめします。
-また、さらに大きく$O(\sqrt n)$もかけられない場合はpollard ryo法をおすすめします</p>
-<h3 id="_2">約数</h3>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
-</code></pre>
-<p>約数を返します。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<h1 id="_1">約数列挙と試し割り</h1>
+<p>正の整数の約数、または素因数と指数を求めます。試し割りの対象はn≥1としてください。</p>
 <ul>
-<li>$O(\sqrt n)$</li>
+<li><code>divisor(n)</code>は昇順の約数seq。<code>divisor(1)==@[1]</code>です。</li>
+<li><code>prime_factorization(n)</code>は昇順の素数と指数<code>(p,e)</code>のseq。1の分解は空です。</li>
+<li><code>divisor(f: openArray[(p,e)])</code>は分解済みの情報から約数を列挙します。pは異なる素数、eは非負とし、生成する積がintに収まる必要があります。</li>
+<li><code>divisor(primes: openArray[int])</code>では素因数を重複分だけ渡します（12なら2,2,3）。この入口は内部でソートします。空の分解からの約数は1だけです。</li>
 </ul>
-<h3 id="_3">素因数分解</h3>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">prime_factorization</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
+<p>試し割りはO(√n)回の割り算、約数のソートには約数数Dに対しO(D log D)が加わります。分解からの生成は因子数Kに対しO(K+D log D)程度、領域O(D)。重複素因数入力にはさらに入力のソート費用が加わります。現実装はループ条件にi<em>iやp</em>pを使うため、それらの中間値も表せる範囲で利用してください。int.high付近の全整数に対するoverflow安全性は保証しません。</p>
+<p>小さい上限まで多数分解するなら動的/静的の素数篩、√nが重すぎる大きな整数なら<a href="factorization.html">factorization</a>を検討します。</p>
+<h2 id="_2">最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">divisor</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">factors</span> <span class="tok-operator">=</span> <span class="tok-identifier">prime_factorization</span><span class="tok-punctuation">(</span><span class="tok-number">12</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">factors</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">p</span><span class="tok-punctuation">:</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">:</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-identifier">p</span><span class="tok-punctuation">:</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">:</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-number">12</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">6</span><span class="tok-punctuation">,</span> <span class="tok-number">12</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-identifier">factors</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-number">12</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-number">12</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">prime_factorization</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
 </code></pre>
-<p>素因数分解します。(素因数, 指数)の配列が返されます</p>
-<h3 id="_4">約数列挙</h3>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">:</span> <span class="tok-identifier">openArray</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
-</code></pre>
-<p>素因数分解した配列から約数の配列に変換します。渡した配列の第一引数に素数以外の数がある場合や素数が重複している場合の動作は未定義です。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">:</span> <span class="tok-identifier">openArray</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
-</code></pre>
-<p>素数の配列から約数の配列に変換します。引数の素数は割れる数だけ重複させてください。
-配列に素数でない数がある場合の動作は未定義です。</p>
   </main>
 </body>
 </html>

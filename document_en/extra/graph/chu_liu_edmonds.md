@@ -67,6 +67,8 @@ Let `n` be the number of vertices and `m` the number of edges. The running time 
 <!-- NIM_ACL_JAPANESE_FACADE_V1 -->
 ## Functional and Japanese aliases
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/graph/minimum_arborescence
 
@@ -76,6 +78,8 @@ let ans = minimumArborescence(
   root,
 )
 ~~~
+
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
 
 ~~~nim
 import "atcoder/extra/ja/graph/最小全域有向木"

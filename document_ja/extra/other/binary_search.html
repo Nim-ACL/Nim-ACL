@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>binary_search</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,30 +65,27 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="binary_search">binary_search</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/other/binary_search
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_BINARY_SEARCH_HPP* = 1
-proc minLeft*(f:proc(x:int):bool, s:Slice[int]):int =
-proc maxRight*(f:proc(x:int):bool, s:Slice[int]):int =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<p>閉区間上で単調な述語が初めて真になる値、または最後に真になる値を求めます。</p>
+<h2 id="_1">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">binary_search</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">atLeastThree</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">bool</span> <span class="tok-operator">=</span> <span class="tok-identifier">x</span> <span class="tok-operator">&gt;=</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">atMostThree</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">bool</span> <span class="tok-operator">=</span> <span class="tok-identifier">x</span> <span class="tok-operator">&lt;=</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">atLeastThree</span><span class="tok-operator">.</span><span class="tok-identifier">minLeft</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">10</span> <span class="tok-operator">..</span> <span class="tok-number">10</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">atMostThree</span><span class="tok-operator">.</span><span class="tok-identifier">maxRight</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">10</span> <span class="tok-operator">..</span> <span class="tok-number">10</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span></code></pre>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_2">前提条件・使い分け</h2>
+<p><code>minLeft</code> は偽→真、<code>maxRight</code> は真→偽を前提にします。探索に使う区間幅と区間外の番兵（下端−1または上端＋1）が <code>int</code> に収まるようにしてください。真がない場合は境界外の番兵が返ります。述語評価 O(log(N+1))、追加領域 O(1)。<a href="binary_search_float.html">実数版</a></p>
   </main>
 </body>
 </html>

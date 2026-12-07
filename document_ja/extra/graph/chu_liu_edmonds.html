@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Chu-Liu/Edmonds</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="chu-liuedmonds">Chu-Liu/Edmonds</h1>
 <p><code>minimumSpanningTreeArborescence(es, V, start)</code> は、有向 graph の最小全域有向木、つまり rooted directed MST / minimum arborescence を求めます。</p>
 <p>根を <code>start</code> とし、各頂点へ根から到達できるように、各頂点 <code>v != start</code> にちょうど 1 本の入辺を選びます。その重み合計を最小化します。</p>
@@ -286,10 +290,16 @@ pre.nim-line-numbers .code-line::before {
 <p>です。</p>
 <!-- NIM_ACL_JAPANESE_FACADE_V1 -->
 <h2 id="_5">機能名・日本語名による別名</h2>
+<blockquote>
+<p><strong>コード断片</strong> 使い方を示す断片です。単独実行の検証対象外です。</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">minimum_arborescence</span>
 
 <span class="tok-keyword">let</span> <span class="tok-identifier">ans</span> <span class="tok-operator">=</span> <span class="tok-identifier">minimumArborescence</span><span class="tok-punctuation">(</span><span class="tok-identifier">es</span><span class="tok-punctuation">,</span> <span class="tok-identifier">V</span><span class="tok-punctuation">,</span> <span class="tok-identifier">start</span><span class="tok-punctuation">)</span>
 </code></pre>
+<blockquote>
+<p><strong>コード断片</strong> 使い方を示す断片です。単独実行の検証対象外です。</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-string">&quot;atcoder/extra/ja/graph/最小全域有向木&quot;</span>
 
 <span class="tok-keyword">let</span> <span class="tok-identifier">ans</span> <span class="tok-operator">=</span> <span class="tok-identifier">最小全域有向木</span><span class="tok-punctuation">(</span><span class="tok-identifier">es</span><span class="tok-punctuation">,</span> <span class="tok-identifier">V</span><span class="tok-punctuation">,</span> <span class="tok-identifier">start</span><span class="tok-punctuation">)</span>

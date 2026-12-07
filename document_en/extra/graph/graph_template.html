@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Graph Template</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="edges-reverse-indices-and-complexity" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="graphtemplate" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="minimal-example-and-recommended-operations" aria-hidden="true"></span>
+<h1 id="graph-template">Graph Template</h1>
+<blockquote>
+<p>For v0.5.3 use <code>initGraph</code> and insert weighted edges with <code>addEdge</code> or <code>addBiEdge</code>; the edge-list factory fix is unavailable.</p>
+</blockquote>
+<p>Build mutable adjacency lists with directed or undirected edges. The usual vertex set is <code>0..&lt;n</code>, and the default weight type is <code>int</code>. Other forms support named vertices or generated neighbors.</p>
+<h2 id="minimal-example">Minimal example</h2>
+<blockquote>
+<p><strong>Nim version or configuration restriction</strong> The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">graph</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">weight</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">rev</span> <span class="tok-operator">==</span> <span class="tok-number">0</span> <span class="tok-keyword">and</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">rev</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">9</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">2</span> <span class="tok-keyword">and</span> <span class="tok-identifier">graph</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">rev</span> <span class="tok-operator">==</span> <span class="tok-number">1</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">values</span> <span class="tok-operator">=</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">initNodeArray</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">9</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">values</span><span class="tok-operator">.</span><span class="tok-identifier">contains</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-keyword">and</span> <span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-operator">-</span><span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span></code></pre>
+<h2 id="recommended-apis">Recommended APIs</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Operation</th>
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Operation" role="cell">Integer vertices</td>
+<td data-label="API" role="cell"><code>initGraph(n)</code> / <code>initGraph(n, int64)</code></td>
+<td data-label="Meaning" role="cell">Allocate empty adjacency lists</td>
+</tr>
+<tr role="row">
+<td data-label="Operation" role="cell">Directed edge</td>
+<td data-label="API" role="cell"><code>g.addEdge(u, v, w)</code></td>
+<td data-label="Meaning" role="cell">Append one outgoing edge</td>
+</tr>
+<tr role="row">
+<td data-label="Operation" role="cell">Undirected edge</td>
+<td data-label="API" role="cell"><code>g.addBiEdge(u, v, w)</code></td>
+<td data-label="Meaning" role="cell">Normally append both directions</td>
+</tr>
+<tr role="row">
+<td data-label="Operation" role="cell">Traverse neighbors</td>
+<td data-label="API" role="cell"><code>for e in g[u]</code></td>
+<td data-label="Meaning" role="cell">Read <code>src</code>, <code>dst</code>, <code>weight</code>, <code>rev</code></td>
+</tr>
+<tr role="row">
+<td data-label="Operation" role="cell">Build from arrays</td>
+<td data-label="API" role="cell">Insert edges into <code>initGraph</code></td>
+<td data-label="Meaning" role="cell">Use <code>addEdge</code> or <code>addBiEdge</code></td>
+</tr>
+<tr role="row">
+<td data-label="Operation" role="cell">Per-vertex storage</td>
+<td data-label="API" role="cell"><code>g.initNodeArray(defaultValue)</code></td>
+<td data-label="Meaning" role="cell">Grow storage as indices are accessed</td>
+</tr>
+</tbody>
+</table>
+<p>Omitted weights are 1. The array constructors also accept unweighted <code>a, b</code>. Pass equally sized endpoint <code>seq[int]</code> arrays and, when weighted, an equally sized <code>seq[T]</code>. Endpoints must be zero-based and inside <code>0..&lt;n</code>.</p>
+<h2 id="contracts-and-complexity">Contracts and complexity</h2>
+<p>Integer-vertex construction takes $O(n)$, edge insertion amortized $O(1)$, and traversing one adjacency list takes time proportional to its outdegree. Array construction takes $O(n+m)$; storage is $O(n+m)$. The vertex count is nonnegative and must fit available memory. In <code>Edge[T,U]</code>, <code>T</code> is the weight type and <code>U</code> the vertex type. <code>initEdge</code> constructs an edge, <code>@edge</code> reads its weight, and <code>&lt;</code> compares weights.</p>
+<p>Directed edges normally have <code>rev = -1</code>. For <code>addBiEdge</code>, <code>rev</code> is an index <strong>inside the opposite adjacency list</strong>, not a global edge ID. A self-loop is stored once and points to its own index. Parallel edges remain distinct. Algorithms that require reverse edges need a graph built with the appropriate bidirectional insertions. Direct edits to <code>g.adj</code> must preserve those links.</p>
+<h3 id="noninteger-vertices">Noninteger vertices</h3>
+<p><code>initGraph(n, id, T)</code> infers the vertex type from <code>id: proc(u:U):int</code>. Map valid vertices injectively into <code>0..&lt;n</code>, and keep that mapping stable throughout construction and traversal. Algorithms can use it to index working arrays.</p>
+<p><code>initGraph(T, U)</code> constructs table-backed adjacency. Some uses require a caller import of <code>std/tables</code>:</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">tables</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">named</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">string</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">named</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;start&quot;</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;goal&quot;</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">named</span><span class="tok-punctuation">[</span><span class="tok-string">&quot;start&quot;</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;goal&quot;</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">named</span><span class="tok-punctuation">[</span><span class="tok-string">&quot;start&quot;</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">weight</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">named</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
+</code></pre>
+<p>Its <code>len</code> stays 0; it does not count discovered labels. Accessing an unknown <code>g[u]</code> inserts an empty list. Hashing, equality and label-copy costs apply; integer-array bounds do not automatically transfer to this representation. Check that the chosen algorithm supports it.</p>
+<h3 id="generated-neighbors">Generated neighbors</h3>
+<p><code>initGraph(n, id, adj)</code> also accepts a <code>proc(u:U):seq[(U,T)]</code> or closure iterator. ID-free <code>initGraph(adj)</code> overloads have <code>len = 0</code>. Neighbors are generated on demand, rather than changed through <code>addEdge</code> or <code>addBiEdge</code>. Generation costs contribute to traversal costs. Iterator adjacency is copied for iteration; <code>adj_by_id</code> provides traversal by an internal index. Check the representation-specific traversal API and the consuming algorithm's type constraints. Keep generated adjacency stable during a search.</p>
+<h3 id="nodearray-ownership-and-allocation">NodeArray ownership and allocation</h3>
+<p><code>a[u]</code> returns a pointer: use <code>a[u][]</code> to read or write. Integer/ID storage initially has length 0, unless an optional initial <code>len</code> is supplied. Access grows it through the requested index, filling intermediate slots with the default value. <code>u in a</code> means <strong>storage has been allocated</strong>, not that a search visited the vertex. Negative indices are invalid. Later growth can invalidate pointers; do not retain them across expansion. Defaults containing <code>ref</code> values follow ordinary assignment semantics and may share payloads. This is not an independent deep snapshot per vertex.</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="choosing-a-representation">Choosing a representation</h2>
+<p>Use this module for ordinary incremental construction. <a href="static_graph.html">StaticGraph</a> collects undirected edges, calls <code>build()</code> once, and stores CSR adjacency; its <code>rev</code> is a global array index. <a href="graph.html">The graph facade</a> imports a bounded set of existing algorithms. <a href="graph_concept.html">GraphC</a> is a structural read-only constraint, but this Graph type's <code>len</code> field alone does not satisfy its <code>len(g)</code> procedure requirement. See the concept page for this limitation.</p>
+<p>Use <a href="dijkstra.html">Dijkstra</a> for nonnegative-weight shortest paths and <a href="lowlink.html">LowLink</a> for bridges and articulation points in undirected graphs. <a href="https://atcoder.jp/contests/abc191/tasks/abc191_e" target="_blank" rel="noopener">ABC191 E</a> is a practice problem about the shortest positive closed walk at each vertex. Constructing a graph does not establish every algorithm's preconditions.</p>
+  </main>
+</body>
+</html>

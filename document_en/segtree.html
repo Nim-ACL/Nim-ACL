@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Segtree</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -61,15 +63,197 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="segtree">Segtree</h1>
 <p>It is the data structure for <a href="https://en.wikipedia.org/wiki/Monoid" target="_blank" rel="noopener">monoids</a> $(S, \cdot: S \times S \to S, e \in S)$, i.e., the algebraic structure that satisfies the following properties.</p>
 <ul>
@@ -82,30 +266,28 @@
 <li>Calculating the product of the elements of an interval</li>
 </ul>
 <p>For simplicity, in this document, we assume that the oracles <code>op</code> and <code>e</code> work in constant time. If these oracles work in $O(T)$ time, each time complexity appear in this document is multipled by $O(T)$.</p>
+<h2 id="minimal-nim-example">Minimal Nim example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">segtree</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">op</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">e</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">atMostTen</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">bool</span> <span class="tok-operator">=</span> <span class="tok-identifier">x</span> <span class="tok-operator">&lt;=</span> <span class="tok-number">10</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">seg</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">op</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">seg</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">5</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">seg</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">seg</span><span class="tok-punctuation">[</span><span class="tok-number">1</span> <span class="tok-operator">..</span> <span class="tok-operator">^</span><span class="tok-number">1</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">12</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">seg</span><span class="tok-operator">.</span><span class="tok-identifier">max_right</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-identifier">atMostTen</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">seg</span><span class="tok-operator">.</span><span class="tok-identifier">min_left</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-identifier">atMostTen</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">2</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">seg</span><span class="tok-operator">.</span><span class="tok-identifier">all_prod</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">13</span></span></code></pre>
 <h2 id="constructor">Constructor</h2>
-<pre><code class="language-cpp">(1) segtree&lt;S, op, e&gt; seg(int n)
-(2) segtree&lt;S, op, e&gt; seg(vector&lt;S&gt; v)
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">seg</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">,</span> <span class="tok-identifier">op</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">fromValues</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">values</span><span class="tok-punctuation">,</span> <span class="tok-identifier">op</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">SegTreeType</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">op</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">another</span> <span class="tok-operator">=</span> <span class="tok-identifier">Tree</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-identifier">values</span><span class="tok-punctuation">)</span>
 </code></pre>
 <p>The following should be defined.</p>
 <ul>
 <li>The type <code>S</code></li>
-<li>The binary operation <code>S op(S a, S b)</code></li>
-<li>The identity element <code>S e()</code></li>
+<li>The binary operation <code>proc op(a, b: S): S</code></li>
+<li>The identity element <code>proc e(): S</code></li>
 </ul>
 <p>For example, for Range Minimum Query, the definitions are as follows.</p>
-<pre><code class="language-cpp">int op(int a, int b) {
-    return min(a, b);
-}
-
-int e() {
-    return (int)(1e9);
-}
-
-segtree&lt;int, op, e&gt; seg(10);
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">proc</span> <span class="tok-identifier">op</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">min</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">e</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">int</span><span class="tok-operator">.</span><span class="tok-identifier">high</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">seg</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">10</span><span class="tok-punctuation">,</span> <span class="tok-identifier">op</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">)</span>
 </code></pre>
 <ul>
 <li>(1): It creates an array <code>a</code> of length <code>n</code>. All the elements are initialized to <code>e()</code>.</li>
-<li>(2): It creates an array <code>a</code> of length <code>n = v.size()</code>, initialized to <code>v</code>.</li>
+<li>(2): It creates an array <code>a</code> of length <code>n = values.len</code>, initialized to <code>values</code>.</li>
 </ul>
 <p>See examples and <a href="https://atcoder.jp/contests/practice2/editorial" target="_blank" rel="noopener">here</a> for further details.</p>
 <p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
@@ -117,7 +299,8 @@ segtree&lt;int, op, e&gt; seg(10);
 <li>$O(n)$</li>
 </ul>
 <h2 id="set">set</h2>
-<pre><code class="language-cpp">void seg.set(int p, S x)
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">seg</span><span class="tok-operator">.</span><span class="tok-identifier">set</span><span class="tok-punctuation">(</span><span class="tok-identifier">p</span><span class="tok-punctuation">,</span> <span class="tok-identifier">x</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">seg</span><span class="tok-punctuation">[</span><span class="tok-identifier">p</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-identifier">x</span>
 </code></pre>
 <p>It assigns $x$ to <code>a[p]</code>.</p>
 <p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
@@ -129,7 +312,8 @@ segtree&lt;int, op, e&gt; seg(10);
 <li>$O(\log n)$</li>
 </ul>
 <h2 id="get">get</h2>
-<pre><code class="language-cpp">S seg.get(int p)
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">seg</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-punctuation">(</span><span class="tok-identifier">p</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">seg</span><span class="tok-punctuation">[</span><span class="tok-identifier">p</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>It returns <code>a[p]</code>.</p>
 <p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
@@ -141,7 +325,8 @@ segtree&lt;int, op, e&gt; seg(10);
 <li>$O(1)$</li>
 </ul>
 <h2 id="prod">prod</h2>
-<pre><code class="language-cpp">S seg.prod(int l, int r)
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">seg</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-identifier">l</span> <span class="tok-operator">..&lt;</span> <span class="tok-identifier">r</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">seg</span><span class="tok-punctuation">[</span><span class="tok-identifier">l</span> <span class="tok-operator">..&lt;</span> <span class="tok-identifier">r</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>It returns <code>op(a[l], ..., a[r - 1])</code>, assuming the properties of the monoid. It returns <code>e()</code> if $l = r$.</p>
 <p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
@@ -153,7 +338,7 @@ segtree&lt;int, op, e&gt; seg(10);
 <li>$O(\log n)$</li>
 </ul>
 <h2 id="all_prod">all_prod</h2>
-<pre><code class="language-cpp">S seg.all_prod()
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">seg</span><span class="tok-operator">.</span><span class="tok-identifier">all_prod</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
 </code></pre>
 <p>It returns <code>op(a[0], ..., a[n - 1])</code>, assuming the properties of the monoid. It returns <code>e()</code> if $n = 0$.</p>
 <p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
@@ -161,13 +346,9 @@ segtree&lt;int, op, e&gt; seg(10);
 <li>$O(1)$</li>
 </ul>
 <h2 id="max_right">max_right</h2>
-<pre><code class="language-cpp">(1) int seg.max_right&lt;f&gt;(int l)
-(2) int seg.max_right&lt;F&gt;(int l, F f)
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">seg</span><span class="tok-operator">.</span><span class="tok-identifier">max_right</span><span class="tok-punctuation">(</span><span class="tok-identifier">l</span><span class="tok-punctuation">,</span> <span class="tok-identifier">predicate</span><span class="tok-punctuation">)</span>
 </code></pre>
-<ul>
-<li>(1): It applies binary search on the segment tree. The function <code>bool f(S x)</code> should be defined.  </li>
-<li>(2): The function object that takes <code>S</code> as the argument and returns <code>bool</code> should be defined.  </li>
-</ul>
+<p>Pass a stable predicate <code>proc(x: S): bool</code> as the second argument. This Nim API has no C++ template-call spelling.</p>
 <p>It returns an index <code>r</code> that satisfies both of the following.</p>
 <ul>
 <li><code>r = l</code> or <code>f(op(a[l], a[l + 1], ..., a[r - 1])) = true</code></li>
@@ -185,13 +366,9 @@ segtree&lt;int, op, e&gt; seg(10);
 <li>$O(\log n)$</li>
 </ul>
 <h2 id="min_left">min_left</h2>
-<pre><code class="language-cpp">(1) int seg.min_left&lt;f&gt;(int r)
-(2) int seg.min_left&lt;F&gt;(int r, F f)
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">seg</span><span class="tok-operator">.</span><span class="tok-identifier">min_left</span><span class="tok-punctuation">(</span><span class="tok-identifier">r</span><span class="tok-punctuation">,</span> <span class="tok-identifier">predicate</span><span class="tok-punctuation">)</span>
 </code></pre>
-<ul>
-<li>(1): It applies binary search on the segment tree. The function <code>bool f(S x)</code> should be defined.  </li>
-<li>(2): The function object that takes <code>S</code> as the argument and returns <code>bool</code> should be defined.  </li>
-</ul>
+<p>Pass a stable predicate <code>proc(x: S): bool</code> as the second argument. This Nim API has no C++ template-call spelling.</p>
 <p>It returns an index <code>l</code> that satisfies both of the following.</p>
 <ul>
 <li><code>l = r</code> or <code>f(op(a[l], a[l + 1], ..., a[r - 1])) = true</code></li>
@@ -209,7 +386,7 @@ segtree&lt;int, op, e&gt; seg(10);
 <li>$O(\log n)$</li>
 </ul>
 <h2 id="examples">Examples</h2>
-<p class="example-caption">AC code of <a href="https://atcoder.jp/contests/practice2/tasks/practice2_j" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_j</a></p>
+<p class="example-caption">Practice problem: <a href="https://atcoder.jp/contests/practice2/tasks/practice2_j" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_j</a></p>
 <div class="sample-code">import atcoder/header
 import atcoder/segtree
 import sequtils, sugar
@@ -234,6 +411,10 @@ for i in 0..&lt;q:
     let p = nextInt() - 1
     target = nextInt()
     echo seg.max_right(p, f) + 1</div>
+
+<h2 id="nim-range-and-construction-notes">Nim range and construction notes</h2>
+<p>Pass a Slice to prod/apply, not two C++ endpoint arguments. <code>l ..&lt; r</code> is half-open; <code>l .. r</code> includes both endpoints. Backward indices are supported. Empty folds return e(). n must be nonnegative and the O(n) allocation must fit; a documented size range is not an allocation guarantee.</p>
+<p>Monoid folds preserve operand order; commutativity is unnecessary. The existing facade from <code>atcoder/extra/structure/monoid_segtree</code> also supports <code>SumMonoid.initSegTree(values)</code> / <code>SumMonoid.initSegTree(n)</code>, with identity-filled leaves for the length factory. Native factories remain available. See the <a href="guide/range_queries.html">selection guide</a>.</p>
   </main>
 </body>
 </html>

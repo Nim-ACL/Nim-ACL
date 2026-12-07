@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>組み合わせライブラリ</title>
+  <title>階乗・順列・二項係数のcache</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,101 +245,49 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="_1">組み合わせライブラリ</h1>
-<p>これ一つで階乗、階乗の逆元、ならし$O(1)$の逆元、組み合わせ($nCr$, $nPr$, $nHr$)のすべてが求められるライブラリです。
-配列の確保更新は倍々に自動で行うので、不要です。</p>
-<h2 id="_2">階乗</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">fact</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_10" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_11" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_12" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_13" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_6" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_7" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_8" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_9" aria-hidden="true"></span>
+<h1 id="cache">階乗・順列・二項係数のcache</h1>
+<p>Modint上の階乗・逆階乗を必要に応じて倍増cacheし、順列・組合せを求めます。<code>FieldElem</code>という構文上の制約だけで一般の体をすべて扱えるわけではなく、実装は<code>T.mod</code>も使います。通常は素数mod pのModintを用います。</p>
+<h2 id="api">APIと次数の条件</h2>
+<p><code>T.fact(k)</code>、<code>T.rfact(k)</code> / <code>T.invfact(k)</code>、<code>T.inv(k)</code>を提供します。階乗表の添字は0≤k&lt;p、inv(k)は1≤k&lt;pです。逆階乗に必要な階乗が可逆でなければなりません。合成数modを一般に扱う二項係数やLucasの定理の実装ではありません。</p>
+<p>非負nに対する<code>P(n,r)</code>、<code>C(n,r)</code>、<code>H(n,r)</code>は通常の順列・組合せ・重複組合せです。P/Cはr&lt;0またはr&gt;nなら0、Hはr=0なら1です。通常版では使う階乗表の最大添字がp未満である必要があります。</p>
+<p><code>C(n,r)</code>は負のnにも拡張され、n=-mなら(-1)^r C(m+r-1,m-1)を使います。変換後の添字とint計算も有効にしてください。特にint.lowの符号反転は対象外です。</p>
+<p><code>P_large</code>、<code>C_large</code>、<code>H_large</code>はn全体の表を作らず積を計算します。非負nなら積の回数はO(r)、C/Hの逆階乗表はr（Hでは同等の選択数）が対象です。負のnのC_largeは上の変換後にm-1個の積を使うため、常にO(r)とは限りません。</p>
+<h2 id="cache_1">cache・費用</h2>
+<p>型に対する呼出しはその型のglobal cacheを共有します。<code>var cmb: Combination[Mint]</code>から呼べば個別cacheになります。cache済み添字の照会はO(1)、表をKまで伸ばす費用はO(K)の係数演算と各拡張の逆元計算で、領域O(K)。大きいnに通常版を使ってメモリを使い切らないよう、必要な最大添字で判断してください。</p>
+<p><code>T.resetCombination()</code>または<code>cmb.resetCombination()</code>でcacheを破棄できます。DynamicModIntのmodを変えたら既存のすべてのcacheをresetしてください。以前のmodの係数を再利用してはいけません。</p>
+<h2 id="_1">最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">combination</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">fact</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">120</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">C</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">10</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">P</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">20</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">H</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">6</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">C_large</span><span class="tok-punctuation">(</span><span class="tok-number">100</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">4950</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">C</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">6</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">7</span><span class="tok-punctuation">)</span> <span class="tok-operator">*</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">inv</span><span class="tok-punctuation">(</span><span class="tok-number">7</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
 </code></pre>
-<p>$n!$の値を計算します。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>ならし$O(1)$</li>
-</ul>
-<h2 id="_3">階乗の逆元</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">rfact</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-<span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">invfact</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>$n!$の逆元の値を計算します。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>ならし$O(1)$</li>
-</ul>
-<h2 id="_4">逆元</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">inv</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>$n$の逆元の値を計算します。返り値は<code>T(1) / T(n)</code>あるいは<code>T(n).inv()</code>と同じですが、例えばTがmodintの場合前者はならし$O(1)$で計算できるのに対して、後者は毎回$O(log n)$かかります。$n$が小さくてたくさん呼ぶときなどは前者が便利です。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>ならし$O(1)$</li>
-</ul>
-<h2 id="_5">順列・組み合わせ</h2>
-<p>順列、組み合わせを$O(n)$のサイズの配列を作ることで実現します。
-atcoderの時間・領域のリミットを考えると$n$は$10^7$以下程度が限界です。それより大きい場合は下記の大きい数の場合をご検討ください。
-$C, H, R$の定義は高校の教科書などを参考にしてください。</p>
-<h3 id="_6">順列</h3>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">P</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">,</span> <span class="tok-identifier">r</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>$nPr$の値を$T$型で計算します。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>ならし$O(1)$</li>
-</ul>
-<h3 id="_7">組み合わせ</h3>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">C</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">,</span> <span class="tok-identifier">r</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>$nCr$の値を$T$型で計算します。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>ならし$O(1)$</li>
-</ul>
-<h3 id="_8">重複組み合わせ</h3>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">H</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">,</span> <span class="tok-identifier">r</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>$nHr$の値を$T$型で計算します。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>ならし$O(1)$</li>
-</ul>
-<h2 id="_9">大きい数について</h2>
-<p>上記と同じですが、$n$が大きい数の場合に$O(r)$かけて計算することができます。
-「大きい数」の目安は長さ$n$の配列が作れない、つまり$10^7$以上程度です。</p>
-<h3 id="_10">順列</h3>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">P_large</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">,</span> <span class="tok-identifier">r</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>$nPr$の値を$T$型で計算します。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>$O(r)$</li>
-</ul>
-<h2 id="_11">組み合わせ</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">C_large</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">,</span> <span class="tok-identifier">r</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>$nCr$の値を$T$型で計算します。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>$O(r)$</li>
-</ul>
-<h2 id="_12">重複組み合わせ</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">H_large</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">,</span> <span class="tok-identifier">r</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>$nHr$の値を$T$型で計算します。</p>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>ならし$O(r)$</li>
-</ul>
-<h2 id="_13">データのリセット</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">T</span><span class="tok-operator">.</span><span class="tok-identifier">resetCombination</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>確保した配列を一度リセットします。dynamic modintなどでmodを変えた場合に一度リセットしてください。
-リセットせず前のmodでの計算結果をベースに呼び出した場合の動作は未定義です。</p>
   </main>
 </body>
 </html>

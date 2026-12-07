@@ -1,17 +1,24 @@
-# `float128`
+# 128ビットのソフトウェア浮動小数点数（Float128）
 
-`atcoder/extra/numeric/float128` の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。
+`Float128` はIEEE 754のbinary128形式で浮動小数点演算を行います。正規化数の仮数精度は113ビットです。十進文字列との変換、特殊値の分類、ビット列の操作も利用できます。平方根と融合積和も利用できます。
 
-## ソース上の概要
+## 最小例
 
-Portable IEEE 754 binary128 bit representation.
-Phase F0 intentionally provides only:
-- raw bit construction and decomposition
-- sign, exponent and fraction extraction
-- value classification
-- signed zero, infinity and NaN construction
-Arithmetic and numeric conversions are intentionally deferred.
+```nim
+import atcoder/extra/numeric/float128
+
+let x = parseFloat128("1.5")
+let y = x * toFloat128(2.0)
+doAssert y.toFloat64 == 3.0
+doAssert nextUp(x).toShortestString != x.toShortestString
+doAssert parseFloat128(x.toShortestString).sameBits(x)
+```
+
+## 使い方と前提
+
+十進文字列は `parseFloat128` で直接読み込みます。すでに丸められた値を `toFloat128` で拡幅しても、丸めで失われた桁は戻りません。不正な書式は `ValueError` になります。`fromBits` と `toBits` でビット列を扱い、`classify` で特殊値を分類します。符号付きゼロやNaNを区別したい場合は数値比較とビット比較 `sameBits` を使い分けてください。
+
+基本演算は固定幅のソフトウェア演算です。文字列変換は入力や出力の桁数にも依存します。`toShortestString` は同じ形式に読み戻すための十進表現を返します。`float64` に縮小すると精度や範囲を失う場合があります。別の精度が必要な場合は [Float256](float256.html) を参照してください。
 
 ## インポート
 

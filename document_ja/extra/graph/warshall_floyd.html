@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ワーシャル・フロイト法</title>
+  <title>Warshall–Floyd法</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,54 +245,37 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="_1">ワーシャル・フロイト法</h1>
-<p>重みが任意のグラフの全頂点間最短距離を計算します。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">d</span> <span class="tok-operator">=</span> <span class="tok-identifier">warshall_floyd</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>距離を表す2次元配列$g$のワーシャルフロイト法を実行します。$g[i][j]$には$i\to j$の距離を表します。
-$d$は内部的にはWarshallFloydResultというobjectで渡されていて、下記のような呼び出しが可能です。</p>
-<h2 id="_2">距離の取得</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span>
-</code></pre>
-<p>$s$からの距離の配列を返します。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-identifier">s</span><span class="tok-punctuation">,</span> <span class="tok-identifier">t</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>$s$から$t$への距離を返します</p>
-<h2 id="_3">パスの取得</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">path</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">,</span> <span class="tok-identifier">t</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>$s$から$t$までの最短経路パスを返します</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>$0 \leq n \leq 10^8$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>$O(n^3)$</li>
-</ul>
-<h2 id="_4">基本例</h2>
-<p><code>warshallFloyd(dist)</code> は、距離行列 <code>dist</code> から全点対最短路を計算します。</p>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<h1 id="warshallfloyd">Warshall–Floyd法</h1>
+<p>距離行列から全頂点対の最短距離を求めます。小さいグラフや密なグラフに適します。</p>
+<h2 id="_1">最小例</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">warshall_floyd</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">inf</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">unreachable</span> <span class="tok-operator">=</span> <span class="tok-identifier">int</span><span class="tok-operator">.</span><span class="tok-identifier">inf</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">matrix</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">unreachable</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">unreachable</span><span class="tok-punctuation">,</span> <span class="tok-identifier">unreachable</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">d</span> <span class="tok-operator">=</span> <span class="tok-identifier">warshallFloyd</span><span class="tok-punctuation">(</span><span class="tok-identifier">matrix</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-operator">.</span><span class="tok-identifier">path</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">d</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-identifier">unreachable</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">matrix</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">10</span>
 
-<span class="tok-keyword">let</span> <span class="tok-identifier">inf</span> <span class="tok-operator">=</span> <span class="tok-identifier">int</span><span class="tok-operator">.</span><span class="tok-identifier">high</span> <span class="tok-keyword">div</span> <span class="tok-number">4</span>
-<span class="tok-keyword">let</span> <span class="tok-identifier">dist</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span>
-  <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span>   <span class="tok-number">3</span><span class="tok-punctuation">,</span>   <span class="tok-number">10</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span>
-  <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">inf</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span>   <span class="tok-number">4</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span>
-  <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">inf</span><span class="tok-punctuation">,</span> <span class="tok-identifier">inf</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span>
-<span class="tok-punctuation">]</span>
-
-<span class="tok-keyword">let</span> <span class="tok-identifier">wf</span> <span class="tok-operator">=</span> <span class="tok-identifier">warshallFloyd</span><span class="tok-punctuation">(</span><span class="tok-identifier">dist</span><span class="tok-punctuation">)</span>
-
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">wf</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">wf</span><span class="tok-operator">.</span><span class="tok-identifier">path</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span>
 </code></pre>
+<h2 id="api">初期化とAPI</h2>
+<p><code>warshallFloyd(dist)</code>はN×Nのseqを受け取ります。対角を0、辺のない位置を<strong>重み型の<code>T.inf</code></strong>にしてください。任意の大きな値を代用すると、到達不能をスキップする判定に一致しません。多重辺は呼出側で最小重みにまとめます。</p>
+<p><code>d[s,t]</code>または<code>d[s][t]</code>で距離、<code>d.path(s,t)</code>で頂点列を取得します。到達不能でpathを呼ぶと旧実装は<code>@[s,t]</code>を返すので、先に距離を判定してください。対角で中継点がない場合のpathは<code>@[s,s]</code>です。負閉路がある場合は最短路として解釈できず、再帰pathの停止も保証しません。必要なら<code>d[v,v] &lt; 0</code>で検出し、影響を受ける組を呼出側で扱います。</p>
+<p>負辺は利用できますが、加算する有限距離は型に収まり、番兵より小さい必要があります。空行列は空の結果で、有効な添字はありません。時間O(N³)、距離と中継点にO(N²)領域。正常な単純経路の復元は出力長に比例します。</p>
+<p>単一始点や疎なグラフは<a href="../../guide/shortest_paths.html">Dijkstra / Bellman–Ford</a>を検討してください。</p>
   </main>
 </body>
 </html>

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>sorted_set_map</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="sorted_set_map">sorted_set_map</h1>
 <p><code>sorted_set_map</code> provides ordered sets and ordered maps.</p>
 <p>Nim's standard <code>sets</code> and <code>tables</code> are hash-based. This module provides containers closer to C++ <code>std::set</code> and <code>std::map</code>.</p>
@@ -353,6 +357,28 @@ pre.nim-line-numbers .code-line::before {
 <li><code>find</code>, <code>lower_bound</code>, <code>upper_bound</code>: <code>O(log n)</code></li>
 <li>index access <code>{i}</code>: <code>O(log n)</code></li>
 </ul>
+<h2 id="comparator-equivalence">Comparator equivalence</h2>
+<p><code>comp</code> must provide a stable strict weak ordering. Keys are equivalent when
+<code>not comp(a, b) and not comp(b, a)</code>; key equality is not required. The default
+comparison uses <code>&lt;</code>. Set insertion retains the first key and iterator. Map
+<code>insert</code> and <code>[]=</code> update the mapped value of an equivalent key while retaining
+the first key representation. Reading a missing Map key with <code>[]</code> still inserts
+a default value, as in the existing API.</p>
+<p>MultiSet/MultiMap retain all equivalent keys in insertion order. <code>find</code> returns
+the first equivalent key; <code>erase(key)</code> removes the equivalent range and
+<code>erase(iterator)</code> removes one element. Use the existing <code>kth_element</code>/<code>{}</code> for
+rank selection and <code>index(lower_bound(key))</code> for the number of preceding keys.</p>
+<p>Equivalence follows the <a href="https://eel.is/c++draft/associative.reqmts#general-3" target="_blank" rel="noopener">C++ associative container definition</a>.
+The existing Map value-update behavior differs from C++ <code>map::insert</code>.</p>
+<h2 id="bulk-construction">Bulk construction</h2>
+<p>Array, seq and openArray constructors preserve the declared public container
+type, including key/value types, <code>comp</code> and <code>countable</code>. They perform ordinary
+insertion in input order: empty input produces an empty container and duplicate
+keys follow the usual insert behavior. Construction remains <code>O(n log n)</code>, even
+for sorted input. Element conversion follows normal Nim rules; no implicit
+sequence-wide conversion is added. <code>countable</code> remains a compatibility argument;
+the current backend supports rank operations even when it is omitted.</p>
+<p>In Nim 2.2.4, passing an inline <code>mapIt</code> conversion to a constructor with a static comparator can trigger an existing compiler VM error. Store the converted sequence in a <code>let</code> first. This limitation is shared by the old and corrected implementations.</p>
   </main>
 </body>
 </html>

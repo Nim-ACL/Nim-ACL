@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>強連結な向き付け</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,28 +245,42 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="_1">強連結な向き付け</h1>
-<p>橋のない無向グラフ$G$とその辺のリスト$es$が与えられたときに、$G$を強連結有向グラフとなるような$es$の向きを返す。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">d</span> <span class="tok-operator">=</span> <span class="tok-identifier">strong_orientation</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">:</span><span class="tok-identifier">Graph</span><span class="tok-punctuation">,</span> <span class="tok-identifier">es</span><span class="tok-punctuation">:</span><span class="tok-identifier">Edges</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">U</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
+<p>橋のない連結無向グラフの辺に向きをつけ、強連結な有向グラフを作ります。
+実際の公開関数名は<code>strong_orienation</code>です。既存の綴りを維持しており、
+importパスの<code>strong_orientation</code>とは異なります。</p>
+<h2 id="_2">最小限の使用例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">graph_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">strong_orientation</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">edges</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">initEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">initEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">initEdge</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">edge</span> <span class="tok-keyword">in</span> <span class="tok-identifier">edges</span><span class="tok-punctuation">:</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">edge</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">direction</span> <span class="tok-operator">=</span> <span class="tok-identifier">strong_orienation</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">,</span> <span class="tok-identifier">edges</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">direction</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-identifier">edges</span><span class="tok-operator">.</span><span class="tok-identifier">len</span></span></code></pre>
+<h2 id="api">推奨API</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">proc</span> <span class="tok-identifier">strong_orienation</span><span class="tok-punctuation">[</span><span class="tok-identifier">G</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Graph</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">:</span> <span class="tok-identifier">G</span><span class="tok-punctuation">;</span> <span class="tok-identifier">es</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Edges</span><span class="tok-punctuation">[</span><span class="tok-identifier">G</span><span class="tok-operator">.</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">G</span><span class="tok-operator">.</span><span class="tok-identifier">U</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
 </code></pre>
-<p>$G$の各辺の重みは対応する$es$のインデックス(0-based)の値を入れておく。
-$i$番目の戻り値は$d[i]$が1ならば$es[i]$と同じ向き、$-1$ならば$es[i]$と逆向きを表す。</p>
-<p>本アルゴリズムを利用する問題としてはARC111Dを参照。</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
+<p><code>es[i]</code>の向きを維持する場合は<code>1</code>、逆にする場合は<code>-1</code>を返します。
+返り値の長さは<code>es.len</code>です。頂点は<code>0..&lt;N</code>、グラフの辺の重み欄には
+対応する<code>es</code>の0始まり辺番号を入れてください。通常は<code>initGraph(N)</code>の
+整数重みグラフを使います。元の辺コストを入れるAPIではありません。</p>
+<h2 id="_3">前提条件・境界・計算量</h2>
 <ul>
-<li>$0 \leq n \leq 10^8$</li>
+<li>無向辺を<code>addBiEdge</code>で登録し、各辺番号と<code>es</code>を一致させます。多重辺・自己ループも辺番号で区別します。</li>
+<li>グラフ全体の強連結性を必要とする場合は、連結かつ橋がないことが必要です。必要なら既存LowLink等で確認します。</li>
+<li>非連結グラフも成分ごとに処理しますが、全体が強連結になるわけではありません。空グラフの結果は空列です。</li>
+<li>橋の有無や成功フラグは返しません。前提外のグラフに対して返った向きから、成功したと判断しないでください。</li>
+<li>時間はO(N+M)、追加空間はO(N+M)。DFSは再帰を使うため、深いグラフでは実行環境のstack制限にも注意します。</li>
 </ul>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>$O(n)$</li>
-</ul>
+<h2 id="_4">応用例と使い分け</h2>
+<p><a href="https://atcoder.jp/contests/arc111/tasks/arc111_d" target="_blank" rel="noopener">ARC111D</a>等で向き付けが必要になります。
+橋や関節点の列挙だけなら<a href="lowlink.html">LowLink</a>、既に有向なグラフの成分分解なら
+<a href="../../scc.html">SCC</a>を使います。グラフの入力・構築は<a href="graph_template.html">GraphTemplate</a>を参照してください。</p>
+<p>以前の説明にあった<code>strong_orientation(...)</code>という関数名とO(N)という表記は、
+実際の公開名・辺数を含む計算量に合わせて修正しました。ライブラリ本体の改名や別名追加はしていません。</p>
   </main>
 </body>
 </html>

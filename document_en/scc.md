@@ -2,10 +2,25 @@
 
 It calculates the strongly connected components of directed graphs.
 
+## Minimal Nim example
+
+```nim
+import atcoder/scc
+var graph = initSccGraph(3)
+graph.add_edge(0, 1)
+graph.add_edge(1, 0)
+graph.add_edge(1, 2)
+let components = graph.scc()
+doAssert components.len == 2
+doAssert components[0].len == 2
+doAssert 0 in components[0] and 1 in components[0]
+doAssert components[1] == @[2]
+```
+
 ## Constructor
 
-```cpp
-scc_graph graph(int n)
+```nim
+var graph = initSccGraph(n)
 ```
 
 It creates a directed graph with $n$ vertices and $0$ edges.
@@ -20,8 +35,8 @@ It creates a directed graph with $n$ vertices and $0$ edges.
 
 ## add_edge
 
-```cpp
-void graph.add_edge(int from, int to)
+```nim
+graph.add_edge(src, dst)
 ```
 
 It adds a directed edge from the vertex `from` to the vertex `to`.
@@ -37,8 +52,8 @@ It adds a directed edge from the vertex `from` to the vertex `to`.
 
 ## scc
 
-```cpp
-vector<vector<int>> graph.scc()
+```nim
+graph.scc(): seq[seq[int]]
 ```
 
 It returns the list of the "list of the vertices" that satisfies the following.
@@ -54,3 +69,7 @@ It returns the list of the "list of the vertices" that satisfies the following.
 ## @{keyword.examples}
 
 @{example.scc_practice}
+
+## Nim usage notes
+
+Use a mutable graph for edge insertion. The scc result is a sequence of components. A size limit does not guarantee sufficient memory. Existing snake_case spellings and normal Nim UFCS are retained; no new naming aliases are introduced.

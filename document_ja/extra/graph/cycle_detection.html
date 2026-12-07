@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>cycle_detection</title>
+  <title>閉路の検出と復元</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,46 +245,36 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="cycle_detection">cycle_detection</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/graph/cycle_detection
+  <main id="content">
+<span class="legacy-reference-anchor" id="cycle_detection" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h1 id="_1">閉路の検出と復元</h1>
+<p>有向・無向グラフから閉路を一つ取り出します。見つからない場合と空グラフは <code>none</code> です。最短の閉路や全閉路の列挙ではありません。</p>
+<h2 id="_2">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">options</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">cycle_detection</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">directed</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">directed</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">directed</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">directed</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">cycle</span> <span class="tok-operator">=</span> <span class="tok-identifier">directed</span><span class="tok-operator">.</span><span class="tok-identifier">cycleDetection</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">cycle</span><span class="tok-operator">.</span><span class="tok-identifier">isSome</span> <span class="tok-keyword">and</span> <span class="tok-identifier">cycle</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">edges</span> <span class="tok-operator">=</span> <span class="tok-identifier">cycle</span><span class="tok-operator">.</span><span class="tok-identifier">get</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">i</span> <span class="tok-keyword">in</span> <span class="tok-number">0.</span><span class="tok-operator">.&lt;</span><span class="tok-identifier">edges</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">doAssert</span> <span class="tok-identifier">edges</span><span class="tok-punctuation">[</span><span class="tok-identifier">i</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">dst</span> <span class="tok-operator">==</span> <span class="tok-identifier">edges</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-operator">+</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-keyword">mod</span> <span class="tok-identifier">edges</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">]</span><span class="tok-operator">.</span><span class="tok-identifier">src</span></span></code></pre>
+<h2 id="api">推奨API</h2>
+<p><code>cycleDetection(g)</code> は有向辺をたどり、<code>Option[seq[Edge]]</code> を返します。辺列は巡回順につながり、最後の辺から最初へ戻ります。始点・向き・同点の場合にどの閉路を選ぶかには依存しないでください。</p>
+<p>無向グラフは <code>addBiEdge</code> で構築して <code>cycleDetectionUndirected(g)</code> を使います。片方向の辺を二本手動で追加するだけでは、親辺を飛ばすために必要な <code>rev</code> の対応を作れません。次は平行辺からなる長さ2の閉路です。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">undirected</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">undirected</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">undirected</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">undirected</span><span class="tok-operator">.</span><span class="tok-identifier">cycleDetectionUndirected</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">2</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_CYCLE_DETECTION_HPP* = 1
-proc cycleDetection*[G:Graph](g:G):Option[seq[Edge[G.T, G.U]]] =
-proc cycleDetectionUndirected*[G:Graph](g:G):Option[seq[Edge[G.T, G.U]]] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
-<h2 id="_4">基本例</h2>
-<p><code>cycleDetection(g)</code> は有向 graph の閉路を探します。閉路が見つかると <code>Option[seq[Edge]]</code> の <code>some</code> を返します。</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">options</span>
-<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span>
-<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">cycle_detection</span>
-
-<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span>
-
-<span class="tok-keyword">let</span> <span class="tok-identifier">c</span> <span class="tok-operator">=</span> <span class="tok-identifier">cycleDetection</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">)</span>
-
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">c</span><span class="tok-operator">.</span><span class="tok-identifier">isSome</span>
-</code></pre>
-<p>無向 graph では <code>cycleDetectionUndirected(g)</code> を使えます。</p>
+<h2 id="_3">前提条件・計算量</h2>
+<p>ここでの例は、頂点が <code>0..&lt;g.len</code> の隣接列Graphです。すべての辺の端点をその範囲に置きます。自己ループ・多重辺も扱い、辺の重みは判定に使いません。各非連結成分を調べます。探索中にグラフを変更しないでください。</p>
+<p>隣接列を一巡する時間は O(V+E)、補助配列・再帰スタックは O(V) です。返す辺列は O(閉路長)。再帰DFSなので、深いグラフには実行環境のスタック上限があります。暗黙Graphの辺生成費用をこの時間へ含めた認証ではありません。</p>
+<p>入力は変更しません。結果の辺にユーザー定義の参照型payloadを使う場合は通常のNimの共有に従い、deep cloneを約束しません。</p>
+<h2 id="_4">使い分け・検証</h2>
+<p>頂点の順序だけが必要なら<a href="topological_sort.html">トポロジカルソート</a>、強連結成分単位で調べるなら<a href="../../scc.html">SCC</a>を使います。<a href="graph_template.html">Graph</a>の有向・無向の構築方法も参照してください。</p>
+<p>最小例・空グラフ・平行辺の例を3バージョンで実行します。既存回帰は <code>tests/test_extra_graph_structural.nim</code>。局所例の成功はオンラインジャッジでの新規ACを意味しません。</p>
   </main>
 </body>
 </html>

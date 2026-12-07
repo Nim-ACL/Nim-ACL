@@ -1,53 +1,40 @@
 # 永続配列
 
-通常の配列の機能と同様、`=`演算子で、ある時点での配列変数を「コピー」してそれぞれ別の配列として更新が可能です。
+更新前の版を残し、過去の版から別の更新を分岐できます。
 
-通常の配列でこの機能を実装すると配列のすべてのデータをコピーして時間がかかりますが、永続配列はそうならないような実装となっています。
-
-## コンストラクタ
-```nim
-a = initPersistentArray[T](v:seq[T]):PersistentArray
-```
-$v$を初期値とする配列を作成する
-
-## 値の代入
-```nim
-a[k] = val
-```
-通常の配列と同様, $a$のインデックス$k$にvalに更新します。
-
-## 値の参照
-```nim
-var x = a[k]
-```
-通常の配列と同様, $a$のインデックス$k$を参照可能である。
-
-
-## 配列のコピー
-```nim
-var b = a
-```
-
-通常の配列でこれを行うと`a`の全要素がコピーされて`b`が作成されますが、永続配列の場合はそれを行わずに実現し、`b`に対しても`a`とは独立に更新や参照が可能です。
-以下のように代入前に$a$を$b$にコピー(実際はコピーしていない)しておくと`b[k]`の値は更新されず、更新後も`b`によって更新前の値が保持され`b`に対して別の更新をすることも可能です。
+## 最小実行例
 
 ```nim
-var a = initPersistentArray[int](@[3, 1, 4, 1, 5])
-var b = a # 実際にはaのすべての要素をコピーしているわけではない
-a[2] = 7
-echo a[2] # 7
-echo b[2] # 4
-echo b[3] # 1
-b[3] = 9
-echo b[3] # 9
-echo a[3] # 1
+import atcoder/extra/structure/persistent_array
+var first = initPersistentArray[int](@[3, 1, 4, 1, 5])
+var second = first
+first[2] = 7
+second[3] = 9
+doAssert first[2] == 7 and second[2] == 4
+doAssert first[3] == 1 and second[3] == 9
+# Snapshot retains references inside T; it is not a recursive deep copy.
+type Payload = ref object
+  value: int
+let payload = Payload(value: 2)
+let refs = initPersistentArray[Payload](@[payload])
+let snapshot = refs
+payload.value = 8
+doAssert refs[0].value == 8 and snapshot[0].value == 8
+var sparse = initPersistentArray[int](@[])
+sparse[int.high] = 42
+doAssert sparse[int.high] == 42
 ```
 
+## 推奨API・所有権
 
-**@{keyword.complexity}**
+`initPersistentArray[T](seq)`、`a[k]`、`a[k]=value`を使います。`var b=a`はrootをO(1)で共有し、更新時に必要な経路だけをcopyするため、bを別に更新してもaの値は変わりません。T内部のref/ptrを再帰的に複製する機能ではなく、payloadを直接変更すれば両版から見えます。公開root/nodeを直接書き換えると永続性の保証を破ります。
 
-配列のサイズを$N$として
+## 前提条件・計算量
 
-- $O(\log_3 N)$
+長さは保持しません。非負添字への書込みは必要な経路を作り、初期seq外も更新できます。未構築位置の読出しはnil参照になりえます。負添字は契約外です。通常の連続配列として使う場合は初期seqの0..<lenを管理してください。空seqでも書込みから開始できます。
 
+分岐数8（LOG=3）のtrieです。構築はO(n log n)時間/O(n)node、参照・更新はO(log_8(k+1)+1)。更新ごとにその経路分のnodeを確保します。版の保持自体はrootを持つだけでO(1)。古い「log_3」との記載は分岐数と一致しないため修正しました。
 
+## 使い分け
+
+過去の版へ分岐する配列に向きます。最新状態だけならseq、区間集約が必要なら永続Segment Tree等を検討します。

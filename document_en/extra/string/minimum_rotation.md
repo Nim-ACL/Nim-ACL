@@ -4,6 +4,8 @@ Minimum Rotation finds the lexicographically smallest cyclic rotation in linear 
 
 ## Import and API
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/string/minimum_rotation
 

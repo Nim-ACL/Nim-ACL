@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>visualizer</title>
+  <title>平面幾何のデバッグ描画</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,31 +65,36 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="visualizer">visualizer</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/geometry/visualizer
+  <main id="content">
+<span class="legacy-reference-anchor" id="visualizer" aria-hidden="true"></span>
+<h1 id="_1">平面幾何のデバッグ描画</h1>
+<p>点・直線・線分などをキャンバスに追加してGUIで確認する。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">制約の再現</h2>
+<blockquote>
+<p><strong>外部依存・環境制約</strong> NiGuiとGUI環境が必要です。 3版とも実行PASSに含めていません。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">geometry_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">visualizer</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">var</span> <span class="tok-identifier">canvas</span> <span class="tok-operator">=</span> <span class="tok-identifier">initCanvas</span><span class="tok-punctuation">[</span><span class="tok-identifier">float64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">canvas</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">initPoint</span><span class="tok-punctuation">(</span><span class="tok-number">1.0</span><span class="tok-punctuation">,</span> <span class="tok-number">2.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;P&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">canvas</span><span class="tok-operator">.</span><span class="tok-identifier">show</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>proc initCanvas*[Real]():Canvas[Real] =
-let D2 = D * 5
-proc add*[Real](self: var Canvas[Real], p:auto, label = "", color = rgb(0, 0, 0)) =
-proc show*[Real](self: Canvas[Real]) =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">仕様と使い分け</h2>
+<p><code>initCanvas</code> で作り、<code>add</code> で図形を登録し、<code>show</code> でGUIを開きます。記録と描画の費用は登録した図形と描画する線分数に依存します。GUIのNiGuiが必要で、今回の環境ではimportが失敗し表示は未検証です。幾何演算だけなら <a href="geometry_template.html">平面幾何テンプレート</a> を使用できます。</p>
+<p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="../geometry/geometry.html">幾何の座標計算</a></p>
   </main>
 </body>
 </html>

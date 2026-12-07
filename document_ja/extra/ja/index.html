@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>日本語API（試験的）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="api">日本語API（試験的）</h1>
 <p>Nim-ACL の既存実装を、日本語の import 名と API 名から利用するための薄い facade です。</p>
 <p>アルゴリズム本体は複製せず、ASCII の正式 API をそのまま呼び出します。そのため、計算量・戻り値・境界条件は正式 API と同一です。</p>
@@ -309,29 +313,29 @@ pre.nim-line-numbers .code-line::before {
 </code></pre>
 <p>正式APIは <code>initDSU</code>, <code>merge</code>, <code>same</code>, <code>leader</code>, <code>size</code>, <code>groups</code> です。</p>
 <h2 id="_5">現在の対応表</h2>
-<table>
-<thead>
-<tr>
-<th>日本語import</th>
-<th>日本語API</th>
-<th>正式API</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">日本語import</th>
+<th role="columnheader" scope="col">日本語API</th>
+<th role="columnheader" scope="col">正式API</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>atcoder/extra/ja/graph/最小全域木</code></td>
-<td><code>最小全域木(g)</code></td>
-<td><code>kruskal(g)</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="日本語import" role="cell"><code>atcoder/extra/ja/graph/最小全域木</code></td>
+<td data-label="日本語API" role="cell"><code>最小全域木(g)</code></td>
+<td data-label="正式API" role="cell"><code>kruskal(g)</code></td>
 </tr>
-<tr>
-<td><code>atcoder/extra/ja/graph/最小全域有向木</code></td>
-<td><code>最小全域有向木(es, V, root)</code></td>
-<td><code>minimumArborescence(es, V, root)</code></td>
+<tr role="row">
+<td data-label="日本語import" role="cell"><code>atcoder/extra/ja/graph/最小全域有向木</code></td>
+<td data-label="日本語API" role="cell"><code>最小全域有向木(es, V, root)</code></td>
+<td data-label="正式API" role="cell"><code>minimumArborescence(es, V, root)</code></td>
 </tr>
-<tr>
-<td><code>atcoder/extra/ja/structure/素集合データ構造</code></td>
-<td><code>併合</code>, <code>同じ集合か</code>, <code>代表元</code> など</td>
-<td><code>merge</code>, <code>same</code>, <code>leader</code> など</td>
+<tr role="row">
+<td data-label="日本語import" role="cell"><code>atcoder/extra/ja/structure/素集合データ構造</code></td>
+<td data-label="日本語API" role="cell"><code>併合</code>, <code>同じ集合か</code>, <code>代表元</code> など</td>
+<td data-label="正式API" role="cell"><code>merge</code>, <code>same</code>, <code>leader</code> など</td>
 </tr>
 </tbody>
 </table>

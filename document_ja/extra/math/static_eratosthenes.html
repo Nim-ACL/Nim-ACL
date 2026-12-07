@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>static_eratosthenes</title>
+  <title>Static Eratosthenes</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -61,38 +63,258 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="static_eratosthenes">static_eratosthenes</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/math/static_eratosthenes
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_STATIC_ERATOSTHENES_HPP* = 1
-type Eratosthenes*[n:static[int]] = object
-proc init*(self: var Eratosthenes) =
-var m = i * i
-proc initEratosthenes*(n:static[int]):Eratosthenes[n] =
-proc isPrime*(self:Eratosthenes, n:int): bool =
-proc primeDivisor*(self:Eratosthenes, n:int):int =
-proc factor*(self:var Eratosthenes, n:int): seq[(int,int)] =
-proc divisor*(self: var Eratosthenes, n:int):seq[int] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+  <main id="content">
+<h1 id="static-eratosthenes">Static Eratosthenes</h1>
+<h2 id="purpose">何ができるか / Purpose</h2>
+<p>コンパイル時に決まる上限Nまで、固定長の素因数テーブルを作ります。
+型の上限がstaticであり、篩の計算自体は通常のinit呼出しで実行します。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="example">最小例 / Example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">static_eratosthenes</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">sieve</span> <span class="tok-operator">=</span> <span class="tok-identifier">initEratosthenes</span><span class="tok-punctuation">(</span><span class="tok-number">128</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">sieve</span><span class="tok-operator">.</span><span class="tok-identifier">isPrime</span><span class="tok-punctuation">(</span><span class="tok-number">127</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-keyword">not</span> <span class="tok-identifier">sieve</span><span class="tok-operator">.</span><span class="tok-identifier">isPrime</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">sieve</span><span class="tok-operator">.</span><span class="tok-identifier">factor</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">sieve</span><span class="tok-operator">.</span><span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-number">12</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">6</span><span class="tok-punctuation">,</span> <span class="tok-number">12</span><span class="tok-punctuation">]</span></span></code></pre>
+<span class="legacy-reference-anchor" id="static_eratosthenes" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<h2 id="api-apis">推奨API / APIs</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col">意味</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="API" role="cell"><code>initEratosthenes(N)</code></td>
+<td data-label="意味" role="cell">staticな上限Nで構築し、返り値の型を推論させる</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>sieve.init()</code></td>
+<td data-label="意味" role="cell">同じ上限の表を初期化し直す</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>sieve.isPrime(n)</code></td>
+<td data-label="意味" role="cell">0&lt;=n&lt;=Nの素数判定。0と1はfalse</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>sieve.primeDivisor(n)</code></td>
+<td data-label="意味" role="cell">2&lt;=n&lt;=Nの素因数を一つ返す。最小とは限らない</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>sieve.factor(n)</code></td>
+<td data-label="意味" role="cell">1&lt;=n&lt;=Nの素因数・指数の組。1なら空列</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>sieve.divisor(n)</code></td>
+<td data-label="意味" role="cell">1&lt;=n&lt;=Nの正の約数を昇順で返す</td>
+</tr>
+</tbody>
+</table>
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<h2 id="contracts">仕様・計算量 / Contracts</h2>
+<p>Nは非負のコンパイル時定数です。pdivは<code>array[N+1,int32]</code>で、上限Nを含みます。
+表の要素、添字、p*p等の中間値が表現可能であり、領域を確保できる範囲で使います。
+公開pdivの書換えは正しさを壊します。0の素因数分解を数学的に定義するAPIではありません。</p>
+<p>構築O(N log log N)、表の領域O(N)です。既に構築した表の素数判定・素因数取得はO(1)、
+分解はO(log n)以下、約数の列挙にはτ個の出力とO(τ log τ)の整列が必要です。
+factor/divisorはvar receiverなので、例のようにvarで保持します。</p>
+<p>固定長配列を含む値型なので、Nの大きいobjectをコピーするコードは記憶領域とコピーを考慮してください。
+コンパイラがコピーを省くかは利用箇所によります。動的版より高速という認証はしていません。</p>
+<h2 id="validation">使い分け・検証 / Validation</h2>
+<p>上限を後から広げる、i番目の素数を取得する、素数iteratorが必要なら
+<a href="eratosthenes.html">動的Eratosthenes</a>を使います。静的版にgetPrimeやenumPrimeはありません。
+両moduleのfactory名が同じなので、併用例は<a href="../../guide/number_theory.html">数論ガイド</a>を参照してください。</p>
+<p><code>tests/documentation/sieve_selection.nim</code>は上限128で、動的版と独立な素朴分解・約数を照合します。</p>
   </main>
 </body>
 </html>

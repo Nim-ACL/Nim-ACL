@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sorted Set / Map</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="sorted-set-map">Sorted Set / Map</h1>
 <p><code>SortedSet</code>、<code>SortedMultiSet</code>、<code>SortedMap</code>、<code>SortedMultiMap</code>は、
 比較関数が定める順序を保つ連想コンテナです。</p>
@@ -403,41 +407,41 @@ iteratorを返します。</p>
 </code></pre>
 <p><code>distance(first, last)</code>は、iteratorの順位の差を返します。</p>
 <h2 id="_4">計算量</h2>
-<table>
-<thead>
-<tr>
-<th>操作</th>
-<th style="text-align: right;">計算量</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">操作</th>
+<th role="columnheader" scope="col" style="text-align: right;">計算量</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>insert</code>、<code>erase</code></td>
-<td style="text-align: right;"><code>O(log n)</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="操作" role="cell"><code>insert</code>、<code>erase</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log n)</code></td>
 </tr>
-<tr>
-<td><code>find</code>、<code>lower_bound</code>、<code>upper_bound</code></td>
-<td style="text-align: right;"><code>O(log n)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>find</code>、<code>lower_bound</code>、<code>upper_bound</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log n)</code></td>
 </tr>
-<tr>
-<td><code>{index}</code>、<code>kth_element(index)</code></td>
-<td style="text-align: right;"><code>O(log n)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>{index}</code>、<code>kth_element(index)</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log n)</code></td>
 </tr>
-<tr>
-<td><code>iterator.index</code></td>
-<td style="text-align: right;"><code>O(log n)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>iterator.index</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log n)</code></td>
 </tr>
-<tr>
-<td><code>distance</code></td>
-<td style="text-align: right;"><code>O(log n)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>distance</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log n)</code></td>
 </tr>
-<tr>
-<td>全要素の反復</td>
-<td style="text-align: right;"><code>O(n)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell">全要素の反復</td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(n)</code></td>
 </tr>
-<tr>
-<td><code>len</code></td>
-<td style="text-align: right;"><code>O(1)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>len</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(1)</code></td>
 </tr>
 </tbody>
 </table>
@@ -448,6 +452,24 @@ iteratorを返します。</p>
 <p><code>kth_element</code>と<code>{index}</code>は現在の公開APIです。
 <code>[]</code>／<code>{}</code>の割り当てや明示的な順位アクセス名については、
 この文書更新では変更していません。</p>
+<h2 id="_6">比較上の同値性</h2>
+<p><code>comp</code> は一貫したstrict weak orderingを与える比較関数です。キー<code>a</code>、<code>b</code>は、
+<code>not comp(a, b) and not comp(b, a)</code>なら同値として扱い、<code>a == b</code>は要求しません。
+省略時は<code>&lt;</code>を使います。Setは最初のキーとiteratorを保持し、Mapの<code>insert</code>と<code>[]=</code>は
+同値キーがあれば値を更新して最初のキー表現を保持します。Mapの<code>[]</code>は存在しなければ
+既定値を挿入する従来の契約です。</p>
+<p>MultiSet/MultiMapは同値キーを全て保持し、同値範囲内では挿入順を維持します。
+<code>find</code>は最初の同値キー、<code>erase(key)</code>は同値範囲全体、<code>erase(iterator)</code>はその1要素を対象にします。
+順位は既存の<code>kth_element</code>/<code>{}</code>、キー未満の個数は<code>index(lower_bound(key))</code>で求められます。</p>
+<p>比較同値は<a href="https://eel.is/c++draft/associative.reqmts#general-3" target="_blank" rel="noopener">C++ associative containersの定義</a>に対応します。
+Mapの値更新は既存APIの契約であり、C++の<code>map::insert</code>とは異なります。</p>
+<h2 id="_7">配列からの構築</h2>
+<p>配列・seq・openArrayからのconstructorは、宣言した<code>SortedSet</code>/<code>SortedMultiSet</code>/
+<code>SortedMap</code>/<code>SortedMultiMap</code>のキー型・値型・<code>comp</code>・<code>countable</code>を保持します。
+入力順に通常の<code>insert</code>を呼ぶため、空入力は空container、重複キーは通常挿入と同じ扱いです。
+ソート済み入力でも構築計算量は<code>O(n log n)</code>です。要素型の変換は通常のNimの規則に従い、
+seq全体の暗黙変換は追加しません。<code>countable</code>は互換用の引数で、現在のbackendは省略時も順位操作を提供します。</p>
+<p>Nim 2.2.4では、<code>mapIt</code>による型変換をstatic比較関数付きconstructorの引数に直接書くと、既存のcompiler VMエラーになる場合があります。先に<code>let</code>で変換結果を受けてから渡してください。この制約は修正前後で共通です。</p>
   </main>
 </body>
 </html>

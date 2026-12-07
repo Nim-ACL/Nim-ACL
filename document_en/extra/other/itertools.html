@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Itertools: choosing an enumeration API</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="itertools-choosing-an-enumeration-api">Itertools: choosing an enumeration API</h1>
+<p>Import <code>atcoder/extra/other/itertools</code> for lazy permutations, combinations and products.
+These APIs are also available through <code>chaemon_header</code>; all existing names remain supported.</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Task</th>
+<th role="columnheader" scope="col">API / idiom</th>
+<th role="columnheader" scope="col">Contract</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Task" role="cell">Full / partial permutations</td>
+<td data-label="API / idiom" role="cell"><code>permutations(pool)</code> / <code>permutations(pool, r)</code></td>
+<td data-label="Contract" role="cell">Distinct <strong>positions</strong>, no ordering comparison required</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Choose r positions</td>
+<td data-label="API / idiom" role="cell"><code>combinations(pool, r)</code></td>
+<td data-label="Contract" role="cell">Increasing input indices</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Repeat the same choices k times</td>
+<td data-label="API / idiom" role="cell"><code>product(pool, k)</code> / <code>cartesianPower(pool, k)</code></td>
+<td data-label="Contract" role="cell">Rightmost coordinate changes fastest</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Power of an ordinal range</td>
+<td data-label="API / idiom" role="cell"><code>(lo .. hi) ^ k</code></td>
+<td data-label="Contract" role="cell">Materializes the whole range on construction; avoid huge ranges</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Different choices per coordinate</td>
+<td data-label="API / idiom" role="cell"><code>cartesianProduct(pools)</code></td>
+<td data-label="Contract" role="cell"><code>openArray[seq[T]]</code>; emits one row at a time</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Subsets of a bitmask</td>
+<td data-label="API / idiom" role="cell"><code>subsets(mask)</code></td>
+<td data-label="Contract" role="cell">Includes zero; counts through ascending set-bit positions</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Subsets of bit positions</td>
+<td data-label="API / idiom" role="cell"><code>subsets(positions)</code></td>
+<td data-label="Contract" role="cell"><strong>Distinct positions in [0, bit width)</strong>; counts in the supplied position order</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Distinct value permutations</td>
+<td data-label="API / idiom" role="cell">Sort, then <code>std/algorithm.nextPermutation</code></td>
+<td data-label="Contract" role="cell">Requires comparisons; process the initial empty row too</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Adjacent pairs</td>
+<td data-label="API / idiom" role="cell">Index loop <code>1 ..&lt; a.len</code></td>
+<td data-label="Contract" role="cell">No intermediate seq</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Prefix accumulation</td>
+<td data-label="API / idiom" role="cell">Update a variable in a loop, or use existing <code>CumulativeSum</code></td>
+<td data-label="Contract" role="cell"><code>sequtils.foldl</code> computes one aggregate, not all prefixes</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Consecutive equal runs</td>
+<td data-label="API / idiom" role="cell"><code>runLengthEncode(a)</code> from <code>extra/algorithm/run_length_encoding</code></td>
+<td data-label="Contract" role="cell">Values and lengths, not Python groupby subiterators</td>
+</tr>
+</tbody>
+</table>
+<p>No aliases for pairwise, accumulate or groupBy are added. Combinations with replacement remain a separate possible extension.
+<code>combinations([1,1,2], 2)</code> emits <code>[1,1], [1,2], [1,2]</code>.
+<code>permutations([1,1,2])</code> emits six rows; sorted nextPermutation emits three distinct value rows.
+Duplicate bit positions such as <code>subsets(@[1,1])</code> form a known unresolved contract and can loop forever.
+Normalization/rejection has not been adopted. Use an integer mask or distinct positions.</p>
+<h2 id="examples">Examples</h2>
+<!-- ITERTOOLS_EXAMPLES -->
+
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">itertools</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">count</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">route</span> <span class="tok-keyword">in</span> <span class="tok-identifier">permutations</span><span class="tok-punctuation">(</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">doAssert</span> <span class="tok-identifier">route</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line">  <span class="tok-identifier">count</span><span class="tok-operator">.</span><span class="tok-identifier">inc</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">count</span> <span class="tok-operator">==</span> <span class="tok-number">6</span></span></code></pre>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">itertools</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">total</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">pair</span> <span class="tok-keyword">in</span> <span class="tok-identifier">combinations</span><span class="tok-punctuation">(</span><span class="tok-punctuation">[</span><span class="tok-number">10</span><span class="tok-punctuation">,</span> <span class="tok-number">20</span><span class="tok-punctuation">,</span> <span class="tok-number">30</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">total</span> <span class="tok-operator">+=</span> <span class="tok-identifier">pair</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">+</span> <span class="tok-identifier">pair</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">total</span> <span class="tok-operator">==</span> <span class="tok-number">120</span></span></code></pre>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">itertools</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">count</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">switches</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">(</span><span class="tok-number">0</span> <span class="tok-operator">..</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-operator">^</span> <span class="tok-number">3</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">doAssert</span> <span class="tok-identifier">switches</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line">  <span class="tok-identifier">count</span><span class="tok-operator">.</span><span class="tok-identifier">inc</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">count</span> <span class="tok-operator">==</span> <span class="tok-number">8</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">choices</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">string</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">choice</span> <span class="tok-keyword">in</span> <span class="tok-identifier">cartesianProduct</span><span class="tok-punctuation">(</span><span class="tok-punctuation">[</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-string">&quot;A&quot;</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;B&quot;</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-string">&quot;X&quot;</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">choices</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">choice</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">choices</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-string">&quot;A&quot;</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;X&quot;</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-string">&quot;B&quot;</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;X&quot;</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span></span></code></pre>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">bit</span><span class="tok-operator">/</span><span class="tok-identifier">bitmask</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">masks</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">mask</span> <span class="tok-keyword">in</span> <span class="tok-identifier">subsets</span><span class="tok-punctuation">(</span><span class="tok-number">0b101</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">masks</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">mask</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">masks</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">]</span></span></code></pre>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">algorithm</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">word</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-string">&#39;a&#39;</span><span class="tok-punctuation">,</span> <span class="tok-string">&#39;a&#39;</span><span class="tok-punctuation">,</span> <span class="tok-string">&#39;b&#39;</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">count</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">while</span> <span class="tok-identifier">true</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">count</span><span class="tok-operator">.</span><span class="tok-identifier">inc</span></span><span class="code-line">  <span class="tok-keyword">if</span> <span class="tok-keyword">not</span> <span class="tok-identifier">word</span><span class="tok-operator">.</span><span class="tok-identifier">nextPermutation</span><span class="tok-punctuation">:</span> <span class="tok-keyword">break</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">count</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">values</span> <span class="tok-operator">=</span> <span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">adjacentSum</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">i</span> <span class="tok-keyword">in</span> <span class="tok-number">1</span> <span class="tok-operator">..&lt;</span> <span class="tok-identifier">values</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">adjacentSum</span> <span class="tok-operator">+=</span> <span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-identifier">i</span> <span class="tok-operator">-</span> <span class="tok-number">1</span><span class="tok-punctuation">]</span> <span class="tok-operator">*</span> <span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-identifier">i</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">adjacentSum</span> <span class="tok-operator">==</span> <span class="tok-number">18</span></span></code></pre>
+<!-- ITERTOOLS_EXAMPLES -->
+
+<h2 id="boundaries-and-ownership">Boundaries and ownership</h2>
+<ul>
+<li>r=0, repeat=0, and a product of zero pools each emit one empty row.</li>
+<li>Negative r/repeat, or r&gt;pool.len, emit no rows. Python raises for negative arguments.</li>
+<li>An empty pool with positive repeat emits nothing, but currently allocates repeat pool slots; avoid huge repeat values.</li>
+<li>Ordinal ranges include their endpoint. To avoid the v0.5.3 defect for ranges ending at <code>int.high</code>, use <code>product([int.high - 1, int.high], 1)</code> for a small pool.</li>
+<li>Each yielded seq can be retained and changed independently. Elements use normal Nim assignment;
+  reference payloads still refer to the same objects. There is no deep copy of ref objects.</li>
+<li>product snapshots the pool when iteration starts; CartesianPower snapshots on construction.
+  Do not mutate source pools during permutations, combinations or cartesianProduct iteration.</li>
+<li>break stops enumeration without constructing remaining results. CartesianPower can be iterated again.</li>
+<li>Give empty inputs an element type when needed: <code>let empty: seq[int] = @[]</code>.</li>
+</ul>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="complexity">Complexity</h2>
+<p>Let n be pool length, r the selection length, and d the number of coordinates.
+Bounds include constructing each result row and assume constant-time element assignment.</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col" style="text-align: right;">Setup</th>
+<th role="columnheader" scope="col" style="text-align: right;">Worst transition / row</th>
+<th role="columnheader" scope="col" style="text-align: right;">Auxiliary space, excluding collected results</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="API" role="cell">permutations</td>
+<td data-label="Setup" role="cell" style="text-align: right;">O(n+r)</td>
+<td data-label="Worst transition / row" role="cell" style="text-align: right;">O(n+r), including index rotation</td>
+<td data-label="Auxiliary space, excluding collected results" role="cell" style="text-align: right;">O(n+r)</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell">combinations</td>
+<td data-label="Setup" role="cell" style="text-align: right;">O(r)</td>
+<td data-label="Worst transition / row" role="cell" style="text-align: right;">O(r)</td>
+<td data-label="Auxiliary space, excluding collected results" role="cell" style="text-align: right;">O(r)</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell">product</td>
+<td data-label="Setup" role="cell" style="text-align: right;">O(nd+n+d)</td>
+<td data-label="Worst transition / row" role="cell" style="text-align: right;">O(d)</td>
+<td data-label="Auxiliary space, excluding collected results" role="cell" style="text-align: right;">O(nd+n+d)</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell">cartesianProduct</td>
+<td data-label="Setup" role="cell" style="text-align: right;">O(d)</td>
+<td data-label="Worst transition / row" role="cell" style="text-align: right;">O(d)</td>
+<td data-label="Auxiliary space, excluding collected results" role="cell" style="text-align: right;">O(d)</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell">cartesianPower construction</td>
+<td data-label="Setup" role="cell" style="text-align: right;">O(n)</td>
+<td data-label="Worst transition / row" role="cell" style="text-align: right;">iteration uses product</td>
+<td data-label="Auxiliary space, excluding collected results" role="cell" style="text-align: right;">O(n)</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell">subsets(mask)</td>
+<td data-label="Setup" role="cell" style="text-align: right;">O(bit width)</td>
+<td data-label="Worst transition / row" role="cell" style="text-align: right;">O(number of set bits)</td>
+<td data-label="Auxiliary space, excluding collected results" role="cell" style="text-align: right;">O(number of set bits)</td>
+</tr>
+</tbody>
+</table>
+<p>Current product setup is O(n) for zero repeat and O(d) for a positive repeat with an empty pool.
+CartesianPower saves the entire pool even for nonpositive repeat. Proposed optimizations did not meet the fixed performance gates and are not adopted.
+Counts are n!/(n-r)!, C(n,r), and n^d. No total count is computed in a machine int.
+A single row and the saved pool must still fit in memory.
+<code>std/algorithm.product(pools)</code> eagerly returns all rows and has a different signature.
+Legacy <code>algorithmutils.permutation</code> and <code>combination</code> remain compatibility entry points.
+Seq assignment can copy contents in Nim; product may copy n elements into each of its d internal pools, so the table gives that upper bound.</p>
+  </main>
+</body>
+</html>

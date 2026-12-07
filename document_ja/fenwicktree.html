@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Fenwick Tree</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,66 +245,68 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
+<span class="legacy-reference-anchor" id="add" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="sum" aria-hidden="true"></span>
 <h1 id="fenwick-tree">Fenwick Tree</h1>
-<p>長さ $N$ の配列に対し、</p>
-<ul>
-<li>要素の $1$ 点変更</li>
-<li>区間の要素の総和</li>
-</ul>
-<p>を $O(\log N)$ で求めることが出来るデータ構造です。</p>
-<h2 id="_1">コンストラクタ</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">fw</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFenwickTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">fenwick_tree</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span>
-<span class="tok-keyword">var</span> <span class="tok-identifier">fw</span> <span class="tok-operator">=</span> <span class="tok-identifier">FenwickTreeType</span><span class="tok-punctuation">(</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">)</span>
-<span class="tok-keyword">var</span> <span class="tok-identifier">fw</span> <span class="tok-operator">=</span> <span class="tok-identifier">FenwickTree</span><span class="tok-operator">.</span><span class="tok-identifier">getType</span><span class="tok-punctuation">(</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">)</span>
+<p>一点への加算と区間和をO(log N)で処理します。代入ではなく、現在値への加算です。</p>
+<h2 id="_1">最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">fenwicktree</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">fw</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFenwickTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">fw</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">fw</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">fw</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">1</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">5</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">fw</span><span class="tok-punctuation">[</span><span class="tok-number">3</span> <span class="tok-operator">..</span> <span class="tok-operator">^</span><span class="tok-number">1</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-operator">-</span><span class="tok-number">2</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">fw</span><span class="tok-punctuation">[</span><span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
+<span class="tok-identifier">fw</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-operator">^</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">fw</span><span class="tok-punctuation">[</span><span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-operator">^</span><span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">8</span>
 </code></pre>
-<ul>
-<li>長さ $n$ の配列 $a_0, a_1, \cdots, a_{n-1}$ を作ります。初期値はすべて $0$ です。</li>
-</ul>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>$T$ は <code>int / uint / ll / ull / modint</code></li>
-<li>$0 \leq n \leq 10^8$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>$O(n)$</li>
-</ul>
-<h2 id="add">add</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">fw</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">p</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">x</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">void</span>
-</code></pre>
-<p><code>a[p] += x</code> を行う</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>$0 \leq p &lt; n$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>$O(\log n)$</li>
-</ul>
-<h2 id="sum">sum</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">fw</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-identifier">l</span><span class="tok-operator">..&lt;</span><span class="tok-identifier">r</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-<span class="tok-identifier">fw</span><span class="tok-punctuation">[</span><span class="tok-identifier">l</span><span class="tok-operator">..&lt;</span><span class="tok-identifier">r</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p><code>a[l] + a[l + 1] + ... + a[r - 1]</code> を返す。
-<code>T</code> が整数型(<code>int / uint / ll / ull</code>)の場合、答えがオーバーフローしたならば $\bmod 2^{\mathrm{bit}}$ で等しい値が返る。
-Nimに特有の機能として[]演算子でも呼べる他、BackwardsIndexでのアクセスも可能です。例えば、<code>fw[3..^1]</code>でインデックス3以降の全ての和が返されます。</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>$0 \leq l \leq r \leq n$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>$O(\log n)$</li>
-</ul>
-<h2 id="_2">使用例</h2>
-<p class="example-caption">AC code of <a href="https://atcoder.jp/contests/practice2/tasks/practice2_b" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_b</a></p>
+<h2 id="api">推奨API</h2>
+<p><code>initFenwickTree[T](n)</code>は長さnの零配列を作ります。<code>FenwickTreeType(T).init(n)</code>、<code>FenwickTree.getType(T).init(n)</code>も既存の入口です。内部型は符号なし蓄積型もparameterに持つので、利用側で<code>FenwickTree[int]</code>と決め打ちせずfactoryから推論してください。既存のfwを零初期化し直す<code>fw.init(n)</code>もあります。</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">操作</th>
+<th role="columnheader" scope="col">意味</th>
+<th role="columnheader" scope="col">費用</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="操作" role="cell"><code>fw.add(p,x)</code></td>
+<td data-label="意味" role="cell">a[p]へxを加算</td>
+<td data-label="費用" role="cell">O(log n)</td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell"><code>fw.sum(l ..&lt; r)</code> / <code>fw[l ..&lt; r]</code></td>
+<td data-label="意味" role="cell">半開区間[l,r)の和</td>
+<td data-label="費用" role="cell">O(log n)</td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell"><code>fw[l .. r]</code></td>
+<td data-label="意味" role="cell">両端を含む和</td>
+<td data-label="費用" role="cell">O(log n)</td>
+</tr>
+<tr role="row">
+<td data-label="操作" role="cell">構築・再初期化</td>
+<td data-label="意味" role="cell">n個を0にする</td>
+<td data-label="費用" role="cell">O(n)</td>
+</tr>
+</tbody>
+</table>
+<p>有効な点添字は0..n-1、半開区間は0≤l≤r≤nです。末尾添字<code>^1</code>と、半開区間の末端<code>..&lt; ^0</code>も使えます。閉区間の<code>.. ^0</code>は末尾の次を含むので無効です。空区間の和は0、空の木も作れますが点更新はできません。</p>
+<p>整数Tでは内部の対応する符号なし型を使い、和のoverflowは同じbit幅の剰余になります。Modintではその係数型の加減算を用います。一般のMonoidやmin/maxを扱う構造ではありません。nは非負で、O(n)領域を確保できる必要があります。C++ ACLの<code>sum(l,r)</code>をそのままNimの呼出形として使わず、Sliceを渡してください。</p>
+<p>区間代入・一般の集約はSegment Tree、区間更新も必要ならLazy Segment Tree、範囲の正規化は<a href="rangeutils.html">rangeutils</a>を参照してください。</p>
+<h2 id="_2">既存の検証問題</h2>
+<p class="example-caption">練習問題: <a href="https://atcoder.jp/contests/practice2/tasks/practice2_b" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_b</a></p>
 <div class="sample-code">import atcoder/header
 import atcoder/fenwicktree
 

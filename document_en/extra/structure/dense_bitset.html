@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dense BitSet</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_10" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_11" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_12" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_6" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_7" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_8" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_9" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="bit" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="constructor-alias" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="copy" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="dense-bitset_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import-path" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="shift" aria-hidden="true"></span>
+<h1 id="dense-bitset">Dense BitSet</h1>
+<blockquote>
+<p>For fixed-size bitsets in v0.5.3, pass an integer that fits the declared width.</p>
+</blockquote>
+<p>Store many Boolean flags in 64-bit words and process them with bulk bit operations.</p>
+<h2 id="minimal-example">Minimal example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">dense_bitset</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">bits</span> <span class="tok-operator">=</span> <span class="tok-identifier">initDynamicBitSet</span><span class="tok-punctuation">(</span><span class="tok-number">130</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">i</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">64</span><span class="tok-punctuation">,</span> <span class="tok-number">129</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span> <span class="tok-identifier">bits</span><span class="tok-punctuation">[</span><span class="tok-identifier">i</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">1</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">bits</span><span class="tok-operator">.</span><span class="tok-identifier">count</span> <span class="tok-operator">==</span> <span class="tok-number">3</span> <span class="tok-keyword">and</span> <span class="tok-identifier">bits</span><span class="tok-operator">.</span><span class="tok-identifier">firstSetBit</span> <span class="tok-operator">==</span> <span class="tok-number">3</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">bits</span><span class="tok-operator">.</span><span class="tok-identifier">fastLog2</span> <span class="tok-operator">==</span> <span class="tok-number">129</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">shifted</span> <span class="tok-operator">=</span> <span class="tok-identifier">bits</span> <span class="tok-keyword">shl</span> <span class="tok-number">1</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">shifted</span><span class="tok-operator">.</span><span class="tok-identifier">count</span> <span class="tok-operator">==</span> <span class="tok-number">2</span> <span class="tok-keyword">and</span> <span class="tok-identifier">shifted</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">1</span> <span class="tok-keyword">and</span> <span class="tok-identifier">shifted</span><span class="tok-punctuation">[</span><span class="tok-number">65</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">1</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">detached</span> <span class="tok-operator">=</span> <span class="tok-identifier">bits</span></span><span class="code-line"><span class="tok-identifier">detached</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">bits</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">1</span></span></code></pre>
+<h2 id="construction-and-point-access">Construction and point access</h2>
+<p>Import <code>atcoder/extra/structure/dense_bitset</code>. <code>BitSet[N]</code> has compile-time length; use N&gt;=1. Construct zero bits with <code>initBitSet[N]()</code> or <code>BitSet[N].init()</code>, and all-one bits with <code>initBitSet1(N)</code> / <code>BitSet[N].init1()</code>. Existing descriptive aliases <code>initFullBitSet[N]()</code> and <code>initFullDynamicBitSet(N)</code> remain available.</p>
+<p><code>initDynamicBitSet(n)</code> / <code>initDynamicBitSet1(n)</code> choose the length at runtime, including zero. Runtime-sized does not mean an existing value can be resized. Dimensions/allocation arithmetic must fit int and available memory.</p>
+<p><code>initBitSet[N](integer)</code> converts through uint64, retains its low min(N,64) bits, sets higher logical bits to zero and discards bits outside the logical size. The call-operator machinery stays inside the library; callers use the same constructor syntax on the three tested Nim versions.</p>
+<p><code>bits[i]</code> returns int 0 or 1; <code>bits[i]=0/1</code> requires <code>0 &lt;= i &lt; getSize()</code>. Static data is public, but writing nonzero padding bits directly bypasses the supported invariant.</p>
+<h2 id="bulk-operations-and-searches">Bulk operations and searches</h2>
+<p>Use <code>not</code>, <code>and</code>, <code>or</code>, <code>xor</code>, and the in-place forms <code>and=</code>, <code>or=</code>, <code>xor=</code> on equal types/logical lengths. Shift with <code>shl</code>/<code>shr</code>; ordinary nonnegative counts keep the length and discard bits moving out of range. A shift by at least the logical length clears the result. Internal signed-count reversal must not overflow int.</p>
+<p><code>any</code>, <code>all</code> and <code>count</code> test/count logical bits. <code>firstSetBit</code> returns the smallest set-bit index or the logical length when none exists. <code>fastLog2</code> returns the largest index or -1. For a zero-length dynamic value, all is true, any false and count zero.</p>
+<p><code>&lt;</code> / <code>&lt;=</code> compare equal-length bitsets as nonnegative integers, examining high words first. <code>toStr()</code> prints the full logical width, high bits first; <code>toStr(width)</code> selects the low width characters, requiring <code>0 &lt;= width &lt;= getSize()</code>.</p>
+<h2 id="ownership-padding-and-cost">Ownership, padding and cost</h2>
+<p>Assignment copies values: modifying a copied DynamicBitSet does not modify the original. This costs O(W) for W=ceil(N/64) words. Point access is O(1); construction, logical operations, shifts, searches, comparisons and aggregate tests take O(W). String conversion takes O(N). Very large static arrays can put pressure on stack/object storage; choose a runtime allocation where appropriate.</p>
+<p>Normal constructors and operations keep unused trailing bits out of observable results. Direct writes to <code>BitSet.data</code> can violate this: count, comparison and right shifts currently do not uniformly repair arbitrary dirty padding. The direct-write contract remains an audit item; do not treat it as a supported way to inject extra bits.</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="alternatives-and-verification">Alternatives and verification</h2>
+<p>For one machine-word mask use <a href="../bit/bitmask.html">bitmask utilities</a> or std/bitops. Compare std/packedsets for sets of ordinal values. Dense bitsets are useful for subset-sum shifts, adjacency masks and many flags processed together.</p>
+<p>The legacy import <code>atcoder/extra/other/bitset</code> remains a compatibility shim. Existing random-array regressions cover word boundaries, padding, shifts and value copies; the example above is also executed on Nim 1.6.20/2.2.4/2.2.10. That is distinct from a full API/backend certification.</p>
+  </main>
+</body>
+</html>

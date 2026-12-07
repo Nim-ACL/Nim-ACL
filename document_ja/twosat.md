@@ -7,6 +7,20 @@
 
 というクローズを足し、これをすべて満たす変数の割当があるかを解きます。
 
+## 最小実行例
+
+```nim
+import atcoder/twosat
+var solver = init_TwoSAT(2)
+solver.add_clause(0, true, 0, true)
+solver.add_clause(0, false, 1, true)
+doAssert solver.satisfiable()
+let assignment = solver.answer()
+doAssert assignment[0] and assignment[1]
+solver.add_clause(1, false, 1, false)
+doAssert not solver.satisfiable()
+```
+
 ## コンストラクタ
 
 ```nim

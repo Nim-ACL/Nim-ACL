@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>decimal_mpfr</title>
+  <title>MPFRの多倍長実数・複素数</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,107 +65,37 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="decimal_mpfr">decimal_mpfr</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/other/decimal_mpfr
+  <main id="content">
+<span class="legacy-reference-anchor" id="decimal_mpfr" aria-hidden="true"></span>
+<h1 id="mpfr">MPFRの多倍長実数・複素数</h1>
+<p>MPFRの実数を生成し、丸めを伴う実数・複素数演算を行う。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_1">リンク制約の再現</h2>
+<blockquote>
+<p><strong>外部依存・環境制約</strong> MPFRと対応するNimバインディングが必要です。 3版とも実行PASSに含めていません。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">decimal_mpfr</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">x</span> <span class="tok-operator">=</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;1.5&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">y</span> <span class="tok-operator">=</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;2&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">x</span> <span class="tok-operator">*</span> <span class="tok-identifier">y</span> <span class="tok-operator">==</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;3&quot;</span><span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const mpfr_header* = "&lt;mpfr.h&gt;"
-proc mpfr_init2*(x: mpfr, prec: mpfr_prec_t) {.importc.}
-proc mpfr_clear*(x: mpfr) {.importc.}
-proc mpfr_free_cache*() {.importc.}
-proc mpfr_set_prec*(x: mpfr_t, prec: mpfr_prec_t) {.importc.}
-proc mpfr_get_emin*: mpfr_exp_t {.importc.}
-proc mpfr_get_emax*: mpfr_exp_t {.importc.}
-proc mpfr_set*(rop: mpfr_t, op: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_set_zero*(x: mpfr, sign: cint = 0) {.importc.}
-proc mpfr_swap*(x, y: mpfr_t) {.importc.}
-proc mpfr_set_si*(rop: mpfr_t, op: clong, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_set_ui*(rop: mpfr_t, op: culong, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_set_d*(rop: mpfr_t, op: cdouble, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_set_str*(rop: mpfr_t, s: cstring, base: cint, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_get_flt*(rop: mpfr_t, rnd: mpfr_rnd_t): cfloat {.importc.}
-proc mpfr_get_d*(rop: mpfr_t, rnd: mpfr_rnd_t): cdouble {.importc.}
-proc mpfr_get_str*(str: cstring, expptr: ptr mpfr_exp_t, base: cint, n: csize_t, op: mpfr_t, rnd: mpfr_rnd_t): cstring {.importc.}
-proc mpfr_add*(rop, op1, op2: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_sub*(rop, op1, op2: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_neg*(rop, op1: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_mul*(rop, op1, op2: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_div*(rop, op1, op2: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_add_d*(rop, op1: mpfr_t, op2: cdouble, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_sub_d*(rop, op1: mpfr_t, op2: cdouble, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_mul_d*(rop, op1: mpfr_t, op2: cdouble, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_div_d*(rop, op1: mpfr_t, op2: cdouble, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_signbit*(rop: mpfr_t): cint {.importc.}
-proc mpfr_cmp*(op1, op2: mpfr_t): cint {.importc.}
-proc mpfr_cmp_d*(op1: mpfr_t, op2: cdouble): cint {.importc.}
-proc mpfr_abs*(rop, op: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_sqrt*(rop, op: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_rootn_ui*(rop, op: mpfr_t, n: culong, rnd: mpfr_rnd_t): cint {.importc.} # x ^ y
-proc mpfr_fac_ui*(rop: mpfr_t, op: culong, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_atan2*(rop, y, x: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_pow*(rop, x, y: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_sin*(rop, x: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_cos*(rop, x: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_sinh*(rop, x: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_cosh*(rop, x: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_asin*(rop, x: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_acos*(rop, x: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_tan*(rop, x: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_log*(rop, x: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_exp*(rop, x: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_const_log2*(rop: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_const_euler*(rop: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_const_catalan*(rop: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_const_pi*(rop: mpfr_t, rnd: mpfr_rnd_t): cint {.importc.}
-proc mpfr_custom_get_size*(prec: mpfr_prec_t): csize_t {.importc.}
-proc mpfr_custom_init*(significand: pointer, prec: mpfr_prec_t) {.importc.}
-proc mpfr_custom_init_set*(x: mpfr_t, kind: mpfr_kind_t, exp: mpfr_exp_t, prec: mpfr_prec_t, significand: pointer) {.importc.}
-proc mpfr_custom_get_kind*(x: mpfr_t): cint {.importc.}
-proc mpfr_custom_get_significand*(x: mpfr_t): pointer {.importc.}
-proc mpfr_custom_get_exp*(x: mpfr_t): mpfr_exp_t {.importc.}
-proc mpfr_custom_move*(x: mpfr_t, new_position: pointer) {.importc.}
-proc set_precision*(prec_in_bits: int) = mpfr_precision = prec_in_bits
-proc set_digits*(n: int) = mpfr_digits = n
-proc init_val*(x: mpfr_t, v: float) =
-proc init_val*(x: mpfr_t, v: string) =
-proc is_init*(x: mpfr): bool = x.mpfr_prec != 0
-proc reset*(x: var mpfr) = x.mpfr_prec = 0
-proc is_notinit*(x: mpfr): bool = x.mpfr_prec == 0
-proc with_val*(x: mpfr, value: float = 0.0): mpfr = discard mpfr_set_d(x, value.cdouble, mpfr_rand)
-proc set*(x: var mpfr, y: mpfr) = discard mpfr_set(x, y, mpfr_rand)
-proc zero*(x: var mpfr) = mpfr_set_zero(x) # x=0
-proc swap*(x, y: mpfr) = mpfr_swap(x, y)
-proc `:=`*(x: var mpfr, y: mpfr) = discard mpfr_set(x, y, mpfr_rand)
-proc newMpfr*(): mpfr =
-proc `=`*(a:var mpfr, b:mpfr) =
-proc clone*(x: mpfr):mpfr =
-proc newMpfr*(value: string): mpfr = init_val(result, value)
-proc newMpfr*(value: float): mpfr = init_val(result, value)
-proc newMpfr*(x: mpfr): mpfr = result = x
-proc set_prec*(x: var mpfr, prec: int) = mpfr_set_prec(x, prec.mpfr_prec_t)
-proc get_exp_range*: (int, int) = (mpfr_get_emin().int, mpfr_get_emax().int)
-proc itom*(i: int): mpfr = result = newMpfr(); discard mpfr_set_si(result,i.clong, mpfr_rand)
-proc ftom*(f: float): mpfr = result = newMpfr(); discard mpfr_set_d(result, f.cdouble, mpfr_rand)
-proc stom*(s: string): mpfr = result = newMpfr(); discard mpfr_set_str( result, s.cstring, 10, mpfr_rand)
-converter toMpfr*(i:int):mpfr = i.itom
-converter toMpfr*(f:float):mpfr = f.ftom
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_2">仕様と使い分け</h2>
+<p><code>newMpfr</code> は文字列や浮動小数点値から実数を作り、<code>newCmpfr</code> は実部・虚部をまとめます。精度と丸めはMPFR側の設定に従い、任意精度でも一般に誤差はあります。演算の費用は値の精度に依存します。現行のリンク指定はLinux x86-64の共有ライブラリ絶対パスを含み、macOSの3構成ではリンクできませんでした。外部依存が不要な固定幅なら <a href="../numeric/float128.html">Float128</a> を参照してください。</p>
+<p>高精度実数には外部MPFRが必要です。剰余計算には別のライブラリを使えます。 <a href="../../modint.html">剰余演算にはModint</a></p>
   </main>
 </body>
 </html>

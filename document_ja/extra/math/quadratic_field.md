@@ -1,68 +1,35 @@
-# quadratic_field
+# 二次拡大の元（Quadratic Field）
 
-このページは自動生成された下書きです。
+> Nim 1.6.20でこの例をコンパイルすると型名の解決に失敗します。Nim 2.2系を使用してください。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+剰余係数の組で a+b√d を表し、√d の二乗を d に置き換えて計算します。平方根の浮動小数点近似は必要ありません。
 
-## import
+## 最小例
 
-    import atcoder/extra/math/quadratic_field
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。
 
-## 公開 API
+```nim
+import atcoder/modint
+import atcoder/extra/math/quadratic_field
 
-    const ATCODER_QUADRATIC_FIELD_HPP* = 1
-    type QF*[T; d: static[int]] = object # a + b * sqrt(5)
-    proc `$`*(x: QF): string =
-    proc init*[Q: QF](self: typedesc[Q]; a: SomeInteger, b = 0):Q =
-    proc init*[Q: QF](self: typedesc[Q]; a: Q.T, b = Q.T.init(0)):Q =
-    template `{}`*[M: static[int]](t: typedesc[StaticModInt[M]], d: static[int]): typedesc = QF[StaticModInt[M], d]
-    proc `+=`*(x: var QF, y: QF) = x.a += y.a;x.b += y.b
-    proc `-=`*(x: var QF, y: QF) = x.a -= y.a;x.b -= y.b
-    proc `+`*(x, y:QF):QF = result = x; result += y
-    proc `-`*(x, y:QF):QF = result = x; result -= y
-    proc `*`*(x, y:QF):QF = QF.init(x.a * y.a + x.b * y.b * QF.d, x.a * y.b + x.b * y.a)
-    proc `*=`*(x: var QF, y: QF) = x = x * y
-    proc inv*(x: QF):QF =
-    let t = x.a * x.a - x.b * x.b * QF.d
-    proc `/=`*(x: var QF, y: QF) =
-    proc `/`*(x, y:QF):QF = result = x; result /= y
-    proc `-`*(x:QF):QF = QF.init(-x.a, -x.b) # dummy
-    proc pow*[T: QF](x: T, n:int):T =
-    proc `^`*[T: QF](x: T, n:int):T = pow(x, n)
-    proc get_pow2_root*[Q: QF](): tuple[g: Q, m, r: int] =
-    proc `+`*(x:SomeInteger, y:QF):QF = QF.init(x) + y
-    proc `+`*(x:QF, y:SomeInteger):QF = x + QF.init(y)
-    proc `-`*(x:SomeInteger, y:QF):QF = QF.init(x) - y
-    proc `-`*(x:QF, y:SomeInteger):QF = x - QF.init(y)
-    proc `*`*(x:SomeInteger, y:QF):QF = QF.init(x) * y
-    proc `*`*(x:QF, y:SomeInteger):QF = x * QF.init(y)
-    proc `/`*(x:SomeInteger, y:QF):QF = QF.init(x) / y
-    proc `/`*(x:QF, y:SomeInteger):QF = x / QF.init(y)
-    proc `+=`*(x: var QF, y: SomeInteger) = x += QF.init(y)
-    proc `-=`*(x: var QF, y: SomeInteger) = x -= QF.init(y)
-    proc `*=`*(x: var QF, y: SomeInteger) = x *= QF.init(y)
-    proc `/=`*(x: var QF, y: SomeInteger) = x /= QF.init(y)
-    proc `+`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) + y
-    proc `+`*[T;d:static[int]](x:QF[T, d], y:T):QF = x + QF.init(y)
-    proc `-`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) - y
-    proc `-`*[T;d:static[int]](x:QF[T, d], y:T):QF = x - QF.init(y)
-    proc `*`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) * y
-    proc `*`*[T;d:static[int]](x:QF[T, d], y:T):QF = x * QF.init(y)
-    proc `/`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) / y
-    proc `/`*[T;d:static[int]](x:QF[T, d], y:T):QF = x / QF.init(y)
-    proc `+=`*[T;d:static[int]](x: var QF[T, d], y: T) = x += QF.init(y)
-    proc `-=`*[T;d:static[int]](x: var QF[T, d], y: T) = x -= QF.init(y)
-    proc `*=`*[T;d:static[int]](x: var QF[T, d], y: T) = x *= QF.init(y)
-    proc `/=`*[T;d:static[int]](x: var QF[T, d], y: T) = x /= QF.init(y)
+type
+  Mint = modint998244353
+  E = QF[Mint, 3]
 
-## 概要
+let r = E.init(0, 1)
+let x = E.init(2, 1)
+doAssert (r * r).a == Mint(3)
+doAssert (r * r).b == Mint(0)
+let unit = x * x.inv()
+doAssert unit.a == Mint(1) and unit.b == Mint(0)
+```
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 使い方と前提
 
-## 使用例
+`QF[T,d]` の T は係数型、d はコンパイル時の整数です。`E.init(a,b)` で二つの成分を初期化し、公開フィールド `a`・`b` で係数を取得できます。加減算と乗算は係数型の演算だけで行います。逆元と除算にはノルム a²−db² の逆元が必要です。
 
-TODO: 使用例を追加してください。
+剰余体で d が平方非剰余なら二次拡大体になります。このモジュールは d の平方非剰余性を検査しません。d が平方剰余の場合は非零でも逆元を持たない元があります。`pow` は非負整数指数を使います。加減乗算は定数回の係数演算、逆元には係数型での逆元計算、累乗には指数に対し対数回の乗算が必要です。
 
-## 注意
+実数係数の近似畳み込みには [FFT](fft.html)、通常の剰余係数列には [NTT](ntt.html) を参照してください。
 
-TODO: 制約、前提条件、落とし穴を記述してください。
+掲載例は Nim 2.2.4／2.2.10 の refc・ORC で確認済みです。Nim 1.6.20 では型付きの `init` 宣言の解決時に失敗します。

@@ -1,0 +1,32 @@
+# Minimum-cost flow with negative edges
+
+Find the minimum cost for the amount of source-to-sink flow that can be routed. Choose the initial potential computation to match the cost signs and the graph structure.
+
+## Minimal example with a negative edge in a DAG
+
+```nim
+import atcoder/extra/graph/mincostflow_generalized
+
+var g = initMCFGraph[int, int, GRAPHTYPE_DAG](3)
+g.add_edge(0, 1, 2, -3)
+g.add_edge(1, 2, 2, 1)
+g.add_edge(0, 2, 1, 4)
+let (amount, cost) = g.flow(0, 2, 3)
+doAssert (amount, cost) == (3, 0)
+```
+
+## API and requirements
+
+Create a graph with `initMCFGraph[Cap, Cost, Mode](n)` and add edges with `add_edge(u, v, cap, cost)`. Use zero-based vertices, distinct source and sink, and nonnegative capacities and flow limits. `flow(s, t, limit)` returns `(cap, cost)`. If the returned amount is less than limit, the requested amount could not be sent.
+
+- `GRAPHTYPE_POSITIVEEDGE` requires nonnegative original edge costs.
+- `GRAPHTYPE_DAG` permits negative costs on a directed acyclic input graph.
+- `GRAPHTYPE_GENERAL` initializes potentials with Bellman–Ford-style relaxation. Use it on inputs without negative cycles.
+
+Both `flow` and `slope` modify the residual flow. For a separate query, start from a fresh graph or clear its flow with `reset()`. Distances, potentials and cost products must fit the chosen integer types. Residual storage takes O(V+E) space. Running time depends on the number of shortest augmenting paths. The DAG and GENERAL initialization costs are O(V+E) and O(VE), respectively.
+
+### Current slope limitation
+
+If the first marginal cost is −1, the current implementation drops the origin `(0, 0)`. In the DAG consisting of a single edge of capacity 1 and cost −1, `slope(0, 1, 1)` returns only the point `(1, -1)`. If you only need the total flow and cost, use `flow`.
+
+For nonnegative costs, prefer [ACL MinCostFlow](../../mincostflow.html). For per-vertex balances or edge lower bounds, see [minimum-cost B-flow](bflow.html).

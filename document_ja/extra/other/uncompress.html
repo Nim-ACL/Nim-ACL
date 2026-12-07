@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>uncompress</title>
+  <title>zlib・gzipデータの展開</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,34 +65,36 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="uncompress">uncompress</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/other/uncompress
+  <main id="content">
+<span class="legacy-reference-anchor" id="uncompress" aria-hidden="true"></span>
+<h1 id="zlibgzip">zlib・gzipデータの展開</h1>
+<p>zlibまたはgzipのバイト列をzlibライブラリで展開する。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_1">制約の再現</h2>
+<blockquote>
+<p><strong>外部依存・環境制約</strong> libz.so.1が必要です。検証用macOSではロードに失敗しました。 3版とも実行PASSに含めていません。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">uncompress</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">compressed</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;</span><span class="tok-escape">\x78</span><span class="tok-escape">\x9c</span><span class="tok-escape">\x4b</span><span class="tok-escape">\x4c</span><span class="tok-escape">\x4a</span><span class="tok-escape">\x06</span><span class="tok-escape">\x00</span><span class="tok-escape">\x02</span><span class="tok-escape">\x4d</span><span class="tok-escape">\x01</span><span class="tok-escape">\x27</span><span class="tok-string">&quot;</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">uncompress</span><span class="tok-punctuation">(</span><span class="tok-identifier">compressed</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;abc&quot;</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_UNCOMPRESS_HPP* = 1
-proc inflate*(strm: var ZStream, flush: cint): cint{.cdecl, dynlib: libz, importc: "inflate".}
-proc inflateEnd*(strm: var ZStream): cint{.cdecl, dynlib: libz, importc: "inflateEnd".}
-proc inflateInit2u*(strm: var ZStream, windowBits: cint, version: cstring, streamSize: cint): cint{.cdecl, dynlib: libz, importc: "inflateInit2_".}
-proc uncompress*(sourceBuf: cstring, sourceLen: Natural): string =
-let n = if d.len == 0: sourceLen*2 else: d.len*2
-proc uncompress*(sourceBuf: string):string = uncompress(sourceBuf, sourceBuf.len)
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_2">仕様と使い分け</h2>
+<p><code>uncompress</code> は圧縮バイト列と長さ、または文字列を受け取ります。戻り値は展開済みのバイト列です。zlibが入力を読みながら、出力バッファを必要に応じて倍増します。時間は圧縮入力と展開した出力の量に依存し、メモリは展開量に比例します。現行コードは <code>libz.so.1</code> を指定しており、macOSではコンパイル後のロードが3版とも失敗しました。</p>
+<p>圧縮解除の例には対応する共有ライブラリが必要です。 <a href="../../guide/installation.html">導入手順</a></p>
   </main>
 </body>
 </html>

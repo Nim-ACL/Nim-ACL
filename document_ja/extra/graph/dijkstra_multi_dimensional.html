@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>dijkstra_multi_dimensional</title>
+  <title>多次元状態の非負重み最短路</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,30 +65,45 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="dijkstra_multi_dimensional">dijkstra_multi_dimensional</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/graph/dijkstra_multi_dimensional
+  <main id="content">
+<span class="legacy-reference-anchor" id="dijkstra_multi_dimensional" aria-hidden="true"></span>
+<h1 id="_1">多次元状態の非負重み最短路</h1>
+<p>タプルで表す状態を非負重みの遷移で探索する試作。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">制約の再現</h2>
+<blockquote>
+<p><strong>既知の不具合の再現</strong> v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。 座標を頂点IDへ変換でき、辺の重みが非負なら <a href="dijkstra.html">Dijkstra</a> を使えます。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">dijkstra_multi_dimensional</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">sequtils</span><span class="tok-punctuation">,</span> <span class="tok-identifier">sets</span><span class="tok-punctuation">,</span> <span class="tok-identifier">tables</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">type</span> <span class="tok-identifier">Grid</span> <span class="tok-operator">=</span> <span class="tok-keyword">object</span>
+  <span class="tok-identifier">dim</span><span class="tok-punctuation">:</span> <span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">template</span> <span class="tok-identifier">Weight</span><span class="tok-punctuation">(</span><span class="tok-identifier">_</span><span class="tok-punctuation">:</span> <span class="tok-identifier">typedesc</span><span class="tok-punctuation">[</span><span class="tok-identifier">Grid</span><span class="tok-punctuation">]</span> <span class="tok-keyword">or</span> <span class="tok-identifier">Grid</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">typedesc</span> <span class="tok-operator">=</span> <span class="tok-identifier">int</span>
+<span class="tok-keyword">template</span> <span class="tok-identifier">P</span><span class="tok-punctuation">(</span><span class="tok-identifier">_</span><span class="tok-punctuation">:</span> <span class="tok-identifier">typedesc</span><span class="tok-punctuation">[</span><span class="tok-identifier">Grid</span><span class="tok-punctuation">]</span> <span class="tok-keyword">or</span> <span class="tok-identifier">Grid</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">typedesc</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span>
+
+
+<span class="tok-keyword">iterator</span> <span class="tok-identifier">adj</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Grid</span><span class="tok-punctuation">;</span> <span class="tok-identifier">distance</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">;</span> <span class="tok-identifier">p</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Grid</span><span class="tok-operator">.</span><span class="tok-identifier">P</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Grid</span><span class="tok-operator">.</span><span class="tok-identifier">P</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span>
+  <span class="tok-keyword">if</span> <span class="tok-identifier">p</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">+</span><span class="tok-number">1</span> <span class="tok-operator">&lt;</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">dim</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span> <span class="tok-keyword">yield</span> <span class="tok-punctuation">(</span><span class="tok-identifier">distance</span><span class="tok-operator">+</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-identifier">p</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-operator">+</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-identifier">p</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+  <span class="tok-keyword">if</span> <span class="tok-identifier">p</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-operator">+</span><span class="tok-number">1</span> <span class="tok-operator">&lt;</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">dim</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span> <span class="tok-keyword">yield</span> <span class="tok-punctuation">(</span><span class="tok-identifier">distance</span><span class="tok-operator">+</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-identifier">p</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">p</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-operator">+</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">dist</span> <span class="tok-operator">=</span> <span class="tok-identifier">dijkstra</span><span class="tok-punctuation">(</span><span class="tok-identifier">Grid</span><span class="tok-punctuation">(</span><span class="tok-identifier">dim</span><span class="tok-punctuation">:</span> <span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-number">100</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">dist</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">4</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_DIJKSTRA_MULTI_DIMENSIONAL* = 1
-macro TupleSeq*(lens: tuple; init):untyped =
-proc dijkstra*[G:GraphIterativeC](g:G, s:g.P or openArray[g.P], limit = G.Weight.inf):auto =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">仕様と使い分け</h2>
+<p><code>adj(g,d,p)</code> は現在の距離dと状態pを受け、次の絶対距離と状態を列挙します。<code>dim</code> を持つ実装ではタプル添字の配列を使い、その他ではテーブルを使う構成です。二分ヒープを使うため、探索費用は生成した遷移とヒープへの追加回数に依存します。掲載の独立した型定義は3版とも型制約の解決で失敗しました。通常のグラフなら <a href="dijkstra.html">Dijkstra</a> を使用できます。</p>
+<p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="dijkstra.html">Dijkstra</a></p>
   </main>
 </body>
 </html>

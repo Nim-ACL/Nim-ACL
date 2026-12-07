@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>link_cut_tree</title>
+  <title>動的森のパス集約（Link-Cut Tree）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,39 +65,52 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="link_cut_tree">link_cut_tree</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/structure/link_cut_tree
+  <main id="content">
+<span class="legacy-reference-anchor" id="link_cut_tree" aria-hidden="true"></span>
+<h1 id="link-cut-tree">動的森のパス集約（Link-Cut Tree）</h1>
+<p>森の辺を追加・削除しながら、つながっている二頂点間のパスを集約します。辺が変わる場合に使います。固定した木のパスや部分木が対象なら <a href="../tree/heavy_light_decomposition.html">Heavy-Light Decomposition</a> も参照してください。</p>
+<h2 id="v053">v0.5.3 のコンパイル失敗を再現する</h2>
+<p>この経路はv0.5.3ではノードの代入をコンパイルできません。木が固定なら <a href="../tree/heavy_light_decomposition.html">Heavy-Light Decomposition</a> の例を使用できます。</p>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">link_cut_tree</span>
+
+<span class="tok-keyword">proc</span> <span class="tok-identifier">merge</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">forest</span> <span class="tok-operator">=</span> <span class="tok-identifier">initLinkCutTree</span><span class="tok-punctuation">(</span><span class="tok-identifier">merge</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">alloc</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">b</span> <span class="tok-operator">=</span> <span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">alloc</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">c</span> <span class="tok-operator">=</span> <span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">alloc</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">link</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">link</span><span class="tok-punctuation">(</span><span class="tok-identifier">b</span><span class="tok-punctuation">,</span> <span class="tok-identifier">c</span><span class="tok-punctuation">)</span>
+
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">evert</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">expose</span><span class="tok-punctuation">(</span><span class="tok-identifier">c</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">c</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span> <span class="tok-operator">==</span> <span class="tok-number">10</span>
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">evert</span><span class="tok-punctuation">(</span><span class="tok-identifier">b</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">cut</span><span class="tok-punctuation">(</span><span class="tok-identifier">c</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">get_root</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">)</span> <span class="tok-operator">!=</span> <span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">get_root</span><span class="tok-punctuation">(</span><span class="tok-identifier">c</span><span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_LINK_CUT_TREE_HPP* = 1
-type LinkCutTree*[ST:SplayTreeType] = object
-proc expose*[ST](self:LinkCutTree[ST], t:ST.Node):auto {.discardable.} =
-proc link*[ST](self:LinkCutTree[ST], child, parent:ST.Node) =
-proc cut*[ST](self:LinkCutTree[ST], child:ST.Node) =
-proc evert*[ST](self:LinkCutTree[ST], t:ST.Node) =
-proc lca*[ST](self:LinkCutTree[ST], u, v:ST.Node):auto =
-proc get_kth*[ST](self:LinkCutTree[ST], x:ST.Node, k:int):auto =
-proc get_root*[ST](self:LinkCutTree[ST], x:ST.Node):auto =
-proc initLinkCutTree*[T](f:static[proc(a, b:T):T], s:static[proc(a:T):T], M1:T):auto =
-proc initLinkCutTree*[T](f:static[proc(a, b:T):T], M1:T):auto =
-proc alloc*[ST](self:var LinkCutTree[ST], x:ST.D):ST.Node =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<h2 id="_1">使い方と前提</h2>
+<p><code>alloc(x)</code> で各頂点を作り、<code>link(child,parent)</code> で異なる木を結びます。結ぶ前に必要に応じて <code>evert(child)</code> で child を根にしてください。<code>cut(child)</code> は現在の根から見た child とその親の辺を外します。対象の辺が分かっている場合は親側を根にしてから切断できます。森に閉路を作らないこと、切る辺が現にあることが前提です。</p>
+<p>同じ木のパス u→v を集約するには <code>evert(u)</code>、<code>expose(v)</code> の順で呼び、<code>v.sum</code> を読みます。必要なら <code>get_root</code> で連結を先に判定します。集約演算は結合的で、単位元が必要です。パスの向きに依存する演算には、反転に対応する関数も渡します。<code>link</code>・<code>cut</code>・<code>evert</code>・<code>expose</code> はsplayによる償却 O(log n)、頂点の保存領域は O(n) です。</p>
+<p>検証問題は <a href="https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum" target="_blank" rel="noopener">頂点加算とパス和</a> です。</p>
+<p><a href="../../guide/trees.html">辺が変わるグラフと過去の連結性を扱うライブラリの選び方</a></p>
   </main>
 </body>
 </html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nimバージョンと検証範囲</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">本文へ移動</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="nim">Nimバージョンと検証範囲</h1>
+<p>このサイトは公開済みv0.5.3の仕様を扱います。</p>
+<span class="legacy-reference-anchor" id="2026-12-03" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="fps" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-1620" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_1">前提条件・使い分け</h2>
+<p>文書の例は版・構成に依存します。新しいNimで動作した例が全てNim 1.6.20でも動くとは限りません。例の制約と外部依存は個別ページを参照してください。</p>
+<!-- V053_EXECUTION_START -->
+<h2 id="v053">v0.5.3の使用例検証</h2>
+<p>C++・ORC・checked構成の結果です。ほかのメモリ管理方式について、この表を根拠に同じ結果とは判定しません。日英で同一のコードは1例として数えます。既知FAILには本体の問題と版・構成依存を含み、API断片や外部依存・入力未指定はSKIPです。</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Nim</th>
+<th role="columnheader" scope="col" style="text-align: right;">実行PASS</th>
+<th role="columnheader" scope="col" style="text-align: right;">既知FAIL</th>
+<th role="columnheader" scope="col" style="text-align: right;">SKIP</th>
+<th role="columnheader" scope="col" style="text-align: right;">未検証</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Nim" role="cell">1.6.20</td>
+<td data-label="実行PASS" role="cell" style="text-align: right;">315</td>
+<td data-label="既知FAIL" role="cell" style="text-align: right;">45</td>
+<td data-label="SKIP" role="cell" style="text-align: right;">26</td>
+<td data-label="未検証" role="cell" style="text-align: right;">0</td>
+</tr>
+<tr role="row">
+<td data-label="Nim" role="cell">2.2.4</td>
+<td data-label="実行PASS" role="cell" style="text-align: right;">349</td>
+<td data-label="既知FAIL" role="cell" style="text-align: right;">11</td>
+<td data-label="SKIP" role="cell" style="text-align: right;">26</td>
+<td data-label="未検証" role="cell" style="text-align: right;">0</td>
+</tr>
+<tr role="row">
+<td data-label="Nim" role="cell">2.2.10</td>
+<td data-label="実行PASS" role="cell" style="text-align: right;">349</td>
+<td data-label="既知FAIL" role="cell" style="text-align: right;">11</td>
+<td data-label="SKIP" role="cell" style="text-align: right;">26</td>
+<td data-label="未検証" role="cell" style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">版・構成による差が確認された例</h3>
+<ul>
+<li>Nim 1.6.20 · <a href="../extra/graph/bflow.html">bflow</a>、<a href="../extra/graph/dijkstra.html">dijkstra</a>、<a href="../extra/graph/dijkstra_radix_heap.html">dijkstra_radix_heap</a>、<a href="../extra/graph/dijkstra_result.html">dijkstra_result</a>、<a href="../extra/graph/graph_template.html">graph_template</a>、<a href="../extra/header/chaemon_header.html">chaemon_header</a>、<a href="../extra/math/factorial.html">factorial</a>、<a href="../extra/math/formal_power_series_differential_equation.html">formal_power_series_differential_equation</a>、<a href="../extra/math/modint61.html">modint61</a>、<a href="../extra/math/multipoint_evaluation_slow.html">multipoint_evaluation_slow</a>、<a href="../extra/math/newton_method.html">newton_method</a>、<a href="../extra/math/ntt_quadratic_field.html">ntt_quadratic_field</a>、<a href="../extra/math/polynomial_taylor_shift.html">polynomial_taylor_shift</a>、<a href="../extra/math/quadratic_field.html">quadratic_field</a>、<a href="../extra/monoid/monoid.html">monoid</a>、<a href="../extra/structure/compressed_dual_fenwicktree_2d.html">compressed_dual_fenwicktree_2d</a>、<a href="../extra/structure/compressed_dual_segtree_2d.html">compressed_dual_segtree_2d</a>、<a href="../extra/structure/compressed_fenwicktree_2d.html">compressed_fenwicktree_2d</a>、<a href="../extra/structure/compressed_range_fenwicktree_2d.html">compressed_range_fenwicktree_2d</a>、<a href="../extra/structure/compressed_segtree_2d.html">compressed_segtree_2d</a>、<a href="../extra/structure/dense_disjoint_sparse_table_2d.html">dense_disjoint_sparse_table_2d</a>、<a href="../extra/structure/dense_dual_segtree_2d.html">dense_dual_segtree_2d</a>、<a href="../extra/structure/dense_segtree_2d.html">dense_segtree_2d</a>、<a href="../extra/structure/dense_sparse_table_2d.html">dense_sparse_table_2d</a>、<a href="../extra/structure/link_cut_tree.html">link_cut_tree</a>、<a href="../extra/structure/monoid_segtree.html">monoid_segtree</a>、<a href="../extra/structure/offline_rectangle_add_point_get.html">offline_rectangle_add_point_get</a>、<a href="../extra/structure/offline_rectangle_add_rectangle_sum.html">offline_rectangle_add_rectangle_sum</a>、<a href="../extra/structure/segtree_2d.html">segtree_2d</a>、<a href="../extra/structure/sparse_dual_segtree_2d.html">sparse_dual_segtree_2d</a>、<a href="../extra/structure/sparse_segtree_2d.html">sparse_segtree_2d</a>、<a href="../extra/structure/splay_tree.html">splay_tree</a></li>
+<li>Nim 2.2.10 · <a href="../extra/math/zeta_transform.html">zeta_transform</a></li>
+<li>Nim 2.2.4 · <a href="../extra/math/zeta_transform.html">zeta_transform</a></li>
+</ul>
+<!-- V053_EXECUTION_END -->
+  </main>
+</body>
+</html>

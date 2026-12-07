@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Bitmask</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="bitmask">Bitmask</h1>
 <h2 id="_1">概要</h2>
 <p>整数1個をbit maskとして扱うためのutilityです。</p>
@@ -328,41 +332,41 @@ pre.nim-line-numbers .code-line::before {
 </ul>
 <h2 id="_4">計算量</h2>
 <p><code>k</code>をset bit数、<code>m</code>を列挙対象のbit数とします。</p>
-<table>
-<thead>
-<tr>
-<th>操作</th>
-<th style="text-align: right;">計算量</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">操作</th>
+<th role="columnheader" scope="col" style="text-align: right;">計算量</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>bit取得・更新</td>
-<td style="text-align: right;"><code>O(1)</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="操作" role="cell">bit取得・更新</td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(1)</code></td>
 </tr>
-<tr>
-<td>bit Slice</td>
-<td style="text-align: right;"><code>O(1)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell">bit Slice</td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(1)</code></td>
 </tr>
-<tr>
-<td><code>seqToBits</code></td>
-<td style="text-align: right;"><code>O(引数数)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>seqToBits</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(引数数)</code></td>
 </tr>
-<tr>
-<td><code>iterBits</code>, <code>bitsToSeq</code></td>
-<td style="text-align: right;"><code>O(k)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>iterBits</code>, <code>bitsToSeq</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(k)</code></td>
 </tr>
-<tr>
-<td><code>allSetBits</code></td>
-<td style="text-align: right;"><code>O(1)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>allSetBits</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(1)</code></td>
 </tr>
-<tr>
-<td>全submask列挙</td>
-<td style="text-align: right;"><code>O(2^m)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell">全submask列挙</td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(2^m)</code></td>
 </tr>
-<tr>
-<td>各submaskの追加領域</td>
-<td style="text-align: right;"><code>O(1)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell">各submaskの追加領域</td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(1)</code></td>
 </tr>
 </tbody>
 </table>
@@ -399,37 +403,37 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-keyword">for</span> <span class="tok-identifier">subsetMask</span> <span class="tok-keyword">in</span> <span class="tok-identifier">subsetMasks</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">uint64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span>
   <span class="tok-keyword">discard</span> <span class="tok-identifier">subsetMask</span>
 </code></pre>
-<table>
-<thead>
-<tr>
-<th>説明的な名前</th>
-<th>既存名</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">説明的な名前</th>
+<th role="columnheader" scope="col">既存名</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>maskFromBitIndices</code></td>
-<td><code>seqToBits</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="説明的な名前" role="cell"><code>maskFromBitIndices</code></td>
+<td data-label="既存名" role="cell"><code>seqToBits</code></td>
 </tr>
-<tr>
-<td><code>bitIndices</code></td>
-<td><code>bitsToSeq</code></td>
+<tr role="row">
+<td data-label="説明的な名前" role="cell"><code>bitIndices</code></td>
+<td data-label="既存名" role="cell"><code>bitsToSeq</code></td>
 </tr>
-<tr>
-<td><code>lowBitsMask</code></td>
-<td><code>allSetBits</code></td>
+<tr role="row">
+<td data-label="説明的な名前" role="cell"><code>lowBitsMask</code></td>
+<td data-label="既存名" role="cell"><code>allSetBits</code></td>
 </tr>
-<tr>
-<td><code>toBitString</code></td>
-<td><code>toBitStr</code></td>
+<tr role="row">
+<td data-label="説明的な名前" role="cell"><code>toBitString</code></td>
+<td data-label="既存名" role="cell"><code>toBitStr</code></td>
 </tr>
-<tr>
-<td><code>submasks</code></td>
-<td><code>subsets(mask)</code></td>
+<tr role="row">
+<td data-label="説明的な名前" role="cell"><code>submasks</code></td>
+<td data-label="既存名" role="cell"><code>subsets(mask)</code></td>
 </tr>
-<tr>
-<td><code>subsetMasks</code></td>
-<td><code>subsets(positions, B)</code></td>
+<tr role="row">
+<td data-label="説明的な名前" role="cell"><code>subsetMasks</code></td>
+<td data-label="既存名" role="cell"><code>subsets(positions, B)</code></td>
 </tr>
 </tbody>
 </table>
@@ -439,6 +443,8 @@ pre.nim-line-numbers .code-line::before {
 <p>新しいコードでは次を推奨します。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">bit</span><span class="tok-operator">/</span><span class="tok-identifier">bitmask</span>
 </code></pre>
+<h2 id="bit_1">重複したbit位置の保留事項</h2>
+<p>位置列に重複がある場合、現在のsubsetsは循環して停止しないことがあります。過去の有限yieldによる検証を再利用し、本体の正規化・拒否は再試行していません。一意と確認した位置列、または整数mask overloadを使ってください。重複入力の契約・採否は未解決のままです。</p>
   </main>
 </body>
 </html>

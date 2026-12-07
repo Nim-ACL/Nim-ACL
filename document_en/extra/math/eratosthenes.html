@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Prime Sieve (Eratosthenes)</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="prime-sieve-eratosthenes">Prime Sieve (Eratosthenes)</h1>
+<h2 id="what-it-does">What it does</h2>
+<p>Reuse a growing prime-divisor table for many small-integer primality,
+factorization and divisor queries.</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="minimal-example">Minimal example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">eratosthenes</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">es</span> <span class="tok-operator">=</span> <span class="tok-identifier">initEratosthenes</span><span class="tok-punctuation">(</span><span class="tok-number">8</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">isPrime</span><span class="tok-punctuation">(</span><span class="tok-number">101</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">factor</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">p</span> <span class="tok-operator">=</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">primeDivisor</span><span class="tok-punctuation">(</span><span class="tok-number">84</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-number">84</span> <span class="tok-keyword">mod</span> <span class="tok-identifier">p</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">divisor</span><span class="tok-punctuation">(</span><span class="tok-number">12</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">6</span><span class="tok-punctuation">,</span> <span class="tok-number">12</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">primes</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">p</span> <span class="tok-keyword">in</span> <span class="tok-identifier">es</span><span class="tok-operator">.</span><span class="tok-identifier">enumPrime</span><span class="tok-punctuation">(</span><span class="tok-number">10</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">primes</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">p</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">primes</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">]</span></span></code></pre>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_6" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_7" aria-hidden="true"></span>
+<h2 id="recommended-apis">Recommended APIs</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col">Contract</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="API" role="cell"><code>initEratosthenes(n=10000)</code></td>
+<td data-label="Contract" role="cell">Prepare a table covering indices below n; exact stored length is not promised</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>es.isPrime(n)</code></td>
+<td data-label="Contract" role="cell">n&gt;=0; false for zero and one</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>es.primeDivisor(n)</code></td>
+<td data-label="Contract" role="cell">One prime divisor of n&gt;=2; not necessarily the smallest</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>es.factor(n)</code></td>
+<td data-label="Contract" role="cell">Prime/exponent pairs for n&gt;=1; one gives an empty sequence; do not require a particular factor order</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>es.divisor(n)</code></td>
+<td data-label="Contract" role="cell">Sorted positive divisors of n&gt;=1</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>es.getPrime(i)</code> / <code>es[i]</code></td>
+<td data-label="Contract" role="cell">The zero-based ith prime, i&gt;=0; may grow the table</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>es.enumPrime(P)</code></td>
+<td data-label="Contract" role="cell">Primes up to and including a finite P in increasing order; iteration can stop early</td>
+</tr>
+</tbody>
+</table>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<h2 id="preconditions-and-complexity">Preconditions and complexity</h2>
+<p>Queries take a var receiver because they can expand the table. With maximum
+allocated length M, construction and geometric growth take O(M log log M)
+total work and O(M) storage. A primality/divisor-table lookup is O(1) only
+when no expansion is needed. Getting an already enumerated prime is O(1);
+a request beyond the current table adds construction work.</p>
+<p>Without expansion, factorization takes at most O(log n) divisions. Enumerating
+divisors additionally generates and sorts the divisor list: O(tau log tau)
+work for tau divisors. Prime iteration scans odd integers up to P as well as
+paying any table growth; it is not an O(1)-per-prime generator.</p>
+<p>The table stores int32 entries. Indices, doubling and p*p intermediates must
+be representable and allocation must fit the environment. The table is not
+a replacement for large 64-bit integer primality/factorization. Do not mutate
+its public table fields to bypass these invariants.</p>
+<p><code>primeDivisor(12)</code> can return 3 in this implementation. Calling the table a
+smallest-prime-factor table would impose a contract it does not provide.</p>
+<h2 id="alternatives-and-validation">Alternatives and validation</h2>
+<p><code>static_eratosthenes</code> uses a compile-time bound N and a fixed 0..N array.
+Both modules have an Eratosthenes type/factory; qualify constructors when
+importing both. The test <code>tests/documentation/sieve_selection.nim</code> compares
+factorizations and sorted divisors of 128 positive integers with independent
+trial arithmetic. It also checks selected iteration limits. This is not an
+integer-width boundary certificate.</p>
+<p><a href="../../guide/number_theory.html">Number theory guide</a> ·
+<a href="factorization.html">Large-integer factorization</a> ·
+<a href="https://info.atcoder.jp/entry/algorithm_lectures/prime_sieve" target="_blank" rel="noopener">AAL prime sieve</a></p>
+  </main>
+</body>
+</html>

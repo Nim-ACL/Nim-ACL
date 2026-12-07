@@ -1,63 +1,24 @@
-# binary_tree_utils
+# 順序付き二分木の検索補助
 
-このページは自動生成された下書きです。
+順序付き集合・辞書の木に対して境界検索や順位アクセスを行う。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 制約の再現
 
-## import
+> **既知の不具合の再現** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。
 
-    import atcoder/extra/structure/binary_tree_utils
+```nim
+import atcoder/extra/structure/[binary_tree_utils, set_map_by_randomized_binary_search_tree]
 
-## 公開 API
+var s = initSortedSet[int]()
+s.incl 4
+s.incl 9
+doAssert s.contains(4)
+doAssert not s.contains(7)
+doAssert s.getKey(s.lower_bound(7)) == 9
+```
 
-    const ATCODER_BINARY_TREE_UTILS_HPP* = 1
-    type SomeSortedTree* = concept x, type T
-    type SomeSortedSet* = concept x, type T
-    type SomeSortedMap* = concept x, type T
-    type SomeSortedMultiSet* = concept x, type T
-    type SomeSortedMultiMap* = concept x, type T
-    type hasSplay* = concept x, type T
-    proc begin*[T:SomeSortedTree](self: T):T.Node = self.tree.begin()
-    proc getKey*[T:SomeSortedTree](self: T, t:T.Node):auto =
-    template calc_comp*[T:SomeSortedTree](self:T, x, y:T.K):bool =
-    proc lower_bound*[T:SomeSortedTree](self: var T, t:var T.Node, x:T.K):T.Node =
-    proc lower_bound*[T:SomeSortedTree](self:var T, x:T.K):T.Node =
-    proc upper_bound*[T:SomeSortedTree](self: var T, t:var T.Node, x:T.K):T.Node =
-    proc upper_bound*[T:SomeSortedTree](self: var T, x:T.K):T.Node =
-    proc find*[T:SomeSortedTree](self:var T, x:T.K):T.Node =
-    proc contains*[T:SomeSortedTree](self: var T, x:T.K):bool =
-    proc insert*[T:SomeSortedMultiSet](self: var T, x:T.K):T.Node =
-    proc insert*[T:SomeSortedMultiMap](self: var T, x:(T.K, T.V)):T.Node =
-    proc insert*[T:SomeSortedSet](self: var T, x:T.K):T.Node =
-    proc insert*[T:SomeSortedMap](self: var T, x:(T.K, T.V)):T.Node =
-    proc incl*[T:SomeSortedSet | SomeSortedMultiSet](self:var T, x:T.K):T.Node =
-    proc incl*[T:SomeSortedMap | SomeSortedMultiMap](self:var T, x:(T.K, T.V)):T.Node =
-    template getAddr*[T:SomeSortedMap](self:var T, x:T.K):auto =
-    template `[]`*[T:SomeSortedMap](self: var T, x:T.K):auto =
-    proc `[]=`*[T:SomeSortedMap](self: var T, x:T.K, v:T.V) =
-    proc erase*[T:SomeSortedSet or SomeSortedMap](self: var T, x:T.K):T.Node =
-    proc erase*[T:SomeSortedMultiSet or SomeSortedMultiMap](self: var T, lb, ub:T.Node):T.Node =
-    proc erase*[T:SomeSortedMultiSet or SomeSortedMultiMap](self: var T, x:T.K):T.Node =
-    proc erase*[T:SomeSortedTree](self: var T, t:T.Node):T.Node = self.tree.erase(t)
-    proc excl*[T:SomeSortedTree](self: var T, x:T.K):T.Node = self.erase(x)
-    proc excl*[T:SomeSortedTree](self: var T, t:T.Node):T.Node = self.erase(t)
-    proc kth_element*[T:SomeSortedTree](self: var T, t:T.Node, k:int):T.Node =
-    proc kth_element*[T:SomeSortedTree](self: var T, k:int):T.Node =
-    proc `{}`*[T:SomeSortedTree](self: var T, k:int):T.Node =
-    proc index*[T:SomeSortedTree](self:T, t:T.Node):int =
-    proc distance*[T:SomeSortedTree](self:T, t1, t2:T.Node):int =
-    iterator items*[T:SomeSortedSet or SomeSortedMultiSet](self:T):T.K =
-    iterator pairs*[T:SomeSortedMap or SomeSortedMultiMap](self:T):(T.K, T.V) =
-    proc `end`*[Tree:SomeSortedTree](self:Tree):Tree.Node = self.End
+## 仕様と使い分け
 
-## 概要
+`lower_bound`、`upper_bound`、`contains`、`kth_element` などを対応する木に適用します。探索コストは木の高さ、または木が提供するsplay操作に依存します。木の構造や比較規則は利用するバックエンドが提供します。下の旧RBST集合と組み合わせた対照は3版とも型の実体化で失敗しました。単に自作ノードの前後へ移動する場合は [二分木の走査と順位](binary_tree_node_utils.html) を参照してください。
 
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 [順序付き集合](sorted_set_map.html)

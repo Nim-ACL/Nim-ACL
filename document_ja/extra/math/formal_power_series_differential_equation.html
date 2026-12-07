@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>formal_power_series_differential_equation</title>
+  <title>形式的べき級数で解く微分方程式</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,29 +65,42 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="formal_power_series_differential_equation">formal_power_series_differential_equation</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/math/formal_power_series_differential_equation
+  <main id="content">
+<span class="legacy-reference-anchor" id="formal_power_series_differential_equation" aria-hidden="true"></span>
+<h1 id="_1">形式的べき級数で解く微分方程式</h1>
+<blockquote>
+<p>この例はNim 1.6.20のORCでassertが失敗します。Nim 2.2系を使用してください。</p>
+</blockquote>
+<p>初期値と右辺、その導関数から、解の先頭の係数を求める。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">最小例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">formal_power_series</span><span class="tok-punctuation">,</span> <span class="tok-identifier">formal_power_series_differential_equation</span><span class="tok-punctuation">,</span> <span class="tok-identifier">ntt</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">FPS</span> <span class="tok-operator">=</span> <span class="tok-identifier">FormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">g</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">:</span> <span class="tok-identifier">FPS</span><span class="tok-punctuation">;</span> <span class="tok-identifier">n</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">FPS</span> <span class="tok-operator">=</span> <span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">pre</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">derivative</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">:</span> <span class="tok-identifier">FPS</span><span class="tok-punctuation">;</span> <span class="tok-identifier">n</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">FPS</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">f</span> <span class="tok-operator">=</span> <span class="tok-identifier">DifferentialEquation</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">,</span> <span class="tok-identifier">derivative</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">f</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">/</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">/</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">6</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_DIFFERENTIAL_EQUATION_HPP* = 1
-proc DifferentialEquation*[T](g, gprime:proc(f: FormalPowerSeries[T], n:int):FormalPowerSeries[T], f0:T, deg:int):FormalPowerSeries[T] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">仕様と使い分け</h2>
+<p><code>DifferentialEquation(g, gprime, f0, deg)</code> は <code>f′=g(f)</code>、<code>f(0)=f0</code> の長さdegの形式的解を求めます。コールバックは級数fと要求長を受け取り、gおよびgの引数に関する導関数を返します。長さを倍増しながら積分・exp・invを使うため、必要な小整数の逆元と対応する畳み込みが必要です。評価回数はO(log deg)段で、コールバックと級数演算の合計が計算量を決めます。代数方程式なら <a href="newton_method.html">Newton法</a> を参照してください。</p>
   </main>
 </body>
 </html>

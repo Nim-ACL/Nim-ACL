@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>`compressed_dual_segtree_2d`</title>
+  <title>登録点への矩形作用・一点取得</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,82 +245,48 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="compressed_dual_segtree_2d"><code>compressed_dual_segtree_2d</code></h1>
-<p><code>atcoder/extra/structure/compressed_dual_segtree_2d</code> の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。</p>
-<h2 id="_1">インポート</h2>
+  <main id="content">
+<span class="legacy-reference-anchor" id="2d-api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="compressed_dual_segtree_2d" aria-hidden="true"></span>
+<h1 id="_1">登録点への矩形作用・一点取得</h1>
+<p>先に登録した疎な整数座標の点だけを対象に、矩形作用と一点取得を行います。座標全体の密な格子は確保しません。</p>
+<h2 id="_2">最小例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">compressed_dual_segtree_2d</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span><span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span><span class="tok-operator">+</span><span class="tok-identifier">b</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span> <span class="tok-operator">=</span> <span class="tok-number">0</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Sum</span> <span class="tok-operator">=</span> <span class="tok-identifier">CommutativeMonoidOf</span><span class="tok-punctuation">(</span><span class="tok-identifier">int64</span><span class="tok-punctuation">,</span><span class="tok-identifier">plus</span><span class="tok-punctuation">,</span><span class="tok-identifier">zero</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mapper</span> <span class="tok-operator">=</span> <span class="tok-keyword">object</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">mapping</span><span class="tok-punctuation">(</span><span class="tok-identifier">_</span><span class="tok-punctuation">:</span><span class="tok-identifier">typedesc</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mapper</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span><span class="tok-identifier">action</span><span class="tok-punctuation">,</span><span class="tok-identifier">value</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span> <span class="tok-operator">=</span> <span class="tok-identifier">value</span><span class="tok-operator">+</span><span class="tok-identifier">action</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">builder</span> <span class="tok-operator">=</span> <span class="tok-identifier">initCompressedDualSegTree2DBuilder</span><span class="tok-punctuation">(</span><span class="tok-identifier">int64</span><span class="tok-punctuation">,</span><span class="tok-identifier">Sum</span><span class="tok-punctuation">,</span><span class="tok-identifier">Mapper</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">builder</span><span class="tok-operator">.</span><span class="tok-identifier">addPoint</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">5</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">10&#39;i64</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">builder</span><span class="tok-operator">.</span><span class="tok-identifier">addPoint</span><span class="tok-punctuation">(</span><span class="tok-number">100</span><span class="tok-punctuation">,</span><span class="tok-number">9</span><span class="tok-punctuation">,</span><span class="tok-number">20&#39;i64</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">builder</span><span class="tok-operator">.</span><span class="tok-identifier">build</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">apply</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">10</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">7&#39;i64</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-punctuation">[</span><span class="tok-operator">-</span><span class="tok-number">5</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">17</span> <span class="tok-keyword">and</span> <span class="tok-identifier">tree</span><span class="tok-punctuation">[</span><span class="tok-number">100</span><span class="tok-punctuation">,</span><span class="tok-number">9</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">20</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">pointCount</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-number">2</span> <span class="tok-keyword">and</span> <span class="tok-keyword">not</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">containsPoint</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="2d-api">2D API 規約</h2>
-<p>座標平面上の点は <code>(x, y)</code> の順で扱います。矩形範囲を指定する API では x 方向の範囲を先、y 方向の範囲を後に指定します。</p>
-<h2 id="api">公開 API</h2>
-<table>
-<thead>
-<tr>
-<th>種別</th>
-<th>シンボル</th>
-<th style="text-align: right;">source line</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>proc</code></td>
-<td><code>initCompressedDualSegTree2DBuilder</code></td>
-<td style="text-align: right;">113</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>addPoint</code></td>
-<td style="text-align: right;">132</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>build</code></td>
-<td style="text-align: right;">161</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>pointCount</code></td>
-<td style="text-align: right;">302</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>containsPoint</code></td>
-<td style="text-align: right;">317</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>apply</code></td>
-<td style="text-align: right;">417</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>get</code></td>
-<td style="text-align: right;">515</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>[]</code></td>
-<td style="text-align: right;">609</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_2">検証</h2>
-<p>関連する tracked test / contract:</p>
-<ul>
-<li><code>tests/extra/structure/compressed_dual_segtree_2d_contract.nim</code></li>
-</ul>
-<h2 id="_3">ソース</h2>
-<ul>
-<li><code>src/atcoder/extra/structure/compressed_dual_segtree_2d.nim</code></li>
-</ul>
+<h2 id="api">構築とAPI</h2>
+<p><code>initCompressedDualSegTree2DBuilder(S,FM,Mapper)</code>、<code>builder.addPoint(x,y,initialValue)</code>、<code>builder.build()</code> の順で構築します。同じ座標を重複登録するとbuildがValueErrorです。builderは消費せず、点集合を変えて別のtreeをbuildできますが、既存treeに新しい点を追加するAPIではありません。</p>
+<p><code>tree.apply(xLeft,xRight,yLower,yUpper,action)</code> は左閉右開の矩形内の登録点だけに作用します。更新境界を登録点の座標に合わせる必要はありません。<code>get(x,y)</code> / <code>tree[x,y]</code> は登録点の値を返し、未登録点ではValueErrorです。<code>containsPoint(x,y)</code> で登録を確認でき、<code>pointCount()</code> は登録点数です。空の点集合も構築できます。点集合や初期値を後からsetする機能、矩形集約はありません。</p>
+<p>FMは可換モノイドの作用合成、<code>mapping(Mapper,f,x)</code> は単位元と合成に整合する作用です。非可換更新を順番通りに実行する一般のLazy Segment Treeとは異なります。Sの深いコピーやrefの独立保存は保証しません。</p>
+<h2 id="_3">費用と制約</h2>
+<p>N登録点に対し、各x節のy列を別々にsortする構築は $O(N\log^2(N+2))$、保存量は $O(N\log(N+2))$。更新・取得は $O(\log^2(N+2))$、点数は $O(1)$、登録判定は通常のhash tableの想定で平均 $O(1)$ です。群やringは不要で、可換な作用モノイドで足ります。演算・mapping・コピー・hashの費用が大きい場合は加算します。座標・配列長・演算値が型に収まる入力を使ってください。</p>
+<h2 id="_4">使い分け</h2>
+<p>密な格子は <a href="dense_dual_segtree_2d.html">DenseDualSegTree2D</a>、点を先に列挙できない固定格子は <a href="sparse_dual_segtree_2d.html">SparseDualSegTree2D</a> を比較します。逆元を持つ加算ならCompressedDualFenwickTree2Dも選択肢です。回帰: <code>tests/extra/structure/compressed_dual_segtree_2d_contract.nim</code>。</p>
+<h2 id="_5">バージョンと検証範囲</h2>
+<p>この例はNim 2.2.4/2.2.10のC++/refc/checkedで確認します。Nim 1.6.20は既存Monoidのimport/overload曖昧性があるため、この変更で再対応したとは扱いません。既知の同一sourceの失敗を繰り返さず、今回の例の1.6実行はSKIPとします。ライブラリ本体は変更していません。</p>
   </main>
 </body>
 </html>

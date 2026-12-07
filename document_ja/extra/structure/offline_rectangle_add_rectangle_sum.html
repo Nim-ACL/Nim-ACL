@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>`offline_rectangle_add_rectangle_sum`</title>
+  <title>オフラインの矩形加算・セル和</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,72 +245,55 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="offline_rectangle_add_rectangle_sum"><code>offline_rectangle_add_rectangle_sum</code></h1>
-<p><code>atcoder/extra/structure/offline_rectangle_add_rectangle_sum</code> の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。</p>
-<h2 id="_1">インポート</h2>
+  <main id="content">
+<span class="legacy-reference-anchor" id="2d-api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="offline_rectangle_add_rectangle_sum" aria-hidden="true"></span>
+<h1 id="_1">オフラインの矩形加算・セル和</h1>
+<p>整数格子の単位セルに矩形加算を行い、別の矩形内のセル値の和を求めます。登録済みの点集合だけの和ではなく、矩形内の各整数座標セルが対象です。</p>
+<h2 id="_2">動作する有限加法群の例</h2>
+<p>下例は10^9+7を法とする加法群です。重みと群演算の結果は常に <code>0..&lt;Modulus</code> に保ちます。<code>negative</code> は加法的逆元で、逆数ではありません。</p>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">offline_rectangle_add_rectangle_sum</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span>
+<span class="tok-keyword">const</span> <span class="tok-identifier">Modulus</span><span class="tok-operator">=</span><span class="tok-number">1_000_000_007&#39;</span><span class="tok-identifier">u64</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span><span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">uint64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">uint64</span> <span class="tok-operator">=</span>
+  <span class="tok-keyword">let</span> <span class="tok-identifier">value</span><span class="tok-operator">=</span><span class="tok-identifier">a</span><span class="tok-operator">+</span><span class="tok-identifier">b</span>
+  <span class="tok-keyword">if</span> <span class="tok-identifier">value</span><span class="tok-operator">&gt;=</span><span class="tok-identifier">Modulus</span><span class="tok-punctuation">:</span><span class="tok-identifier">value</span><span class="tok-operator">-</span><span class="tok-identifier">Modulus</span> <span class="tok-keyword">else</span><span class="tok-punctuation">:</span><span class="tok-identifier">value</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">uint64</span> <span class="tok-operator">=</span> <span class="tok-number">0&#39;</span><span class="tok-identifier">u64</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">negative</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">:</span><span class="tok-identifier">uint64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">uint64</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span><span class="tok-keyword">if</span> <span class="tok-identifier">a</span><span class="tok-operator">==</span><span class="tok-number">0</span><span class="tok-punctuation">:</span><span class="tok-number">0&#39;</span><span class="tok-identifier">u64</span> <span class="tok-keyword">else</span><span class="tok-punctuation">:</span><span class="tok-identifier">Modulus</span><span class="tok-operator">-</span><span class="tok-identifier">a</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Add</span><span class="tok-operator">=</span><span class="tok-identifier">CommutativeGroupOf</span><span class="tok-punctuation">(</span><span class="tok-identifier">uint64</span><span class="tok-punctuation">,</span><span class="tok-identifier">plus</span><span class="tok-punctuation">,</span><span class="tok-identifier">zero</span><span class="tok-punctuation">,</span><span class="tok-identifier">negative</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">initial</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">xLeft</span><span class="tok-punctuation">:</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-identifier">xRight</span><span class="tok-punctuation">:</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-identifier">yLower</span><span class="tok-punctuation">:</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-identifier">yUpper</span><span class="tok-punctuation">:</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-identifier">weight</span><span class="tok-punctuation">:</span><span class="tok-number">7&#39;</span><span class="tok-identifier">u64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">solver</span><span class="tok-operator">=</span><span class="tok-identifier">initOfflineRectangleAddRectangleSum</span><span class="tok-punctuation">[</span><span class="tok-identifier">Add</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">initial</span><span class="tok-punctuation">,</span><span class="tok-identifier">Add</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">before</span><span class="tok-operator">=</span><span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">addRectangleQuery</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">addRectangle</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">,</span><span class="tok-number">5&#39;</span><span class="tok-identifier">u64</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">after</span><span class="tok-operator">=</span><span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">addRectangleQuery</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">empty</span><span class="tok-operator">=</span><span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">addRectangleQuery</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">answer</span><span class="tok-operator">=</span><span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">solve</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">answer</span><span class="tok-punctuation">[</span><span class="tok-identifier">before</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">42&#39;</span><span class="tok-identifier">u64</span> <span class="tok-keyword">and</span> <span class="tok-identifier">answer</span><span class="tok-punctuation">[</span><span class="tok-identifier">after</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">72&#39;</span><span class="tok-identifier">u64</span> <span class="tok-keyword">and</span> <span class="tok-identifier">answer</span><span class="tok-punctuation">[</span><span class="tok-identifier">empty</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">0&#39;</span><span class="tok-identifier">u64</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">queryCount</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-number">3</span> <span class="tok-keyword">and</span> <span class="tok-identifier">solver</span><span class="tok-operator">.</span><span class="tok-identifier">solve</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-identifier">answer</span>
 </code></pre>
-<h2 id="2d-api">2D API 規約</h2>
-<p>座標平面上の点は <code>(x, y)</code> の順で扱います。矩形範囲を指定する API では x 方向の範囲を先、y 方向の範囲を後に指定します。</p>
-<h2 id="api">公開 API</h2>
-<table>
-<thead>
-<tr>
-<th>種別</th>
-<th>シンボル</th>
-<th style="text-align: right;">source line</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>const</code></td>
-<td><code>ATCODER_EXTRA_STRUCTURE_OFFLINE_RECTANGLE_ADD_RECTANGLE_SUM_HPP</code></td>
-<td style="text-align: right;">2</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>initOfflineRectangleAddRectangleSum</code></td>
-<td style="text-align: right;">482</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>addRectangle</code></td>
-<td style="text-align: right;">540</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>addRectangleQuery</code></td>
-<td style="text-align: right;">574</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>queryCount</code></td>
-<td style="text-align: right;">611</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>solve</code></td>
-<td style="text-align: right;">621</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_2">検証</h2>
-<p>関連する tracked test / contract:</p>
-<ul>
-<li><code>tests/extra/structure/offline_rectangle_add_rectangle_sum_contract.nim</code></li>
-</ul>
-<h2 id="_3">ソース</h2>
-<ul>
-<li><code>src/atcoder/extra/structure/offline_rectangle_add_rectangle_sum.nim</code></li>
-</ul>
+<h2 id="api">推奨API</h2>
+<p><code>initOfflineRectangleAddRectangleSum[CG](initialRectangles,CG)</code>、<code>addRectangle(xLeft,xRight,yLower,yUpper,weight)</code>、<code>addRectangleQuery(xLeft,xRight,yLower,yUpper)</code>、<code>queryCount()</code>、<code>solve()</code> を使います。問い合わせは登録IDを返します。上例の最初の矩形は6セルなので、重み7の和は42です。空の問い合わせは単位元です。</p>
+<h2 id="_3">共通契約・所有権</h2>
+<p>矩形は <code>[xLeft,xRight) × [yLower,yUpper)</code>、端点は各軸で昇順です。初期矩形は全イベントより先に有効になり、その後の追加と問い合わせは登録順で処理します。空更新は効果がありません。<code>solve()</code> は問い合わせID順の新しい回答列を返し、操作列を消費しないため再実行できます。操作をさらに登録した場合も、毎回最初から再計算します。</p>
+<p>CGは可換群で、<code>op</code>、<code>e</code>、<code>inv</code> が結合・単位元・加法的な逆元を表します。Modintの乗法的逆数と、この例の加法的逆元を混同しないでください。参照を含む値のコピーは通常のNimの規則で、独立したdeep cloneではありません。</p>
+<p>Nim 1.6.20は既存Monoid moduleの曖昧性があるため、この例の新しい実行はSKIPです。Nim 2.2.4/2.2.10・C++/refc/checkedの実行例と区別します。本体は変更していません。</p>
+<h2 id="_4">整数とコンパイラの制限</h2>
+<p>内部では符号付き座標を順序を保つuintのrankへ写し、係数を繰り返し加算します。0付近でもrankは約2^(bit幅−1)です。<strong>最終結果がint64に収まるだけでは不十分です。</strong> 小さい座標と重み7、最終結果42の例でも、int64の加法群では係数計算中にOverflowDefectとなるchecked実行を保存しています。必要な全中間値を表現できる群を使ってください。チェックを無効化して符号付きoverflowに依存する方法は勧めません。</p>
+<p>また <code>CommutativeGroupOf(modint998244353,...)</code> をこのnested係数型と組み合わせた最小例は、Nim 2.2.4/2.2.10のコンパイルでSIGSEGVとなりました。Modint全体の非対応とは一般化せず、その例を成功例へ数えていません。上の既存回帰と同じprimitive uint64群では実行できています。コンパイラ本体は変更していません。</p>
+<h2 id="_5">計算量と使い分け</h2>
+<p>Nを初期矩形と全イベントの合計、Bをuintのbit幅とします。係数の自然数倍は最大Bステップで、全体の上界は $O(N\log^2(N+2)+NB)$ 群演算、領域 $O(N\log(N+2))$。固定幅ではBは固定です。値の演算・コピー費用は別に加えます。4隅の係数を <a href="offline_point_add_rectangle_sum.html">OfflinePointAddRectangleSum</a> へ渡す実装で、新しいringやfieldを要求するAPIではありません。</p>
+<p>一点取得だけなら <a href="offline_rectangle_add_point_get.html">OfflineRectangleAddPointGet</a>、重み付き点の静的な和なら <a href="static_rectangle_sum.html">StaticRectangleSum</a> を選びます。契約回帰は <code>tests/extra/structure/offline_rectangle_add_rectangle_sum_contract.nim</code>。その大きなoracleの結果と、このページの小例の確認は別のscopeです。</p>
   </main>
 </body>
 </html>

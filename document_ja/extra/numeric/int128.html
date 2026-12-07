@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>128-bit integer</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <hr>
 <p>title: 128-bit integer
 documentation_of: atcoder/extra/numeric/int128</p>
@@ -269,7 +273,17 @@ C backendとC++ backendの両方で利用できる。</p>
 <p>Nimのidentifierはstyle-insensitiveであるため、従来の <code>Uint128</code>、
 <code>parseUint128</code>、<code>to_Uint128</code> という表記も引き続き利用できる。
 文書上の標準表記は <code>UInt128</code>、<code>parseUInt128</code>、<code>toUInt128</code> とする。</p>
-<h2 id="_1">型</h2>
+<h2 id="_1">最小例</h2>
+<p>2⁶⁴を超える積と、最大値に1を足したときの桁あふれを確認します。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">numeric</span><span class="tok-operator">/</span><span class="tok-identifier">int128</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">n</span> <span class="tok-operator">=</span> <span class="tok-identifier">parseUInt128</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;18446744073709551616&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-operator">$</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span> <span class="tok-operator">*</span> <span class="tok-identifier">toUInt128</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;36893488147419103232&quot;</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">check</span> <span class="tok-operator">=</span> <span class="tok-identifier">overflowingAdd</span><span class="tok-punctuation">(</span><span class="tok-identifier">parseUInt128</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;340282366920938463463374607431768211455&quot;</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">toUInt128</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">check</span><span class="tok-operator">.</span><span class="tok-identifier">overflow</span> <span class="tok-keyword">and</span> <span class="tok-identifier">check</span><span class="tok-operator">.</span><span class="tok-identifier">value</span> <span class="tok-operator">==</span> <span class="tok-identifier">toUInt128</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">floorDiv</span><span class="tok-punctuation">(</span><span class="tok-identifier">parseInt128</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;-7&quot;</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">toInt128</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">toInt128</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+</code></pre>
+<h2 id="_2">型</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">UInt128</span>
 <span class="tok-identifier">Int128</span>
 </code></pre>
@@ -279,7 +293,7 @@ C backendとC++ backendの両方で利用できる。</p>
 <li><code>Int128</code> は128-bit two's-complement表現を用い、範囲は
   <code>-2^127</code> 以上 <code>2^127 - 1</code> 以下。</li>
 </ul>
-<h2 id="_2">生成と変換</h2>
+<h2 id="_3">生成と変換</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">toUInt128</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">toInt128</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">)</span>
 
@@ -296,7 +310,7 @@ C backendとC++ backendの両方で利用できる。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">let</span> <span class="tok-identifier">a</span><span class="tok-punctuation">:</span> <span class="tok-identifier">UInt128</span> <span class="tok-operator">=</span> <span class="tok-number">123</span>
 <span class="tok-keyword">let</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Int128</span> <span class="tok-operator">=</span> <span class="tok-operator">-</span><span class="tok-number">456</span>
 </code></pre>
-<h2 id="_3">基本演算</h2>
+<h2 id="_4">基本演算</h2>
 <p>次の演算を提供する。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-operator">+</span>
 <span class="tok-operator">-</span>
@@ -389,7 +403,7 @@ C backendとC++ backendの両方で利用できる。</p>
 </code></pre>
 <p><code>Int128</code> のbit countとrotationは、その128-bit two's-complement bit列に
 対して行われる。</p>
-<h2 id="_4">文字列変換</h2>
+<h2 id="_5">文字列変換</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">parseUInt128</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">parseInt128</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">)</span>
 <span class="tok-operator">$</span> <span class="tok-identifier">value</span>
@@ -408,7 +422,7 @@ C backendとC++ backendの両方で利用できる。</p>
 </code></pre>
 <p>空文字列、数字を含まない符号だけの文字列、10進数字以外を含む文字列は
 <code>ValueError</code> となる。</p>
-<h2 id="_5">その他</h2>
+<h2 id="_6">その他</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">abs</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">hash</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">)</span>
 
@@ -424,9 +438,9 @@ C backendとC++ backendの両方で利用できる。</p>
 </code></pre>
 <p><code>Int128</code> の負の指数は <code>ValueError</code> となる。
 modular powerで法が0の場合は <code>DivByZeroDefect</code> となる。</p>
-<h2 id="_6">使用例</h2>
+<h2 id="_7">使用例</h2>
 <pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">numeric</span><span class="tok-operator">/</span><span class="tok-identifier">int128</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span></span><span class="code-line">  <span class="tok-identifier">parseUInt128</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;123456789012345678901234567890&quot;</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">b</span> <span class="tok-operator">=</span></span><span class="code-line">  <span class="tok-identifier">parseUInt128</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;9876543210987654321&quot;</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">echo</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-identifier">echo</span> <span class="tok-identifier">a</span> <span class="tok-operator">*</span> <span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-identifier">echo</span> <span class="tok-identifier">a</span> <span class="tok-keyword">div</span> <span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-identifier">echo</span> <span class="tok-identifier">a</span> <span class="tok-keyword">mod</span> <span class="tok-identifier">b</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">overflow</span> <span class="tok-operator">=</span></span><span class="code-line">  <span class="tok-identifier">overflowingMul</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">echo</span> <span class="tok-identifier">overflow</span><span class="tok-operator">.</span><span class="tok-identifier">value</span></span><span class="code-line"><span class="tok-identifier">echo</span> <span class="tok-identifier">overflow</span><span class="tok-operator">.</span><span class="tok-identifier">overflow</span></span></code></pre>
-<h2 id="_7">互換性</h2>
+<h2 id="_8">互換性</h2>
 <p>従来の次のimportは引き続き利用できる。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">int128</span>
 </code></pre>

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Chu-Liu/Edmonds</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="chu-liuedmonds">Chu-Liu/Edmonds</h1>
 <p><code>minimumSpanningTreeArborescence(es, V, start)</code> computes a minimum spanning arborescence of a directed graph.</p>
 <p>The root is <code>start</code>. The algorithm selects exactly one incoming edge for each vertex <code>v != start</code> so that all vertices are reachable from the root and the total edge weight is minimized.</p>
@@ -285,6 +289,9 @@ pre.nim-line-numbers .code-line::before {
 </ul>
 <!-- NIM_ACL_JAPANESE_FACADE_V1 -->
 <h2 id="functional-and-japanese-aliases">Functional and Japanese aliases</h2>
+<blockquote>
+<p><strong>Code fragment</strong> This snippet illustrates the API. Standalone execution was outside the test scope.</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">minimum_arborescence</span>
 
 <span class="tok-keyword">let</span> <span class="tok-identifier">ans</span> <span class="tok-operator">=</span> <span class="tok-identifier">minimumArborescence</span><span class="tok-punctuation">(</span>
@@ -293,6 +300,9 @@ pre.nim-line-numbers .code-line::before {
   <span class="tok-identifier">root</span><span class="tok-punctuation">,</span>
 <span class="tok-punctuation">)</span>
 </code></pre>
+<blockquote>
+<p><strong>Code fragment</strong> This snippet illustrates the API. Standalone execution was outside the test scope.</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-string">&quot;atcoder/extra/ja/graph/最小全域有向木&quot;</span>
 
 <span class="tok-keyword">let</span> <span class="tok-identifier">ans</span> <span class="tok-operator">=</span> <span class="tok-identifier">最小全域有向木</span><span class="tok-punctuation">(</span>

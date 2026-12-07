@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Path queries on dynamic forests (Link-Cut Tree)</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<span class="legacy-reference-anchor" id="link-cut-tree" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="link_cut_tree" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<h1 id="path-queries-on-dynamic-forests-link-cut-tree">Path queries on dynamic forests (Link-Cut Tree)</h1>
+<p>Add and remove edges of a forest and aggregate values along the path between two connected vertices. For a fixed tree, see <a href="../tree/heavy_light_decomposition.html">Heavy-Light Decomposition</a> for path and subtree queries.</p>
+<h2 id="v053-compile-failure-reproducer">v0.5.3 compile-failure reproducer</h2>
+<p>This path cannot compile node assignment in v0.5.3. For a fixed tree, use the <a href="../tree/heavy_light_decomposition.html">Heavy-Light Decomposition example</a>.</p>
+<blockquote>
+<p><strong>Nim version or configuration restriction</strong> The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10.</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">link_cut_tree</span>
+
+<span class="tok-keyword">proc</span> <span class="tok-identifier">merge</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">forest</span> <span class="tok-operator">=</span> <span class="tok-identifier">initLinkCutTree</span><span class="tok-punctuation">(</span><span class="tok-identifier">merge</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">alloc</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">b</span> <span class="tok-operator">=</span> <span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">alloc</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">c</span> <span class="tok-operator">=</span> <span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">alloc</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">link</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">link</span><span class="tok-punctuation">(</span><span class="tok-identifier">b</span><span class="tok-punctuation">,</span> <span class="tok-identifier">c</span><span class="tok-punctuation">)</span>
+
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">evert</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">expose</span><span class="tok-punctuation">(</span><span class="tok-identifier">c</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">c</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span> <span class="tok-operator">==</span> <span class="tok-number">10</span>
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">evert</span><span class="tok-punctuation">(</span><span class="tok-identifier">b</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">cut</span><span class="tok-punctuation">(</span><span class="tok-identifier">c</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">get_root</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">)</span> <span class="tok-operator">!=</span> <span class="tok-identifier">forest</span><span class="tok-operator">.</span><span class="tok-identifier">get_root</span><span class="tok-punctuation">(</span><span class="tok-identifier">c</span><span class="tok-punctuation">)</span>
+</code></pre>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="minimal-example" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="usage-and-requirements">Usage and requirements</h2>
+<p>Build vertices with <code>alloc(x)</code> and join distinct trees using <code>link(child,parent)</code>. Use <code>evert(child)</code> first if needed to make child a root. <code>cut(child)</code> removes the edge from child to its current parent. To remove a known edge, make its parent endpoint the root before cutting. Links must preserve the forest and cuts must refer to existing edges.</p>
+<p>To query a path u→v in the same tree, call <code>evert(u)</code> followed by <code>expose(v)</code>, then read <code>v.sum</code>. Use <code>get_root</code> to check connectivity when needed. Aggregation must be associative with an identity value. Supply the reversal function when the aggregate depends on direction. Links, cuts, rerooting and path exposure use amortized O(log n) splay operations. The nodes use O(n) storage.</p>
+<p>Practice with <a href="https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum" target="_blank" rel="noopener">dynamic tree vertex add and path sum</a>.</p>
+<p><a href="../../guide/trees.html">Choosing how to query changing graphs and past connectivity</a></p>
+  </main>
+</body>
+</html>

@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>mincostflow_lowerbound</title>
+  <title>下限制約付き最小費用流（旧実装）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,36 +65,27 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="mincostflow_lowerbound">mincostflow_lowerbound</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/graph/mincostflow_lowerbound
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_MINCOSTFLOW_LOWERBOUND_HPP* = 1
-type MinCostFlowLowerBound*[Cap, Cost] = object
-proc initMinCostFlowLowerBound*[Cap, Cost, GraphType](V:int):MinCostFlowLowerBound[Cap, Cost] =
-proc add_edge*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], src, dst:int, low, high: Cap, cost:Cost) =
-proc build*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost]) =
-proc can_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost]):bool =
-proc can_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], s, t:int):bool =
-proc max_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], s, t:int):Option[(Cap, Cost)] =
-proc slope*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], s, t:int):Option[seq[(Cap, Cost)]] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+  <main id="content">
+<span class="legacy-reference-anchor" id="mincostflow_lowerbound" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h1 id="_1">下限制約付き最小費用流（旧実装）</h1>
+<p>辺ごとの流量下限を持つ最小費用流の旧実装です。現在のソースは追跡されていない旧経路 <code>lib/graph/mincostflow_generalized</code> を参照します。この互換経路がないクリーンな環境では、公開パス <code>atcoder/extra/graph/mincostflow_lowerbound</code> からの import に失敗します。</p>
+<p>頂点ごとに供給量・需要量を定め、下限と上限を満たす最小費用フローが必要なら、<a href="bflow.html">最小費用B-flow</a> の <code>initBFlow</code>、<code>add_supply</code>、<code>add_demand</code>、<code>add_edge</code>、<code>solve</code> を使います。指定流量 F の始点・終点間フローなら、始点に供給 F、終点に需要 F を置きます。下限がなく、元の辺費用も非負の場合は <a href="../../mincostflow.html">ACL MinCostFlow</a> を利用できます。</p>
+<p>このページは旧URLを維持するための参照です。互換経路を追加しただけで、旧実装の全操作や計算量が検証されたことにはなりません。</p>
+<p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="../../mincostflow.html">標準最小費用流</a></p>
   </main>
 </body>
 </html>

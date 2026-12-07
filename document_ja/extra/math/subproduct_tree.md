@@ -1,27 +1,33 @@
-# subproduct_tree
+# 一次式の積を保持する積木
 
-このページは自動生成された下書きです。
+点列xsから一次式 (x-xs[i]) の積を持つ二分木を作ります。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import atcoder/modint
+import atcoder/extra/math/[ntt, formal_power_series]
+type Mint = modint998244353
+import atcoder/extra/math/subproduct_tree
+let xs = initFormalPowerSeries[Mint](@[1, 2])
+let tree = subproduct_tree(xs)
+doAssert tree.len == 4
+doAssert tree[1] == initFormalPowerSeries[Mint](@[2, -3, 1])
+doAssert tree[2] == initFormalPowerSeries[Mint](@[-1, 1])
+doAssert tree[3] == initFormalPowerSeries[Mint](@[-2, 1])
+doAssert subproduct_tree(newSeq[Mint]())[1] == @[Mint.init(1)]
+```
 
-    import atcoder/extra/math/subproduct_tree
+## 推奨API
 
-## 公開 API
+`let tree=subproduct_tree(xs)` と型推論します。kを点数以上の最小2冪（最低1）とすると、長さ2kのseqでrootはtree[1]、点iの葉はtree[k+i]。tree[0]は使いません。余る葉は定数1です。
 
-    const ATCODER_SUBPRODUCT_TREE_HPP* = 1
-    proc subproduct_tree*[T](xs: FormalPowerSeries[T]): seq[FormalPowerSeries[T]] =
-    var g = newSeqWith(2 * k, initFormalPowerSeries[T](@[1]))
+## 前提条件・注意
 
-## 概要
+係数は既存FormalPowerSeries/畳み込みの条件に従います。空の点列でもrootは定数1。重複点も保持します。返却値は通常のseqであり、rootだけを書き換えて残りの木を自動再計算する動的構造ではありません。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 計算量・使い分け
 
-## 使用例
+点数mに対し高速畳み込みならO(M(m) log m)時間・O(m log m)係数。多点評価の部品で、単に全因子の積だけが必要ならrootを使います。
 
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+[畳み込み・FPS・線形漸化式のガイド](../../guide/polynomials.html) · [検証問題との対応](../../guide/library_checker_coverage.html)

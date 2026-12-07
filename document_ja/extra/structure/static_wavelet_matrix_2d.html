@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>`static_wavelet_matrix_2d`</title>
+  <title>二次元点集合の個数・順序統計</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,75 +245,68 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="static_wavelet_matrix_2d"><code>static_wavelet_matrix_2d</code></h1>
-<p><code>atcoder/extra/structure/static_wavelet_matrix_2d</code> の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。</p>
-<h2 id="_1">ソース上の概要</h2>
-<p>Builds a static multiset of two-dimensional integer points.
-Duplicate points are retained as distinct records.</p>
-<h2 id="_2">インポート</h2>
+  <main id="content">
+<span class="legacy-reference-anchor" id="2d-api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="static_wavelet_matrix_2d" aria-hidden="true"></span>
+<h1 id="_1">二次元点集合の個数・順序統計</h1>
+<p>静的な整数座標の点集合に対して、矩形内の点数、x範囲内のy座標のk番目を求めます。同じ座標の点も別の要素として数えます。重み和を求めるAPIではありません。</p>
+<h2 id="_2">最小例</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">static_wavelet_matrix_2d</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">points</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-identifier">y</span><span class="tok-punctuation">:</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-identifier">y</span><span class="tok-punctuation">:</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-identifier">y</span><span class="tok-punctuation">:</span> <span class="tok-operator">-</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">table</span><span class="tok-operator">=</span><span class="tok-identifier">initStaticWaveletMatrix2D</span><span class="tok-punctuation">(</span><span class="tok-identifier">points</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">table</span><span class="tok-operator">.</span><span class="tok-identifier">pointCount</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-number">3</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">table</span><span class="tok-operator">.</span><span class="tok-identifier">rangeFreq</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-number">2</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">table</span><span class="tok-operator">.</span><span class="tok-identifier">kthSmallest</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span> <span class="tok-operator">-</span><span class="tok-number">4</span>
+<span class="tok-comment"># k is zero-based; selection uses only the x interval.</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">table</span><span class="tok-operator">.</span><span class="tok-identifier">kthLargest</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-number">2</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">empty</span><span class="tok-operator">=</span><span class="tok-identifier">initStaticWaveletMatrix2D</span><span class="tok-punctuation">(</span><span class="tok-identifier">newSeq</span><span class="tok-punctuation">[</span><span class="tok-keyword">tuple</span><span class="tok-punctuation">[</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span><span class="tok-identifier">y</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">empty</span><span class="tok-operator">.</span><span class="tok-identifier">pointCount</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-number">0</span> <span class="tok-keyword">and</span> <span class="tok-identifier">empty</span><span class="tok-operator">.</span><span class="tok-identifier">rangeFreq</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">10</span><span class="tok-punctuation">,</span><span class="tok-number">10</span><span class="tok-punctuation">,</span><span class="tok-operator">-</span><span class="tok-number">10</span><span class="tok-punctuation">,</span><span class="tok-number">10</span><span class="tok-punctuation">)</span><span class="tok-operator">==</span><span class="tok-number">0</span>
 </code></pre>
-<h2 id="2d-api">2D API 規約</h2>
-<p>座標平面上の点は <code>(x, y)</code> の順で扱います。矩形範囲を指定する API では x 方向の範囲を先、y 方向の範囲を後に指定します。</p>
-<h2 id="api">公開 API</h2>
-<table>
-<thead>
-<tr>
-<th>種別</th>
-<th>シンボル</th>
-<th style="text-align: right;">source line</th>
+<h2 id="api">推奨API</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col">意味</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>type</code></td>
-<td><code>StaticWaveletMatrix2D</code></td>
-<td style="text-align: right;">12</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="API" role="cell"><code>initStaticWaveletMatrix2D(points)</code></td>
+<td data-label="意味" role="cell"><code>(x:int,y:int)</code> のopenArrayから構築</td>
 </tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>initStaticWaveletMatrix2D</code></td>
-<td style="text-align: right;">48</td>
+<tr role="row">
+<td data-label="API" role="cell"><code>pointCount()</code></td>
+<td data-label="意味" role="cell">重複を含む点数</td>
 </tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>pointCount</code></td>
-<td style="text-align: right;">107</td>
+<tr role="row">
+<td data-label="API" role="cell"><code>rangeFreq(xBegin,xEnd,yBegin,yEnd)</code></td>
+<td data-label="意味" role="cell">半開矩形内の点数</td>
 </tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>rangeFreq</code></td>
-<td style="text-align: right;">141</td>
+<tr role="row">
+<td data-label="API" role="cell"><code>kthSmallest(xBegin,xEnd,k)</code></td>
+<td data-label="意味" role="cell">x範囲内のyの小さい方からk番目</td>
 </tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>kthSmallest</code></td>
-<td style="text-align: right;">171</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>kthLargest</code></td>
-<td style="text-align: right;">200</td>
+<tr role="row">
+<td data-label="API" role="cell"><code>kthLargest(xBegin,xEnd,k)</code></td>
+<td data-label="意味" role="cell">同じy列の大きい方からk番目</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_3">検証</h2>
-<p>関連する tracked test / contract:</p>
-<ul>
-<li><code>tests/extra/structure/static_wavelet_matrix_2d_contract.nim</code></li>
-</ul>
-<h2 id="_4">ソース</h2>
-<ul>
-<li><code>src/atcoder/extra/structure/static_wavelet_matrix_2d.nim</code></li>
-</ul>
+<p><code>k</code> は0始まりで、x範囲内の点数未満でなければなりません。順序統計の関数にy範囲の条件はありません。xとyの端点はそれぞれ昇順、範囲は左閉右開です。空集合の個数問い合わせは0ですが、空範囲のk番目は契約外です。座標は負の値も扱い、内部で圧縮します。点の追加・削除・更新はできません。</p>
+<h2 id="_3">実装と計算量</h2>
+<p>x順の点列と、yのCompressedWaveletMatrixを保持します。現在のrank用bit数Bは <code>sizeof(int)*8-1</code> です。構築 $O(N\log(N+2)+BN)$、記憶量は上界として $O(B(N+1))$、個数・k番目の問い合わせは $O(\log(N+2)+B)$ です。実際のbit列はブロック化されていますが、公開の設定可能なBを持つAPIではありません。<code>pointCount()</code> は $O(1)$ です。入力点はコピーしてsortし、入力列を変更しません。</p>
+<h2 id="_4">使い分け・検証</h2>
+<p>重み付きの和は <a href="static_rectangle_sum.html">StaticRectangleSum</a>、単なる密な格子上の個数は二次元累積和、一次元列の順序統計は <a href="wavelet_matrix.html">WaveletMatrix</a> を選びます。矩形のx範囲とyの順位を混同しないでください。</p>
+<p>関連回帰は <code>tests/extra/structure/static_wavelet_matrix_2d_contract.nim</code> です。最小例では重複・負座標・空集合を確認します。既存の大きなoracleの結果はソースと条件が一致する範囲で再利用し、最小例の成功を全構成の再認証とは扱いません。</p>
   </main>
 </body>
 </html>

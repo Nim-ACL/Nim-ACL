@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MinCostFlow</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -61,214 +63,38 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-
-<style id="nim-acl-highlight-style-v1">
-:root {
-  --nim-code-background: #f6f8fa;
-  --nim-code-foreground: #24292f;
-  --nim-code-border: #d0d7de;
-  --nim-code-line-number: #8c959f;
-  --nim-code-line-number-border: #d8dee4;
-
-  --nim-token-keyword: #8250df;
-  --nim-token-string: #0a7f37;
-  --nim-token-escape: #116329;
-  --nim-token-number: #0550ae;
-  --nim-token-comment: #6e7781;
-  --nim-token-operator: #cf222e;
-  --nim-token-punctuation: #57606a;
-  --nim-token-identifier: #24292f;
-  --nim-token-directive: #953800;
-  --nim-token-hyperlink: #0969da;
-  --nim-token-other: #24292f;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --nim-code-background: #161b22;
-    --nim-code-foreground: #c9d1d9;
-    --nim-code-border: #30363d;
-    --nim-code-line-number: #7d8590;
-    --nim-code-line-number-border: #30363d;
-
-    --nim-token-keyword: #d2a8ff;
-    --nim-token-string: #a5d6ff;
-    --nim-token-escape: #79c0ff;
-    --nim-token-number: #79c0ff;
-    --nim-token-comment: #8b949e;
-    --nim-token-operator: #ff7b72;
-    --nim-token-punctuation: #c9d1d9;
-    --nim-token-identifier: #c9d1d9;
-    --nim-token-directive: #ffa657;
-    --nim-token-hyperlink: #58a6ff;
-    --nim-token-other: #c9d1d9;
-  }
-}
-
-html[data-theme="dark"],
-html.dark,
-body.dark,
-body[data-theme="dark"] {
-  --nim-code-background: #161b22;
-  --nim-code-foreground: #c9d1d9;
-  --nim-code-border: #30363d;
-  --nim-code-line-number: #7d8590;
-  --nim-code-line-number-border: #30363d;
-
-  --nim-token-keyword: #d2a8ff;
-  --nim-token-string: #a5d6ff;
-  --nim-token-escape: #79c0ff;
-  --nim-token-number: #79c0ff;
-  --nim-token-comment: #8b949e;
-  --nim-token-operator: #ff7b72;
-  --nim-token-punctuation: #c9d1d9;
-  --nim-token-identifier: #c9d1d9;
-  --nim-token-directive: #ffa657;
-  --nim-token-hyperlink: #58a6ff;
-  --nim-token-other: #c9d1d9;
-}
-
-pre.nim-code {
-  position: relative;
-  overflow: auto;
-  box-sizing: border-box;
-  tab-size: 2;
-
-  background: var(--nim-code-background);
-  color: var(--nim-code-foreground);
-  border: 1px solid var(--nim-code-border);
-  border-radius: 7px;
-}
-
-pre.nim-code code {
-  display: block;
-  box-sizing: border-box;
-  min-width: max-content;
-
-  color: var(--nim-code-foreground);
-  background: transparent;
-  font-family:
-    ui-monospace,
-    SFMono-Regular,
-    SF Mono,
-    Menlo,
-    Monaco,
-    Consolas,
-    Liberation Mono,
-    monospace;
-  line-height: 1.55;
-}
-
-pre.nim-line-numbers code {
-  counter-reset: nim-code-line;
-}
-
-pre.nim-line-numbers .code-line {
-  display: block;
-  position: relative;
-  min-height: 1.55em;
-  padding-left: 4.25rem;
-  padding-right: 1rem;
-  white-space: pre;
-}
-
-pre.nim-line-numbers .code-line::before {
-  counter-increment: nim-code-line;
-  content: counter(nim-code-line);
-
-  position: absolute;
-  left: 0;
-  top: 0;
-  box-sizing: border-box;
-  width: 3.25rem;
-  padding-right: 0.75rem;
-
-  color: var(--nim-code-line-number);
-  border-right: 1px solid var(--nim-code-line-number-border);
-  text-align: right;
-
-  user-select: none;
-  -webkit-user-select: none;
-  pointer-events: none;
-}
-
-.tok-keyword {
-  color: var(--nim-token-keyword);
-  font-weight: 650;
-}
-
-.tok-string {
-  color: var(--nim-token-string);
-}
-
-.tok-escape {
-  color: var(--nim-token-escape);
-  font-weight: 600;
-}
-
-.tok-number {
-  color: var(--nim-token-number);
-}
-
-.tok-comment {
-  color: var(--nim-token-comment);
-  font-style: italic;
-}
-
-.tok-operator {
-  color: var(--nim-token-operator);
-}
-
-.tok-punctuation {
-  color: var(--nim-token-punctuation);
-}
-
-.tok-identifier {
-  color: var(--nim-token-identifier);
-}
-
-.tok-directive {
-  color: var(--nim-token-directive);
-  font-weight: 600;
-}
-
-.tok-hyperlink {
-  color: var(--nim-token-hyperlink);
-  text-decoration: underline;
-}
-
-.tok-other {
-  color: var(--nim-token-other);
-}
-</style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="mincostflow">MinCostFlow</h1>
 <p><a href="https://en.wikipedia.org/wiki/Minimum-cost_flow_problem" target="_blank" rel="noopener">Minimum-cost flow problem</a>を扱うライブラリです。</p>
-<h2 id="_1">コンストラクタ</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">graph</span> <span class="tok-operator">=</span> <span class="tok-identifier">init_mcf_graph</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span> <span class="tok-identifier">n</span><span class="tok-punctuation">)</span>
+<h2 id="_1">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">mincostflow</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">graph</span> <span class="tok-operator">=</span> <span class="tok-identifier">initMCFGraph</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">first</span> <span class="tok-operator">=</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">discard</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">amount</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cost</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-punctuation">(</span><span class="tok-identifier">amount</span><span class="tok-punctuation">,</span><span class="tok-identifier">cost</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">6</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">get_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">first</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span> <span class="tok-operator">==</span> <span class="tok-number">2</span></span></code></pre>
+<h2 id="_2">コンストラクタ</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">graph</span> <span class="tok-operator">=</span> <span class="tok-identifier">initMCFGraph</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">)</span>
 </code></pre>
 <p>$n$ 頂点 $0$ 辺のグラフを作る。<code>Cap</code>は容量の型、<code>Cost</code>はコストの型</p>
 <p><strong><h4 class="doc-keyword">制約</h4></strong></p>
 <ul>
 <li>$0 \leq n \leq 10^8$</li>
-<li><code>Cap, Cost</code> は <code>int, ll</code></li>
+<li>Capは整数型、Costは符号付き整数型（例: Nimのint/int64）。組込みのll別名はありません。</li>
 </ul>
 <p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
 <ul>
-<li>$O(n)$</li>
+<li>このコンストラクタはnと空の辺列だけを保持するためO(1)。flow/slopeで残余グラフを作るときはO(n+m)。</li>
 </ul>
 <h2 id="add_edge">add_edge</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">src</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">dst</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cap</span><span class="tok-punctuation">:</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">cost</span><span class="tok-punctuation">:</span><span class="tok-identifier">Cost</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span>
 </code></pre>
-<p><code>from</code>から<code>to</code>へ最大容量<code>cap</code>, コスト<code>cost</code>の辺を追加する。何番目に追加された辺かを返す。</p>
+<p><code>src</code>から<code>dst</code>へ最大容量<code>cap</code>, コスト<code>cost</code>の辺を追加する。何番目に追加された辺かを返す。</p>
 <p><strong><h4 class="doc-keyword">制約</h4></strong></p>
 <ul>
 <li>$0 \leq \mathrm{from}, \mathrm{to} \lt n$</li>
@@ -278,7 +104,8 @@ pre.nim-line-numbers .code-line::before {
 <ul>
 <li>ならし $O(1)$</li>
 </ul>
-<h2 id="min_cost_max_flow">min_cost_max_flow</h2>
+<span class="legacy-reference-anchor" id="min_cost_max_flow" aria-hidden="true"></span>
+<h2 id="flow">flow</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">t</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-punctuation">(</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">)</span>
 <span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">t</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">flow_limit</span><span class="tok-punctuation">:</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-punctuation">(</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">)</span>
 </code></pre>
@@ -289,20 +116,21 @@ pre.nim-line-numbers .code-line::before {
 </ul>
 <p><strong><h4 class="doc-keyword">制約</h4></strong></p>
 <ul>
-<li><code>min_cost_slope</code>と同じ</li>
+<li><code>slope</code>と同じ</li>
 </ul>
 <p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
 <ul>
-<li><code>min_cost_slope</code>と同じ</li>
+<li><code>slope</code>と同じ</li>
 </ul>
-<h2 id="min_cost_slope">min_cost_slope</h2>
+<span class="legacy-reference-anchor" id="min_cost_slope" aria-hidden="true"></span>
+<h2 id="slope">slope</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">slope</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">t</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
 <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">slope</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">t</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">flow_limit</span><span class="tok-punctuation">:</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>帰り値に流量とコストの関係の折れ線が入る。全ての $x$ について、流量 $x$ の時の最小コストを $g(x)$ とすると、$(x, g(x))$ は帰り値を折れ線として見たものに含まれる。</p>
 <ul>
 <li>帰り値の最初の要素は $(0, 0)$</li>
-<li>帰り値の<code>.first</code>、<code>.second</code>は共に狭義単調増加</li>
+<li>返却tupleの <code>cap</code> は狭義単調増加、<code>cost</code> は広義単調増加（零費用の区間では同じ値になり得る）</li>
 <li>3点が同一線上にあることはない</li>
 <li>(1) 帰り値の最後の要素は最大流量 $x$ として $(x, g(x))$</li>
 <li>(2) 帰り値の最後の要素は $y = \min(x, \mathrm{flow\_limit})$ として $(y, g(y))$</li>
@@ -311,7 +139,7 @@ pre.nim-line-numbers .code-line::before {
 <p>辺のコストの最大を $x$ として</p>
 <ul>
 <li>$s \neq t$</li>
-<li><code>min_cost_slope</code>や<code>min_cost_max_flow</code>を合わせて複数回呼んだときの挙動は未定義</li>
+<li>flowが残る状態で <code>slope</code> / <code>flow</code> を反復しない。新しく解く前に <code>reset()</code> する</li>
 <li><code>s</code>から<code>t</code>へ流したフローの流量が <code>Cap</code> に収まる。</li>
 <li>流したフローのコストの総和が <code>Cost</code> に収まる。</li>
 <li>(Cost : <code>int</code>): $0 \leq nx \leq 2 \times 10^9 + 1000$</li>
@@ -323,13 +151,9 @@ pre.nim-line-numbers .code-line::before {
 <li>$O(F (n + m) \log n)$</li>
 </ul>
 <h2 id="edges">edges</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">type</span> <span class="tok-identifier">edge_info</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span>
-  <span class="tok-identifier">src</span><span class="tok-punctuation">,</span> <span class="tok-identifier">dst</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span>
-  <span class="tok-identifier">cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">flow</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Cap</span>
-  <span class="tok-identifier">cost</span><span class="tok-punctuation">:</span><span class="tok-identifier">Cost</span>
-
-<span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">get_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span> <span class="tok-identifier">i</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">edge_info</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span>
-<span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">edges</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">edge_info</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">MCFEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span>  <span class="tok-comment"># 公開フィールド src, dst; cap, flow; cost</span>
+<span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">get_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">MCFEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">graph</span><span class="tok-operator">.</span><span class="tok-identifier">edges</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">MCFEdge</span><span class="tok-punctuation">[</span><span class="tok-identifier">Cap</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Cost</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span>
 </code></pre>
 <ul>
 <li>今の内部の辺の状態を返す</li>
@@ -345,38 +169,13 @@ pre.nim-line-numbers .code-line::before {
 <li>(1): $O(1)$</li>
 <li>(2): $O(m)$</li>
 </ul>
-<h2 id="_2">使用例</h2>
-<p class="example-caption">AC code of <a href="https://atcoder.jp/contests/practice2/tasks/practice2_e" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_e</a></p>
-<div class="sample-code">include atcoder/header
-import atcoder/mincostflow
-
-let n, k = nextInt()
-var g = initMCFGraph[int,int](n * 2 + 2)
-let (s, t) = (n * 2, n * 2 + 1)
-let BIG = 1000000000
-
-g.add_edge(s, t, n * k, BIG)
-
-for i in 0..&lt;n:
-  g.add_edge(s, i, k, 0)
-  g.add_edge(n + i, t, k, 0)
-
-for i in 0..&lt;n:
-  for j in 0..&lt;n:
-    let a = nextInt()
-    g.add_edge(i, n + j, 1, BIG - a)
-
-var result = g.flow(s, t, n * k)
-echo n * k * BIG - result[1]
-
-var grid = newSeqWith(n, &#x27;.&#x27;.repeat(n))
-let es = g.edges()
-for e in es:
-  if e.src == s or e.dst == t or e.flow == 0: continue
-  grid[e.src][e.dst - n] = &#x27;X&#x27;
-
-for i in 0..&lt;n:
-  echo grid[i]</div>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nimreset" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">既存グラフの容量と費用</h2>
+<p>v0.5.3では既存辺の容量・費用を書き換える経路には既知の制約があります。値を変更する場合はグラフを再構築してください。</p>
   </main>
 </body>
 </html>

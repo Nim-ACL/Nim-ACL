@@ -6,6 +6,8 @@ It supports insertion, deletion, membership, successor, and predecessor queries 
 
 ## Import and API
 
+> **Code fragment** This snippet illustrates the API. Standalone execution was outside the test scope.
+
 ~~~nim
 import atcoder/extra/structure/fast_set
 

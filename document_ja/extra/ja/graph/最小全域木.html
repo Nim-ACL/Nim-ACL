@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Minimum Spanning Tree（最小全域木）</title>
+  <title>最小全域木（Kruskal）</title>
   <link rel="stylesheet" href="../../../lib/main.css">
+  <link rel="stylesheet" href="../../../lib/catalog.css">
+  <script defer src="../../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,32 +245,34 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../../index.html">
       <img class="site-logo" src="../../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="minimum-spanning-tree">Minimum Spanning Tree（最小全域木）</h1>
-<p>重み付き無向グラフの最小全域木をKruskal法で求めます。</p>
-<p>このページは<code>atcoder/extra/graph/kruskal</code>の日本語facadeを説明します。既存の型と英語APIも再公開します。</p>
-<h2 id="import">import</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">ja</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">最小全域木</span>
-</code></pre>
-<h2 id="_1">使用例</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">重み合計</span><span class="tok-punctuation">,</span> <span class="tok-identifier">選ばれた辺</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">最小全域木</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">)</span>
+  <main id="content">
+<span class="legacy-reference-anchor" id="minimum-spanning-tree" aria-hidden="true"></span>
+<h1 id="kruskal">最小全域木（Kruskal）</h1>
+<p>重み付き無向グラフの頂点を、総重み最小の辺集合で結びます。日本語名の <code>最小全域木(g)</code> は <code>kruskal(g)</code> と同じ処理です。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_1">最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-string">&quot;atcoder/extra/ja/graph/最小全域木&quot;</span>
 
-<span class="tok-identifier">echo</span> <span class="tok-identifier">重み合計</span>
-<span class="tok-identifier">echo</span> <span class="tok-identifier">選ばれた辺</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">重み合計</span><span class="tok-punctuation">,</span> <span class="tok-identifier">選ばれた辺</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">最小全域木</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">重み合計</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">選ばれた辺</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">2</span>
 </code></pre>
-<p>返り値は最小全域木の重み合計と、選択された辺の列です。</p>
-<p>辺数を (E) とすると計算量は</p>
-<p>[
-O(E\log E)
-]</p>
-<p>です。非連結グラフでは最小全域森を返します。</p>
-<h2 id="_2">このライブラリが使える問題</h2>
+<h2 id="_2">契約・計算量</h2>
+<p>返り値は重み合計と、選んだ <code>Edge</code> の列です。頂点番号は連続した 0 始まりで、<code>addBiEdge</code> で追加した無向辺を使います。グラフを変更せず、非連結の場合は各連結成分の最小全域木を合わせた森を返します。例の頂点3は孤立しています。負の重みも比較できますが、重みの合計は型の範囲に収めてください。同じ重みで複数の最適解があれば、特定の辺集合や向きを仮定しないでください。</p>
+<p>V 頂点、E 本の無向辺に対して、隣接辺の走査とソート、素集合の操作に O(V + E log(E+1)) 時間、O(V+E) の追加領域を使います。入力が有向で、根から全頂点に到達したい場合は <a href="最小全域有向木.html">最小全域有向木</a> を使います。</p>
+<h2 id="_3">このライブラリが使える問題</h2>
 <details class="problem-examples">
 <summary>問題例を表示する（解法のネタバレを含む可能性があります）</summary>
 <ul>

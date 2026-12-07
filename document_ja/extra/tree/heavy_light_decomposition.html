@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>heavy_light_decomposition</title>
+  <title>Heavy-Light Decomposition</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,35 +65,100 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="heavy_light_decomposition">heavy_light_decomposition</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/tree/heavy_light_decomposition
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>proc initHeavyLightDecomposition*[G:Graph](g:G, s = 0):HeavyLightDecomposition[G.T] =
-proc la*[T](self:HeavyLightDecomposition[T]; v, k:int):int =
-proc lca*[T](self:HeavyLightDecomposition[T]; u, v:int):int =
-proc dist*[T](self: HeavyLightDecomposition[T], u, v:int):int =
-proc query*[T,U](self: HeavyLightDecomposition[T]; u, v:int, ti:U, q:(int, int)-&gt;U, f, s:(U,U)-&gt;U, edge = false):U =
-proc query*[T,U](self: HeavyLightDecomposition[T]; u, v:int, ti:U, q:(int, int)-&gt;U, f:(U,U)-&gt;U, edge = false):U = self.query(u, v, ti, q, f, f, edge)
-proc add*[T](self: HeavyLightDecomposition[T]; u, v:int, q:(int,int)-&gt;void, edge = false) =
-proc get_heavy_path*[T](self:HeavyLightDecomposition[T], g:Graph, u:int):tuple[heavy:seq[int], light:seq[seq[int]]] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+  <main id="content">
+<span class="legacy-reference-anchor" id="heavy_light_decomposition" aria-hidden="true"></span>
+<h1 id="heavy-light-decomposition">Heavy-Light Decomposition</h1>
+<blockquote>
+<p>v0.5.3の構築には添字アクセスを持つ通常の隣接リストを使用してください。</p>
+</blockquote>
+<h2 id="_1">何ができるか</h2>
+<p>木のパスを少数の連続区間に分割し、既存のSegment Tree等でパス集約・更新を行います。
+分解そのものは値の更新や集約器を保持しません。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">最小限の使用例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">tree</span><span class="tok-operator">/</span><span class="tok-identifier">heavy_light_decomposition</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">segtree</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">6</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">edge</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">hld</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">initHeavyLightDecomposition</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">values</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">,</span><span class="tok-number">6</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">ordered</span> <span class="tok-operator">=</span> <span class="tok-identifier">newSeq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">v</span> <span class="tok-keyword">in</span> <span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">:</span> <span class="tok-identifier">ordered</span><span class="tok-punctuation">[</span><span class="tok-identifier">hld</span><span class="tok-operator">.</span><span class="tok-identifier">in_a</span><span class="tok-punctuation">[</span><span class="tok-identifier">v</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-identifier">values</span><span class="tok-punctuation">[</span><span class="tok-identifier">v</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span><span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span><span class="tok-operator">+</span><span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">segment</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">ordered</span><span class="tok-punctuation">,</span><span class="tok-identifier">plus</span><span class="tok-punctuation">,</span><span class="tok-identifier">zero</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">rangeSum</span><span class="tok-punctuation">(</span><span class="tok-identifier">l</span><span class="tok-punctuation">,</span><span class="tok-identifier">r</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">segment</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-identifier">l</span> <span class="tok-operator">..&lt;</span> <span class="tok-identifier">r</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">hld</span><span class="tok-operator">.</span><span class="tok-identifier">query</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-identifier">rangeSum</span><span class="tok-punctuation">,</span><span class="tok-identifier">plus</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">16</span></span><span class="code-line"></span></code></pre>
+<h2 id="api">推奨API</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col">意味</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="API" role="cell"><code>g.initHeavyLightDecomposition(s=0)</code></td>
+<td data-label="意味" role="cell">根sで分解。返り値の型は推論させる</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>in_a[v]</code>, <code>out_a[v]</code></td>
+<td data-label="意味" role="cell">部分木の半開区間 <code>[in_a[v],out_a[v])</code></td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>rev[i]</code>, <code>head[v]</code>, <code>par[v]</code></td>
+<td data-label="意味" role="cell">並べ替え位置から頂点、heavy pathの先頭、親</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>la(v,k)</code></td>
+<td data-label="意味" role="cell">k本の辺を遡った祖先。0&lt;=k&lt;=深さ(v)</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>lca(u,v)</code>, <code>dist(u,v)</code></td>
+<td data-label="意味" role="cell">最近共通祖先、辺数による距離</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>query(u,v,unit,q,combine,edge=false)</code></td>
+<td data-label="意味" role="cell">q(l,r)で各半開区間を集約し結合</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>query(u,v,unit,q,f,s,edge=false)</code></td>
+<td data-label="意味" role="cell">途中の結合fと最後の結合sを指定する既存形</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>add(u,v,q,edge=false)</code></td>
+<td data-label="意味" role="cell">各半開区間にq(l,r)を呼ぶ</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>get_heavy_path(g,u)</code></td>
+<td data-label="意味" role="cell">heavy path先頭uからのheavy列と各頂点のlight child列</td>
+</tr>
+</tbody>
+</table>
+<p><code>sz</code>, <code>heavy_child</code>, <code>heavy_path</code>, <code>light_child</code> も公開されています。公開配列を直接変更すると
+分解の不変条件が壊れます。戻り値の内部型名を明示する必要はありません。</p>
+<h2 id="_3">仕様・前提条件・計算量</h2>
+<p>頂点が0..&lt;Nの、非空で連結な木と有効な根を使います。構築後の辺変更には再構築が必要です。
+閉路・非連結入力・根の範囲外は有効入力ではありません。構築は再帰DFSを使うため、
+非常に深い木では実行環境のstack上限に注意してください。</p>
+<p>構築O(N)、記憶領域O(N)、lca/laはO(log N)です。パスはO(log N)個の区間に分かれ、
+query/addの費用は区間数と利用者callbackの費用の積です。各区間をSegment Treeで
+O(log N)で処理すればパスあたりO(log² N)です。部分木は一つの半開区間です。</p>
+<p>例のqueryは可換な和を使います。非可換な文字列連結等へ単に同じcombineを渡しても、
+要求したu→v順序は自動保証されません。方向を持つ集約は、正逆両向きの情報や
+既存f/sの結合規則を利用者が設計してください。</p>
+<p><code>edge=true</code> ではLCAの位置を除きます。辺の値は子頂点の位置へ置きます。
+<code>dist</code> は辺数で、重み和ではありません。<code>get_heavy_path</code> は列を新しく構築し、
+そのheavy path上の頂点と隣接辺数に応じた費用を使います。</p>
+<h2 id="_4">応用・類似ライブラリとの使い分け</h2>
+<p>LCAだけなら<a href="doubling_lowest_common_ancestor.html">Doubling LCA</a>、部分木だけなら
+<a href="../graph/euler_tour.html">Euler Tour</a>も選べます。<a href="../../guide/trees.html">木ガイド</a>を参照してください。
+HLDの <code>la(v,k)</code> とDoublingの <code>ancestor(v,h)</code> は第2引数の意味が異なります。</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_5">講座・練習問題・検証</h2>
+<p><a href="https://info.atcoder.jp/entry/algorithm_lectures/heavy_light_decomposition" target="_blank" rel="noopener">AAL Heavy-Light Decomposition</a> ·
+<a href="https://judge.yosupo.jp/problem/vertex_add_path_sum" target="_blank" rel="noopener">Vertex Add Path Sum</a></p>
+<p><code>tests/documentation/tree_queries.nim</code> は36頂点対の独立な経路復元、和、callbackの頂点集合、
+LCA/距離/祖先を照合します。既存 <code>tests/test_hld_heavy_path.nim</code> も保持します。</p>
   </main>
 </body>
 </html>

@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Disjoint Set Union（Union-Find／素集合データ構造）</title>
+  <title>素集合データ構造（Union-Find）</title>
   <link rel="stylesheet" href="../../../lib/main.css">
+  <link rel="stylesheet" href="../../../lib/catalog.css">
+  <script defer src="../../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,65 +245,70 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../../index.html">
       <img class="site-logo" src="../../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="disjoint-set-unionunion-find">Disjoint Set Union（Union-Find／素集合データ構造）</h1>
-<p>集合の併合と同一集合判定を高速に行います。</p>
-<p>一般には<code>Disjoint Set Union</code>または<code>Union-Find</code>と呼ばれます。このページは<code>atcoder/dsu</code>の日本語facadeを説明します。</p>
-<h2 id="import">import</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">ja</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">素集合データ構造</span>
+  <main id="content">
+<span class="legacy-reference-anchor" id="disjoint-set-unionunion-find" aria-hidden="true"></span>
+<h1 id="union-find">素集合データ構造（Union-Find）</h1>
+<p>集合を併合し、同じ集合かどうかや集合の大きさを求めます。初期状態では各頂点が別の集合です。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_1">最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-string">&quot;atcoder/extra/ja/structure/素集合データ構造&quot;</span>
+
+<span class="tok-keyword">var</span> <span class="tok-identifier">dsu</span> <span class="tok-operator">=</span> <span class="tok-identifier">素集合データ構造を初期化</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">併合</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">併合</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">同じ集合か</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-keyword">not</span> <span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">同じ集合か</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">集合の大きさ</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">集合一覧</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">2</span>
 </code></pre>
-<h2 id="_1">使用例</h2>
-<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">dsu</span> <span class="tok-operator">=</span> <span class="tok-identifier">素集合データ構造を初期化</span><span class="tok-punctuation">(</span><span class="tok-number">6</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">discard</span> <span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">併合</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">discard</span> <span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">併合</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">同じ集合か</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">echo</span> <span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">代表元</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">echo</span> <span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">集合の大きさ</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">echo</span> <span class="tok-identifier">dsu</span><span class="tok-operator">.</span><span class="tok-identifier">集合一覧</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span></code></pre>
-<h2 id="api">API対応表</h2>
-<table>
-<thead>
-<tr>
-<th>日本語API</th>
-<th>元のAPI</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col">atcoder/dsu</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>素集合データ構造</code></td>
-<td><code>DSU</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="API" role="cell"><code>素集合データ構造</code></td>
+<td data-label="atcoder/dsu" role="cell"><code>DSU</code></td>
 </tr>
-<tr>
-<td><code>素集合データ構造を初期化</code></td>
-<td><code>initDSU</code></td>
+<tr role="row">
+<td data-label="API" role="cell"><code>素集合データ構造を初期化</code></td>
+<td data-label="atcoder/dsu" role="cell"><code>initDSU</code></td>
 </tr>
-<tr>
-<td><code>併合</code></td>
-<td><code>merge</code></td>
+<tr role="row">
+<td data-label="API" role="cell"><code>併合</code></td>
+<td data-label="atcoder/dsu" role="cell"><code>merge</code></td>
 </tr>
-<tr>
-<td><code>同じ集合か</code></td>
-<td><code>same</code></td>
+<tr role="row">
+<td data-label="API" role="cell"><code>同じ集合か</code></td>
+<td data-label="atcoder/dsu" role="cell"><code>same</code></td>
 </tr>
-<tr>
-<td><code>代表元</code></td>
-<td><code>leader</code></td>
+<tr role="row">
+<td data-label="API" role="cell"><code>代表元</code></td>
+<td data-label="atcoder/dsu" role="cell"><code>leader</code></td>
 </tr>
-<tr>
-<td><code>集合の大きさ</code></td>
-<td><code>size</code></td>
+<tr role="row">
+<td data-label="API" role="cell"><code>集合の大きさ</code></td>
+<td data-label="atcoder/dsu" role="cell"><code>size</code></td>
 </tr>
-<tr>
-<td><code>集合一覧</code></td>
-<td><code>groups</code></td>
+<tr role="row">
+<td data-label="API" role="cell"><code>集合一覧</code></td>
+<td data-label="atcoder/dsu" role="cell"><code>groups</code></td>
 </tr>
 </tbody>
 </table>
-<p>基本操作は償却</p>
-<p>[
-O(\alpha(n))
-]</p>
-<p>です。<code>集合一覧</code>は (O(n)) です。</p>
+<p>頂点番号は <code>0 ..&lt; n</code> です。併合が返す代表元は、将来の併合で変わり得ます。同一集合の判定には、保存した代表元でなく <code>同じ集合か</code> を使います。初期化は O(n)、代表元と併合などは償却 O(α(n))、集合一覧には O(n) を使います。併合を取り消す問題には <a href="../../structure/rollback_dsu.html">Rollback DSU</a> を使います。英語名も同じモジュールから利用できます。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
 <h2 id="_2">このライブラリが使える問題</h2>
 <details class="problem-examples">
 <summary>問題例を表示する（解法のネタバレを含む可能性があります）</summary>

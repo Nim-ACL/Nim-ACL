@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sqrt Tree</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="sqrt-tree">Sqrt Tree</h1>
 <p><code>SqrtTree</code> は、静的なモノイド列を再帰的に平方分割し、区間積 query を高速に処理する data structure です。</p>
 <p>この Nim-ACL 実装は、理解しやすい再帰版です。</p>
@@ -288,9 +292,6 @@ pre.nim-line-numbers .code-line::before {
 <h2 id="import">import</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sqrt_tree</span>
 </code></pre>
-<p>ローカル短縮 import：</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">lib</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sqrt_tree</span>
-</code></pre>
 <h2 id="api">API</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">proc</span> <span class="tok-identifier">initSqrtTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span>
   <span class="tok-identifier">data</span><span class="tok-punctuation">:</span> <span class="tok-identifier">openArray</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span>
@@ -315,33 +316,33 @@ pre.nim-line-numbers .code-line::before {
 
 <pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">concat</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">string</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">string</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">&amp;</span> <span class="tok-identifier">b</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSqrtTree</span><span class="tok-punctuation">(</span></span><span class="code-line">  <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-string">&quot;a&quot;</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;b&quot;</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;c&quot;</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;d&quot;</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span></span><span class="code-line">  <span class="tok-identifier">identity</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;&quot;</span><span class="tok-punctuation">,</span></span><span class="code-line">  <span class="tok-identifier">op</span> <span class="tok-operator">=</span> <span class="tok-identifier">concat</span><span class="tok-punctuation">,</span></span><span class="code-line"><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;bcd&quot;</span></span></code></pre>
 <h2 id="_4">他の構造との使い分け</h2>
-<table>
-<thead>
-<tr>
-<th>構造</th>
-<th style="text-align: right;">前計算</th>
-<th style="text-align: right;">query</th>
-<th style="text-align: right;">memory</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">構造</th>
+<th role="columnheader" scope="col" style="text-align: right;">前計算</th>
+<th role="columnheader" scope="col" style="text-align: right;">query</th>
+<th role="columnheader" scope="col" style="text-align: right;">memory</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Segment Tree</td>
-<td style="text-align: right;"><code>O(n)</code></td>
-<td style="text-align: right;"><code>O(log n)</code></td>
-<td style="text-align: right;"><code>O(n)</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="構造" role="cell">Segment Tree</td>
+<td data-label="前計算" role="cell" style="text-align: right;"><code>O(n)</code></td>
+<td data-label="query" role="cell" style="text-align: right;"><code>O(log n)</code></td>
+<td data-label="memory" role="cell" style="text-align: right;"><code>O(n)</code></td>
 </tr>
-<tr>
-<td>Disjoint Sparse Table</td>
-<td style="text-align: right;"><code>O(n log n)</code></td>
-<td style="text-align: right;"><code>O(1)</code></td>
-<td style="text-align: right;"><code>O(n log n)</code></td>
+<tr role="row">
+<td data-label="構造" role="cell">Disjoint Sparse Table</td>
+<td data-label="前計算" role="cell" style="text-align: right;"><code>O(n log n)</code></td>
+<td data-label="query" role="cell" style="text-align: right;"><code>O(1)</code></td>
+<td data-label="memory" role="cell" style="text-align: right;"><code>O(n log n)</code></td>
 </tr>
-<tr>
-<td>この Sqrt Tree</td>
-<td style="text-align: right;"><code>O(n log log n)</code></td>
-<td style="text-align: right;"><code>O(log log n)</code></td>
-<td style="text-align: right;"><code>O(n log log n)</code></td>
+<tr role="row">
+<td data-label="構造" role="cell">この Sqrt Tree</td>
+<td data-label="前計算" role="cell" style="text-align: right;"><code>O(n log log n)</code></td>
+<td data-label="query" role="cell" style="text-align: right;"><code>O(log log n)</code></td>
+<td data-label="memory" role="cell" style="text-align: right;"><code>O(n log log n)</code></td>
 </tr>
 </tbody>
 </table>

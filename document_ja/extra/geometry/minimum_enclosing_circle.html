@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Minimum Enclosing Circle（最小包含円）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="minimum-enclosing-circle">Minimum Enclosing Circle（最小包含円）</h1>
 <p>二次元平面上のすべての入力点を含む、半径が最小の円を求めます。</p>
 <h2 id="_1">一般形</h2>
@@ -280,14 +284,14 @@ pre.nim-line-numbers .code-line::before {
 <h3 id="_5">計算量</h3>
 <p>点数を<code>n</code>とします。</p>
 <ul>
-<li>期待時間: <code>O(n)</code></li>
+<li>一様ランダムな処理順を仮定した期待時間: <code>O(n)</code></li>
 <li>最悪時間: <code>O(n^3)</code></li>
 <li>追加メモリ: <code>O(n)</code></li>
 </ul>
-<p>現在の実装は、入力をコピーして決定的に並べ替えた後、
-randomized incremental algorithmを使用します。</p>
+<p>現在の実装は、入力をコピーして固定の疑似乱数で並べ替えてから逐次的に円を広げます。
+返される円の中心は <code>p</code>、半径は <code>r</code> です。</p>
 <h2 id="_6">使用例</h2>
-<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">options</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span><span class="tok-operator">/</span><span class="tok-identifier">minimum_enclosing_circle</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">points</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">Point</span><span class="tok-punctuation">[</span><span class="tok-identifier">float64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span></span><span class="code-line">  <span class="tok-operator">@</span><span class="tok-punctuation">[</span></span><span class="code-line">    <span class="tok-identifier">initPoint</span><span class="tok-punctuation">[</span><span class="tok-identifier">float64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">,</span> <span class="tok-number">0.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span></span><span class="code-line">    <span class="tok-identifier">initPoint</span><span class="tok-punctuation">[</span><span class="tok-identifier">float64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">2.0</span><span class="tok-punctuation">,</span> <span class="tok-number">0.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span></span><span class="code-line">    <span class="tok-identifier">initPoint</span><span class="tok-punctuation">[</span><span class="tok-identifier">float64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">,</span> <span class="tok-number">2.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span></span><span class="code-line">  <span class="tok-punctuation">]</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">result</span> <span class="tok-operator">=</span></span><span class="code-line">  <span class="tok-identifier">minimumEnclosingCircle</span><span class="tok-punctuation">(</span><span class="tok-identifier">points</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">result</span><span class="tok-operator">.</span><span class="tok-identifier">isSome</span></span></code></pre>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">options</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">geometry</span><span class="tok-punctuation">,</span> <span class="tok-identifier">minimum_enclosing_circle</span><span class="tok-punctuation">]</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">points</span> <span class="tok-operator">=</span> <span class="tok-punctuation">[</span><span class="tok-identifier">point</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">,</span> <span class="tok-number">0.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">point</span><span class="tok-punctuation">(</span><span class="tok-number">2.0</span><span class="tok-punctuation">,</span> <span class="tok-number">0.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">point</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">,</span> <span class="tok-number">2.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">solution</span> <span class="tok-operator">=</span> <span class="tok-identifier">minimumEnclosingCircle</span><span class="tok-punctuation">(</span><span class="tok-identifier">points</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">get</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">abs</span><span class="tok-punctuation">(</span><span class="tok-identifier">solution</span><span class="tok-operator">.</span><span class="tok-identifier">r</span> <span class="tok-operator">*</span> <span class="tok-identifier">solution</span><span class="tok-operator">.</span><span class="tok-identifier">r</span> <span class="tok-operator">-</span> <span class="tok-number">2.0</span><span class="tok-punctuation">)</span> <span class="tok-operator">&lt;</span> <span class="tok-number">1.0e-9</span></span></code></pre>
 <h2 id="import">import方法</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span><span class="tok-operator">/</span><span class="tok-identifier">minimum_enclosing_circle</span>
 </code></pre>
@@ -297,6 +301,7 @@ randomized incremental algorithmを使用します。</p>
 <ul>
 <li><code>minimumEnclosingCircle</code></li>
 </ul>
+<p><a href="https://judge.yosupo.jp/problem/minimum_enclosing_circle" target="_blank" rel="noopener">Library Checker: Minimum Enclosing Circle</a></p>
   </main>
 </body>
 </html>

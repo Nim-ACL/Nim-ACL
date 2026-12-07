@@ -1,5 +1,7 @@
 # Cumulative Sum
 
+> Use nonnegative indices at both ends. v0.5.3 lacks the correction for reverse indexing at both ends.
+
 `CumulativeSum` is a one-dimensional cumulative-sum helper supporting point additions and range-sum queries.
 
 It can be initialized either from an existing sequence or from a length.

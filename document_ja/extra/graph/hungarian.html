@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ハンガリアン法</title>
+  <title>ハンガリアン法による最小費用割当</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,28 +245,30 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="_1">ハンガリアン法</h1>
-<p>割当問題をハンガリアンで解きます</p>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-punctuation">(</span><span class="tok-identifier">ans</span><span class="tok-punctuation">,</span> <span class="tok-identifier">p</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">hungarian</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-punctuation">(</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>$N$人の人と$N$個の仕事があり、それぞれ$0,1,\ldots,N-1$の番号が与えられていて、各人に1つの仕事を与えることを考えます。
-<code>a[i][j]</code>に人$i$が仕事$j$を行ったときのパフォーマンスを入力しパフォーマンスの合計を最大化します。
-上記のように呼び出すことで<code>ans</code>にパフォーマンスの最大値、<code>p[i]</code>に人$i$に与えるべき仕事の番号を表します。</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>$0 \leq N \leq 10^8$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>$O(N^3)$</li>
-</ul>
+  <main id="content">
+<h1 id="_1">ハンガリアン法による最小費用割当</h1>
+<p>N人にN個の仕事を一つずつ、重複なく割り当て、費用の総和を最小にします。旧ページの「最大化」は実装の向きと逆でした。</p>
+<h2 id="_2">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">inf</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">hungarian</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">costs</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-punctuation">(</span><span class="tok-identifier">minimumCost</span><span class="tok-punctuation">,</span> <span class="tok-identifier">job</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">hungarian</span><span class="tok-punctuation">(</span><span class="tok-identifier">costs</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">minimumCost</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">sum</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">seen</span> <span class="tok-operator">=</span> <span class="tok-identifier">newSeq</span><span class="tok-punctuation">[</span><span class="tok-identifier">bool</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">costs</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">person</span> <span class="tok-keyword">in</span> <span class="tok-number">0.</span><span class="tok-operator">.&lt;</span><span class="tok-identifier">costs</span><span class="tok-operator">.</span><span class="tok-identifier">len</span><span class="tok-punctuation">:</span></span><span class="code-line">  <span class="tok-identifier">doAssert</span> <span class="tok-identifier">job</span><span class="tok-punctuation">[</span><span class="tok-identifier">person</span><span class="tok-punctuation">]</span> <span class="tok-operator">&gt;=</span> <span class="tok-number">0</span> <span class="tok-keyword">and</span> <span class="tok-identifier">job</span><span class="tok-punctuation">[</span><span class="tok-identifier">person</span><span class="tok-punctuation">]</span> <span class="tok-operator">&lt;</span> <span class="tok-identifier">costs</span><span class="tok-operator">.</span><span class="tok-identifier">len</span></span><span class="code-line">  <span class="tok-identifier">doAssert</span> <span class="tok-keyword">not</span> <span class="tok-identifier">seen</span><span class="tok-punctuation">[</span><span class="tok-identifier">job</span><span class="tok-punctuation">[</span><span class="tok-identifier">person</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span></span><span class="code-line">  <span class="tok-identifier">seen</span><span class="tok-punctuation">[</span><span class="tok-identifier">job</span><span class="tok-punctuation">[</span><span class="tok-identifier">person</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-identifier">true</span></span><span class="code-line">  <span class="tok-identifier">sum</span> <span class="tok-operator">+=</span> <span class="tok-identifier">costs</span><span class="tok-punctuation">[</span><span class="tok-identifier">person</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-identifier">job</span><span class="tok-punctuation">[</span><span class="tok-identifier">person</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">sum</span> <span class="tok-operator">==</span> <span class="tok-identifier">minimumCost</span></span></code></pre>
+<h2 id="api">推奨API・返り値</h2>
+<p><code>hungarian(costs)</code>、または <code>costs.hungarian()</code> は <code>(最小費用,割当先seq)</code> を返します。job[i]が人iの仕事番号です。上例は独立した全順列探索とも比較します。複数の最適解のうち、どの置換を選ぶかは規定しません。</p>
+<p>最大化したい場合は各費用を符号反転して最小化し、返った総費用をもう一度反転します。その際は最小整数の符号反転や総和のオーバーフローを避けてください。APIへ新しいmodeや別名を追加していません。</p>
+<h2 id="_3">前提条件と型</h2>
+<p>このページで保証する入力は、<strong>N&gt;=1の正方行列、intの有限な費用</strong>です。行の長さを統一し、費用・差分・potential・総和をすべてintに収めます。内部は <code>T.inf</code> を使うため、headerを使わない最小importでは <code>atcoder/extra/other/inf</code> を明示します。負の費用も扱います。</p>
+<p>宣言はgeneric[T]ですが、現行実装のpotentialと作業配列にはint固定のものがあります。この宣言だけを根拠に、floatや任意精度型を一般にサポートすると説明しません。</p>
+<p>空行列はA[0]参照があり対象外です。非正方行列も推奨契約に含めません。特に余った列の割当回収で負の添字を生じる経路があります。長方形の割当は、問題に応じたdummy行/列で正方へ変換するか、<a href="../../mincostflow.html">MinCostFlow</a>で必要な割当数をモデル化してください。禁止辺を大きな定数で置き換えるだけでは、実現不能を自動判定できません。</p>
+<h2 id="_4">計算量・使い分け・検証</h2>
+<p>正方入力でO(N³)時間、入力を除く補助領域はO(N)、入力行列はO(N²)です。入力は書き換えません。大きさ10^8という旧記載は、この三乗時間・二乗領域の保証と両立する実用上限ではないため削除しました。</p>
+<p>辺数だけを最大化するなら<a href="hopcroft_karp.html">Hopcroft–Karp</a>、流量制約や不完全な割当ならMinCostFlowを選びます。既存の<a href="https://judge.yosupo.jp/problem/assignment" target="_blank" rel="noopener">Library Checker Assignment Problem</a>用プログラムは <code>src/verify/extra/graph/yosupo_assignment_problem_test.nim</code> です。</p>
+<p>最小例と、負費用・同点を含む145個の小さい正方入力を独立全順列oracleと比較し、Nim 1.6.20/2.2.4/2.2.10で確認します。これはローカル検証であり、新たなオンラインACや長方形への対応追加を意味しません。</p>
   </main>
 </body>
 </html>

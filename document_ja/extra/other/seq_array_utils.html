@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>seq_array_utils</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,35 +65,48 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h1 id="seq_array_utils">seq_array_utils</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/other/seq_array_utils
+<blockquote>
+<p>v0.5.3で利用できる既存インターフェースを使ってください。索引の非収録項目は利用できません。</p>
+</blockquote>
+<p>従来の<code>Seq</code>、<code>Array</code>と別記法を提供する。既存コードの構文・動作は維持する。</p>
+<!-- nim-test: legacy -->
+
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">seq_array_utils</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">empty</span> <span class="tok-operator">=</span> <span class="tok-identifier">Seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">defaults</span> <span class="tok-operator">=</span> <span class="tok-identifier">Seq</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">initialized</span> <span class="tok-operator">=</span> <span class="tok-identifier">Seq</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">:</span> <span class="tok-number">7</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">initialized</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-number">9</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">empty</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">defaults</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">initialized</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-punctuation">(</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">@</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">defaults</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">fixed</span> <span class="tok-operator">=</span> <span class="tok-identifier">Array</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">:</span> <span class="tok-number">0</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">fixed</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_EXTRA_OTHER_SEQ_ARRAY_UTILS_HPP* = 1
-template fill*[T](a:var T, init:untyped) =
-template makeSeq*(x:int; init):auto =
-template makeArray*(x:int or Slice[int]; init):auto =
-macro `[]`*(x:ArrayType or SeqType, args:varargs[untyped]):auto =
-macro `@`*(n: untyped, a:untyped):auto =
-proc `@`*[T](a:typedesc[T]):seq[T] =
-macro `@@`*(n: untyped, a:untyped):auto =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<p><code>Seq[T]</code>は空のseq、<code>Seq[n: T]</code>は型のデフォルト値、<code>Seq[n, m: expression]</code>は多次元生成を表す。
+初期値式は各要素で評価する。内側の寸法式は行ごとに評価することがある。
+<code>Array</code>と<code>@@</code>は固定長配列用であり、寸法はその型の制約に従う。
+既存ref変数を渡した場合の共有は、通常のNimと同じである。</p>
+<p>新APIは各寸法を一度ずつ評価するため、副作用を持つ寸法を移行するときは評価回数を確認する。
+一次元なら標準<code>newSeq</code>／<code>newSeqWith</code>も利用できる。</p>
   </main>
 </body>
 </html>

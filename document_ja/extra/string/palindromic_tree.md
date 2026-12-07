@@ -54,6 +54,8 @@ proc longestPalindromeLength(pt: PalindromicTree): int
 
 <!-- nim-line-numbers -->
 ~~~nim
+import atcoder/extra/string/palindromic_tree
+
 let pt = initPalindromicTree("ababa")
 
 doAssert pt.distinctPalindromeCount == 5
@@ -77,6 +79,6 @@ for p in pt.palindromes:
 
 ## 関連資料・他言語ライブラリ
 
-- [cp-algorithms: Palindromic Tree](https://cp-algorithms.com/string/eertree.html)
+- [Rubinchik・Shur「EERTREE」](https://arxiv.org/abs/1506.04862)
 - Nyaan Library: Palindromic Tree
 - ei1333 Library: Palindromic Tree

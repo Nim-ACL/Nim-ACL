@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>compress</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="compress">compress</h1>
 <p>HashSet で重複を除いてから異なる値だけをソートする、legacy の座標圧縮 API です。
 戻り値は <code>seq[T]</code> と同じ表現です。複数の seq をまとめて構築できます。
@@ -271,21 +275,21 @@ proc val*[T](c:Compress[T], i:int):T = c[i]
 型名自体は export していません。戻り値には <code>len</code>、<code>[]</code>、反復、<code>add</code> などの seq 操作を使えます。</p>
 <p><code>build(v)</code> は通常の <code>seq[T]</code> にも使え、生成を別 seq で完了してから <code>v</code> を置き換えます。
 検索の前には昇順に整列しておく必要があります。</p>
-<table>
-<thead>
-<tr>
-<th>API</th>
-<th>契約</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col">契約</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>id(c, a)</code> / <code>c{a}</code></td>
-<td>標準 <code>binarySearch</code> が返す一致位置。欠損時は <code>assert</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="API" role="cell"><code>id(c, a)</code> / <code>c{a}</code></td>
+<td data-label="契約" role="cell">標準 <code>binarySearch</code> が返す一致位置。欠損時は <code>assert</code></td>
 </tr>
-<tr>
-<td><code>val(c, i)</code></td>
-<td><code>c[i]</code> と同じ。範囲検査が有効なら不正添字は <code>IndexDefect</code></td>
+<tr role="row">
+<td data-label="API" role="cell"><code>val(c, i)</code></td>
+<td data-label="契約" role="cell"><code>c[i]</code> と同じ。範囲検査が有効なら不正添字は <code>IndexDefect</code></td>
 </tr>
 </tbody>
 </table>

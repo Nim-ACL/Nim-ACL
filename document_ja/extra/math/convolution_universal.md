@@ -1,38 +1,22 @@
-# convolution_universal
+# 係数型を拡張できる畳み込み
 
-このページは自動生成された下書きです。
+2べき根を供給できる係数型で数列を畳み込む。通常の整数入口には型解決の制約がある。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 既知の失敗を再現する
 
-## import
+> **既知の不具合の再現** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。 対応する法での剰余畳み込みは [Convolution](../../convolution.html) を使えます。
 
-    import atcoder/extra/math/convolution_universal
+```nim
+import atcoder/extra/math/convolution_universal
 
-## 公開 API
+let c = convolution(@[1, 2], @[3, 4])
+doAssert c == @[3, 10, 8]
+```
 
-    const ATCODER_CONVOLUTION_UNIVERSAL_HPP* = 1
-    type fft_info*[mint:FiniteFieldElem; rank2:static[int]] = object
-    proc initFFTInfo*[mint:FiniteFieldElem]():auto =
-    proc butterfly*[mint:FiniteFieldElem](a:var seq[mint]) =
-    var len = 0 # a[i, i+(n>>len), i+2*(n>>len), ..] is transformed
-    let r = a[i + offset + p] * rot
-    proc butterfly_inv*[mint:FiniteFieldElem](a:var seq[mint]) =
-    var len = h; # a[i, i+(n>>len), i+2*(n>>len), ..] is transformed
-    proc convolution_naive*[mint:FiniteFieldElem](a, b:seq[mint]):seq[mint] =
-    proc convolution_fft*[mint:FiniteFieldElem](a, b:seq[mint]):seq[mint] =
-    proc convolution*[mint:FiniteFieldElem](a, b:seq[mint]):seq[mint] =
-    proc convolution*[T:SomeInteger](a, b:seq[T], M:static[uint] = 998244353):seq[T] =
-    proc convolution_ll*(a, b:seq[int]):seq[int] =
-    const offset = [0'u, 0'u, M1M2M3, 2'u * M1M2M3, 3'u * M1M2M3]
+Nim 2.2.10ではこの例はコンパイルでき、実行時にモジュール内のassertで停止します。単独実行できる最小例は [標準Convolution](../../convolution.html) を参照してください。
 
-## 概要
+## 仕様と使い分け
 
-TODO: このライブラリの用途と使いどころを記述してください。
+`convolution` は係数型の `get_pow2_root` を使い、短い入力では直接積、長い入力では数論変換を使います。長さn,mで直接積O(nm)、変換長LでO(L log L)です。普通の整数列では下の例が3版ともコンパイル時の型制約に失敗しました。この用途では標準の [convolution](../../convolution.html) を選んでください。
 
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 [標準畳み込み](../../convolution.html)

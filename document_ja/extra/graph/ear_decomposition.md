@@ -1,26 +1,25 @@
-# ear_decomposition
+# 無向グラフの耳分解
 
-このページは自動生成された下書きです。
+DFS木と非木辺から耳を組み立て、連結成分ごとに返します。各耳の要素 `(u, i)` は頂点uの隣接配列のi番目の辺を表します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/other/sliceutils
+import atcoder/extra/graph/[ear_decomposition, graph_template]
 
-    import atcoder/extra/graph/ear_decomposition
+var g = initGraph(3)
+g.addBiEdge(0, 1, 1)
+g.addBiEdge(1, 2, 1)
+g.addBiEdge(2, 0, 1)
+let ears = ear_decomposition(g)
+doAssert ears.len == 1
+doAssert ears[0].len == 1
+doAssert ears[0][0].len == 3
+for (u, slot) in ears[0][0]:
+  doAssert g[u][slot].dst in 0..<3
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    const ATCODER_EAR_DECOMPOSITION_HPP* = 1
-    proc ear_decomposition*(g:Graph):seq[seq[seq[tuple[u, i:int]]]] =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+整数頂点を0から振り、逆辺番号を設定する `addBiEdge` でグラフを構築します。`sliceutils` もimportします。頂点と辺を走査する時間はO(V+E)で、DFSの深さに応じたスタックを使います。孤立頂点やサイクルを含まない成分でも成分枠は返ります。橋のIDや二辺連結成分だけが必要なら [LowLink](lowlink.html) と使い分けてください。

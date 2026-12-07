@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>全方位木DP</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,60 +245,41 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
 <h1 id="dp">全方位木DP</h1>
-<p>木に対して、全方位木DPを行います。全方位DPについては例えば<a href="https://algo-logic.info/tree-dp/" target="_blank" rel="noopener">https://algo-logic.info/tree-dp/</a>をご覧ください。</p>
-<h2 id="_1">データ構造の作成</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-keyword">var</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">initRerooting</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Weight</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">N</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">c</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">w</span><span class="tok-punctuation">:</span><span class="tok-identifier">Weight</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">merge</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">mi</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">g</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">v</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span>
-<span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-keyword">var</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">initRerooting</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">N</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">c</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">merge</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">mi</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">g</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">v</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span>
-<span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-keyword">var</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">initRerooting</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Weight</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">N</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">c</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">w</span><span class="tok-punctuation">:</span><span class="tok-identifier">Weight</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">merge</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">,</span> <span class="tok-identifier">mi</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span><span class="tok-punctuation">)</span>
+<p>各頂点を根にした木DPの答えを、全頂点について求めます。次は各頂点から最も遠い頂点までの辺数です。</p>
+<h2 id="_1">最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">tree</span><span class="tok-operator">/</span><span class="tok-identifier">rerooting</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">extend</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">child</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-number">1</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">merge</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">max</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">dp</span> <span class="tok-operator">=</span> <span class="tok-identifier">initReRooting</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-identifier">extend</span><span class="tok-punctuation">,</span> <span class="tok-identifier">merge</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">dp</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">dp</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">dp</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">dp</span><span class="tok-operator">.</span><span class="tok-identifier">solve</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">dp</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">3</span> <span class="tok-keyword">and</span> <span class="tok-identifier">dp</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">2</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">dp</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">2</span> <span class="tok-keyword">and</span> <span class="tok-identifier">dp</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>
+
 </code></pre>
-<p>全方位木DPによるデータ構造を作ります。ノード数が$N$, 各ノードに$T$型のデータを持ち、各辺には$Weight$型のデータを持ちます。
-頂点$v$とその子$c$について、まず$c$のデータを$f$で加工します。<code>f(a:T, c:int, w:Weight)</code>の形で指定できて、$a$が$c$のデータ、$w$が$c\to v$を結ぶ辺の$Weight$で、それに対応するようなprocを指定してください。
-$v$の各子$c$について加工した結果を$merge$関数でマージします。この関数は結合的である必要があります。最後にマージ結果を$g$で加工して、その結果が$v$に格納されます。つまり、各頂点$v$のデータを$T_v$, $v$の子を$c_1, c_2, \ldots, c_k$として$c_i$から$v$への辺の重みを$w_{c_i}$とすると、
-$$
-T_v = g(merge(f(T_{c_1}, {c_1}, w_{c_1}), f(T_{c_2}, {c_2}, w_{c_2}), \ldots, f(T_{c_k}, {c_k}, w_{c_k})), v)
-$$
-といった計算がされます。</p>
-<p>(2)のように重みを使わない場合は省略可能で、(3)のようにgも省略可能です(省略した場合は$g(a, v) = v$)。</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>merge関数は結合則が成り立つ。つまり、3つ以上あるデータをどの順番でマージしても結果が同じである</li>
-</ul>
-<h2 id="_2">辺の追加</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">,</span> <span class="tok-identifier">v</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span>
-<span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">,</span> <span class="tok-identifier">v</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">w</span><span class="tok-punctuation">:</span><span class="tok-identifier">Weight</span><span class="tok-punctuation">)</span>
-<span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">addEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">u</span><span class="tok-punctuation">,</span> <span class="tok-identifier">v</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">w_1</span><span class="tok-punctuation">,</span> <span class="tok-identifier">w_2</span><span class="tok-punctuation">:</span><span class="tok-identifier">Weight</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p>$u$と$v$の間に双方向の辺を張ります。(2)のように重みを指定したり、(3)のように向きによって重みを変えることもできます。
-(3)の場合、$u$から$v$への辺の重みが$w_1$, $v$から$u$への辺の重みが$w_2$です。</p>
-<p>必ず木になるように追加してください。多重辺やループがある場合の動作は未定義です。</p>
-<p><strong><h4 class="doc-keyword">制約</h4></strong></p>
-<ul>
-<li>追加は木になるように行わなければならない</li>
-</ul>
-<h2 id="_3">計算</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">solve</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
-</code></pre>
-<p><strong><h4 class="doc-keyword">計算量</h4></strong></p>
-<ul>
-<li>$O(N)$</li>
-</ul>
-<h2 id="_4">結果の取得</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">a</span><span class="tok-punctuation">[</span><span class="tok-identifier">u</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span><span class="tok-identifier">T</span>
-</code></pre>
-<p>ノード$u$での結果を取得します。つまり、もとの木において$u$を根として上記の計算をすべての頂点で行った場合に$u$に格納されるデータを返します。</p>
-<ul>
-<li>$O(d)$ ($d$は$u$と隣接する辺の本数)</li>
-</ul>
-<h2 id="_5">使用例</h2>
-<p class="example-caption">AC code of <a href="https://atcoder.jp/contests/abc222/submissions/35947551" target="_blank" rel="noopener">https://atcoder.jp/contests/abc222/submissions/35947551</a></p>
+<h2 id="api">推奨API</h2>
+<p><code>initReRooting[T,Weight](N,f,merge,mi,g)</code>で作ります。fは<code>f(a,child,weight):T</code>で子からの情報を加工、mergeは各隣接からの値を結合、miはその単位元、gは<code>g(merged,vertex):T</code>で頂点自身を処理します。重みを使わないf(a,child)版、およびgを省略する版もあります。省略したgは<code>g(a,v)=a</code>であり、頂点番号を返す関数ではありません。</p>
+<p>無重み辺は<code>add_edge(u,v)</code>、重み付きは<code>add_bi_edge(u,v,w)</code>、向きで重みを変える場合は<code>add_bi_edge(u,v,w1,w2)</code>です。重み付きの名前を<code>addEdge</code>と説明しません。<code>solve(root=0)</code>を実行してから<code>dp[v]</code>で答えを取得します。</p>
+<h2 id="_2">前提・費用</h2>
+<p>非空・連結・無向の木で、頂点0..N-1を使います。多重辺・自己ループ・閉路は不可。mergeには結合則と単位元が必要です。<strong>現実装ではsuffixを逆順に畳むため、可換なmergeを使ってください。</strong> 任意の非可換Monoidへ対応した実装とは説明しません。f/g/mergeは入力値を破壊せず、必要な中間値は型に収めてください。</p>
+<p>callbackをO(1)とすればsolveはO(N)、領域O(N)、結果取得dp[v]はO(deg(v))です。内部は再帰DFSで、深い木のstackに注意してください。辺を変更したらsolveを再実行します。</p>
+<p>DPの考え方の参考として<a href="https://algo-logic.info/tree-dp/" target="_blank" rel="noopener">従来の解説リンク</a>を保持します。単なるパス最大長だけなら木の直径、パス集約の更新・照会ならHLDを選べます。</p>
+<h2 id="_3">既存の検証問題</h2>
+<p class="example-caption">練習問題: <a href="https://atcoder.jp/contests/abc222/submissions/35947551" target="_blank" rel="noopener">https://atcoder.jp/contests/abc222/submissions/35947551</a></p>
 <div class="sample-code">include atcoder/header
 import atcoder/extra/tree/rerooting
 

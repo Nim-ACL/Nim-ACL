@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Modint</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -61,209 +63,277 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="modint">Modint</h1>
-<p>It is the struct that treats the modular arithmetic. All the remaining parts of AC Library works without modint, so you don't necessarily read this to use the remaining parts.</p>
-<p>For most of the problems, it is sufficient to use <code>modint998244353</code>, <code>modint1000000007</code>, or <code>modint</code>, which can be used as follows.</p>
-<pre><code class="language-cpp">#include &lt;atcoder/modint&gt;
-#include &lt;iostream&gt;
-
-using namespace std;
-using namespace atcoder;
-
-using mint = modint998244353;
-// or: typedef modint998244353 mint;
-
-int main() {
-    // print sum of array (mod 998244353)
-    int n;
-    cin &gt;&gt; n;
-    mint sum = 0;
-    for (int i = 0; i &lt; n; i++) {
-        int x;
-        cin &gt;&gt; x;
-        sum += x;
-    }
-    cout &lt;&lt; sum.val() &lt;&lt; endl;
-}
-</code></pre>
-<p>If the mod is not fixed, you can use <code>modint</code> as follows.</p>
-<pre><code class="language-cpp">#include &lt;atcoder/modint&gt;
-#include &lt;iostream&gt;
-
-using namespace std;
-
-using mint = modint;
-// or: typedef modint mint;
-
-int main() {
-    // print sum of array (input mod)
-    int n, mod;
-    cin &gt;&gt; n &gt;&gt; mod;
-    mint::set_mod(mod);
-    mint sum = 0;
-    for (int i = 0; i &lt; n; i++) {
-        int x;
-        cin &gt;&gt; x;
-        sum += x;
-    }
-    cout &lt;&lt; sum.val() &lt;&lt; endl;
-}
-</code></pre>
-<p>All the functions except <code>set_mod</code> work for all three of them.</p>
+<p><code>StaticModInt[M]</code> and <code>DynamicModInt[Id]</code> store an integer modulo a positive modulus. Import <code>atcoder/modint</code>; a full contest header is optional.</p>
 <h2 id="constructor">Constructor</h2>
-<pre><code class="language-cpp">(1) modint x()
-(2) modint x&lt;T&gt;(T y)
+<p>Use <code>Mint.init(integer)</code> to reduce a signed or unsigned integer modulo <code>Mint.mod</code>. A default variable (<code>var x: Mint</code>) stores zero. <code>init</code> also accepts a value of the same Modint type. <code>char</code> and <code>bool</code> require an explicit conversion to an integer.</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">total</span> <span class="tok-operator">=</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">for</span> <span class="tok-identifier">x</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span> <span class="tok-identifier">total</span> <span class="tok-operator">+=</span> <span class="tok-identifier">x</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">total</span><span class="tok-operator">.</span><span class="tok-identifier">val</span> <span class="tok-operator">==</span> <span class="tok-number">4</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">val</span> <span class="tok-operator">==</span> <span class="tok-number">998244352</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-keyword">mod</span> <span class="tok-operator">==</span> <span class="tok-number">998244353</span>
 </code></pre>
-<ul>
-<li>(1) It is the default constructor of modint. $0$ will be stored.</li>
-<li>(2) It is the constructor for the integer type <code>T</code>(<code>int, char, ull, bool, ...</code>). <code>y</code> is stored in modint after taking mod.</li>
-</ul>
+<p>The built-in types are <code>modint998244353</code>, <code>modint1000000007</code>, and <code>modint</code> (<code>DynamicModInt[-1]</code>). They also provide an implicit converter from Nim <code>int</code>; <code>Mint.init</code> works without declaring a converter for a custom type. <code>useStaticModInt(Name, M)</code> / <code>useDynamicModInt(Name, Id)</code> declare a type and its <code>int</code> converter when needed.</p>
 <h2 id="set_mod">set_mod</h2>
-<pre><code class="language-cpp">void modint::set_mod(int m)
+<p><code>Mint.setMod(m)</code> sets a dynamic modulus in O(1). The shared ACL contract is <code>1 &lt;= m &lt;= 2_000_001_000</code>. Set it before constructing values, and do not reuse old values after changing it. Each <code>Id</code> has independent state. Static moduli are compile-time positive integer parameters within the ACL range.</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">DynamicModInt</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">setMod</span><span class="tok-punctuation">(</span><span class="tok-number">11</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">x</span> <span class="tok-operator">=</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">10</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-punctuation">(</span><span class="tok-identifier">x</span> <span class="tok-operator">*</span> <span class="tok-number">1234</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">val</span> <span class="tok-operator">==</span> <span class="tok-number">9</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">getMod</span><span class="tok-operator">.</span><span class="tok-identifier">int</span> <span class="tok-operator">==</span> <span class="tok-number">11</span>
 </code></pre>
-<p>It sets the mod. It must be called first.</p>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li>$1 \leq m \leq 2 \times 10^9 + 1000$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(1)$</li>
-</ul>
 <h2 id="mod">mod</h2>
-<pre><code class="language-cpp">int modint::mod()
-</code></pre>
-<p>It returns the mod.</p>
+<p><code>Mint.mod</code> returns the modulus as Nim <code>int</code>. <code>getMod</code> is also available; its return type is <code>int</code> for static types and <code>uint32</code> for dynamic types.</p>
 <h2 id="val">val</h2>
-<pre><code class="language-cpp">int x.val();
-</code></pre>
-<p>It returns the value that is stored in <code>x</code>.</p>
+<p><code>x.val</code> returns the canonical residue as Nim <code>int</code>, in <code>0 ..&lt; Mint.mod</code>. <code>$x</code> formats that value. These operations take O(1).</p>
 <h2 id="operations">Operations</h2>
-<p>The following operations work.</p>
-<pre><code class="language-cpp">-modint;
+<p>Unary <code>-</code>, binary <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, comparisons <code>==</code> / <code>!=</code>, and assignment operators <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code> are available. Integers can occur on either side. Use <code>inc</code> / <code>dec</code> (or the existing <code>++</code> / <code>--</code> aliases) for increment and decrement. Nim has no C++ postfix increment syntax.</p>
+<p>Division <code>a / b</code> requires <code>gcd(b.val, Mint.mod) == 1</code>, including composite moduli. Modint is not a field when the modulus is composite. Division takes O(log mod); other arithmetic takes O(1).</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
 
-modint++;
-modint--;
-++modint;
---modint;
-
-modint + modint;
-modint - modint;
-modint * modint;
-modint / modint;
-
-modint += modint;
-modint -= modint;
-modint *= modint;
-modint /= modint;
-
-modint == modint;
-modint != modint;
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">x</span> <span class="tok-operator">=</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">x</span> <span class="tok-operator">+=</span> <span class="tok-number">2</span>
+<span class="tok-identifier">x</span> <span class="tok-operator">*=</span> <span class="tok-number">4</span>
+<span class="tok-identifier">x</span> <span class="tok-operator">-=</span> <span class="tok-number">1</span>
+<span class="tok-identifier">x</span> <span class="tok-operator">/=</span> <span class="tok-number">19</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">x</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
+<span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">inc</span>
+<span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">dec</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-punctuation">(</span><span class="tok-number">2</span> <span class="tok-operator">+</span> <span class="tok-identifier">x</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">val</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-identifier">x</span> <span class="tok-operator">+</span> <span class="tok-identifier">x</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">val</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">pow</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">val</span> <span class="tok-operator">==</span> <span class="tok-number">243</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">inv</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">*</span> <span class="tok-number">3</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">pow</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
 </code></pre>
-<p>The following also works, because it is interpreted as <code>modint(1) + x</code>.</p>
-<pre><code class="language-cpp">modint x = 10;
-1 + x;
-</code></pre>
-<p>The following also works, because it is interpreted as <code>y * modint(z)</code>.</p>
-<pre><code class="language-cpp">modint::set_mod(11);
-modint y = 10;
-int z = 1234;
-y * z;
-</code></pre>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li><code>gcd(b.val(), mod) == 1</code> should be satisfied when evaluating <code>a / b</code> (or <code>a /= b</code>).</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(1)$ (all operations except division)</li>
-<li>$O(\log \mathrm{mod})$ (division)</li>
-</ul>
 <h2 id="pow">pow</h2>
-<pre><code class="language-cpp">modint x.pow(ll n)
-</code></pre>
-<p>It returns $x^n$.</p>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li>$0 \le n$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(\log n)$</li>
-</ul>
+<p><code>x.pow(k)</code> (also <code>x ^ k</code>) computes a power in O(log k) for nonnegative integer <code>k</code>; <code>0^0</code> is one, reduced modulo the modulus. The existing Nim extension accepts a negative exponent when <code>x</code> is invertible and <code>-k</code> is representable. ACL's shared contract uses nonnegative exponents.</p>
 <h2 id="inv">inv</h2>
-<pre><code class="language-cpp">modint x.inv()
-</code></pre>
-<p>It returns $y$ with $xy \equiv 1$.</p>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li><code>gcd(x.val(), mod) = 1</code></li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(\log \mathrm{mod})$</li>
-</ul>
+<p><code>x.inv()</code> requires <code>gcd(x.val, Mint.mod) == 1</code> and takes O(log mod). The implementation does not diagnose every non-unit input. A returned value outside this precondition is not an inverse guarantee.</p>
 <h2 id="raw">raw</h2>
-<pre><code class="language-cpp">modint modint::raw(int x)
+<p><code>Mint.raw(x.uint32)</code> skips reduction for an already-reduced integer variable. The current implementation requires this explicit conversion when the variable is not <code>uint32</code>. The caller must ensure <code>0 &lt;= x &lt; Mint.mod</code>; this precondition is not checked. Use <code>init</code> when the value is not already reduced.</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint1000000007</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">sum</span> <span class="tok-operator">=</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">for</span> <span class="tok-identifier">i</span> <span class="tok-keyword">in</span> <span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">100</span><span class="tok-punctuation">:</span> <span class="tok-identifier">sum</span> <span class="tok-operator">+=</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">raw</span><span class="tok-punctuation">(</span><span class="tok-identifier">i</span><span class="tok-operator">.</span><span class="tok-identifier">uint32</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">sum</span><span class="tok-operator">.</span><span class="tok-identifier">val</span> <span class="tok-operator">==</span> <span class="tok-number">4950</span>
 </code></pre>
-<p>It returns <code>modint(x)</code> without taking mod. It is the function for constant-factor speedup.</p>
-<p>For example, the following code works even if <code>i</code> is greater than or equal to mod, because mod is automatically taken.</p>
-<pre><code class="language-cpp">modint a;
-int i;
-a += i;
+<span class="legacy-reference-anchor" id="tips-multiple-mods" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="tips-other-mod" aria-hidden="true"></span>
+<h2 id="tips-other-mod-multiple-mods">Tips (other mod / multiple mods)</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+
+<span class="tok-keyword">type</span> <span class="tok-identifier">Other</span> <span class="tok-operator">=</span> <span class="tok-identifier">StaticModInt</span><span class="tok-punctuation">[</span><span class="tok-number">1000000009</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">A</span> <span class="tok-operator">=</span> <span class="tok-identifier">DynamicModInt</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">B</span> <span class="tok-operator">=</span> <span class="tok-identifier">DynamicModInt</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">A</span><span class="tok-operator">.</span><span class="tok-identifier">setMod</span><span class="tok-punctuation">(</span><span class="tok-number">11</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">B</span><span class="tok-operator">.</span><span class="tok-identifier">setMod</span><span class="tok-punctuation">(</span><span class="tok-number">13</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">A</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">12</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">val</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">B</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">12</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">val</span> <span class="tok-operator">==</span> <span class="tok-number">12</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">Other</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">1000000010</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">val</span> <span class="tok-operator">==</span> <span class="tok-number">1</span>
 </code></pre>
-<p>However, in the following code, it is ensured that <code>i</code> is less than mod.</p>
-<pre><code class="language-cpp">int main() {
-    modint::set_mod(1000000007);
-    modint a = 1;
-    for (int i = 1; i &lt; 100000; i++) {
-        a += i;
-    }
-}
-</code></pre>
-<p>In such a situation, we can decrease the number of mod operations as follows.</p>
-<pre><code class="language-cpp">int main() {
-    modint::set_mod(1000000007);
-    modint a = 1;
-    for (int i = 1; i &lt; 100000; i++) {
-        a += modint::raw(i);
-    }
-}
-</code></pre>
-<p>When the value more than or equal to mod is assigned to <code>modint::raw(x)</code>, the behavior is undefined.</p>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li>$0 \leq x \lt \mathrm{mod}$</li>
-</ul>
-<h2 id="tips-other-mod">Tips (other mod)</h2>
-<p>You can use the other fixed mod like <code>1000000009</code> as follows.</p>
-<pre><code class="language-cpp">using mint = static_modint&lt;1000000009&gt;;
-</code></pre>
-<p><code>modint998244353</code> (resp. <code>modint1000000007</code>) is the alias of <code>static_modint&lt;998244353&gt;</code> (resp. <code>static_modint&lt;1000000007&gt;</code>).</p>
-<pre><code class="language-cpp">using modint998244353 = static_modint&lt;998244353&gt;;
-using modint1000000007 = static_modint&lt;1000000007&gt;;
-</code></pre>
-<h2 id="tips-multiple-mods">Tips (multiple mods)</h2>
-<p>You can use multiple mods as follows.</p>
-<pre><code class="language-cpp">using mint0 = dynamic_modint&lt;0&gt;;
-using mint1 = dynamic_modint&lt;1&gt;;
-</code></pre>
-<p><code>modint</code> is the alias of <code>dynamic_modint&lt;-1&gt;</code>.</p>
-<pre><code class="language-cpp">using modint = dynamic_modint&lt;-1&gt;;
-</code></pre>
+<p>The arithmetic contract follows <a href="https://atcoder.github.io/ac-library/production/document_en/modint.html" target="_blank" rel="noopener">ACL Modint</a>. Nim names, construction, integer conversion, and <code>getMod</code> types follow this implementation.</p>
 <h2 id="examples">Examples</h2>
 <div class="sample-code">import atcoder/modint
 
-type mint = StaticModInt[11]
+useStaticModInt(mint, 11)
 
 var
   a = mint(10)
@@ -315,7 +385,7 @@ assert mint.mod == 11 and a.mod == 11
 
 # mint(x) と書くとmodを取る操作が発生します((x % mod + mod) % modをmodintに代入します)
 # mint::raw(x) はxをmodを取らずに代入するので高速です(もちろんxが[0, mod)であることを利用者が保証しないといけません)
-assert mint.raw(3) == 3</div>
+assert mint.raw(3&#x27;u32) == 3</div>
   </main>
 </body>
 </html>

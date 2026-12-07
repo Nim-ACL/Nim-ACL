@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>quadratic_field</title>
+  <title>二次拡大の元（Quadratic Field）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,71 +65,50 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="quadratic_field">quadratic_field</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/math/quadratic_field
+  <main id="content">
+<span class="legacy-reference-anchor" id="quadratic_field" aria-hidden="true"></span>
+<h1 id="quadratic-field">二次拡大の元（Quadratic Field）</h1>
+<blockquote>
+<p>Nim 1.6.20でこの例をコンパイルすると型名の解決に失敗します。Nim 2.2系を使用してください。</p>
+</blockquote>
+<p>剰余係数の組で a+b√d を表し、√d の二乗を d に置き換えて計算します。平方根の浮動小数点近似は必要ありません。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_1">最小例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">quadratic_field</span>
+
+<span class="tok-keyword">type</span>
+  <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+  <span class="tok-identifier">E</span> <span class="tok-operator">=</span> <span class="tok-identifier">QF</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">r</span> <span class="tok-operator">=</span> <span class="tok-identifier">E</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">x</span> <span class="tok-operator">=</span> <span class="tok-identifier">E</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-punctuation">(</span><span class="tok-identifier">r</span> <span class="tok-operator">*</span> <span class="tok-identifier">r</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">a</span> <span class="tok-operator">==</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-punctuation">(</span><span class="tok-identifier">r</span> <span class="tok-operator">*</span> <span class="tok-identifier">r</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">b</span> <span class="tok-operator">==</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">unit</span> <span class="tok-operator">=</span> <span class="tok-identifier">x</span> <span class="tok-operator">*</span> <span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">inv</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">unit</span><span class="tok-operator">.</span><span class="tok-identifier">a</span> <span class="tok-operator">==</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-keyword">and</span> <span class="tok-identifier">unit</span><span class="tok-operator">.</span><span class="tok-identifier">b</span> <span class="tok-operator">==</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_QUADRATIC_FIELD_HPP* = 1
-type QF*[T; d: static[int]] = object # a + b * sqrt(5)
-proc `$`*(x: QF): string =
-proc init*[Q: QF](self: typedesc[Q]; a: SomeInteger, b = 0):Q =
-proc init*[Q: QF](self: typedesc[Q]; a: Q.T, b = Q.T.init(0)):Q =
-template `{}`*[M: static[int]](t: typedesc[StaticModInt[M]], d: static[int]): typedesc = QF[StaticModInt[M], d]
-proc `+=`*(x: var QF, y: QF) = x.a += y.a;x.b += y.b
-proc `-=`*(x: var QF, y: QF) = x.a -= y.a;x.b -= y.b
-proc `+`*(x, y:QF):QF = result = x; result += y
-proc `-`*(x, y:QF):QF = result = x; result -= y
-proc `*`*(x, y:QF):QF = QF.init(x.a * y.a + x.b * y.b * QF.d, x.a * y.b + x.b * y.a)
-proc `*=`*(x: var QF, y: QF) = x = x * y
-proc inv*(x: QF):QF =
-let t = x.a * x.a - x.b * x.b * QF.d
-proc `/=`*(x: var QF, y: QF) =
-proc `/`*(x, y:QF):QF = result = x; result /= y
-proc `-`*(x:QF):QF = QF.init(-x.a, -x.b) # dummy
-proc pow*[T: QF](x: T, n:int):T =
-proc `^`*[T: QF](x: T, n:int):T = pow(x, n)
-proc get_pow2_root*[Q: QF](): tuple[g: Q, m, r: int] =
-proc `+`*(x:SomeInteger, y:QF):QF = QF.init(x) + y
-proc `+`*(x:QF, y:SomeInteger):QF = x + QF.init(y)
-proc `-`*(x:SomeInteger, y:QF):QF = QF.init(x) - y
-proc `-`*(x:QF, y:SomeInteger):QF = x - QF.init(y)
-proc `*`*(x:SomeInteger, y:QF):QF = QF.init(x) * y
-proc `*`*(x:QF, y:SomeInteger):QF = x * QF.init(y)
-proc `/`*(x:SomeInteger, y:QF):QF = QF.init(x) / y
-proc `/`*(x:QF, y:SomeInteger):QF = x / QF.init(y)
-proc `+=`*(x: var QF, y: SomeInteger) = x += QF.init(y)
-proc `-=`*(x: var QF, y: SomeInteger) = x -= QF.init(y)
-proc `*=`*(x: var QF, y: SomeInteger) = x *= QF.init(y)
-proc `/=`*(x: var QF, y: SomeInteger) = x /= QF.init(y)
-proc `+`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) + y
-proc `+`*[T;d:static[int]](x:QF[T, d], y:T):QF = x + QF.init(y)
-proc `-`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) - y
-proc `-`*[T;d:static[int]](x:QF[T, d], y:T):QF = x - QF.init(y)
-proc `*`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) * y
-proc `*`*[T;d:static[int]](x:QF[T, d], y:T):QF = x * QF.init(y)
-proc `/`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) / y
-proc `/`*[T;d:static[int]](x:QF[T, d], y:T):QF = x / QF.init(y)
-proc `+=`*[T;d:static[int]](x: var QF[T, d], y: T) = x += QF.init(y)
-proc `-=`*[T;d:static[int]](x: var QF[T, d], y: T) = x -= QF.init(y)
-proc `*=`*[T;d:static[int]](x: var QF[T, d], y: T) = x *= QF.init(y)
-proc `/=`*[T;d:static[int]](x: var QF[T, d], y: T) = x /= QF.init(y)
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_2">使い方と前提</h2>
+<p><code>QF[T,d]</code> の T は係数型、d はコンパイル時の整数です。<code>E.init(a,b)</code> で二つの成分を初期化し、公開フィールド <code>a</code>・<code>b</code> で係数を取得できます。加減算と乗算は係数型の演算だけで行います。逆元と除算にはノルム a²−db² の逆元が必要です。</p>
+<p>剰余体で d が平方非剰余なら二次拡大体になります。このモジュールは d の平方非剰余性を検査しません。d が平方剰余の場合は非零でも逆元を持たない元があります。<code>pow</code> は非負整数指数を使います。加減乗算は定数回の係数演算、逆元には係数型での逆元計算、累乗には指数に対し対数回の乗算が必要です。</p>
+<p>実数係数の近似畳み込みには <a href="fft.html">FFT</a>、通常の剰余係数列には <a href="ntt.html">NTT</a> を参照してください。</p>
+<p>掲載例は Nim 2.2.4／2.2.10 の refc・ORC で確認済みです。Nim 1.6.20 では型付きの <code>init</code> 宣言の解決時に失敗します。</p>
   </main>
 </body>
 </html>

@@ -1,36 +1,38 @@
-# link_cut_tree
+# 動的森のパス集約（Link-Cut Tree）
 
-このページは自動生成された下書きです。
+森の辺を追加・削除しながら、つながっている二頂点間のパスを集約します。辺が変わる場合に使います。固定した木のパスや部分木が対象なら [Heavy-Light Decomposition](../tree/heavy_light_decomposition.html) も参照してください。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## v0.5.3 のコンパイル失敗を再現する
 
-## import
+この経路はv0.5.3ではノードの代入をコンパイルできません。木が固定なら [Heavy-Light Decomposition](../tree/heavy_light_decomposition.html) の例を使用できます。
 
-    import atcoder/extra/structure/link_cut_tree
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。
 
-## 公開 API
+```nim
+import atcoder/extra/structure/link_cut_tree
 
-    const ATCODER_LINK_CUT_TREE_HPP* = 1
-    type LinkCutTree*[ST:SplayTreeType] = object
-    proc expose*[ST](self:LinkCutTree[ST], t:ST.Node):auto {.discardable.} =
-    proc link*[ST](self:LinkCutTree[ST], child, parent:ST.Node) =
-    proc cut*[ST](self:LinkCutTree[ST], child:ST.Node) =
-    proc evert*[ST](self:LinkCutTree[ST], t:ST.Node) =
-    proc lca*[ST](self:LinkCutTree[ST], u, v:ST.Node):auto =
-    proc get_kth*[ST](self:LinkCutTree[ST], x:ST.Node, k:int):auto =
-    proc get_root*[ST](self:LinkCutTree[ST], x:ST.Node):auto =
-    proc initLinkCutTree*[T](f:static[proc(a, b:T):T], s:static[proc(a:T):T], M1:T):auto =
-    proc initLinkCutTree*[T](f:static[proc(a, b:T):T], M1:T):auto =
-    proc alloc*[ST](self:var LinkCutTree[ST], x:ST.D):ST.Node =
+proc merge(a, b: int): int = a + b
+var forest = initLinkCutTree(merge, 0)
+let a = forest.alloc(2)
+let b = forest.alloc(3)
+let c = forest.alloc(5)
+forest.link(a, b)
+forest.link(b, c)
 
-## 概要
+forest.evert(a)
+forest.expose(c)
+doAssert c.sum == 10
+forest.evert(b)
+forest.cut(c)
+doAssert forest.get_root(a) != forest.get_root(c)
+```
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 使い方と前提
 
-## 使用例
+`alloc(x)` で各頂点を作り、`link(child,parent)` で異なる木を結びます。結ぶ前に必要に応じて `evert(child)` で child を根にしてください。`cut(child)` は現在の根から見た child とその親の辺を外します。対象の辺が分かっている場合は親側を根にしてから切断できます。森に閉路を作らないこと、切る辺が現にあることが前提です。
 
-TODO: 使用例を追加してください。
+同じ木のパス u→v を集約するには `evert(u)`、`expose(v)` の順で呼び、`v.sum` を読みます。必要なら `get_root` で連結を先に判定します。集約演算は結合的で、単位元が必要です。パスの向きに依存する演算には、反転に対応する関数も渡します。`link`・`cut`・`evert`・`expose` はsplayによる償却 O(log n)、頂点の保存領域は O(n) です。
 
-## 注意
+検証問題は [頂点加算とパス和](https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum) です。
 
-TODO: 制約、前提条件、落とし穴を記述してください。
+[辺が変わるグラフと過去の連結性を扱うライブラリの選び方](../../guide/trees.html)

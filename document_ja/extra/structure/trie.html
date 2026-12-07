@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>trie</title>
+  <title>Trieによる文字列の接頭辞照合</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -61,43 +63,210 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="trie">trie</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/structure/trie
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_EXTRA_STRUCTURE_TRIE_HPP* = 1
-type TrieNode*[char_size:static[int]] = object
-proc initTrieNode*[char_size:static[int]]():TrieNode[char_size] =
-type Trie*[char_size, margin:static[int]] = object of RootObj
-proc initTrie*[char_size, margin:static[int]]():Trie[char_size, margin] =
-proc update_direct*(self:var Trie, node, id:int) =
-proc update_child*(self: var Trie, node, child, id:int) =
-proc add*(self: var Trie, str:string, str_index, node_index, id:int) =
-proc add*(self: var Trie, str:string, id:int) =
-proc add*(self: var Trie, str:string) =
-proc query*(self: Trie, str:string, f:proc(a:int):void, str_index, node_index:int) =
-proc query*(self: Trie, str:string, f:proc(a:int):void) =
-proc count*(self: Trie):int =
-proc len*(self: Trie):int =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+  <main id="content">
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h1 id="trie">Trieによる文字列の接頭辞照合</h1>
+<p>登録した文字列が問い合わせ文字列の接頭辞になるかを調べます。</p>
+<h2 id="_1">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">trie</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">words</span> <span class="tok-operator">=</span> <span class="tok-identifier">initTrie</span><span class="tok-punctuation">[</span><span class="tok-number">26</span><span class="tok-punctuation">,</span> <span class="tok-identifier">ord</span><span class="tok-punctuation">(</span><span class="tok-string">&#39;a&#39;</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;a&quot;</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;ab&quot;</span><span class="tok-punctuation">,</span> <span class="tok-number">20</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;abc&quot;</span><span class="tok-punctuation">,</span> <span class="tok-number">30</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;ab&quot;</span><span class="tok-punctuation">,</span> <span class="tok-number">21</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">found</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">visit</span><span class="tok-punctuation">(</span><span class="tok-identifier">id</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span> <span class="tok-operator">=</span> <span class="tok-identifier">found</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">id</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">query</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;abx&quot;</span><span class="tok-punctuation">,</span> <span class="tok-identifier">visit</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">root</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">found</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">10</span><span class="tok-punctuation">,</span> <span class="tok-number">20</span><span class="tok-punctuation">,</span> <span class="tok-number">21</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">count</span> <span class="tok-operator">==</span> <span class="tok-number">4</span></span><span class="code-line"><span class="tok-comment"># Empty words are queryable but excluded from root.exist/count.</span></span><span class="code-line"><span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;&quot;</span><span class="tok-punctuation">,</span> <span class="tok-number">99</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">found</span><span class="tok-operator">.</span><span class="tok-identifier">setLen</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">query</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;abx&quot;</span><span class="tok-punctuation">,</span> <span class="tok-identifier">visit</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">root</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">found</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">99</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">,</span> <span class="tok-number">20</span><span class="tok-punctuation">,</span> <span class="tok-number">21</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">words</span><span class="tok-operator">.</span><span class="tok-identifier">count</span> <span class="tok-operator">==</span> <span class="tok-number">4</span></span></code></pre>
+<h2 id="api">推奨API</h2>
+<p><code>initTrie[文字種類数, 最初の文字のord]()</code>、<code>add(word, id)</code>、<code>query(text, callback, 0, words.root)</code>を使います。短縮形query(text,callback)は現行3版でselfの転送が抜けたcompile FAILがあるため、例では既存の明示入口を使います。queryは登録したwordがtextの接頭辞である場合、そのidをcallbackへ渡します。textを接頭辞に持つ全登録語を列挙するAPIではありません。短い接頭辞から処理し、同じ語の複数idは登録順で通知します。</p>
+<h2 id="_2">境界・計算量</h2>
+<p>文字はUnicodeの符号位置ではなくNim stringのbyteとして扱います。各byteからmarginを引いた値が0..&lt;char_sizeに入る必要があります。長さLの挿入は新nodeのarray初期化も含めO(L<em>char_size)、問い合わせはO(L+通知件数)、使用量はO(node数</em>char_size+登録id数)。再帰の深さは文字列長に比例します。</p>
+<p><code>len</code>は文字列数でなくnode数。<code>count</code>はroot.existで、空文字を除く挿入回数です。重複語も回数に含みます。空文字はroot.acceptへ入りqueryで通知されますがcountは増えません。空文字を使う場合は明示idを渡し、自動id=現在countを連番総数と見なさないでください。公開nodes/rootを変更すると構造の不変条件は利用者の責任になります。</p>
+<h2 id="_3">使い分け</h2>
+<p>多数の登録語を文字列の現在位置から照合する処理向きです。単一patternはKMP、全ての開始位置の多数pattern処理にはAho–Corasick等も比較します。このmoduleには削除・接尾link・Unicode正規化はありません。</p>
+<p><a href="../../guide/strings.html">文字列アルゴリズムの選び方</a></p>
   </main>
 </body>
 </html>

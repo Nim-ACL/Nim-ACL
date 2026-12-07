@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>doubling_lowest_common_ancestor</title>
+  <title>Doubling Lowest Common Ancestor</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,33 +65,77 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="doubling_lowest_common_ancestor">doubling_lowest_common_ancestor</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/tree/doubling_lowest_common_ancestor
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_LOWEST_COMMON_ANCESTOR_DOUBLING* = 1
-type DoublingLowestCommonAncestor*[T] = object
-proc initDoublingLowestCommonAncestor*[G:GraphC](g:G, r = 0):DoublingLowestCommonAncestor[G.T] =
-proc ancestor*[T](self: DoublingLowestCommonAncestor[T], u:int, h:int):int =
-proc lca*[T](self: DoublingLowestCommonAncestor[T], u, v:int):int =
-proc dist*[T](self: DoublingLowestCommonAncestor[T], u, v:int):int =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+  <main id="content">
+<span class="legacy-reference-anchor" id="doubling_lowest_common_ancestor" aria-hidden="true"></span>
+<h1 id="doubling-lowest-common-ancestor">Doubling Lowest Common Ancestor</h1>
+<blockquote>
+<p>重み型を添字から推論できるGraphを使用してください。</p>
+</blockquote>
+<h2 id="_1">何ができるか</h2>
+<p>木の最近共通祖先、指定深さの祖先、辺数による距離を求めます。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">最小限の使用例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">tree</span><span class="tok-operator">/</span><span class="tok-identifier">doubling_lowest_common_ancestor</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">initGraph</span><span class="tok-punctuation">(</span><span class="tok-number">6</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">for</span> <span class="tok-identifier">edge</span> <span class="tok-keyword">in</span> <span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">:</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">addBiEdge</span><span class="tok-punctuation">(</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span><span class="tok-identifier">edge</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">initDoublingLowestCommonAncestor</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">lca</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">1</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">dist</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">5</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">4</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">ancestor</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">0</span> <span class="tok-comment"># absolute depth0: the root</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">ancestor</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">1</span></span><span class="code-line"></span></code></pre>
+<h2 id="api">推奨API</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">API</th>
+<th role="columnheader" scope="col">意味</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="API" role="cell"><code>g.initDoublingLowestCommonAncestor(r=0)</code></td>
+<td data-label="意味" role="cell">根rの倍増表を構築</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>ancestor(v,h)</code></td>
+<td data-label="意味" role="cell"><strong>絶対深さh</strong>の祖先。h本遡る意味ではない</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>lca(u,v)</code></td>
+<td data-label="意味" role="cell">最近共通祖先</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>dist(u,v)</code></td>
+<td data-label="意味" role="cell">パスに含まれる辺数</td>
+</tr>
+<tr role="row">
+<td data-label="API" role="cell"><code>dep[v]</code></td>
+<td data-label="意味" role="cell">構築時の根からの深さ</td>
+</tr>
+</tbody>
+</table>
+<p><code>ancestor(v,h)</code> は0&lt;=h&lt;=dep[v]が必要です。k本遡るには
+<code>tree.ancestor(v, tree.dep[v]-k)</code> を使います。既存名を削除・改名しません。</p>
+<h2 id="_3">仕様・前提条件・計算量</h2>
+<p>0..&lt;Nの整数頂点を持つ、非空で連結な木と有効な根を使います。
+GraphTemplateや構築済みStaticGraph等、対応する隣接表現を指定します。
+辺の変更や根の変更には再構築が必要です。閉路・非連結入力・不正な深さは契約外です。</p>
+<p>構築O(N log N)、記憶領域O(N log N)、各queryはO(log N)です。
+再帰DFSを使い、深い木では実行環境のstack上限が残ります。距離は重み和ではありません。
+重み付き距離が必要なら根からの累積重みを別途保存してLCAと組み合わせます。</p>
+<h2 id="_4">類似ライブラリとの使い分け</h2>
+<p>パスを区間データ構造へ渡すなら<a href="heavy_light_decomposition.html">HLD</a>を選びます。
+HLDの <code>la(v,k)</code> はk本遡る意味で、ここでの <code>ancestor(v,h)</code> と区別してください。
+倍増版はAALの線形時間LCAと前処理計算量が異なります。</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_5">講座・練習問題・検証</h2>
+<p><a href="../../guide/trees.html">木ガイド</a> · <a href="https://judge.yosupo.jp/problem/lca" target="_blank" rel="noopener">Library Checker LCA</a> ·
+<a href="https://judge.yosupo.jp/problem/jump_on_tree" target="_blank" rel="noopener">Jump on Tree</a></p>
+<p><code>tests/documentation/tree_queries.nim</code> の36頂点対の経路・距離・祖先比較を使います。
+古い下書きにあったGraphC限定signatureは、現在のgeneric G/型推論の実装に合わせて訂正しています。</p>
   </main>
 </body>
 </html>

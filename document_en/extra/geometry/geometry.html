@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Geometry</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="geometry">Geometry</h1>
 <p><code>atcoder/extra/geometry/geometry</code> is a friendly facade module for two-dimensional geometry utilities.</p>
 <p>See also <a href="./geometry_guide.html">Geometry Guide</a> for a guided overview.</p>
@@ -302,6 +306,18 @@ pre.nim-line-numbers .code-line::before {
 <!-- nim-line-numbers -->
 
 <pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">let</span></span><span class="code-line">  <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">point</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">,</span> <span class="tok-number">0.0</span><span class="tok-punctuation">)</span></span><span class="code-line">  <span class="tok-identifier">b</span> <span class="tok-operator">=</span> <span class="tok-identifier">point</span><span class="tok-punctuation">(</span><span class="tok-number">2.0</span><span class="tok-punctuation">,</span> <span class="tok-number">2.0</span><span class="tok-punctuation">)</span></span><span class="code-line">  <span class="tok-identifier">c</span> <span class="tok-operator">=</span> <span class="tok-identifier">point</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">,</span> <span class="tok-number">2.0</span><span class="tok-punctuation">)</span></span><span class="code-line">  <span class="tok-identifier">d</span> <span class="tok-operator">=</span> <span class="tok-identifier">point</span><span class="tok-punctuation">(</span><span class="tok-number">2.0</span><span class="tok-punctuation">,</span> <span class="tok-number">0.0</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span></span><span class="code-line">  <span class="tok-identifier">l1</span> <span class="tok-operator">=</span> <span class="tok-identifier">line</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span></span><span class="code-line">  <span class="tok-identifier">l2</span> <span class="tok-operator">=</span> <span class="tok-identifier">line</span><span class="tok-punctuation">(</span><span class="tok-identifier">c</span><span class="tok-punctuation">,</span> <span class="tok-identifier">d</span><span class="tok-punctuation">)</span></span><span class="code-line">  <span class="tok-identifier">s1</span> <span class="tok-operator">=</span> <span class="tok-identifier">segment</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span></span><span class="code-line">  <span class="tok-identifier">s2</span> <span class="tok-operator">=</span> <span class="tok-identifier">segment</span><span class="tok-punctuation">(</span><span class="tok-identifier">c</span><span class="tok-punctuation">,</span> <span class="tok-identifier">d</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">intersects</span><span class="tok-punctuation">(</span><span class="tok-identifier">l1</span><span class="tok-punctuation">,</span> <span class="tok-identifier">l2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">intersects</span><span class="tok-punctuation">(</span><span class="tok-identifier">s1</span><span class="tok-punctuation">,</span> <span class="tok-identifier">s2</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">p</span> <span class="tok-operator">=</span> <span class="tok-identifier">intersection</span><span class="tok-punctuation">(</span><span class="tok-identifier">l1</span><span class="tok-punctuation">,</span> <span class="tok-identifier">l2</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">p</span><span class="tok-operator">.</span><span class="tok-identifier">re</span> <span class="tok-operator">==</span> <span class="tok-number">1.0</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">p</span><span class="tok-operator">.</span><span class="tok-identifier">im</span> <span class="tok-operator">==</span> <span class="tok-number">1.0</span></span></code></pre>
+<h2 id="known-unintegrated-line-predicate-issue">Known unintegrated line-predicate issue</h2>
+<p>The current <code>intersect(Line,Line)</code>, including the facade's <code>intersects</code>, uses
+incorrect signed-cross conditions. For example, the x-axis and the line through
+(0,2) and(0,1) meet, but the predicate returns false. It can also return true for
+disjoint parallel lines, affecting line-to-line distance. A minimal independent
+candidate is under validation; the library body on this consolidation branch
+is unchanged. Distinct finite endpoints still reproduce the defect, so this
+is not a degenerate-input or out-of-contract case.</p>
+<p>The current <code>intersect(Line,Segment)</code> also returns false for ordinary endpoint
+contact or a collinear nondegenerate segment. A separate one-character candidate
+changes <code>&lt;~</code> to <code>&lt;=~</code> to restore product&lt;EPS. It is being validated independently
+from the line-line candidate and has not been integrated into this source body.</p>
   </main>
 </body>
 </html>

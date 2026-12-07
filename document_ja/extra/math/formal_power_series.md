@@ -1,53 +1,40 @@
-# 形式的べき級数ライブラリ
+# 形式的べき級数のcore
 
-形式的べき級数を扱うライブラリです。加減乗除や逆元、exp, logなどが計算できます。
-形式的べき級数については[https://trap.jp/post/1657/](https://trap.jp/post/1657/)を参照してください。
+> 先頭に零がある級数の `pow` では旧実装の境界に注意し、精度外へ完全にずれる結果は呼出し側で零列として処理してください。
 
-## importのしかた
+係数を昇冪順に持つseqとして、形式的べき級数の演算を提供します。典型的なModint用途には[まとめた入口fps](fps.html)もあります。理論の[従来の解説リンク](https://trap.jp/post/1657/)を保持します。
 
-形式的べき級数ライブラリを使うためには畳み込みを指定する必要があります。
-
-```nim
-import atcoder/extra/math/ntt
-import atcoder/extra/math/formal_power_series
-```
-
-modint等の有限modを用いる場合は畳み込み用にnttを用います。
+## 最小例
 
 ```nim
-import atcoder/extra/math/fft
-import atcoder/extra/math/formal_power_series
+import atcoder/modint
+import atcoder/extra/math/[ntt, formal_power_series]
+type Mint = modint998244353
+let f = initFormalPowerSeries[Mint](@[1, -1])
+let inverse = f.inv(5)
+doAssert inverse == initFormalPowerSeries[Mint](@[1, 1, 1, 1, 1])
+doAssert (f * inverse).pre(5) == initFormalPowerSeries[Mint](@[1, 0, 0, 0, 0])
+
 ```
 
-float, Decimal等の浮動小数を用いる場合はFFTをimportします。(この使い方はatcoderで出現することが少なくあまり検証されていないかも)
+## 構築・型・係数
 
-## 形式的べき級数の宣言
+`FormalPowerSeries[T]`、`Poly[T]`、`FPS[T]`は同じseq表現です。`initFormalPowerSeries[T](n)`はn個の零、`initFormalPowerSeries[T](@[...])`または`FormalPowerSeries[T].init(@[...])`は係数列から構築します。coreの数値array constructorには既知の長さ推論制限があるため、`@array`へ変換してください。fps facadeのFはarrayにも対応します。
 
-```nim
-var f = initFormalPowerSeries[T](n:int)
-```
+添字はそのまま次数です。長さは数学的な次数ではなく保存係数数で、末尾零も含みます。`pre(n)`は高々n項へ切るだけ、`resize(n)`は必要なら零埋め、`shrink()`は末尾零の削除です。`shl` / `shr`は非負個の次数shift、`rev(n)`は指定した保存長に揃えて反転します。
 
-$T$型で$n$項の形式的べき級数を作成します。すべての項は$T(0)$で初期化されます。
+## 演算と前提
 
-```nim
-var f = initFormalPowerSeries[T](a:seq[S] or array[S])
-```
+加減算、積、scalarの乗除、`diff`、`integral`、`eval`を提供します。`/`はFPS除算、`div` / `mod`は多項式の商・剰余です。**同じ意味ではありません。** FPS除算は必要精度での商だけを自動で返すとは限らず、積の長さまで伸びる場合はpreで切ります。逆数だけなら`f.inv(n)`が簡潔です。
 
-$T$型で配列(可変のseqまたは固定のarray)$a$に対応する形式的べき級数を作成します。つまり、$a=(a_1,a_2, \ldots ,a_n)$のときは
-$f = \sum_i=0^n a_ix^i$となります。
+`inv(n)`は非空で定数項が可逆、`log(n)`は定数項1、`exp(n)`は定数項0が前提です。`pow(k,n)`は先頭零の次数と指数を考慮して必要な係数を求めます。通常は非負指数、定数項が可逆なら従来の負指数経路もあります。正の精度で指数0は単位列です。`powMod(k,M)`、`gcd`、疎な係数列・式構築の旧APIも維持しています。
 
-## 加減乗除
-```nim
-f, g:FormalPowerSeries[T]
-f += g
-f + g: FormalPowerSeries[T]
-f -= g
-f - g: FormalPowerSeries[T]
-f *= g
-f * g: FormalPowerSeries[T]
-f / g
-f /= g: FormalPowerSeries[T]
-```
+素数modでも積分/log/exp/powの分母は可逆である必要があり、通常は要求精度をmod未満にします。FieldElemという構造的な検査は体の公理やmodの素数性を保証しません。多項式除数は非空で最高次係数が可逆、末尾零は正規化して渡します。
 
-加減乗除が可能である。
+**空入力・精度0には演算ごとの既知の境界制限があります。** 必要精度0は呼出側で空seqを返し、exp/sqrtの零は正の必要長へresizeしてください。定数のlogは要求長より短い零列になる場合もあります。定数除数/空剰余の旧既知不具合を修正済みとは扱いません。詳しくは[fpsの係数と精度](fps.html#fps-coefficients)へ。
 
+## backend・費用・使い分け
+
+Modintはntt、float等はfftとcoreを明示importします。適切なfft/ifft/dotがない場合、高度な演算は利用できず、積が素朴計算へ落ちる経路もあります。必要な代数と畳み込みの対応mod・NTT長・CRT条件を確認してください。
+
+保存長nの加減算/微積分/evalはO(n)。畳み込み費用をM(n)とすると、対応backendを使う逆数・log/expは通常O(M(n))規模のNewton doubling、一般的な安全な上界はO(M(n) log n)です。素朴積ならO(nm)。係数演算自体が重い型ではその費用も掛かります。sqrtは[別module](formal_power_series_sqrt.html)、軽い小次数の素朴多項式は[polynomial](polynomial.html)です。

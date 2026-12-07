@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SuffixAutomaton</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="suffixautomaton">SuffixAutomaton</h1>
 <p><code>SuffixAutomaton</code> is the minimal DFA accepting all substrings of one string.</p>
 <p>For a string of length <code>n</code>, it has at most <code>2n-1</code> states and supports substring membership, occurrence counts, distinct-substring counting, and longest common substring queries.</p>
@@ -268,6 +272,9 @@ pre.nim-line-numbers .code-line::before {
 <pre><code class="language-text">len[v] - len[link[v]]
 </code></pre>
 <h2 id="import-and-construction">Import and construction</h2>
+<blockquote>
+<p><strong>Code fragment</strong> This snippet illustrates the API. Standalone execution was outside the test scope.</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">string</span><span class="tok-operator">/</span><span class="tok-identifier">suffix_automaton</span>
 
 <span class="tok-keyword">proc</span> <span class="tok-identifier">initSuffixAutomaton</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">SuffixAutomaton</span>

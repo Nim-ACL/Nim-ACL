@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>畳み込み・FPS・線形漸化式</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">本文へ移動</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="fps">畳み込み・FPS・線形漸化式</h1>
+<h2 id="_1">目的から選ぶ</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">目的</th>
+<th role="columnheader" scope="col">ライブラリ</th>
+<th role="columnheader" scope="col">選ぶ条件</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="目的" role="cell">係数列の積</td>
+<td data-label="ライブラリ" role="cell"><a href="../convolution.html">Convolution</a></td>
+<td data-label="選ぶ条件" role="cell">対応modとNTT長の条件を確認。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">形式的冪級数の逆数・指数等</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/math/fps.html">FPS</a></td>
+<td data-label="選ぶ条件" role="cell">必要精度と定数項条件を明示する。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">既知漸化式の遠い項</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/math/coef_of_generating_function.html">Bostan–Mori型の係数抽出</a></td>
+<td data-label="選ぶ条件" role="cell">次数と係数体の条件を確認。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">列から最短線形漸化式を復元</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/math/berlekamp_massey.html">Berlekamp-Massey</a></td>
+<td data-label="選ぶ条件" role="cell">有限体上の通常版を合成数modへそのまま使わない。</td>
+</tr>
+<tr role="row">
+<td data-label="目的" role="cell">小さい遷移行列の累乗</td>
+<td data-label="ライブラリ" role="cell"><a href="../extra/math/matrix.html">Matrix</a></td>
+<td data-label="選ぶ条件" role="cell">(A ^ k) * vで必要な列vectorだけを求める。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">前提条件と使い分け</h2>
+<p>FPSは係数列だけでなく、求めたい精度を伴う計算です。末尾の零の削除と指定精度の切り詰めは異なります。多項式除算と形式的除算の契約を混同しないでください。FPS divModの不採用候補は統合されていません。</p>
+<h2 id="_3">使用例と詳細仕様</h2>
+<p>各リンク先の最小例・型指定・計算量を参照してください。</p>
+<p><a href="../index.html">ライブラリ索引</a></p>
+<h2 id="prefix">prefix全体と遠い一項を区別する</h2>
+<p>先頭n項が必要なら既存の <code>f.inv(n)</code> 等を使い、必要な係数数を明示します。
+次数dの漸化式から遠い第k項だけが必要なら、既存の
+<a href="../extra/math/coef_of_generating_function.html"><code>(P // Q)[k]</code></a>を選べます。
+Matrixの <code>(A ^ k) * v</code> は、小さい状態遷移や半環上の演算で比較対象になります。</p>
+<p><a href="../extra/math/berlekamp_massey.html">Berlekamp–Massey</a>は有限prefixと整合する漸化式を求めます。
+その漸化式が未知の全項にも成り立つことは、問題の構造から別途保証してください。
+有理FPSの定数分母・空剰余は保存済みの未修正問題FPS-R03であり、今回再試行していません。
+詳細ページの安全な使用例と既知の制限を区別して使ってください。</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_4">係数と精度から畳み込みを選ぶ</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">欲しい積</th>
+<th role="columnheader" scope="col">選択</th>
+<th role="columnheader" scope="col">確認すること</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="欲しい積" role="cell">一次元の剰余</td>
+<td data-label="選択" role="cell"><a href="../convolution.html">Convolution</a></td>
+<td data-label="確認すること" role="cell">NTT経路では法が変換長に対応すること。整数を渡す入口も出力は剰余。</td>
+</tr>
+<tr role="row">
+<td data-label="欲しい積" role="cell">符号付き整数の正確な係数</td>
+<td data-label="選択" role="cell"><a href="../convolution.html">convolution_ll</a></td>
+<td data-label="確認すること" role="cell">真の係数が符号付き64ビット範囲に収まること。</td>
+</tr>
+<tr role="row">
+<td data-label="欲しい積" role="cell">浮動小数点での変換</td>
+<td data-label="選択" role="cell"><a href="../extra/math/fft.html">FFT</a></td>
+<td data-label="確認すること" role="cell">変換や丸めに誤差がある。厳密な整数結果が必要なら値域を確認して整数版を使う。</td>
+</tr>
+<tr role="row">
+<td data-label="欲しい積" role="cell">格子や二変数多項式</td>
+<td data-label="選択" role="cell"><a href="../extra/math/fft2d.html">二次元畳み込み</a></td>
+<td data-label="確認すること" role="cell">入力は行×列の係数表。剰余上で積を求める。</td>
+</tr>
+</tbody>
+</table>
+<p>128ビット出力の<a href="../extra/math/convolution_int128.html">整数畳み込み</a>には現行統合版で誤答が確認されています。独立修正候補を検証中です。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">convolution</span><span class="tok-punctuation">,</span> <span class="tok-identifier">modint</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">b</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">convolution</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">,</span> <span class="tok-number">998244353&#39;</span><span class="tok-identifier">u</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">8</span><span class="tok-punctuation">,</span> <span class="tok-number">22</span><span class="tok-punctuation">,</span> <span class="tok-number">15</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">convolution_ll</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">8</span><span class="tok-punctuation">,</span> <span class="tok-number">22</span><span class="tok-punctuation">,</span> <span class="tok-number">15</span><span class="tok-punctuation">]</span>
+</code></pre>
+<p>小さな素数でも、現行の整数入力版はNTTの実体化が必要です。例えば法7ではバタフライの定数が生成できません。</p>
+  </main>
+</body>
+</html>

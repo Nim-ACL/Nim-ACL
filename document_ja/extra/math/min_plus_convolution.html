@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Min-Plus Convolution</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,64 +245,40 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
+<span class="legacy-reference-anchor" id="_5" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_6" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_7" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h1 id="min-plus-convolution">Min-Plus Convolution</h1>
-<p>第1引数が凸列である場合のmin-plus convolutionを計算します。</p>
-<p>長さ<code>n</code>の列<code>convex</code>と長さ<code>m</code>の列<code>arbitrary</code>に対し、
-長さ<code>n + m - 1</code>の列<code>result</code>を返します。</p>
-<p>各index<code>k</code>について、範囲内の<code>i</code>を用いて次を計算します。</p>
-<pre><code class="language-text">result[k] = min(convex[k - i] + arbitrary[i])
+<p>二列から、添字の和がkになる要素の和の最小値を求めます。通常の畳み込みの「積を足す」とは演算が異なり、NTTへ置き換える機能ではありません。</p>
+<pre><code class="language-text">answer[k] = min(a[i] + b[j])  (i+j=k)
 </code></pre>
-<h2 id="_1">一般形</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">minPlusConvolutionConvexArbitrary</span><span class="tok-punctuation">(</span>
-  <span class="tok-identifier">convex</span><span class="tok-punctuation">:</span> <span class="tok-identifier">openArray</span><span class="tok-punctuation">[</span><span class="tok-identifier">int64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span>
-  <span class="tok-identifier">arbitrary</span><span class="tok-punctuation">:</span> <span class="tok-identifier">openArray</span><span class="tok-punctuation">[</span><span class="tok-identifier">int64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span>
-<span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int64</span><span class="tok-punctuation">]</span>
-</code></pre>
-<h3 id="_2">引数</h3>
+<h2 id="_1">最小実行例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">min_plus_convolution</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">convex</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0&#39;i64</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">arbitrary</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3&#39;i64</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">expected</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3&#39;i64</span><span class="tok-punctuation">,</span><span class="tok-number">0</span><span class="tok-punctuation">,</span><span class="tok-number">1</span><span class="tok-punctuation">,</span><span class="tok-number">4</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">minPlusConvolutionConvexArbitrary</span><span class="tok-punctuation">(</span><span class="tok-identifier">convex</span><span class="tok-punctuation">,</span> <span class="tok-identifier">arbitrary</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">expected</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">minPlusConvolutionArbitraryConvex</span><span class="tok-punctuation">(</span><span class="tok-identifier">arbitrary</span><span class="tok-punctuation">,</span> <span class="tok-identifier">convex</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">expected</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">minPlusConvolution</span><span class="tok-punctuation">(</span><span class="tok-identifier">convex</span><span class="tok-punctuation">,</span> <span class="tok-identifier">arbitrary</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">expected</span></span></code></pre>
+<h2 id="api">推奨API</h2>
 <ul>
-<li><code>convex: openArray[int64]</code>:
-  隣接差分が広義単調増加する凸列です。</li>
-<li><code>arbitrary: openArray[int64]</code>:
-  任意の<code>int64</code>列です。</li>
+<li><code>minPlusConvolution(a,b)</code> は任意の二列を二重ループで処理します。</li>
+<li><code>minPlusConvolutionConvexArbitrary(convex,arbitrary)</code> は第1引数が離散凸である場合の高速版です。</li>
+<li><code>minPlusConvolutionArbitraryConvex(arbitrary,convex)</code> は第2引数が凸の場合の入口です。既存の第1引数版へ引数を交換して委譲します。</li>
 </ul>
-<p>両方の入力列は変更されません。</p>
-<h3 id="_3">返り値</h3>
-<ul>
-<li><code>seq[int64]</code>:
-  min-plus convolutionの結果を新しい列として返します。</li>
-</ul>
-<p>どちらかの入力が空の場合は空列を返します。</p>
-<h3 id="_4">例外</h3>
-<p><code>convex</code>が凸列でない場合は<code>ValueError</code>を送出します。</p>
-<h3 id="_5">制約</h3>
-<ul>
-<li><code>convex[i] + arbitrary[j]</code>が<code>int64</code>の範囲に収まる</li>
-<li><code>convex</code>の隣接差分が広義単調増加する</li>
-</ul>
-<h3 id="_6">計算量</h3>
-<p><code>n = convex.len</code>、<code>m = arbitrary.len</code>とします。</p>
-<p>現在のdivide-and-conquer monotone optimization実装では、</p>
-<ul>
-<li>時間: <code>O((n + m) log(n + m))</code></li>
-<li>追加メモリ: <code>O(n + m)</code></li>
-</ul>
-<p>です。</p>
-<h2 id="_7">使用例</h2>
-<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">min_plus_convolution</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">convex</span> <span class="tok-operator">=</span></span><span class="code-line">  <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0&#39;i64</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">]</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">arbitrary</span> <span class="tok-operator">=</span></span><span class="code-line">  <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3&#39;i64</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">]</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">minPlusConvolutionConvexArbitrary</span><span class="tok-punctuation">(</span></span><span class="code-line">  <span class="tok-identifier">convex</span><span class="tok-punctuation">,</span></span><span class="code-line">  <span class="tok-identifier">arbitrary</span><span class="tok-punctuation">,</span></span><span class="code-line"><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3&#39;i64</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">]</span></span></code></pre>
-<h2 id="import">import方法</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">min_plus_convolution</span>
-</code></pre>
-<h2 id="api">主なAPI</h2>
-<ul>
-<li><code>minPlusConvolutionConvexArbitrary</code></li>
-</ul>
+<p>いずれも <code>openArray[int64]</code> を受け、長さn+m-1の新しい <code>seq[int64]</code> を返します。入力は変更しません。どちらかが空なら、凸性検査より先に空列を返します。</p>
+<h2 id="_2">前提条件と例外</h2>
+<p>凸列は隣接差分が広義単調増加する列です。値自体は増加していなくても構いません。高速版は両方の入力が非空で凸性条件を満たさないと <code>ValueError</code> を送出します。</p>
+<p><strong>候補の和だけでなく、凸性を調べる隣接差分もint64に収めます。</strong> 長さの和もintへ収めて確保できる範囲にします。負値は使えますが、無限大を表す大きな整数を特別扱いする処理はありません。番兵を使うときも通常の加減算でoverflowしない必要があります。</p>
+<h2 id="_3">計算量と使い分け</h2>
+<p>nを凸列、mを任意列の長さとすると、第1引数凸版は O(m log(n+m)+n+m) 時間、出力を含め O(n+m) 領域です。第2引数凸版は対応する引数の役割を入れ替えます。一般版は O(nm) 時間、O(n+m) の出力領域です。</p>
+<p>凸性がないのに高速版を使わないでください。<a href="../dp/monotone_minima.html">Monotone Minima</a>は、より一般的な単調な最適位置を利用する行最小値の道具です。通常の係数畳み込みは<a href="../../convolution.html">Convolution</a>を使います。</p>
+<h2 id="_4">検証</h2>
+<p>上例、空入力と凸性例外、200個の小さい入力を独立した添字対の全探索と比較します。Nim 1.6.20/2.2.4/2.2.10のC++/refc/checkedを対象とし、既存本体を変更しません。すべての整数境界や任意の係数環への一般化を認証する例ではありません。</p>
   </main>
 </body>
 </html>

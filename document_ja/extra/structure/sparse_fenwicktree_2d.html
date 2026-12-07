@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>`sparse_fenwicktree_2d`</title>
+  <title>SparseFenwickTree2D</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,91 +245,35 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="sparse_fenwicktree_2d"><code>sparse_fenwicktree_2d</code></h1>
-<p><code>atcoder/extra/structure/sparse_fenwicktree_2d</code> の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。</p>
-<h2 id="_1">ソース上の概要</h2>
-<p>Builds a fixed-size sparse two-dimensional Fenwick tree.
-The logical grid has size (height, width). Storage is allocated
-only for internal Fenwick nodes touched by point additions.</p>
-<h2 id="_2">インポート</h2>
+  <main id="content">
+<span class="legacy-reference-anchor" id="2d-api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="sparse_fenwicktree_2d" aria-hidden="true"></span>
+<h1 id="sparsefenwicktree2d">SparseFenwickTree2D</h1>
+<p>固定したheight×widthの格子に一点加算を行い、矩形和を取得します。<strong>構築は(height,width)、点は(row,col)</strong>の順です。以前のdense参照にあった(width,height)/(x,y)の記載を実装へ合わせて訂正しています。</p>
+<p><code>add(row,col,delta)</code>は加算、<code>prefixSum(rowEnd,colEnd)</code>は[0,rowEnd)×[0,colEnd)、<code>sum(rowBegin,rowEnd,colBegin,colEnd)</code>は半開矩形、<code>get</code>/<code>[]</code>は一点、<code>allSum</code>は全格子の和です。範囲を逆転しないでください。大きさは非負、有効な点は0≤row&lt;height、0≤col&lt;widthです。Tのdefault値が加法の零元で、+と-が可換群を表すことが前提です。読取りや初期化が勝手にT独自のzero関数を呼ぶわけではありません。</p>
+<p>内部節点をhash tableで疎に保存します。構築はO(1)、更新・照会は期待O(log(H+1)log(W+1))。K回の加算で触れた節点数だけ保存し、上界はO(min(HW,K log(H+1)log(W+1)))です。読取りは節点を追加しません。大きな論理格子と、事前登録を行うcompressed版は別の方式です。</p>
+<h2 id="_1">最小例</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sparse_fenwicktree_2d</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSparseFenwickTree2D</span><span class="tok-punctuation">[</span><span class="tok-identifier">int64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">7&#39;i64</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">height</span> <span class="tok-operator">==</span> <span class="tok-number">2</span> <span class="tok-keyword">and</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">width</span> <span class="tok-operator">==</span> <span class="tok-number">3</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">allSum</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
 </code></pre>
-<h2 id="2d-api">2D API 規約</h2>
-<p>二次元サイズは <code>(height, width)</code>、添字・範囲は <code>(row, col)</code> の順で扱います。</p>
-<h2 id="api">公開 API</h2>
-<table>
-<thead>
-<tr>
-<th>種別</th>
-<th>シンボル</th>
-<th style="text-align: right;">source line</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>proc</code></td>
-<td><code>initSparseFenwickTree2D</code></td>
-<td style="text-align: right;">27</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>height</code></td>
-<td style="text-align: right;">60</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>width</code></td>
-<td style="text-align: right;">69</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>add</code></td>
-<td style="text-align: right;">95</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>prefixSum</code></td>
-<td style="text-align: right;">164</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>sum</code></td>
-<td style="text-align: right;">208</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>get</code></td>
-<td style="text-align: right;">249</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>allSum</code></td>
-<td style="text-align: right;">273</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>[]</code></td>
-<td style="text-align: right;">287</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_3">検証</h2>
-<p>関連する tracked test / contract:</p>
-<ul>
-<li><code>tests/extra/structure/sparse_fenwicktree_2d_contract.nim</code></li>
-</ul>
-<h2 id="_4">ソース</h2>
-<ul>
-<li><code>src/atcoder/extra/structure/sparse_fenwicktree_2d.nim</code></li>
-</ul>
+<h2 id="_2">使い分け・検証</h2>
+<p><a href="../../guide/range_queries.html">区間クエリの選択ガイド</a>と<code>tests/extra/structure/sparse_fenwicktree_2d_contract.nim</code>を参照してください。既存の正当性結果はsource同一性を確認して再利用し、Library Checkerでの新しいACとは扱いません。</p>
   </main>
 </body>
 </html>

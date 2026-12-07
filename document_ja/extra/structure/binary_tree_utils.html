@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>binary_tree_utils</title>
+  <title>順序付き二分木の検索補助</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,66 +65,39 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="binary_tree_utils">binary_tree_utils</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/structure/binary_tree_utils
+  <main id="content">
+<span class="legacy-reference-anchor" id="binary_tree_utils" aria-hidden="true"></span>
+<h1 id="_1">順序付き二分木の検索補助</h1>
+<p>順序付き集合・辞書の木に対して境界検索や順位アクセスを行う。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">制約の再現</h2>
+<blockquote>
+<p><strong>既知の不具合の再現</strong> v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">binary_tree_utils</span><span class="tok-punctuation">,</span> <span class="tok-identifier">set_map_by_randomized_binary_search_tree</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">var</span> <span class="tok-identifier">s</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSortedSet</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">incl</span> <span class="tok-number">4</span>
+<span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">incl</span> <span class="tok-number">9</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">contains</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-keyword">not</span> <span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">contains</span><span class="tok-punctuation">(</span><span class="tok-number">7</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">getKey</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">lower_bound</span><span class="tok-punctuation">(</span><span class="tok-number">7</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">9</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_BINARY_TREE_UTILS_HPP* = 1
-type SomeSortedTree* = concept x, type T
-type SomeSortedSet* = concept x, type T
-type SomeSortedMap* = concept x, type T
-type SomeSortedMultiSet* = concept x, type T
-type SomeSortedMultiMap* = concept x, type T
-type hasSplay* = concept x, type T
-proc begin*[T:SomeSortedTree](self: T):T.Node = self.tree.begin()
-proc getKey*[T:SomeSortedTree](self: T, t:T.Node):auto =
-template calc_comp*[T:SomeSortedTree](self:T, x, y:T.K):bool =
-proc lower_bound*[T:SomeSortedTree](self: var T, t:var T.Node, x:T.K):T.Node =
-proc lower_bound*[T:SomeSortedTree](self:var T, x:T.K):T.Node =
-proc upper_bound*[T:SomeSortedTree](self: var T, t:var T.Node, x:T.K):T.Node =
-proc upper_bound*[T:SomeSortedTree](self: var T, x:T.K):T.Node =
-proc find*[T:SomeSortedTree](self:var T, x:T.K):T.Node =
-proc contains*[T:SomeSortedTree](self: var T, x:T.K):bool =
-proc insert*[T:SomeSortedMultiSet](self: var T, x:T.K):T.Node =
-proc insert*[T:SomeSortedMultiMap](self: var T, x:(T.K, T.V)):T.Node =
-proc insert*[T:SomeSortedSet](self: var T, x:T.K):T.Node =
-proc insert*[T:SomeSortedMap](self: var T, x:(T.K, T.V)):T.Node =
-proc incl*[T:SomeSortedSet | SomeSortedMultiSet](self:var T, x:T.K):T.Node =
-proc incl*[T:SomeSortedMap | SomeSortedMultiMap](self:var T, x:(T.K, T.V)):T.Node =
-template getAddr*[T:SomeSortedMap](self:var T, x:T.K):auto =
-template `[]`*[T:SomeSortedMap](self: var T, x:T.K):auto =
-proc `[]=`*[T:SomeSortedMap](self: var T, x:T.K, v:T.V) =
-proc erase*[T:SomeSortedSet or SomeSortedMap](self: var T, x:T.K):T.Node =
-proc erase*[T:SomeSortedMultiSet or SomeSortedMultiMap](self: var T, lb, ub:T.Node):T.Node =
-proc erase*[T:SomeSortedMultiSet or SomeSortedMultiMap](self: var T, x:T.K):T.Node =
-proc erase*[T:SomeSortedTree](self: var T, t:T.Node):T.Node = self.tree.erase(t)
-proc excl*[T:SomeSortedTree](self: var T, x:T.K):T.Node = self.erase(x)
-proc excl*[T:SomeSortedTree](self: var T, t:T.Node):T.Node = self.erase(t)
-proc kth_element*[T:SomeSortedTree](self: var T, t:T.Node, k:int):T.Node =
-proc kth_element*[T:SomeSortedTree](self: var T, k:int):T.Node =
-proc `{}`*[T:SomeSortedTree](self: var T, k:int):T.Node =
-proc index*[T:SomeSortedTree](self:T, t:T.Node):int =
-proc distance*[T:SomeSortedTree](self:T, t1, t2:T.Node):int =
-iterator items*[T:SomeSortedSet or SomeSortedMultiSet](self:T):T.K =
-iterator pairs*[T:SomeSortedMap or SomeSortedMultiMap](self:T):(T.K, T.V) =
-proc `end`*[Tree:SomeSortedTree](self:Tree):Tree.Node = self.End
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">仕様と使い分け</h2>
+<p><code>lower_bound</code>、<code>upper_bound</code>、<code>contains</code>、<code>kth_element</code> などを対応する木に適用します。探索コストは木の高さ、または木が提供するsplay操作に依存します。木の構造や比較規則は利用するバックエンドが提供します。下の旧RBST集合と組み合わせた対照は3版とも型の実体化で失敗しました。単に自作ノードの前後へ移動する場合は <a href="binary_tree_node_utils.html">二分木の走査と順位</a> を参照してください。</p>
+<p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="sorted_set_map.html">順序付き集合</a></p>
   </main>
 </body>
 </html>

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Geometry Guide</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,13 +245,15 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="geometry-guide">Geometry Guide</h1>
 <p>Nim-ACL の geometry library は、既存の競技プログラミング向け短縮表記を保ちつつ、読みやすい facade module も提供しています。</p>
 <p>新しく書くコードでは、まず次の import を使うのがおすすめです。</p>
@@ -287,49 +291,49 @@ pre.nim-line-numbers .code-line::before {
 <p>既存の書き方もそのまま使えます。</p>
 <pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">p</span> <span class="tok-operator">=</span> <span class="tok-identifier">initPoint</span><span class="tok-punctuation">[</span><span class="tok-identifier">float</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">1.0</span><span class="tok-punctuation">,</span> <span class="tok-number">2.0</span><span class="tok-punctuation">)</span></span></code></pre>
 <h2 id="_6">名前の対応表</h2>
-<table>
-<thead>
-<tr>
-<th>facade</th>
-<th>従来名</th>
-<th>意味</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">facade</th>
+<th role="columnheader" scope="col">従来名</th>
+<th role="columnheader" scope="col">意味</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>point(x, y)</code></td>
-<td><code>initPoint[Real](x, y)</code></td>
-<td>点</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="facade" role="cell"><code>point(x, y)</code></td>
+<td data-label="従来名" role="cell"><code>initPoint[Real](x, y)</code></td>
+<td data-label="意味" role="cell">点</td>
 </tr>
-<tr>
-<td><code>line(a, b)</code></td>
-<td><code>initLine(a, b)</code></td>
-<td>直線</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>line(a, b)</code></td>
+<td data-label="従来名" role="cell"><code>initLine(a, b)</code></td>
+<td data-label="意味" role="cell">直線</td>
 </tr>
-<tr>
-<td><code>segment(a, b)</code></td>
-<td><code>initSegment(a, b)</code></td>
-<td>線分</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>segment(a, b)</code></td>
+<td data-label="従来名" role="cell"><code>initSegment(a, b)</code></td>
+<td data-label="意味" role="cell">線分</td>
 </tr>
-<tr>
-<td><code>circle(p, r)</code></td>
-<td><code>initCircle(p, r)</code></td>
-<td>円</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>circle(p, r)</code></td>
+<td data-label="従来名" role="cell"><code>initCircle(p, r)</code></td>
+<td data-label="意味" role="cell">円</td>
 </tr>
-<tr>
-<td><code>dist(a, b)</code></td>
-<td><code>distance(a, b)</code></td>
-<td>距離</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>dist(a, b)</code></td>
+<td data-label="従来名" role="cell"><code>distance(a, b)</code></td>
+<td data-label="意味" role="cell">距離</td>
 </tr>
-<tr>
-<td><code>intersects(a, b)</code></td>
-<td><code>intersect(a, b)</code></td>
-<td>交差判定</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>intersects(a, b)</code></td>
+<td data-label="従来名" role="cell"><code>intersect(a, b)</code></td>
+<td data-label="意味" role="cell">交差判定</td>
 </tr>
-<tr>
-<td><code>intersection(a, b)</code></td>
-<td><code>crosspoint(a, b)</code></td>
-<td>交点</td>
+<tr role="row">
+<td data-label="facade" role="cell"><code>intersection(a, b)</code></td>
+<td data-label="従来名" role="cell"><code>crosspoint(a, b)</code></td>
+<td data-label="意味" role="cell">交点</td>
 </tr>
 </tbody>
 </table>

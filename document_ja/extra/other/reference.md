@@ -1,27 +1,18 @@
-# reference
+# アドレスを保持するalias
 
-このページは自動生成された下書きです。
+`byaddr(name, typ, expr)`はexprのアドレスを1回取得し、そのpointerを参照するtemplate aliasを宣言します。typに`typeof(nil)`を渡すとpointer型を推論し、明示型なら`ptr typ`を使います。exprはアドレスを取得できるlvalueでなければなりません。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+値のコピーや深いcloneはありません。元の変数の再代入後も同じアドレスを指します。seqの再確保・基底objectの移動・破棄・有効期間の終了によりpointerは無効になり得るため、aliasが生きている間は行わないでください。receiverの現在の値を毎回評価するtemplate aliasとは契約が異なります。
 
-## import
+`=&`は同moduleの旧構文生成macroですが、一般の式やtupleに対するhygieneまで保証するAPIとして推奨しません。新規コードでは明示的なbyaddrまたは通常のvar引数を選びます。アドレス取得後のアクセスはO(1)です。
 
-    import atcoder/extra/other/reference
+## 最小例
 
-## 公開 API
-
-    const ATCODER_EXTRA_OTHER_REFERENCE_HPP* = 1
-    template byaddr*(lhs, typ, ex) =
-    macro `=&`*(lhs, rhs:untyped) =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+```nim
+import atcoder/extra/other/reference
+var a = @[10, 20, 30]
+block:
+  byaddr(value, typeof(nil), a[1])
+  value += 5
+  doAssert a[1] == 25
+```

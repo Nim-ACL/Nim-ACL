@@ -2,6 +2,17 @@
 
 数論的アルゴリズム詰め合わせです。
 
+## 最小実行例
+
+```nim
+import atcoder/math
+doAssert pow_mod(-2, 3, 5) == 2
+doAssert inv_mod(3, 7) == 5
+doAssert crt(@[2, 3], @[3, 5]) == (8, 15)
+doAssert crt(newSeq[int](), newSeq[int]()) == (0, 1)
+doAssert floor_sum(3, 5, -2, 3) == -1
+```
+
 ## pow_mod
 
 ```nim

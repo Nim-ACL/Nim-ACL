@@ -69,11 +69,15 @@ Option[(T, seq[int])]
 <!-- NIM_ACL_JAPANESE_FACADE_V1 -->
 ## 機能名・日本語名による別名
 
+> **コード断片** 使い方を示す断片です。単独実行の検証対象外です。
+
 ~~~nim
 import atcoder/extra/graph/minimum_arborescence
 
 let ans = minimumArborescence(es, V, start)
 ~~~
+
+> **コード断片** 使い方を示す断片です。単独実行の検証対象外です。
 
 ~~~nim
 import "atcoder/extra/ja/graph/最小全域有向木"

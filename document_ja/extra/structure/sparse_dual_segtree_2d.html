@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>`sparse_dual_segtree_2d`</title>
+  <title>巨大な固定格子の矩形作用・一点取得</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,94 +245,46 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="sparse_dual_segtree_2d"><code>sparse_dual_segtree_2d</code></h1>
-<p><code>atcoder/extra/structure/sparse_dual_segtree_2d</code> の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。</p>
-<h2 id="_1">ソース上の概要</h2>
-<p>Sparse online rectangle-apply / point-get structure over a huge
-fixed <code>(height, width)</code> grid.
-Update values form a commutative monoid.  Commutativity is required
-because a point query combines tags from the Cartesian product of
-outer and inner root-to-leaf paths.
-Temporary candidate: exact public API is not frozen.</p>
-<h2 id="_2">インポート</h2>
+  <main id="content">
+<span class="legacy-reference-anchor" id="2d-api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="sparse_dual_segtree_2d" aria-hidden="true"></span>
+<h1 id="_1">巨大な固定格子の矩形作用・一点取得</h1>
+<p>座標を先に登録せず、固定した巨大な <code>(height,width)</code> の格子に矩形更新を追加します。必要な領域だけ節を確保します。密な配列を用意する方式とは異なります。</p>
+<h2 id="_2">最小例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sparse_dual_segtree_2d</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span><span class="tok-operator">/</span><span class="tok-identifier">monoid</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span><span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span><span class="tok-operator">+</span><span class="tok-identifier">b</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int64</span> <span class="tok-operator">=</span> <span class="tok-number">0</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Sum</span> <span class="tok-operator">=</span> <span class="tok-identifier">CommutativeMonoidOf</span><span class="tok-punctuation">(</span><span class="tok-identifier">int64</span><span class="tok-punctuation">,</span><span class="tok-identifier">plus</span><span class="tok-punctuation">,</span><span class="tok-identifier">zero</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSparseDualSegTree2D</span><span class="tok-punctuation">(</span><span class="tok-number">1_000_000</span><span class="tok-punctuation">,</span><span class="tok-number">1_000_000</span><span class="tok-punctuation">,</span><span class="tok-identifier">Sum</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">apply</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-number">8</span><span class="tok-punctuation">,</span><span class="tok-number">900</span><span class="tok-punctuation">,</span><span class="tok-number">1000</span><span class="tok-punctuation">,</span><span class="tok-number">7&#39;i64</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">apply</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">,</span><span class="tok-number">6</span><span class="tok-punctuation">,</span><span class="tok-number">950</span><span class="tok-punctuation">,</span><span class="tok-number">951</span><span class="tok-punctuation">,</span> <span class="tok-operator">-</span><span class="tok-number">2&#39;i64</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-punctuation">[</span><span class="tok-number">5</span><span class="tok-punctuation">,</span><span class="tok-number">950</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">5</span> <span class="tok-keyword">and</span> <span class="tok-identifier">tree</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">,</span><span class="tok-number">899</span><span class="tok-punctuation">]</span><span class="tok-operator">==</span><span class="tok-number">0</span>
 </code></pre>
-<h2 id="2d-api">2D API 規約</h2>
-<p>二次元サイズは <code>(height, width)</code>、添字・範囲は <code>(row, col)</code> の順で扱います。</p>
-<h2 id="api">公開 API</h2>
-<table>
-<thead>
-<tr>
-<th>種別</th>
-<th>シンボル</th>
-<th style="text-align: right;">source line</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>const</code></td>
-<td><code>ATCODER_EXTRA_STRUCTURE_SPARSE_DUAL_SEGTREE_2D_HPP</code></td>
-<td style="text-align: right;">2</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>initSparseDualSegTree2D</code></td>
-<td style="text-align: right;">360</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>height</code></td>
-<td style="text-align: right;">389</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>width</code></td>
-<td style="text-align: right;">398</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>apply</code></td>
-<td style="text-align: right;">451</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>get</code></td>
-<td style="text-align: right;">499</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>[]</code></td>
-<td style="text-align: right;">576</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>debugOuterNodeCount</code></td>
-<td style="text-align: right;">593</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>debugTotalInnerNodeCount</code></td>
-<td style="text-align: right;">604</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_3">検証</h2>
-<p>関連する tracked test / contract:</p>
-<ul>
-<li><code>tests/extra/structure/sparse_dual_segtree_2d_contract.nim</code></li>
-</ul>
-<h2 id="_4">ソース</h2>
-<ul>
-<li><code>src/atcoder/extra/structure/sparse_dual_segtree_2d.nim</code></li>
-</ul>
+<h2 id="api">APIと代数契約</h2>
+<p><code>initSparseDualSegTree2D(height,width,CM)</code> で構築し、<code>apply(rowLeft,rowRight,colLeft,colRight,value)</code> で左閉右開の矩形へ更新値を合成します。<code>get(row,col)</code> / <code>tree[row,col]</code> はそこに合成された値を返します。<code>height()</code> / <code>width()</code> は固定寸法です。独立した値S・MapperのAPIではなく、更新値と取得値は共に <code>CM.value_type</code> です。初期値は <code>CM.e()</code>。</p>
+<p>CMは可換モノイドで、逆元や冪等性は不要です。二次元の経路からtagを合成する順序に依存しない必要があります。非可換な更新列の時系列を保つ構造としては使えません。</p>
+<h2 id="_3">境界と保存</h2>
+<p>負の寸法はValueError、範囲外の点・逆転または範囲外の矩形はIndexDefectです。端点は <code>0&lt;=begin&lt;=end&lt;=dimension</code> を守ります。空更新は何も確保しません。未更新の有効な点は単位元です。読み取りは保存済み節を増やしませんが、一時コピー費用は別です。寸法・内部添字・演算値を型に収めます。通常の値コピーはref payloadの独立snapshotではありません。</p>
+<h2 id="_4">計算量の注意</h2>
+<p>木の節訪問は $O(\log(H+1)\log(W+1))$。U回の更新で保存する節数の上界は $O(1+U\log(H+1)\log(W+1))$ です。ただし現行 <code>readPayload</code> は列arenaを値で返し、更新・取得でそのseq全体をコピーする経路があります。<strong>実行時間に無条件の対数上界を付けません。</strong> 訪問した各行節の列arenaのコピー費用を加えて評価してください。型・コンパイラ・最適化により実際のcopyは変わり、正式時間・RSSは別の測定です。</p>
+<h2 id="_5">使い分け・診断</h2>
+<p>更新点を先に登録できるなら <a href="compressed_dual_segtree_2d.html">CompressedDualSegTree2D</a>、小さい格子なら <a href="dense_dual_segtree_2d.html">DenseDualSegTree2D</a> が候補です。点追加・矩形集約の <a href="sparse_segtree_2d.html">SparseSegTree2D</a> とは操作の向きが違います。</p>
+<p>回帰: <code>tests/extra/structure/sparse_dual_segtree_2d_contract.nim</code>。<code>naclSparseDualSegTree2DContract</code> 定義時にだけ節数診断の <code>debugOuterNodeCount</code> / <code>debugTotalInnerNodeCount</code> が公開されます。sourceのtemporary表記を理由に、他の安定APIと同じ凍結認証を推定しません。既存のexportを説明するもので、今回の新規API採用ではありません。</p>
+<h2 id="_6">バージョンと検証範囲</h2>
+<p>この例はNim 2.2.4/2.2.10のC++/refc/checkedで確認します。Nim 1.6.20は既存Monoidのimport/overload曖昧性があるため、この変更で再対応したとは扱いません。既知の同一sourceの失敗を繰り返さず、今回の例の1.6実行はSKIPとします。ライブラリ本体は変更していません。</p>
+<p>コピーhookを持つ係数で、Nim 2.2.4/2.2.10・C++/refc/checkedの一点取得を確認しました。1・8・64点相当の区間更新後のコピーは22・40・205回です。これはそのfixtureの診断値で、正式な時間・RSS測定や全型のコピー回数保証ではありません。</p>
   </main>
 </body>
 </html>

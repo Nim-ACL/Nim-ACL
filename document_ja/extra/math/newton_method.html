@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>newton_method</title>
+  <title>べき級数方程式のNewton法</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,29 +65,47 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="newton_method">newton_method</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/math/newton_method
+  <main id="content">
+<span class="legacy-reference-anchor" id="newton_method" aria-hidden="true"></span>
+<h1 id="newton">べき級数方程式のNewton法</h1>
+<blockquote>
+<p>Nim 1.6.20のORCではこの例が実行時に失敗します。Nim 2.2系を使用してください。</p>
+</blockquote>
+<p>べき級数 F の定数項を初期解とし、方程式 G(F)=0 を満たす側へ係数の精度を伸ばします。例では F²=1+x を定数項1から解きます。Nim 2.2.4・2.2.10 のrefc/ORCと、Nim 1.6.20のrefcで動作を確認しました。現行のNim 1.6.20 ORCではこの例が逆数の定数項検査で失敗します。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_1">最小例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">fps</span><span class="tok-punctuation">,</span> <span class="tok-identifier">newton_method</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Series</span> <span class="tok-operator">=</span> <span class="tok-identifier">FormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">equation</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Series</span><span class="tok-punctuation">,</span> <span class="tok-identifier">d</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-keyword">tuple</span><span class="tok-punctuation">[</span><span class="tok-identifier">g</span><span class="tok-punctuation">,</span> <span class="tok-identifier">dgdf</span><span class="tok-punctuation">:</span> <span class="tok-identifier">Series</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span>
+  <span class="tok-punctuation">(</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span> <span class="tok-operator">*</span> <span class="tok-identifier">f</span> <span class="tok-operator">-</span> <span class="tok-identifier">a</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">pre</span><span class="tok-punctuation">(</span><span class="tok-identifier">d</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span> <span class="tok-operator">*</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">f</span> <span class="tok-operator">=</span> <span class="tok-identifier">newtonMethod</span><span class="tok-punctuation">(</span><span class="tok-identifier">equation</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-number">6</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">6</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-punctuation">(</span><span class="tok-identifier">f</span> <span class="tok-operator">*</span> <span class="tok-identifier">f</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">pre</span><span class="tok-punctuation">(</span><span class="tok-number">6</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_EXTRA_NEWTON_METHOD_HPP* = 1
-proc newtonMethod*[mint](calc_g: proc(F:FormalPowerSeries[mint], d:int):tuple[g, dgdf: FormalPowerSeries[mint]], f0:mint, deg:int):FormalPowerSeries[mint] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_2">使い方と前提</h2>
+<p><code>newtonMethod(calc_g, f0, deg)</code> の <code>deg</code> は返す係数数です。callback は現在の F と必要な長さの目安 d を受け、G(F) と F に関する偏微分を返します。単純根では初期定数項が方程式を満たし、偏微分の定数項が可逆であることを確認します。係数の演算には <a href="formal_power_series.html">形式的べき級数</a> の制約が適用されます。</p>
+<p>長さを半分にした解から伸ばすので、段階は O(log deg) 回です。時間は callback、各段階の級数の逆数・乗算に依存します。一般の非単純根での収束や成功判定は提供しません。単なる平方根なら <a href="formal_power_series_sqrt.html">平方根の専用API</a> も使えます。</p>
   </main>
 </body>
 </html>

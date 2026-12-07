@@ -1,26 +1,22 @@
-# interactive
+# 対話問題の出力と模擬応答
 
-このページは自動生成された下書きです。
+> v0.5.3で利用できる既存インターフェースを使ってください。索引の非収録項目は利用できません。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+質問を即座にflushし、テスト時はJudge節から応答を返す。
 
-## import
+## 出力を確認した最小例
 
-    import atcoder/extra/other/interactive
+```nim
+import std/strutils
+import atcoder/extra/other/interactive
 
-## 公開 API
+const DO_TEST = false
+solveInteractive query():
+  askEcho("? ", 1)
 
-    const ATCODER_INTERACTIVE_HPP* = 1
-    macro solveInteractive*(head, body:untyped) =
+query()
+```
 
-## 概要
+## 仕様と使い分け
 
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+`solveInteractive` は `askEcho` を定義します。質問の値を連結し、改行とflushを行うので、空白が必要な位置には明示します。`DO_TEST` が真なら `Judge` 節を展開し、POSIX pipeで標準入力を差し替えます。下の例は本番モードの出力だけを確認しました。費用は出力文字数と対話ラウンド数に依存します。入力を1トークンずつ扱うだけなら [Interactive Reader](interactive_reader.html) を選べます。

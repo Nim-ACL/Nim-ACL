@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>`float128`</title>
+  <title>128ビットのソフトウェア浮動小数点数（Float128）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,390 +245,396 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="float128"><code>float128</code></h1>
-<p><code>atcoder/extra/numeric/float128</code> の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。</p>
-<h2 id="_1">ソース上の概要</h2>
-<p>Portable IEEE 754 binary128 bit representation.
-Phase F0 intentionally provides only:
-- raw bit construction and decomposition
-- sign, exponent and fraction extraction
-- value classification
-- signed zero, infinity and NaN construction
-Arithmetic and numeric conversions are intentionally deferred.</p>
-<h2 id="_2">インポート</h2>
+  <main id="content">
+<span class="legacy-reference-anchor" id="float128" aria-hidden="true"></span>
+<h1 id="128float128">128ビットのソフトウェア浮動小数点数（Float128）</h1>
+<p><code>Float128</code> はIEEE 754のbinary128形式で浮動小数点演算を行います。正規化数の仮数精度は113ビットです。十進文字列との変換、特殊値の分類、ビット列の操作も利用できます。平方根と融合積和も利用できます。</p>
+<h2 id="_1">最小例</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">numeric</span><span class="tok-operator">/</span><span class="tok-identifier">float128</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">x</span> <span class="tok-operator">=</span> <span class="tok-identifier">parseFloat128</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;1.5&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">y</span> <span class="tok-operator">=</span> <span class="tok-identifier">x</span> <span class="tok-operator">*</span> <span class="tok-identifier">toFloat128</span><span class="tok-punctuation">(</span><span class="tok-number">2.0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">y</span><span class="tok-operator">.</span><span class="tok-identifier">toFloat64</span> <span class="tok-operator">==</span> <span class="tok-number">3.0</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">nextUp</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">toShortestString</span> <span class="tok-operator">!=</span> <span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">toShortestString</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">parseFloat128</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-operator">.</span><span class="tok-identifier">toShortestString</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">sameBits</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">)</span>
+</code></pre>
+<h2 id="_2">使い方と前提</h2>
+<p>十進文字列は <code>parseFloat128</code> で直接読み込みます。すでに丸められた値を <code>toFloat128</code> で拡幅しても、丸めで失われた桁は戻りません。不正な書式は <code>ValueError</code> になります。<code>fromBits</code> と <code>toBits</code> でビット列を扱い、<code>classify</code> で特殊値を分類します。符号付きゼロやNaNを区別したい場合は数値比較とビット比較 <code>sameBits</code> を使い分けてください。</p>
+<p>基本演算は固定幅のソフトウェア演算です。文字列変換は入力や出力の桁数にも依存します。<code>toShortestString</code> は同じ形式に読み戻すための十進表現を返します。<code>float64</code> に縮小すると精度や範囲を失う場合があります。別の精度が必要な場合は <a href="float256.html">Float256</a> を参照してください。</p>
+<h2 id="_3">インポート</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">numeric</span><span class="tok-operator">/</span><span class="tok-identifier">float128</span>
 </code></pre>
 <h2 id="api">公開 API</h2>
-<table>
-<thead>
-<tr>
-<th>種別</th>
-<th>シンボル</th>
-<th style="text-align: right;">source line</th>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">種別</th>
+<th role="columnheader" scope="col">シンボル</th>
+<th role="columnheader" scope="col" style="text-align: right;">source line</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>const</code></td>
-<td><code>Float128ExponentBits</code></td>
-<td style="text-align: right;">15</td>
-</tr>
-<tr>
-<td><code>const</code></td>
-<td><code>Float128FractionBits</code></td>
-<td style="text-align: right;">16</td>
-</tr>
-<tr>
-<td><code>const</code></td>
-<td><code>Float128PrecisionBits</code></td>
-<td style="text-align: right;">17</td>
-</tr>
-<tr>
-<td><code>const</code></td>
-<td><code>Float128ExponentBias</code></td>
-<td style="text-align: right;">18</td>
-</tr>
-<tr>
-<td><code>type</code></td>
-<td><code>Float128</code></td>
-<td style="text-align: right;">28</td>
-</tr>
-<tr>
-<td><code>type</code></td>
-<td><code>Float128Class</code></td>
-<td style="text-align: right;">33</td>
-</tr>
-<tr>
-<td><code>const</code></td>
-<td><code>positiveZeroFloat128</code></td>
-<td style="text-align: right;">42</td>
-</tr>
-<tr>
-<td><code>const</code></td>
-<td><code>negativeZeroFloat128</code></td>
-<td style="text-align: right;">45</td>
-</tr>
-<tr>
-<td><code>const</code></td>
-<td><code>positiveInfinityFloat128</code></td>
-<td style="text-align: right;">48</td>
-</tr>
-<tr>
-<td><code>const</code></td>
-<td><code>negativeInfinityFloat128</code></td>
-<td style="text-align: right;">51</td>
-</tr>
-<tr>
-<td><code>const</code></td>
-<td><code>canonicalQuietNaNFloat128</code></td>
-<td style="text-align: right;">54</td>
-</tr>
-<tr>
-<td><code>const</code></td>
-<td><code>canonicalSignalingNaNFloat128</code></td>
-<td style="text-align: right;">57</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>fromBits</code></td>
-<td style="text-align: right;">60</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>toBits</code></td>
-<td style="text-align: right;">64</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>sameBits</code></td>
-<td style="text-align: right;">68</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>signBit</code></td>
-<td style="text-align: right;">72</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>biasedExponent</code></td>
-<td style="text-align: right;">75</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>fractionHighBits</code></td>
-<td style="text-align: right;">78</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>fractionLowBits</code></td>
-<td style="text-align: right;">81</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>isZero</code></td>
-<td style="text-align: right;">87</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>isSubnormal</code></td>
-<td style="text-align: right;">90</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>isNormal</code></td>
-<td style="text-align: right;">93</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>isInfinite</code></td>
-<td style="text-align: right;">97</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>isNaN</code></td>
-<td style="text-align: right;">101</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>isQuietNaN</code></td>
-<td style="text-align: right;">105</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>isSignalingNaN</code></td>
-<td style="text-align: right;">109</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>isFinite</code></td>
-<td style="text-align: right;">113</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>classify</code></td>
-<td style="text-align: right;">116</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>withSign</code></td>
-<td style="text-align: right;">133</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>negateSign</code></td>
-<td style="text-align: right;">141</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>nextUp</code></td>
-<td style="text-align: right;">175</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>nextDown</code></td>
-<td style="text-align: right;">204</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>copySign</code></td>
-<td style="text-align: right;">233</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>totalOrder</code></td>
-<td style="text-align: right;">258</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>nextAfter</code></td>
-<td style="text-align: right;">333</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>totalOrderMag</code></td>
-<td style="text-align: right;">361</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>minimum</code></td>
-<td style="text-align: right;">369</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>maximum</code></td>
-<td style="text-align: right;">399</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>minimumNumber</code></td>
-<td style="text-align: right;">429</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>maximumNumber</code></td>
-<td style="text-align: right;">450</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>minimumMagnitude</code></td>
-<td style="text-align: right;">471</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>maximumMagnitude</code></td>
-<td style="text-align: right;">501</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>minimumMagnitudeNumber</code></td>
-<td style="text-align: right;">531</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>maximumMagnitudeNumber</code></td>
-<td style="text-align: right;">552</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>zeroFloat128</code></td>
-<td style="text-align: right;">573</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>infinityFloat128</code></td>
-<td style="text-align: right;">579</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>toFloat128</code></td>
-<td style="text-align: right;">731</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>tryToUInt128</code></td>
-<td style="text-align: right;">1018</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>tryToInt128</code></td>
-<td style="text-align: right;">1045</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>tryToUInt256</code></td>
-<td style="text-align: right;">1081</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>tryToInt256</code></td>
-<td style="text-align: right;">1108</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>toFloat32</code></td>
-<td style="text-align: right;">1390</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>toFloat64</code></td>
-<td style="text-align: right;">1411</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>-</code></td>
-<td style="text-align: right;">1805</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>+</code></td>
-<td style="text-align: right;">1813</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>*</code></td>
-<td style="text-align: right;">1823</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>/</code></td>
-<td style="text-align: right;">1923</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>==</code></td>
-<td style="text-align: right;">2054</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>&lt;</code></td>
-<td style="text-align: right;">2070</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>&lt;=</code></td>
-<td style="text-align: right;">2107</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>sqrt</code></td>
-<td style="text-align: right;">2141</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>fusedMultiplyAdd</code></td>
-<td style="text-align: right;">2236</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>toHexString</code></td>
-<td style="text-align: right;">2435</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>tryParseHexFloat128</code></td>
-<td style="text-align: right;">2456</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>tryParseFloat128</code></td>
-<td style="text-align: right;">2839</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>parseFloat128</code></td>
-<td style="text-align: right;">3051</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>toScientificString</code></td>
-<td style="text-align: right;">3213</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>remainder</code></td>
-<td style="text-align: right;">3962</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>fmod</code></td>
-<td style="text-align: right;">3965</td>
-</tr>
-<tr>
-<td><code>func</code></td>
-<td><code>toShortestString</code></td>
-<td style="text-align: right;">4768</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="種別" role="cell"><code>const</code></td>
+<td data-label="シンボル" role="cell"><code>Float128ExponentBits</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">15</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>const</code></td>
+<td data-label="シンボル" role="cell"><code>Float128FractionBits</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">16</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>const</code></td>
+<td data-label="シンボル" role="cell"><code>Float128PrecisionBits</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">17</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>const</code></td>
+<td data-label="シンボル" role="cell"><code>Float128ExponentBias</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">18</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>type</code></td>
+<td data-label="シンボル" role="cell"><code>Float128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">28</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>type</code></td>
+<td data-label="シンボル" role="cell"><code>Float128Class</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">33</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>const</code></td>
+<td data-label="シンボル" role="cell"><code>positiveZeroFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">42</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>const</code></td>
+<td data-label="シンボル" role="cell"><code>negativeZeroFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">45</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>const</code></td>
+<td data-label="シンボル" role="cell"><code>positiveInfinityFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">48</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>const</code></td>
+<td data-label="シンボル" role="cell"><code>negativeInfinityFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">51</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>const</code></td>
+<td data-label="シンボル" role="cell"><code>canonicalQuietNaNFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">54</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>const</code></td>
+<td data-label="シンボル" role="cell"><code>canonicalSignalingNaNFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">57</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>fromBits</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">60</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>toBits</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">64</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>sameBits</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">68</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>signBit</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">72</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>biasedExponent</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">75</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>fractionHighBits</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">78</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>fractionLowBits</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">81</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>isZero</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">87</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>isSubnormal</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">90</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>isNormal</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">93</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>isInfinite</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">97</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>isNaN</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">101</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>isQuietNaN</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">105</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>isSignalingNaN</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">109</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>isFinite</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">113</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>classify</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">116</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>withSign</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">133</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>negateSign</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">141</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>nextUp</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">175</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>nextDown</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">204</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>copySign</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">233</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>totalOrder</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">258</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>nextAfter</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">333</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>totalOrderMag</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">361</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>minimum</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">369</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>maximum</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">399</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>minimumNumber</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">429</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>maximumNumber</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">450</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>minimumMagnitude</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">471</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>maximumMagnitude</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">501</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>minimumMagnitudeNumber</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">531</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>maximumMagnitudeNumber</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">552</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>zeroFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">573</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>infinityFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">579</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>toFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">731</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>tryToUInt128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">1018</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>tryToInt128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">1045</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>tryToUInt256</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">1081</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>tryToInt256</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">1108</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>toFloat32</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">1390</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>toFloat64</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">1411</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>-</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">1805</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>+</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">1813</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>*</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">1823</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>/</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">1923</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>==</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">2054</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>&lt;</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">2070</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>&lt;=</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">2107</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>sqrt</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">2141</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>fusedMultiplyAdd</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">2236</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>toHexString</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">2435</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>tryParseHexFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">2456</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>tryParseFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">2839</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>proc</code></td>
+<td data-label="シンボル" role="cell"><code>parseFloat128</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">3051</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>toScientificString</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">3213</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>remainder</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">3962</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>fmod</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">3965</td>
+</tr>
+<tr role="row">
+<td data-label="種別" role="cell"><code>func</code></td>
+<td data-label="シンボル" role="cell"><code>toShortestString</code></td>
+<td data-label="source line" role="cell" style="text-align: right;">4768</td>
 </tr>
 </tbody>
 </table>
-<h2 id="_3">検証</h2>
+<h2 id="_4">検証</h2>
 <p>関連する tracked test / contract:</p>
 <ul>
 <li><code>tests/extra/numeric/float128_add_sub_contract.nim</code></li>
@@ -649,7 +657,7 @@ Arithmetic and numeric conversions are intentionally deferred.</p>
 <li><code>tests/extra/numeric/float128_to_integer_conversion_contract.nim</code></li>
 <li><code>tests/extra/numeric/float256_float128_interop_contract.nim</code></li>
 </ul>
-<h2 id="_4">ソース</h2>
+<h2 id="_5">ソース</h2>
 <ul>
 <li><code>src/atcoder/extra/numeric/float128.nim</code></li>
 </ul>

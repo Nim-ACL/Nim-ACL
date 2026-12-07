@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Fenwick Tree</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -61,63 +63,243 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
+<span class="legacy-reference-anchor" id="add" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="constructor" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="examples" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="sum" aria-hidden="true"></span>
 <h1 id="fenwick-tree">Fenwick Tree</h1>
-<p>Given an array of length $N$, it processes the following queries in $O(\log N)$ time.</p>
-<ul>
-<li>Updating an element</li>
-<li>Calculating the sum of the elements of an interval</li>
-</ul>
-<h2 id="constructor">Constructor</h2>
-<pre><code class="language-cpp">fenwick_tree&lt;T&gt; fw(int n)
-</code></pre>
-<ul>
-<li>It creates an array $a_0, a_1, \cdots, a_{n-1}$ of length $n$. All the elements are initialized to $0$.</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li><code>T</code> is <code>int</code>, <code>uint</code>, <code>ll</code>, <code>ull</code>, or <code>modint</code></li>
-<li>$0 \leq n \leq 10^8$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(n)$</li>
-</ul>
-<h2 id="add">add</h2>
-<pre><code class="language-cpp">void fw.add(int p, T x)
-</code></pre>
-<p>It processes <code>a[p] += x</code>.</p>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li>$0 \leq p &lt; n$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(\log n)$</li>
-</ul>
-<h2 id="sum">sum</h2>
-<pre><code class="language-cpp">T fw.sum(int l, int r)
-</code></pre>
-<p>It returns <code>a[l] + a[l + 1] + ... + a[r - 1]</code>.
-If <code>T</code> is integer type(<code>int</code>, <code>uint</code>, <code>ll</code>, or <code>ull</code>), it returns the answer in $\bmod 2^{\mathrm{bit}}$, if overflowed.</p>
-<p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
-<ul>
-<li>$0 \leq l \leq r \leq n$</li>
-</ul>
-<p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
-<ul>
-<li>$O(\log n)$</li>
-</ul>
-<h2 id="examples">Examples</h2>
-<p class="example-caption">AC code of <a href="https://atcoder.jp/contests/practice2/tasks/practice2_b" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_b</a></p>
+<p>Process point additions and range sums in O(log N). An update adds a value; it does not assign an element.</p>
+<h2 id="minimal-example">Minimal example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">fenwicktree</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">fw</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFenwickTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">5</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">fw</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">fw</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-operator">-</span><span class="tok-number">2</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">fw</span><span class="tok-operator">.</span><span class="tok-identifier">sum</span><span class="tok-punctuation">(</span><span class="tok-number">1</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">5</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">fw</span><span class="tok-punctuation">[</span><span class="tok-number">3</span> <span class="tok-operator">..</span> <span class="tok-operator">^</span><span class="tok-number">1</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-operator">-</span><span class="tok-number">2</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">fw</span><span class="tok-punctuation">[</span><span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-identifier">fw</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-operator">^</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">fw</span><span class="tok-punctuation">[</span><span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-operator">^</span><span class="tok-number">0</span><span class="tok-punctuation">]</span> <span class="tok-operator">==</span> <span class="tok-number">8</span></span></code></pre>
+<h2 id="recommended-api">Recommended API</h2>
+<p><code>initFenwickTree[T](n)</code> constructs a length-n zero array. Existing alternatives are <code>FenwickTreeType(T).init(n)</code> and <code>FenwickTree.getType(T).init(n)</code>. The internal type has another parameter for its accumulation representation; infer it through a factory rather than writing <code>FenwickTree[int]</code>. <code>fw.init(n)</code> resets an existing tree to zero.</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Operation</th>
+<th role="columnheader" scope="col">Meaning</th>
+<th role="columnheader" scope="col">Cost</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Operation" role="cell"><code>fw.add(p,x)</code></td>
+<td data-label="Meaning" role="cell">add x to a[p]</td>
+<td data-label="Cost" role="cell">O(log n)</td>
+</tr>
+<tr role="row">
+<td data-label="Operation" role="cell"><code>fw.sum(l ..&lt; r)</code> / <code>fw[l ..&lt; r]</code></td>
+<td data-label="Meaning" role="cell">sum of [l,r)</td>
+<td data-label="Cost" role="cell">O(log n)</td>
+</tr>
+<tr role="row">
+<td data-label="Operation" role="cell"><code>fw[l .. r]</code></td>
+<td data-label="Meaning" role="cell">sum including both endpoints</td>
+<td data-label="Cost" role="cell">O(log n)</td>
+</tr>
+<tr role="row">
+<td data-label="Operation" role="cell">construction / reset</td>
+<td data-label="Meaning" role="cell">initialize n zero values</td>
+<td data-label="Cost" role="cell">O(n)</td>
+</tr>
+</tbody>
+</table>
+<p>Point indices must be in 0..n-1 and normalized half-open endpoints satisfy 0≤l≤r≤n. Backward indices such as <code>^1</code> work. Use <code>..&lt; ^0</code> for a half-open interval ending after the last element; the closed endpoint <code>.. ^0</code> is invalid. Empty ranges sum to zero. A length-zero tree has no valid point update.</p>
+<p>Integer accumulation uses the corresponding unsigned representation, giving modular wraparound at that type's bit width. Modint uses its coefficient arithmetic. This is not a structure for arbitrary monoids or min/max. n must be nonnegative and O(n) storage must fit. Nim takes a Slice; the C++ ACL spelling <code>sum(l,r)</code> is not this public call signature.</p>
+<p>For assignments or general folds use Segment Tree; for range updates use Lazy Segment Tree. See <a href="rangeutils.html">rangeutils</a> for normalized range contracts.</p>
+<h2 id="existing-verification-example">Existing verification example</h2>
+<p class="example-caption">Practice problem: <a href="https://atcoder.jp/contests/practice2/tasks/practice2_b" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_b</a></p>
 <div class="sample-code">import atcoder/header
 import atcoder/fenwicktree
 

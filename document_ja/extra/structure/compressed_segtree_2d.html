@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>CompressedSegTree2D</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,19 +245,29 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="compressedsegtree2d">CompressedSegTree2D</h1>
 <p><code>CompressedSegTree2D</code> は、あらかじめ登録した二次元座標に対して点更新と矩形積を行う、座標圧縮型の二次元セグメント木です。</p>
+<h2 id="_1">最小実行例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">compressed_segtree_2d</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">type</span> <span class="tok-identifier">Sum</span> <span class="tok-operator">=</span> <span class="tok-identifier">CommutativeMonoidOf</span><span class="tok-punctuation">(</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">plus</span><span class="tok-punctuation">,</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initCompressedSegTree2D</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span> <span class="tok-operator">-</span><span class="tok-number">5</span><span class="tok-punctuation">,</span> <span class="tok-identifier">y</span><span class="tok-punctuation">:</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span> <span class="tok-number">8</span><span class="tok-punctuation">,</span> <span class="tok-identifier">y</span><span class="tok-punctuation">:</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Sum</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">set</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">5</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">combineAt</span><span class="tok-punctuation">(</span><span class="tok-number">8</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">10</span><span class="tok-punctuation">,</span> <span class="tok-number">9</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">11</span></span><span class="code-line"><span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">set</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">5</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">allProd</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">8</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">pointCount</span> <span class="tok-operator">==</span> <span class="tok-number">2</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-keyword">not</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">containsPoint</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span></code></pre>
 <h2 id="import">import</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">compressed_segtree_2d</span>
 </code></pre>
-<h2 id="_1">可換モノイド</h2>
+<h2 id="_2">可換モノイド</h2>
 <p>矩形queryは複数の内部nodeへ分解され、非可換演算について外部から観測できる固定順序を保証しません。そのため、演算には可換モノイドを指定します。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">proc</span> <span class="tok-identifier">addInt</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span>
   <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span>
@@ -272,7 +284,7 @@ pre.nim-line-numbers .code-line::before {
     <span class="tok-punctuation">)</span>
 </code></pre>
 <p>可換性はcompilerが証明するものではなく、利用者が保証する代数的な契約です。</p>
-<h2 id="_2">構築</h2>
+<h2 id="_3">構築</h2>
 <p>更新する可能性のある座標をすべて登録してから構築します。同じ座標を複数回指定しても一つにまとめられます。</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span>
   <span class="tok-identifier">initCompressedSegTree2D</span><span class="tok-punctuation">(</span>
@@ -300,7 +312,7 @@ pre.nim-line-numbers .code-line::before {
     <span class="tok-identifier">CommutativeSum</span>
   <span class="tok-punctuation">)</span>
 </code></pre>
-<h2 id="_3">点操作</h2>
+<h2 id="_4">点操作</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">set</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">combineAt</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">)</span>
 
@@ -317,7 +329,7 @@ pre.nim-line-numbers .code-line::before {
 <li><code>pointCount</code> は異なる登録座標対の個数を返します。</li>
 </ul>
 <p>同じ <code>y</code> を持つ異なる <code>x</code> が存在しても、<code>set</code> は子から祖先を再計算するため、別の点の寄与を上書きしません。</p>
-<h2 id="_4">矩形積</h2>
+<h2 id="_5">矩形積</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">let</span> <span class="tok-identifier">answer</span> <span class="tok-operator">=</span>
   <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span>
     <span class="tok-identifier">xLeft</span><span class="tok-punctuation">,</span>
@@ -330,43 +342,47 @@ pre.nim-line-numbers .code-line::before {
 <pre><code class="language-text">[xLeft, xRight) × [yLeft, yRight)
 </code></pre>
 <p>です。空矩形では単位元を返します。全登録点の積は <code>allProd</code> で取得します。</p>
-<h2 id="_5">計算量</h2>
-<p>登録点数を <code>N</code> とします。</p>
-<table>
-<thead>
-<tr>
-<th>操作</th>
-<th style="text-align: right;">計算量</th>
+<h2 id="_6">計算量</h2>
+<p>入力座標対の個数を <code>N</code> とします（重複も含みます）。各祖先nodeのy列を個別にsortする現在の実装に合わせた最悪計算量です。</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">操作</th>
+<th role="columnheader" scope="col" style="text-align: right;">計算量</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>構築</td>
-<td style="text-align: right;"><code>O(N log N)</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="操作" role="cell">構築</td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(N log²(N+1))</code></td>
 </tr>
-<tr>
-<td><code>set</code></td>
-<td style="text-align: right;"><code>O(log^2 N)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>set</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log^2 N)</code></td>
 </tr>
-<tr>
-<td><code>combineAt</code></td>
-<td style="text-align: right;"><code>O(log^2 N)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>combineAt</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log^2 N)</code></td>
 </tr>
-<tr>
-<td><code>get</code></td>
-<td style="text-align: right;"><code>O(log N)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>get</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log N)</code></td>
 </tr>
-<tr>
-<td><code>prod</code></td>
-<td style="text-align: right;"><code>O(log^2 N)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>prod</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(log^2 N)</code></td>
 </tr>
-<tr>
-<td><code>allProd</code></td>
-<td style="text-align: right;"><code>O(1)</code></td>
+<tr role="row">
+<td data-label="操作" role="cell"><code>allProd</code></td>
+<td data-label="計算量" role="cell" style="text-align: right;"><code>O(1)</code></td>
 </tr>
 </tbody>
 </table>
-<p>メモリ使用量は <code>O(N log N)</code> です。</p>
+<p>メモリ使用量は <code>O(N log(N+1))</code> です。</p>
+<h2 id="_7">前提条件・使い分け</h2>
+<p>構築後に未登録の座標へset/combineAt/getはできません。containsPointで確認します。queryの矩形端点は登録座標と一致する必要がなく、負の座標も扱えます。現在のprodは逆転した区間も空として単位元を返します。公開xs/ys/segtを直接書き換えると内部の対応が壊れます。</p>
+<p>密な格子には<a href="dense_segtree_2d.html">DenseSegTree2D</a>、未登録位置へ逐次更新したい場合は<a href="sparse_segtree_2d.html">SparseSegTree2D</a>を比較します。builderに点を追加しても既存treeの構造は変わらず、新しいbuildが必要です。CMの法則、整数演算の範囲、payloadのコピー費用は利用者が確認します。</p>
+<p>Nim 1.6.20では既存Monoid依存のimportにoverload曖昧性があります。契約回帰は<code>tests/extra/structure/compressed_segtree_2d_contract.nim</code>です。Library CheckerのPoint Add Rectangle Sum等は関連する練習問題で、当ページの例の実行をOJ認証とは扱いません。</p>
   </main>
 </body>
 </html>

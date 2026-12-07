@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>zeta_transform</title>
+  <title>集合のゼータ変換・メビウス変換</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -61,36 +63,216 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="zeta_transform">zeta_transform</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/math/zeta_transform
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_ZETA_TRANSFORM_HPP* = 1
-proc zeta_transform*[T](f:openArray[T], subset:static[bool] = false, add:proc(a:var T, b:T):void = proc(a:var T, b:T):void = a += b):seq[T] =
-proc movius_transform*[T](f:openArray[T], subset:static[bool] = false, subt:proc(a:var T, b:T):void = proc(a:var T, b:T):void = a -= b):seq[T] =
-proc zeta_superset*[T](f:openArray[T], add:proc(a:var T, b:T):void = proc(a:var T, b:T):void = a += b):seq[T] =
-proc movius_superset*[T](f:openArray[T], subt:proc(a:var T, b:T):void = proc(a:var T, b:T):void = a -= b):seq[T] =
-proc zeta_subset*[T](f:openArray[T], add:proc(a:var T, b:T):void = proc(a:var T, b:T):void = a += b):seq[T] =
-proc movius_subset*[T](f:openArray[T], subt:proc(a:var T, b:T):void = proc(a:var T, b:T):void = a -= b):seq[T] =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+  <main id="content">
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="zeta_transform" aria-hidden="true"></span>
+<h1 id="_1">集合のゼータ変換・メビウス変換</h1>
+<p>各集合について部分集合・上位集合の値を集約し、逆変換で元の値を戻します。</p>
+<blockquote>
+<p>現行baselineはNim 2.2.4/2.2.10でimport時に既定callbackの型検査が失敗します。以下はNim 1.6.20で実行した例です。callbackの明示だけでは新しい版の失敗を回避できません。本体修正は未採用です。</p>
+</blockquote>
+<h2 id="_2">最小実行例</h2>
+<blockquote>
+<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 2.2.4／2.2.10 は失敗しました。 Nim 1.6.20（C++／ORC、チェック有効）では実行できました。</p>
+</blockquote>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">sequtils</span></span><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">zeta_transform</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">f</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">subsets</span> <span class="tok-operator">=</span> <span class="tok-identifier">zeta_subset</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">supersets</span> <span class="tok-operator">=</span> <span class="tok-identifier">zeta_superset</span><span class="tok-punctuation">(</span><span class="tok-identifier">f</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">subsets</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">supersets</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">10</span><span class="tok-punctuation">,</span> <span class="tok-number">6</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">movius_subset</span><span class="tok-punctuation">(</span><span class="tok-identifier">subsets</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">f</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">movius_superset</span><span class="tok-punctuation">(</span><span class="tok-identifier">supersets</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">f</span></span></code></pre>
+<h2 id="api">推奨API</h2>
+<p><code>zeta_subset(f)</code> / <code>zeta_superset(f)</code> が和を求め、<code>movius_subset</code> / <code>movius_superset</code> が既存の逆変換名です。<code>zeta_transform(f, subset)</code> / <code>movius_transform(f, subset)</code> のsubsetはstatic boolで、falseが上位集合、trueが部分集合です。</p>
+<h2 id="_3">前提条件・注意</h2>
+<p>長さは正の2冪。入力はopenArrayで、返却seqへコピーします。現在のgeneric実装が使うtoSeqを解決するため、この最小例ではstd/sequtilsもimportします。和には可換な結合則、逆変換には対応する加法群の条件が必要です。構文上のcallback受理だけで代数条件を保証しません。</p>
+<h2 id="_4">計算量・使い分け</h2>
+<p>O(n log n)回の演算、O(n)追加空間。Nim 1.6.20でcustomのsubtを使う場合は <code>movius_transform(f, true, subt)</code> を明示します。<code>movius_subset(f, subt)</code> の引数転送は別の既存不具合として記録しており、標準の減算での例と区別します。</p>
+<p><a href="../../guide/polynomials.html">畳み込み・FPS・線形漸化式のガイド</a> · <a href="../../guide/library_checker_coverage.html">検証問題との対応</a></p>
   </main>
 </body>
 </html>

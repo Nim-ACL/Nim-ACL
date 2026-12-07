@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>`sparse_dual_fenwicktree_2d`</title>
+  <title>SparseDualFenwickTree2D</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,76 +245,32 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="sparse_dual_fenwicktree_2d"><code>sparse_dual_fenwicktree_2d</code></h1>
-<p><code>atcoder/extra/structure/sparse_dual_fenwicktree_2d</code> の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。</p>
-<h2 id="_1">ソース上の概要</h2>
-<p>Builds a fixed-size sparse two-dimensional dual Fenwick tree.
-Rectangle additions are represented by a sparse two-dimensional
-difference surface. Only touched internal Fenwick nodes are stored.</p>
-<h2 id="_2">インポート</h2>
+  <main id="content">
+<span class="legacy-reference-anchor" id="2d-api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="sparse_dual_fenwicktree_2d" aria-hidden="true"></span>
+<h1 id="sparsedualfenwicktree2d">SparseDualFenwickTree2D</h1>
+<p>巨大な固定格子の矩形加算と一点取得を、差分面と疎なFenwick節点で処理します。構築は(height,width)、点は(row,col)、更新は半開矩形の(rowBegin,rowEnd,colBegin,colEnd,delta)です。矩形和を返す構造ではありません。</p>
+<p>Tのdefaultが零元で、加減算が可換群に対応する必要があります。非負のサイズ、有効な添字、順序付きの端点を使ってください。更新で四隅の差分を登録し、get/[]でprefixを復元します。構築はO(1)、操作は期待O(log(H+1)log(W+1))、領域は触れた内部節点数です。読取りだけでは節点を作りません。事前にquery点を登録するcompressed dual型とは格納契約が異なります。</p>
+<h2 id="_1">最小例</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sparse_dual_fenwicktree_2d</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSparseDualFenwickTree2D</span><span class="tok-punctuation">[</span><span class="tok-identifier">int64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">5&#39;i64</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">5</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
 </code></pre>
-<h2 id="2d-api">2D API 規約</h2>
-<p>二次元サイズは <code>(height, width)</code>、添字・範囲は <code>(row, col)</code> の順で扱います。</p>
-<h2 id="api">公開 API</h2>
-<table>
-<thead>
-<tr>
-<th>種別</th>
-<th>シンボル</th>
-<th style="text-align: right;">source line</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>proc</code></td>
-<td><code>initSparseDualFenwickTree2D</code></td>
-<td style="text-align: right;">13</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>height</code></td>
-<td style="text-align: right;">37</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>width</code></td>
-<td style="text-align: right;">46</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>add</code></td>
-<td style="text-align: right;">55</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>get</code></td>
-<td style="text-align: right;">118</td>
-</tr>
-<tr>
-<td><code>proc</code></td>
-<td><code>[]</code></td>
-<td style="text-align: right;">143</td>
-</tr>
-</tbody>
-</table>
-<h2 id="_3">検証</h2>
-<p>関連する tracked test / contract:</p>
-<ul>
-<li><code>tests/extra/structure/sparse_dual_fenwicktree_2d_contract.nim</code></li>
-</ul>
-<h2 id="_4">ソース</h2>
-<ul>
-<li><code>src/atcoder/extra/structure/sparse_dual_fenwicktree_2d.nim</code></li>
-</ul>
+<h2 id="_2">使い分け・検証</h2>
+<p><a href="../../guide/range_queries.html">区間クエリの選択ガイド</a>と<code>tests/extra/structure/sparse_dual_fenwicktree_2d_contract.nim</code>を参照してください。既存の正当性結果はsource同一性を確認して再利用し、Library Checkerでの新しいACとは扱いません。</p>
   </main>
 </body>
 </html>

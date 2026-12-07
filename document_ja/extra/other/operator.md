@@ -1,37 +1,35 @@
-# operator
+# 演算をまとめる既存のOperator tuple
 
-このページは自動生成された下書きです。
+> 浮動小数の零判定の修正は未収録です。負の係数を扱う演算でその判定を使う場合は注意してください。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+行列などが使う零・単位元・算術演算を、型付きのtupleへまとめます。
 
-## import
+## 最小実行例
 
-    import atcoder/extra/other/operator
+```nim
+import atcoder/extra/other/operator
+const infinity = 1_000_000
+const minPlus = getOperator(int):
+  zero() = infinity
+  unit() = 0
+  add(a, b) = min(a, b)
+  mult(a, b) = min(infinity, a + b)
+doAssert minPlus.zero() == infinity
+doAssert minPlus.unit() == 0
+doAssert minPlus.add(4, 9) == 4
+doAssert minPlus.mult(4, 9) == 13
+```
 
-## 公開 API
+## 推奨API
 
-    const ATCODER_OPERATOR_HPP* = 1
-    macro getOperator*(head:typedesc, body: untyped):untyped =
-    type OperatorType*[hZ, Z, hU, U, hA, A, hS, S, hM, M, hD, D, hIZ, IZ] = tuple[
-    template zero*(p: OperatorType):auto =
-    template unit*(p: OperatorType):auto =
-    template add*[T](p: OperatorType, a, b:T):T =
-    template subt*[T](p: OperatorType, a, b:T):T =
-    template mult*[T](p: OperatorType, a, b:T):T =
-    template `div`*[T](p: OperatorType, a, b:T):T =
-    template isZero*[T](p: OperatorType, a:T):bool =
-    template getDefaultOperator*(T:typedesc):tuple =
-    proc mult(a, b:T):T = a * b
-    template getDefaultOperator*(T:typedesc; z, u:T):tuple =
+`const p=getOperator(T): ...`で必要な演算を定義します。DSLの推奨名はzero/unit/add/subt/mult/divide/isZeroで、getterはp.zero(),p.unit(),p.add(a,b),p.subt(a,b),p.mult(a,b),p.div(a,b),p.isZero(a)です。getDefaultOperator(T)と(T,zero,unit)も既存の入口です。
 
-## 概要
+## 前提条件・注意
 
-TODO: このライブラリの用途と使いどころを記述してください。
+未定義の演算を使うとstaticな検査で拒否します。tupleの構築は結合則・分配則・逆元の存在を証明しません。行列積/累乗には適切なsemiring、消去法には非零pivotが可逆なfieldが必要です。整数の除算をTへcastできても体にはなりません。
 
-## 使用例
+## 計算量・使い分け
 
-TODO: 使用例を追加してください。
+各getterは対応する演算を呼ぶtemplateで、費用はその演算次第です。defaultのfloat isZeroはabs(x)<1e-7で、floatutilsの変更可能なEPSとは独立です。Monoidのe/opとは要求する演算が違い、同じ型体系へ無理に統合しません。
 
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+[既存APIの使用例](../../guide/api_examples.html) · [バージョンの検証範囲](../../guide/version_compatibility.html)

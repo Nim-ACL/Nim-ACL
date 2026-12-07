@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>String</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,28 +65,35 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="string">String</h1>
+<blockquote>
+<p>Use strings or <code>seq[int]</code> with Z Algorithm in v0.5.3. This release does not contain the fix that returns <code>seq[int]</code> for arbitrary element types.</p>
+</blockquote>
 <p>It contains string algorithms.</p>
 <p>Let <code>s</code> be a string.
 We denote the substring of <code>s</code> between $a$-th and $b - 1$-th character by <code>s[a..b)</code>.</p>
+<h2 id="minimal-nim-example">Minimal Nim example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">string</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">s</span> <span class="tok-operator">=</span> <span class="tok-string">&quot;banana&quot;</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">sa</span> <span class="tok-operator">=</span> <span class="tok-identifier">suffix_array</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">sa</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">5</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">lcp_array</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">,</span> <span class="tok-identifier">sa</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">z_algorithm</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;aaaa&quot;</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">suffix_array</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;&quot;</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">len</span> <span class="tok-operator">==</span> <span class="tok-number">0</span></span></code></pre>
 <h2 id="suffix_array">suffix_array</h2>
-<pre><code class="language-cpp">(1) vector&lt;int&gt; suffix_array(string s)
-(2) vector&lt;int&gt; suffix_array&lt;T&gt;(vector&lt;T&gt; s)
-(3) vector&lt;int&gt; suffix_array(vector&lt;int&gt; s, int upper)
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">suffix_array</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span> <span class="tok-identifier">string</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">suffix_array</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">suffix_array</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">upper</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>Given a string <code>s</code> of length $n$, it returns the suffix array of <code>s</code>.
 Here, the suffix array <code>sa</code> of <code>s</code> is a permutation of $0, \cdots, n-1$ such that <code>s[sa[i]..n) &lt; s[sa[i+1]..n)</code> holds for all $i = 0,1, \cdots ,n-2$.</p>
 <p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
 <ul>
 <li>$0 \leq n \leq 10^8$</li>
-<li>(2) <code>T</code> is <code>int</code>, <code>uint</code>, <code>ll</code>, or <code>ull</code>.</li>
+<li>(2) T supports consistent ordering and equality; the Nim extension is not restricted to C++ integer aliases.</li>
 <li>(3) $0 \leq \mathrm{upper} \leq 10^8$</li>
 <li>(3) $0 \leq x \leq \mathrm{upper}$ for all elements $x$ of $s$.</li>
 </ul>
@@ -95,8 +104,8 @@ Here, the suffix array <code>sa</code> of <code>s</code> is a permutation of $0,
 <li>(3) $O(n + \mathrm{upper})$-time</li>
 </ul>
 <h2 id="lcp_array">lcp_array</h2>
-<pre><code class="language-cpp">(1) vector&lt;int&gt; lcp_array(string s, vector&lt;int&gt; sa)
-(2) vector&lt;int&gt; lcp_array&lt;T&gt;(vector&lt;T&gt; s, vector&lt;int&gt; sa)
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">lcp_array</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span> <span class="tok-identifier">string</span><span class="tok-punctuation">,</span> <span class="tok-identifier">sa</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">lcp_array</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">sa</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>Given a string <code>s</code> of length $n$, it returns the LCP array of <code>s</code>.
 Here, the LCP array of <code>s</code> is the array of length $n-1$, such that the $i$-th element is the length of the LCP (Longest Common Prefix) of <code>s[sa[i]..n)</code> and <code>s[sa[i+1]..n)</code>.</p>
@@ -104,26 +113,32 @@ Here, the LCP array of <code>s</code> is the array of length $n-1$, such that th
 <ul>
 <li><code>sa</code> is the suffix array of <code>s</code>.</li>
 <li>$1 \leq n \leq 10^8$</li>
-<li>(2): <code>T</code> is <code>int</code>, <code>uint</code>, <code>ll</code>, or <code>ull</code>.</li>
+<li>(2) T supports equality; integer aliases are examples rather than the complete Nim type contract.</li>
 </ul>
 <p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
 <ul>
 <li>$O(n)$</li>
 </ul>
 <h2 id="z_algorithm">z_algorithm</h2>
-<pre><code class="language-cpp">(1) vector&lt;int&gt; z_algorithm(string s)
-(2) vector&lt;int&gt; z_algorithm&lt;T&gt;(vector&lt;T&gt; s)
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">z_algorithm</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span> <span class="tok-identifier">string</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">z_algorithm</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>Given a string of length $n$, it returns the array of length $n$, such that the $i$-th element is the length of the LCP (Longest Common Prefix) of <code>s[0..n)</code> and <code>s[i..n)</code>.</p>
 <p><strong><h4 class="doc-keyword">Constraints</h4></strong></p>
 <ul>
 <li>$0 \leq n \leq 10^8$</li>
-<li>(2): <code>T</code> is <code>int</code>, <code>uint</code>, <code>ll</code>, or <code>ull</code></li>
+<li>(2): <code>T</code> is <code>int</code>, <code>uint</code>, <code>int</code>, or <code>uint</code></li>
 </ul>
 <p><strong><h4 class="doc-keyword">Complexity</h4></strong></p>
 <ul>
 <li>$O(n)$</li>
 </ul>
+<h2 id="nim-examples-and-element-types">Nim examples and element types</h2>
+<p>On v0.5.3 the suffix-array and LCP sequence overloads return indices or lengths. Use <code>seq[int]</code> for the Z array of an integer sequence. <code>suffix_array</code> needs a consistent ordering and equality; <code>lcp_array</code> and <code>z_algorithm</code> only compare elements for equality. ACL's documented integer types include signed and unsigned 32/64-bit values. Nim's generic overloads can also use other types with those operations.</p>
+<p><code>lcp_array</code> requires nonempty input and the corresponding suffix array. Empty input is valid for <code>suffix_array</code> and <code>z_algorithm</code>. String overloads operate on bytes, not Unicode code points. Generic suffix-array construction takes O(n log n); bounded integer input <code>suffix_array(a, upper)</code> takes O(n + upper). LCP and Z take O(n).</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="examples">Examples</h2>
 <div class="sample-code">import atcoder/string
 
@@ -147,7 +162,7 @@ assert sa.len == answer.len
 for i in 0..&lt;sa.len:
   assert s[sa[i]..^1] == answer[i]</div>
 
-<p class="example-caption">AC code of <a href="https://atcoder.jp/contests/practice2/tasks/practice2_i" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_i</a></p>
+<p class="example-caption">Practice problem: <a href="https://atcoder.jp/contests/practice2/tasks/practice2_i" target="_blank" rel="noopener">https://atcoder.jp/contests/practice2/tasks/practice2_i</a></p>
 <div class="sample-code">include atcoder/header
 import atcoder/string
 

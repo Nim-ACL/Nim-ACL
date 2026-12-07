@@ -1,37 +1,44 @@
-# `compressed_dual_segtree_2d`
+# 登録点への矩形作用・一点取得
 
-`atcoder/extra/structure/compressed_dual_segtree_2d` の公開 API リファレンスです。
-このページの API 一覧は、現在の source の export 宣言から構成しています。
+先に登録した疎な整数座標の点だけを対象に、矩形作用と一点取得を行います。座標全体の密な格子は確保しません。
 
-## インポート
+## 最小例
+
+> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。
 
 ```nim
 import atcoder/extra/structure/compressed_dual_segtree_2d
+import atcoder/extra/monoid/monoid
+proc plus(a,b:int64):int64 = a+b
+proc zero():int64 = 0
+type Sum = CommutativeMonoidOf(int64,plus,zero)
+type Mapper = object
+proc mapping(_:typedesc[Mapper],action,value:int64):int64 = value+action
+var builder = initCompressedDualSegTree2DBuilder(int64,Sum,Mapper)
+builder.addPoint(-5,2,10'i64)
+builder.addPoint(100,9,20'i64)
+var tree = builder.build()
+tree.apply(-10,0,0,3,7'i64)
+doAssert tree[-5,2]==17 and tree[100,9]==20
+doAssert tree.pointCount()==2 and not tree.containsPoint(0,0)
 ```
 
-## 2D API 規約
+## 構築とAPI
 
-座標平面上の点は `(x, y)` の順で扱います。矩形範囲を指定する API では x 方向の範囲を先、y 方向の範囲を後に指定します。
+`initCompressedDualSegTree2DBuilder(S,FM,Mapper)`、`builder.addPoint(x,y,initialValue)`、`builder.build()` の順で構築します。同じ座標を重複登録するとbuildがValueErrorです。builderは消費せず、点集合を変えて別のtreeをbuildできますが、既存treeに新しい点を追加するAPIではありません。
 
-## 公開 API
+`tree.apply(xLeft,xRight,yLower,yUpper,action)` は左閉右開の矩形内の登録点だけに作用します。更新境界を登録点の座標に合わせる必要はありません。`get(x,y)` / `tree[x,y]` は登録点の値を返し、未登録点ではValueErrorです。`containsPoint(x,y)` で登録を確認でき、`pointCount()` は登録点数です。空の点集合も構築できます。点集合や初期値を後からsetする機能、矩形集約はありません。
 
-| 種別 | シンボル | source line |
-|---|---|---:|
-| `proc` | `initCompressedDualSegTree2DBuilder` | 113 |
-| `proc` | `addPoint` | 132 |
-| `proc` | `build` | 161 |
-| `proc` | `pointCount` | 302 |
-| `proc` | `containsPoint` | 317 |
-| `proc` | `apply` | 417 |
-| `proc` | `get` | 515 |
-| `proc` | ``[]`` | 609 |
+FMは可換モノイドの作用合成、`mapping(Mapper,f,x)` は単位元と合成に整合する作用です。非可換更新を順番通りに実行する一般のLazy Segment Treeとは異なります。Sの深いコピーやrefの独立保存は保証しません。
 
-## 検証
+## 費用と制約
 
-関連する tracked test / contract:
+N登録点に対し、各x節のy列を別々にsortする構築は $O(N\log^2(N+2))$、保存量は $O(N\log(N+2))$。更新・取得は $O(\log^2(N+2))$、点数は $O(1)$、登録判定は通常のhash tableの想定で平均 $O(1)$ です。群やringは不要で、可換な作用モノイドで足ります。演算・mapping・コピー・hashの費用が大きい場合は加算します。座標・配列長・演算値が型に収まる入力を使ってください。
 
-- `tests/extra/structure/compressed_dual_segtree_2d_contract.nim`
+## 使い分け
 
-## ソース
+密な格子は [DenseDualSegTree2D](dense_dual_segtree_2d.html)、点を先に列挙できない固定格子は [SparseDualSegTree2D](sparse_dual_segtree_2d.html) を比較します。逆元を持つ加算ならCompressedDualFenwickTree2Dも選択肢です。回帰: `tests/extra/structure/compressed_dual_segtree_2d_contract.nim`。
 
-- `src/atcoder/extra/structure/compressed_dual_segtree_2d.nim`
+## バージョンと検証範囲
+
+この例はNim 2.2.4/2.2.10のC++/refc/checkedで確認します。Nim 1.6.20は既存Monoidのimport/overload曖昧性があるため、この変更で再対応したとは扱いません。既知の同一sourceの失敗を繰り返さず、今回の例の1.6実行はSKIPとします。ライブラリ本体は変更していません。

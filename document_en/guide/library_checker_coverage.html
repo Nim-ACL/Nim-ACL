@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Library Checker coverage</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="library-checker-coverage">Library Checker coverage</h1>
+<p><a href="https://judge.yosupo.jp/" target="_blank" rel="noopener">Library Checker</a> · <a href="https://github.com/yosupo06/library-checker-problems/tree/6a94d97d96c5857de0c4b2a96ff85b49062ce9d3" target="_blank" rel="noopener">Pinned official source</a></p>
+<p>Reviewed / 確認日: 2026-12-03; 265 official problems.</p>
+<p>This table records verification programs found in the source tree. Presence is not an online AC certificate; absence does not prove that a library is missing. See the <a href="atcoder_algorithm_lectures_coverage.html">AAL assessment</a> for reviewed priority topics.</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Problem</th>
+<th role="columnheader" scope="col">Verification source</th>
+<th role="columnheader" scope="col">Status</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/addition_of_big_integers" target="_blank" rel="noopener">addition_of_big_integers</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/addition_of_hex_big_integers" target="_blank" rel="noopener">addition_of_hex_big_integers</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/division_of_big_integers" target="_blank" rel="noopener">division_of_big_integers</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/division_of_hex_big_integers" target="_blank" rel="noopener">division_of_hex_big_integers</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/multiplication_of_big_integers" target="_blank" rel="noopener">multiplication_of_big_integers</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/multiplication_of_hex_big_integers" target="_blank" rel="noopener">multiplication_of_hex_big_integers</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/bitwise_and_convolution" target="_blank" rel="noopener">bitwise_and_convolution</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/yosupo_bitwise_or_convolution_test.nim</code><br><code>src/verify/extra/math/yosupo_bitwise_and_convolution_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/bitwise_xor_convolution" target="_blank" rel="noopener">bitwise_xor_convolution</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/convolution_F_2_64" target="_blank" rel="noopener">convolution_F_2_64</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/convolution_mod" target="_blank" rel="noopener">convolution_mod</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/convolution_test.nim</code><br><code>src/verify/extra/math/convolution_montgomery_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/convolution_mod_1000000007" target="_blank" rel="noopener">convolution_mod_1000000007</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/arbitrary_mod_convolution_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/convolution_mod_2_64" target="_blank" rel="noopener">convolution_mod_2_64</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/convolution_mod_large" target="_blank" rel="noopener">convolution_mod_large</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/gcd_convolution" target="_blank" rel="noopener">gcd_convolution</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/lcm_convolution" target="_blank" rel="noopener">lcm_convolution</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/min_plus_convolution_concave_arbitrary" target="_blank" rel="noopener">min_plus_convolution_concave_arbitrary</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary" target="_blank" rel="noopener">min_plus_convolution_convex_arbitrary</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/min_plus_convolution_convex_convex" target="_blank" rel="noopener">min_plus_convolution_convex_convex</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/mul_mod2n_convolution" target="_blank" rel="noopener">mul_mod2n_convolution</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/mul_modp_convolution" target="_blank" rel="noopener">mul_modp_convolution</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/multivariate_convolution" target="_blank" rel="noopener">multivariate_convolution</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/multivariate_convolution_cyclic" target="_blank" rel="noopener">multivariate_convolution_cyclic</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/area_of_union_of_rectangles" target="_blank" rel="noopener">area_of_union_of_rectangles</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/associative_array" target="_blank" rel="noopener">associative_array</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/map_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/deque" target="_blank" rel="noopener">deque</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/deque_operate_all_composite" target="_blank" rel="noopener">deque_operate_all_composite</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/double_ended_priority_queue" target="_blank" rel="noopener">double_ended_priority_queue</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/dynamic_point_set_rectangle_affine_rectangle_sum" target="_blank" rel="noopener">dynamic_point_set_rectangle_affine_rectangle_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/dynamic_sequence_range_affine_range_sum" target="_blank" rel="noopener">dynamic_sequence_range_affine_range_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/line_add_get_min" target="_blank" rel="noopener">line_add_get_min</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/majority_voting" target="_blank" rel="noopener">majority_voting</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/ordered_set" target="_blank" rel="noopener">ordered_set</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/persistent_queue" target="_blank" rel="noopener">persistent_queue</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_persistent_queue_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/persistent_range_affine_range_sum" target="_blank" rel="noopener">persistent_range_affine_range_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/persistent_unionfind" target="_blank" rel="noopener">persistent_unionfind</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_persistent_unionfind_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/point_add_range_sum" target="_blank" rel="noopener">point_add_range_sum</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/segtree_test.nim</code><br><code>src/verify/fenwick_tree_test.nim</code><br><code>src/verify/extra/structure/extra_segtree_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/point_add_rectangle_sum" target="_blank" rel="noopener">point_add_rectangle_sum</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_point_add_rectangle_sum_2d_segtree_test.nim</code><br><code>src/verify/extra/structure/compressed_fenwicktree_2d_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/point_set_range_composite" target="_blank" rel="noopener">point_set_range_composite</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_point_set_range_composite_reversible_splay_tree_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/point_set_range_composite_large_array" target="_blank" rel="noopener">point_set_range_composite_large_array</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/point_set_range_frequency" target="_blank" rel="noopener">point_set_range_frequency</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/point_set_range_sort_range_composite" target="_blank" rel="noopener">point_set_range_sort_range_composite</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/predecessor_problem" target="_blank" rel="noopener">predecessor_problem</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_predecessor_problem_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/queue_operate_all_composite" target="_blank" rel="noopener">queue_operate_all_composite</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_queue_operate_all_composite_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/range_add_range_min" target="_blank" rel="noopener">range_add_range_min</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/range_affine_point_get" target="_blank" rel="noopener">range_affine_point_get</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/range_affine_range_sum" target="_blank" rel="noopener">range_affine_range_sum</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/lazy_segtree_dynamicmodint_test.nim</code><br><code>src/verify/lazy_segtree_test.nim</code><br><code>src/verify/extra/structure/yosupo_range_affine_range_sum_RBST_test.nim</code><br><code>src/verify/extra/structure/extra_lazy_segtree_test.nim</code><br><code>src/verify/extra/structure/yosupo_range_affine_range_sum_splay_tree_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/range_affine_range_sum_large_array" target="_blank" rel="noopener">range_affine_range_sum_large_array</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum" target="_blank" rel="noopener">range_chmin_chmax_add_range_sum</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_range_chmin_chmax_add_range_sum_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/range_kth_smallest" target="_blank" rel="noopener">range_kth_smallest</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_range_kth_smallest_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/range_linear_add_range_min" target="_blank" rel="noopener">range_linear_add_range_min</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/range_parallel_unionfind" target="_blank" rel="noopener">range_parallel_unionfind</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/range_reverse_range_sum" target="_blank" rel="noopener">range_reverse_range_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/range_set_range_composite" target="_blank" rel="noopener">range_set_range_composite</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/rectangle_add_point_get" target="_blank" rel="noopener">rectangle_add_point_get</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/rectangle_sum" target="_blank" rel="noopener">rectangle_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/segment_add_get_min" target="_blank" rel="noopener">segment_add_get_min</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/set_xor_min" target="_blank" rel="noopener">set_xor_min</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/static_range_count_distinct" target="_blank" rel="noopener">static_range_count_distinct</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/static_range_frequency" target="_blank" rel="noopener">static_range_frequency</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/static_range_inversions_query" target="_blank" rel="noopener">static_range_inversions_query</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/static_range_lis_query" target="_blank" rel="noopener">static_range_lis_query</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/static_range_mode_query" target="_blank" rel="noopener">static_range_mode_query</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/static_range_sum" target="_blank" rel="noopener">static_range_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/static_range_sum_with_upper_bound" target="_blank" rel="noopener">static_range_sum_with_upper_bound</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/static_rectangle_add_rectangle_sum" target="_blank" rel="noopener">static_rectangle_add_rectangle_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/staticrmq" target="_blank" rel="noopener">staticrmq</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_staticrmq_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/unionfind" target="_blank" rel="noopener">unionfind</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/dsu_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/unionfind_with_potential" target="_blank" rel="noopener">unionfind_with_potential</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/unionfind_with_potential_non_commutative_group" target="_blank" rel="noopener">unionfind_with_potential_non_commutative_group</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/bell_number" target="_blank" rel="noopener">bell_number</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/binomial_coefficient" target="_blank" rel="noopener">binomial_coefficient</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/binomial_coefficient_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod" target="_blank" rel="noopener">binomial_coefficient_prime_mod</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/factorial" target="_blank" rel="noopener">factorial</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/many_factorials" target="_blank" rel="noopener">many_factorials</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/montmort_number_mod" target="_blank" rel="noopener">montmort_number_mod</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences" target="_blank" rel="noopener">number_of_increasing_sequences_between_two_sequences</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/number_of_subsequences" target="_blank" rel="noopener">number_of_subsequences</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/partition_function" target="_blank" rel="noopener">partition_function</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/prefix_sum_of_binomial_coefficient" target="_blank" rel="noopener">prefix_sum_of_binomial_coefficient</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/q_binomial_coefficient_prime_mod" target="_blank" rel="noopener">q_binomial_coefficient_prime_mod</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sharp_p_subset_sum" target="_blank" rel="noopener">sharp_p_subset_sum</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/yosupo_sharp_p_subset_sum_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind" target="_blank" rel="noopener">stirling_number_of_the_first_kind</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind_fixed_k" target="_blank" rel="noopener">stirling_number_of_the_first_kind_fixed_k</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/stirling_number_of_the_first_kind_small_p_large_n" target="_blank" rel="noopener">stirling_number_of_the_first_kind_small_p_large_n</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind" target="_blank" rel="noopener">stirling_number_of_the_second_kind</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind_fixed_k" target="_blank" rel="noopener">stirling_number_of_the_second_kind_fixed_k</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind_small_p_large_n" target="_blank" rel="noopener">stirling_number_of_the_second_kind_small_p_large_n</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/all_furthest_neighbors" target="_blank" rel="noopener">all_furthest_neighbors</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/closest_pair" target="_blank" rel="noopener">closest_pair</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/convex_layers" target="_blank" rel="noopener">convex_layers</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/count_points_in_triangle" target="_blank" rel="noopener">count_points_in_triangle</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/euclidean_mst" target="_blank" rel="noopener">euclidean_mst</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/furthest_pair" target="_blank" rel="noopener">furthest_pair</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/manhattanmst" target="_blank" rel="noopener">manhattanmst</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/minimum_enclosing_circle" target="_blank" rel="noopener">minimum_enclosing_circle</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sort_points_by_argument" target="_blank" rel="noopener">sort_points_by_argument</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/static_convex_hull" target="_blank" rel="noopener">static_convex_hull</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/assignment" target="_blank" rel="noopener">assignment</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/graph/yosupo_assignment_problem_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/biconnected_components" target="_blank" rel="noopener">biconnected_components</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/bipartite_edge_coloring" target="_blank" rel="noopener">bipartite_edge_coloring</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/bipartite_independent_set" target="_blank" rel="noopener">bipartite_independent_set</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/bipartitematching" target="_blank" rel="noopener">bipartitematching</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/graph/yosupo_bipartite_matching_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/chordal_graph_recognition" target="_blank" rel="noopener">chordal_graph_recognition</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/chromatic_number" target="_blank" rel="noopener">chromatic_number</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified<br><a href="../extra/graph/chromatic_number.html">chromatic_number</a>: An existing module is checked against a local oracle on all 1,100 simple graphs through five vertices. General exactness of the three-fixed-modulus test, a judge runner and online AC are separate qualifications.</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/chromatic_polynomial" target="_blank" rel="noopener">chromatic_polynomial</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/connected_components_of_complement_graph" target="_blank" rel="noopener">connected_components_of_complement_graph</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/counting_c4" target="_blank" rel="noopener">counting_c4</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/counting_eulerian_circuits" target="_blank" rel="noopener">counting_eulerian_circuits</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/counting_spanning_tree_directed" target="_blank" rel="noopener">counting_spanning_tree_directed</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/counting_spanning_tree_undirected" target="_blank" rel="noopener">counting_spanning_tree_undirected</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/cycle_detection" target="_blank" rel="noopener">cycle_detection</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/graph/yosupo_cycle_detection_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/cycle_detection_undirected" target="_blank" rel="noopener">cycle_detection_undirected</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/directedmst" target="_blank" rel="noopener">directedmst</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/graph/yosupo_directedmst_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/dominatortree" target="_blank" rel="noopener">dominatortree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/dynamic_graph_vertex_add_component_sum" target="_blank" rel="noopener">dynamic_graph_vertex_add_component_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/enumerate_cliques" target="_blank" rel="noopener">enumerate_cliques</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/enumerate_triangles" target="_blank" rel="noopener">enumerate_triangles</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/eulerian_trail_directed" target="_blank" rel="noopener">eulerian_trail_directed</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/eulerian_trail_undirected" target="_blank" rel="noopener">eulerian_trail_undirected</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/general_matching" target="_blank" rel="noopener">general_matching</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/graph/yosupo_matching_on_general_graph_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/general_weighted_matching" target="_blank" rel="noopener">general_weighted_matching</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph" target="_blank" rel="noopener">global_minimum_cut_of_dynamic_star_augmented_graph</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/incremental_minimum_spanning_forest" target="_blank" rel="noopener">incremental_minimum_spanning_forest</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/incremental_scc" target="_blank" rel="noopener">incremental_scc</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/k_shortest_walk" target="_blank" rel="noopener">k_shortest_walk</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/maximum_independent_set" target="_blank" rel="noopener">maximum_independent_set</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/graph/yosupo_maximum_independent_set_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate<br><a href="../extra/graph/maximum_independent_set.html">maximum_independent_set</a>: Repeated randomized greedy heuristic, without an optimality guarantee. A finite-trial star counterexample is retained; runner presence does not certify exact optimization.</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/min_cost_b_flow" target="_blank" rel="noopener">min_cost_b_flow</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/graph/min_cost_b_flow_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/minimum_diameter_spanning_tree" target="_blank" rel="noopener">minimum_diameter_spanning_tree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/minimum_spanning_tree" target="_blank" rel="noopener">minimum_spanning_tree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/minimum_steiner_tree" target="_blank" rel="noopener">minimum_steiner_tree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/scc" target="_blank" rel="noopener">scc</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/scc_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/shortest_path" target="_blank" rel="noopener">shortest_path</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/shortest_path_test.nim</code><br><code>src/verify/extra/graph/yosupo_shortest_path_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/st_numbering" target="_blank" rel="noopener">st_numbering</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/three_edge_connected_components" target="_blank" rel="noopener">three_edge_connected_components</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/tree_decomposition_width_2" target="_blank" rel="noopener">tree_decomposition_width_2</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/two_edge_connected_components" target="_blank" rel="noopener">two_edge_connected_components</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/adjugate_matrix" target="_blank" rel="noopener">adjugate_matrix</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/characteristic_polynomial" target="_blank" rel="noopener">characteristic_polynomial</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/yosupo_characteristic_polynomial_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/hafnian_of_matrix" target="_blank" rel="noopener">hafnian_of_matrix</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/intersection_of_f2_vector_spaces" target="_blank" rel="noopener">intersection_of_f2_vector_spaces</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/inverse_matrix" target="_blank" rel="noopener">inverse_matrix</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/inverse_matrix_mod_2" target="_blank" rel="noopener">inverse_matrix_mod_2</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/matrix_det" target="_blank" rel="noopener">matrix_det</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/yosupo_determinant_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod" target="_blank" rel="noopener">matrix_det_arbitrary_mod</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/matrix_det_mod_2" target="_blank" rel="noopener">matrix_det_mod_2</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/matrix_product" target="_blank" rel="noopener">matrix_product</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/matrix_product_mod_2" target="_blank" rel="noopener">matrix_product_mod_2</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/matrix_rank" target="_blank" rel="noopener">matrix_rank</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/matrix_rank_mod_2" target="_blank" rel="noopener">matrix_rank_mod_2</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/pfaffian_of_matrix" target="_blank" rel="noopener">pfaffian_of_matrix</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/pow_of_matrix" target="_blank" rel="noopener">pow_of_matrix</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sparse_matrix_det" target="_blank" rel="noopener">sparse_matrix_det</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/system_of_linear_equations" target="_blank" rel="noopener">system_of_linear_equations</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/yosupo_system_of_linear_equations_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/system_of_linear_equations_mod_2" target="_blank" rel="noopener">system_of_linear_equations_mod_2</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/bernoulli_number" target="_blank" rel="noopener">bernoulli_number</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/counting_primes" target="_blank" rel="noopener">counting_primes</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/counting_squarefrees" target="_blank" rel="noopener">counting_squarefrees</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/dirichlet_convolution_and_prefix_sums" target="_blank" rel="noopener">dirichlet_convolution_and_prefix_sums</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/dirichlet_inverse_and_prefix_sums" target="_blank" rel="noopener">dirichlet_inverse_and_prefix_sums</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/discrete_logarithm_fixed_mod" target="_blank" rel="noopener">discrete_logarithm_fixed_mod</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/discrete_logarithm_mod" target="_blank" rel="noopener">discrete_logarithm_mod</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/enumerate_primes" target="_blank" rel="noopener">enumerate_primes</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/enumerate_quotients" target="_blank" rel="noopener">enumerate_quotients</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/factorize" target="_blank" rel="noopener">factorize</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/yosupo_factorization_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/gcd_of_gaussian_integers" target="_blank" rel="noopener">gcd_of_gaussian_integers</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/kth_root_integer" target="_blank" rel="noopener">kth_root_integer</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/kth_root_mod" target="_blank" rel="noopener">kth_root_mod</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/min_of_mod_of_linear" target="_blank" rel="noopener">min_of_mod_of_linear</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/nim_product_64" target="_blank" rel="noopener">nim_product_64</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/primality_test" target="_blank" rel="noopener">primality_test</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/primitive_root" target="_blank" rel="noopener">primitive_root</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/rational_approximation" target="_blank" rel="noopener">rational_approximation</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/yosupo_rational_approximation_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sqrt_mod" target="_blank" rel="noopener">sqrt_mod</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/stern_brocot_tree" target="_blank" rel="noopener">stern_brocot_tree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sum_of_floor_of_linear" target="_blank" rel="noopener">sum_of_floor_of_linear</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/floor_sum_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sum_of_multiplicative_function" target="_blank" rel="noopener">sum_of_multiplicative_function</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sum_of_multiplicative_function_large" target="_blank" rel="noopener">sum_of_multiplicative_function_large</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sum_of_totient_function" target="_blank" rel="noopener">sum_of_totient_function</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/tetration_mod" target="_blank" rel="noopener">tetration_mod</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/two_square_sum" target="_blank" rel="noopener">two_square_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/consecutive_terms_of_linear_recurrent_sequence" target="_blank" rel="noopener">consecutive_terms_of_linear_recurrent_sequence</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/find_linear_recurrence" target="_blank" rel="noopener">find_linear_recurrence</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence" target="_blank" rel="noopener">kth_term_of_linearly_recurrent_sequence</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/yosupo_kth_term_of_linearly_recurrent_sequence_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/longest_increasing_subsequence" target="_blank" rel="noopener">longest_increasing_subsequence</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/dp/longest_increasing_subsequence_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/permutation_group_order" target="_blank" rel="noopener">permutation_group_order</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial" target="_blank" rel="noopener">sum_of_exponential_times_polynomial</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sum_of_exponential_times_polynomial_limit" target="_blank" rel="noopener">sum_of_exponential_times_polynomial_limit</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/two_sat" target="_blank" rel="noopener">two_sat</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/twosat_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/composition_of_formal_power_series" target="_blank" rel="noopener">composition_of_formal_power_series</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/yosupo_composition_of_formal_power_series_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/composition_of_formal_power_series_large" target="_blank" rel="noopener">composition_of_formal_power_series_large</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series" target="_blank" rel="noopener">compositional_inverse_of_formal_power_series</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/compositional_inverse_of_formal_power_series_large" target="_blank" rel="noopener">compositional_inverse_of_formal_power_series_large</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/conversion_from_monomial_basis_to_newton_basis" target="_blank" rel="noopener">conversion_from_monomial_basis_to_newton_basis</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/division_of_polynomials" target="_blank" rel="noopener">division_of_polynomials</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/division_of_polynomials_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/exp_of_formal_power_series" target="_blank" rel="noopener">exp_of_formal_power_series</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/exp_of_formal_power_series_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/exp_of_formal_power_series_sparse" target="_blank" rel="noopener">exp_of_formal_power_series_sparse</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/factorization_of_polynomials" target="_blank" rel="noopener">factorization_of_polynomials</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/inv_of_formal_power_series" target="_blank" rel="noopener">inv_of_formal_power_series</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/inv_of_formal_power_series_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/inv_of_formal_power_series_2d" target="_blank" rel="noopener">inv_of_formal_power_series_2d</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/inv_of_formal_power_series_sparse" target="_blank" rel="noopener">inv_of_formal_power_series_sparse</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/inv_of_polynomials" target="_blank" rel="noopener">inv_of_polynomials</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/log_of_formal_power_series" target="_blank" rel="noopener">log_of_formal_power_series</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/log_of_formal_power_series_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/log_of_formal_power_series_sparse" target="_blank" rel="noopener">log_of_formal_power_series_sparse</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/multipoint_evaluation" target="_blank" rel="noopener">multipoint_evaluation</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/yosupo_multipoint_evaluation_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/multipoint_evaluation_on_geometric_sequence" target="_blank" rel="noopener">multipoint_evaluation_on_geometric_sequence</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/polynomial_interpolation" target="_blank" rel="noopener">polynomial_interpolation</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/polynomial_interpolation_on_geometric_sequence" target="_blank" rel="noopener">polynomial_interpolation_on_geometric_sequence</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/polynomial_root_finding" target="_blank" rel="noopener">polynomial_root_finding</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/polynomial_taylor_shift" target="_blank" rel="noopener">polynomial_taylor_shift</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/polynomial_taylor_shift_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/pow_of_formal_power_series" target="_blank" rel="noopener">pow_of_formal_power_series</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/pow_of_formal_power_series_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/pow_of_formal_power_series_sparse" target="_blank" rel="noopener">pow_of_formal_power_series_sparse</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/prefix_sum_of_polynomial" target="_blank" rel="noopener">prefix_sum_of_polynomial</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/product_of_polynomial_sequence" target="_blank" rel="noopener">product_of_polynomial_sequence</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/shift_of_sampling_points_of_polynomial" target="_blank" rel="noopener">shift_of_sampling_points_of_polynomial</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sqrt_of_formal_power_series" target="_blank" rel="noopener">sqrt_of_formal_power_series</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/math/sqrt_of_formal_power_series_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/sqrt_of_formal_power_series_sparse" target="_blank" rel="noopener">sqrt_of_formal_power_series_sparse</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/aplusb" target="_blank" rel="noopener">aplusb</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/many_aplusb" target="_blank" rel="noopener">many_aplusb</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/many_aplusb_128bit" target="_blank" rel="noopener">many_aplusb_128bit</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/exp_of_set_power_series" target="_blank" rel="noopener">exp_of_set_power_series</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/log_of_set_power_series" target="_blank" rel="noopener">log_of_set_power_series</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/polynomial_composite_set_power_series" target="_blank" rel="noopener">polynomial_composite_set_power_series</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/power_projection_of_set_power_series" target="_blank" rel="noopener">power_projection_of_set_power_series</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/subset_convolution" target="_blank" rel="noopener">subset_convolution</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/aho_corasick" target="_blank" rel="noopener">aho_corasick</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/eertree" target="_blank" rel="noopener">eertree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/enumerate_palindromes" target="_blank" rel="noopener">enumerate_palindromes</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/longest_common_substring" target="_blank" rel="noopener">longest_common_substring</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/lyndon_factorization" target="_blank" rel="noopener">lyndon_factorization</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/number_of_substrings" target="_blank" rel="noopener">number_of_substrings</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/lcp_array_test.nim</code><br><code>src/verify/extra/string/yosupo_number_of_substrings_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/palindromes_in_deque" target="_blank" rel="noopener">palindromes_in_deque</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/prefix_substring_lcs" target="_blank" rel="noopener">prefix_substring_lcs</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/runenumerate" target="_blank" rel="noopener">runenumerate</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/string/yosupo_run_enumerate_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/suffixarray" target="_blank" rel="noopener">suffixarray</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/suffix_array_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/wildcard_pattern_matching" target="_blank" rel="noopener">wildcard_pattern_matching</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/zalgorithm" target="_blank" rel="noopener">zalgorithm</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/z_algorithm_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/allow_re" target="_blank" rel="noopener">allow_re</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/allow_tle" target="_blank" rel="noopener">allow_tle</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/differ_id" target="_blank" rel="noopener">differ_id</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/failed_verify" target="_blank" rel="noopener">failed_verify</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/no_title" target="_blank" rel="noopener">no_title</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/other_checker_place" target="_blank" rel="noopener">other_checker_place</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/other_verifier_place" target="_blank" rel="noopener">other_verifier_place</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/simple_aplusb" target="_blank" rel="noopener">simple_aplusb</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/unused_gen" target="_blank" rel="noopener">unused_gen</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/cartesian_tree" target="_blank" rel="noopener">cartesian_tree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/common_interval_decomposition_tree" target="_blank" rel="noopener">common_interval_decomposition_tree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/dynamic_tree_subtree_add_subtree_sum" target="_blank" rel="noopener">dynamic_tree_subtree_add_subtree_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum" target="_blank" rel="noopener">dynamic_tree_vertex_add_path_sum</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_dynamic_tree_vertex_add_path_sum_link_cut_tree_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_subtree_sum" target="_blank" rel="noopener">dynamic_tree_vertex_add_subtree_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/dynamic_tree_vertex_set_path_composite" target="_blank" rel="noopener">dynamic_tree_vertex_set_path_composite</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/structure/yosupo_dynamic_tree_vertex_set_path_composite_link_cut_tree_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/frequency_table_of_tree_distance" target="_blank" rel="noopener">frequency_table_of_tree_distance</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/graph/centroid_decomposition_test.nim</code><br><code>src/verify/extra/graph/centroid_decomposition_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/jump_on_tree" target="_blank" rel="noopener">jump_on_tree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/lca" target="_blank" rel="noopener">lca</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/tree/yosupo_lowest_common_ancestor_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum" target="_blank" rel="noopener">point_set_tree_path_composite_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/point_set_tree_path_composite_sum_fixed_root" target="_blank" rel="noopener">point_set_tree_path_composite_sum_fixed_root</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/rooted_tree_isomorphism_classification" target="_blank" rel="noopener">rooted_tree_isomorphism_classification</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/rooted_tree_topological_order_with_minimum_inversions" target="_blank" rel="noopener">rooted_tree_topological_order_with_minimum_inversions</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/tree_diameter" target="_blank" rel="noopener">tree_diameter</a></td>
+<td data-label="Verification source" role="cell"><code>src/verify/extra/tree/yosupo_tree_diameter_test.nim</code></td>
+<td data-label="Status" role="cell">Runner present; certificate separate</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/tree_path_composite_sum" target="_blank" rel="noopener">tree_path_composite_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/vertex_add_path_sum" target="_blank" rel="noopener">vertex_add_path_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/vertex_add_range_contour_sum_on_tree" target="_blank" rel="noopener">vertex_add_range_contour_sum_on_tree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/vertex_add_subtree_sum" target="_blank" rel="noopener">vertex_add_subtree_sum</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/vertex_get_range_contour_add_on_tree" target="_blank" rel="noopener">vertex_get_range_contour_add_on_tree</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+<tr role="row">
+<td data-label="Problem" role="cell"><a href="https://judge.yosupo.jp/problem/vertex_set_path_composite" target="_blank" rel="noopener">vertex_set_path_composite</a></td>
+<td data-label="Verification source" role="cell">—</td>
+<td data-label="Status" role="cell">Unclassified</td>
+</tr>
+</tbody>
+</table>
+  </main>
+</body>
+</html>

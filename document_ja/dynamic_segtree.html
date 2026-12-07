@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DynamicSegTree</title>
   <link rel="stylesheet" href="lib/main.css">
+  <link rel="stylesheet" href="lib/catalog.css">
+  <script defer src="lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -243,108 +245,69 @@ pre.nim-line-numbers .code-line::before {
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="index.html">
       <img class="site-logo" src="lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
+  <main id="content">
 <h1 id="dynamicsegtree">DynamicSegTree</h1>
-<p><code>dynamic_segtree</code> は、実行時に <code>op</code> と <code>e</code> を渡して使うセグメント木です。</p>
-<p>名前は <code>dynamic</code> ですが、ここでの意味は「演算を実行時に持つ」ことであり、座標を動的に増やす疎なセグメント木ではありません。長さ <code>n</code> は初期化時に固定されます。</p>
+<p>一点更新・区間集約を行うSegment Treeです。<code>op</code>と<code>e</code>を<strong>実行時の関数</strong>として渡します。
+長さは初期化時に固定されます。<code>dynamic</code>は演算の指定方法を表し、座標を追加できる疎な木という意味ではありません。</p>
+<p><a id="runtime-segtree-example"></a></p>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<h2 id="example">最小限の使用例 / Example</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">dynamic_segtree</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">st</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">add</span><span class="tok-punctuation">,</span> <span class="tok-identifier">zero</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">1.</span><span class="tok-operator">.&lt;</span><span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">9</span>  <span class="tok-comment"># [1,4): 2+3+4</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">1.</span><span class="tok-operator">.</span><span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">9</span>   <span class="tok-comment"># 同じSlice</span></span><span class="code-line"><span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">set</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">10</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">all_prod</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">22</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">2.</span><span class="tok-operator">.&lt;</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>  <span class="tok-comment"># 空区間</span></span></code></pre>
 <h2 id="import">import</h2>
-<pre><code class="language-text">import atcoder/dynamic_segtree
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">dynamic_segtree</span>
 </code></pre>
-<h2 id="_1">コンストラクタ</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">var</span> <span class="tok-identifier">st</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">v</span><span class="tok-punctuation">:</span><span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">op</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">S</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">S</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">S</span><span class="tok-punctuation">)</span>
-<span class="tok-keyword">var</span> <span class="tok-identifier">st</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">op</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">S</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">S</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">S</span><span class="tok-punctuation">)</span>
+<span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
+<h2 id="constructors">コンストラクタ / Constructors</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">v</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">op</span><span class="tok-punctuation">:</span> <span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">:</span> <span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">S</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">n</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">op</span><span class="tok-punctuation">:</span> <span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">:</span> <span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span><span class="tok-punctuation">)</span>
 </code></pre>
-<p>列 <code>v</code> から、または長さ <code>n</code> の単位元列からセグメント木を構築します。</p>
-<h4 class="doc-keyword">制約</h4>
-
-<ul>
-<li><code>op</code> は結合的</li>
-<li><code>e()</code> は <code>op</code> の単位元</li>
-</ul>
-<h4 class="doc-keyword">計算量</h4>
-
-<ul>
-<li>$O(n)$</li>
-</ul>
+<p>列v、または長さnの単位元列から構築します。<code>n &gt;= 0</code>、opの結合則、eの単位元則が必要です。
+構築・メモリはO(max(1,n))。要素のコピーとop/eをO(1)とした計算量です。
+木を使っている間、callbackの演算・単位元の意味を保ってください。</p>
 <h2 id="set">set</h2>
-<pre><code class="language-text">st.set(p:int, x:S):void
-</code></pre>
-<p>位置 <code>p</code> の値を <code>x</code> に変更します。</p>
-<h4 class="doc-keyword">制約</h4>
-
-<ul>
-<li><code>0 &lt;= p &lt; n</code></li>
-</ul>
-<h4 class="doc-keyword">計算量</h4>
-
-<ul>
-<li>$O(\log n)$</li>
-</ul>
+<p><code>st.set(p, x)</code>は一点をxへ更新します。<code>0 &lt;= p &lt; n</code>、O(log n)。</p>
 <h2 id="get">get</h2>
-<pre><code class="language-text">st.get(p:int):S
-</code></pre>
-<p>位置 <code>p</code> の値を返します。</p>
-<h4 class="doc-keyword">制約</h4>
-
-<ul>
-<li><code>0 &lt;= p &lt; n</code></li>
-</ul>
-<h4 class="doc-keyword">計算量</h4>
-
-<ul>
-<li>$O(1)$</li>
-</ul>
+<p><code>st.get(p)</code>は一点の値を返します。<code>0 &lt;= p &lt; n</code>、O(1)。</p>
 <h2 id="prod">prod</h2>
-<pre><code class="language-text">st.prod(l..r):S
-</code></pre>
-<p>区間 <code>l..r</code> の値を返します。</p>
-<p>この実装の <code>prod</code> は <code>Slice[int]</code> を受け取り、<code>l..r</code> を閉区間として扱います。</p>
-<h4 class="doc-keyword">制約</h4>
-
+<p><code>st.prod(l..r)</code>は<strong>閉区間</strong>、<code>st.prod(l..&lt;r)</code>は<strong>半開区間</strong>を集約します。
+Nimの<code>l..&lt;r</code>が<code>l .. (r-1)</code>というSliceを作るため、両方使えます。</p>
 <ul>
-<li><code>0 &lt;= l &lt;= r &lt; n</code></li>
-</ul>
-<h4 class="doc-keyword">計算量</h4>
-
-<ul>
-<li>$O(\log n)$</li>
+<li>閉区間では<code>0 &lt;= l &lt;= r &lt; n</code>。</li>
+<li>半開区間では<code>0 &lt;= l &lt;= r &lt;= n</code>。<code>l == r</code>は空区間でeを返します。</li>
+<li>内部の条件は<code>0 &lt;= p.a &lt;= p.b+1 &lt;= n</code>。O(log n)。</li>
+<li>要素の順序を保つので、結合的であれば可換でなくても使えます。</li>
+<li>このmoduleの引数は<code>Slice[int]</code>です。他moduleの<code>^1</code>等の拡張を無条件に適用しません。</li>
 </ul>
 <h2 id="all_prod">all_prod</h2>
-<pre><code class="language-text">st.all_prod():S
-</code></pre>
-<p>全体の値を返します。</p>
-<h4 class="doc-keyword">計算量</h4>
-
-<ul>
-<li>$O(1)$</li>
-</ul>
+<p><code>st.all_prod()</code>は全体の集約をO(1)で返します。n=0ではeです。</p>
 <h2 id="max_right-min_left">max_right / min_left</h2>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">max_right</span><span class="tok-punctuation">(</span><span class="tok-identifier">l</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span><span class="tok-identifier">S</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">bool</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span>
-<span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">min_left</span><span class="tok-punctuation">(</span><span class="tok-identifier">r</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">:</span><span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span><span class="tok-identifier">S</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">bool</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">max_right</span><span class="tok-punctuation">(</span><span class="tok-identifier">l</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">:</span> <span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">bool</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span>
+<span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">min_left</span><span class="tok-punctuation">(</span><span class="tok-identifier">r</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">:</span> <span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span> <span class="tok-identifier">S</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">bool</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">int</span>
 </code></pre>
-<p>ACL の <code>segtree</code> と同様に、条件 <code>f</code> を満たす最大右端・最小左端を二分探索します。</p>
-<h4 class="doc-keyword">制約</h4>
-
-<ul>
-<li><code>f(e()) == true</code></li>
-</ul>
-<h4 class="doc-keyword">計算量</h4>
-
-<ul>
-<li>$O(\log n)$</li>
-</ul>
-<h2 id="_2">使用例</h2>
-<!-- nim-line-numbers -->
-
-<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">dynamic_segtree</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">op</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-identifier">a</span> <span class="tok-operator">+</span> <span class="tok-identifier">b</span></span><span class="code-line"><span class="tok-keyword">proc</span> <span class="tok-identifier">e</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span> <span class="tok-operator">=</span> <span class="tok-number">0</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">st</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSegTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-identifier">op</span><span class="tok-punctuation">,</span> <span class="tok-identifier">e</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">0.</span><span class="tok-operator">.</span><span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">15</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">1.</span><span class="tok-operator">.</span><span class="tok-number">3</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">9</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">set</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">)</span></span><span class="code-line"></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">get</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">10</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">st</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">0.</span><span class="tok-operator">.</span><span class="tok-number">4</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">22</span></span></code></pre>
-<h2 id="_3">注意</h2>
-<p><code>prod</code> の引数は <code>Slice[int]</code> で、<code>0..4</code> のような閉区間です。<code>0..&lt;4</code> 形式ではなく、右端を含む範囲として扱います。</p>
+<p><code>max_right(l,f)</code>はfを満たす区間<code>[l,r)</code>の最大右端rを返し、
+<code>min_left(r,f)</code>は<code>[l,r)</code>の最小左端lを返します。いずれも端点は0..nで、O(log n)です。
+<code>f(e()) == true</code>、同じ入力へ同じ判定を返すことと、端点を伸ばす際の単調性が必要です。
+例えば非負の和と上限判定は使えますが、負数が混ざる和には単調性があるとは限りません。</p>
+<p><a id="runtime-segtree-contracts"></a></p>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<h2 id="contracts">注意と使い分け / Contracts</h2>
+<p><a href="segtree.html">通常のSegTree</a>は演算を型へ静的に指定します。
+この木は実行時callbackを保持します。速度差は使用型・callback・compilerに依存します。
+区間更新には<a href="lazysegtree.html">LazySegTree</a>、モノイド型の部品には
+<a href="extra/structure/monoid_segtree.html">Monoid SegTree</a>も比較してください。
+既存APIの削除や名前の一律置換はしていません。</p>
+<p>文字列結合等でop自体がO(1)でない場合、その費用を別途乗じてください。
+スコア等が参照を持つ場合、要素の所有権・deep cloneは演算側の契約です。
+<a href="guide/range_queries.html">区間クエリの選択ガイド</a>と
+<a href="https://judge.yosupo.jp/problem/point_add_range_sum" target="_blank" rel="noopener">点加算・区間和</a>も参照してください。</p>
   </main>
 </body>
 </html>

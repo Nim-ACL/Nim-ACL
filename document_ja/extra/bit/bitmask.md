@@ -203,3 +203,7 @@ import atcoder/extra/other/bitutils
 ```nim
 import atcoder/extra/bit/bitmask
 ```
+
+## 重複したbit位置の保留事項
+
+位置列に重複がある場合、現在のsubsetsは循環して停止しないことがあります。過去の有限yieldによる検証を再利用し、本体の正規化・拒否は再試行していません。一意と確認した位置列、または整数mask overloadを使ってください。重複入力の契約・採否は未解決のままです。

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Convolution, FPS and linear recurrences</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="convolution-fps-and-linear-recurrences">Convolution, FPS and linear recurrences</h1>
+<h2 id="choose-by-task">Choose by task</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Task</th>
+<th role="columnheader" scope="col">Library</th>
+<th role="columnheader" scope="col">Conditions</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Task" role="cell">Coefficient convolution</td>
+<td data-label="Library" role="cell"><a href="../convolution.html">Convolution</a></td>
+<td data-label="Conditions" role="cell">Check the modulus and NTT length bounds.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">FPS inverse, exponential and more</td>
+<td data-label="Library" role="cell"><a href="../extra/math/fps.html">FPS</a></td>
+<td data-label="Conditions" role="cell">Specify precision and constant-term preconditions.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Distant term of a known recurrence</td>
+<td data-label="Library" role="cell"><a href="../extra/math/coef_of_generating_function.html">Bostan–Mori coefficient extraction</a></td>
+<td data-label="Conditions" role="cell">Check recurrence order and coefficient-field requirements.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Recover a minimal recurrence</td>
+<td data-label="Library" role="cell"><a href="../extra/math/berlekamp_massey.html">Berlekamp-Massey</a></td>
+<td data-label="Conditions" role="cell">Do not apply a field-based implementation directly to composite moduli.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Powers of a small transition matrix</td>
+<td data-label="Library" role="cell"><a href="../extra/math/matrix.html">Matrix</a></td>
+<td data-label="Conditions" role="cell">(A ^ k) * v computes the required column-vector action directly.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="preconditions-and-tradeoffs">Preconditions and tradeoffs</h2>
+<p>FPS computation includes a requested precision. Removing trailing zeroes differs from truncating precision. Distinguish polynomial division from formal-series division. The rejected FPS divMod candidate is not integrated.</p>
+<h2 id="examples-and-detailed-contracts">Examples and detailed contracts</h2>
+<p>Follow the references above for minimal examples, type parameters and complexity.</p>
+<p><a href="../index.html">Library index</a></p>
+<h2 id="a-whole-prefix-versus-one-distant-term">A whole prefix versus one distant term</h2>
+<p>Use existing operations such as <code>f.inv(n)</code> for the first n coefficients and
+specify the required coefficient count. For one distant term of an order-d
+recurrence, consider the existing
+<a href="../extra/math/coef_of_generating_function.html"><code>(P // Q)[k]</code></a>.
+Matrix <code>(A ^ k) * v</code> is another choice for a small state or semiring transitions.</p>
+<p><a href="../extra/math/berlekamp_massey.html">Berlekamp–Massey</a> finds a recurrence
+consistent with a finite prefix. The problem structure must separately justify
+that it predicts every future term. Constant denominators/empty remainders in
+rational FPS remain the preserved FPS-R03 issue; no retry was made here.
+Follow the detailed reference's safe usage example and limitations.</p>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="choose-convolution-by-coefficient-type-and-precision">Choose convolution by coefficient type and precision</h2>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Product</th>
+<th role="columnheader" scope="col">Choose</th>
+<th role="columnheader" scope="col">Check</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Product" role="cell">One-dimensional modular coefficients</td>
+<td data-label="Choose" role="cell"><a href="../convolution.html">Convolution</a></td>
+<td data-label="Check" role="cell">The NTT path needs a modulus compatible with the transform length. Integer inputs to the modular overload still produce residues.</td>
+</tr>
+<tr role="row">
+<td data-label="Product" role="cell">Exact signed integer coefficients</td>
+<td data-label="Choose" role="cell"><a href="../convolution.html">convolution_ll</a></td>
+<td data-label="Check" role="cell">The true coefficients must fit in the signed 64-bit range.</td>
+</tr>
+<tr role="row">
+<td data-label="Product" role="cell">Floating-point transform</td>
+<td data-label="Choose" role="cell"><a href="../extra/math/fft.html">FFT</a></td>
+<td data-label="Check" role="cell">Transformation and rounding introduce error. For exact integer output, use an integer variant within its range.</td>
+</tr>
+<tr role="row">
+<td data-label="Product" role="cell">Grids or bivariate polynomials</td>
+<td data-label="Choose" role="cell"><a href="../extra/math/fft2d.html">2D convolution</a></td>
+<td data-label="Check" role="cell">The inputs are rectangular coefficient arrays over a supported modulus.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../extra/math/convolution_int128.html">Integer convolution with 128-bit output</a> has known incorrect results at the current integration revision. An independent repair candidate is under evaluation.</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">convolution</span><span class="tok-punctuation">,</span> <span class="tok-identifier">modint</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">3</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">b</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">convolution</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">,</span> <span class="tok-number">998244353&#39;</span><span class="tok-identifier">u</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">8</span><span class="tok-punctuation">,</span> <span class="tok-number">22</span><span class="tok-punctuation">,</span> <span class="tok-number">15</span><span class="tok-punctuation">]</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">convolution_ll</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span><span class="tok-punctuation">,</span> <span class="tok-identifier">b</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">8</span><span class="tok-punctuation">,</span> <span class="tok-number">22</span><span class="tok-punctuation">,</span> <span class="tok-number">15</span><span class="tok-punctuation">]</span>
+</code></pre>
+<p>The integer-input overload still instantiates the NTT for small primes. For example, modulus 7 fails during butterfly instantiation.</p>
+  </main>
+</body>
+</html>

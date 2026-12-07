@@ -1,26 +1,17 @@
-# shadowing
+# 局所的な変数の再宣言
 
-このページは自動生成された下書きです。
+`shadow(x,y,...)`は各識別子について`var x = x`を展開します。外側の値を初期値にして、同じ名前の変更可能な局所変数を宣言します。例のように新しいblockを使うと、外側との有効範囲の違いが明確です。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+任意の式をaliasにする機能ではありません。右辺は宣言時に評価し、通常のNimのコピー規則に従います。ref objectなら同じ参照であり、深いsnapshotにはなりません。既存の宣言と同じscopeでの衝突やmacroが生成する名前については通常の名前解決を維持します。実行時費用は書いた`var x=x`そのものです。field aliasや暗黙selfとは別の機能です。
 
-## import
+## 最小例
 
-    import atcoder/extra/other/shadowing
-
-## 公開 API
-
-    const ATCODER_EXTRA_OTHER_SHADOWING_HPP* = 1
-    macro shadow*(v:varargs[untyped]): untyped =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+```nim
+import atcoder/extra/other/shadowing
+let x = 3
+block:
+  shadow x
+  inc x
+  doAssert x == 4
+doAssert x == 3
+```

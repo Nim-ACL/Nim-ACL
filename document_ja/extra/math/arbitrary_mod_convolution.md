@@ -1,34 +1,21 @@
-# arbitrary_mod_convolution
+# 3素数CRTによるModint畳み込み
 
-このページは自動生成された下書きです。
+対象modで直接NTTできない場合に、167772161・469762049・754974721の3素数へ移して積を求め、Garner法で対象modへ戻します。Modint係数が対象で、一般の任意環の畳み込みではありません。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/modint
+import atcoder/extra/math/arbitrary_mod_convolution
+type Mint = modint1000000007
+let a = @[Mint(1), Mint(2)]
+let b = @[Mint(3), Mint(4)]
+doAssert ArbitraryModConvolution.convolution(a, b) == @[Mint(3), Mint(10), Mint(8)]
 
-    import atcoder/extra/math/arbitrary_mod_convolution
+```
 
-## 公開 API
+`ArbitraryModConvolution.convolution(a,b)`が全積の入口です。`fft(type,a)`は3本の変換列のtupleを返し、`dot`、`inplace_partial_dot`、`ifft[T](...,deg)`でその表現を操作します。`ArbitraryModFFTElem`は3剰余の要素型です。低levelでは同じ長さ・形式を使い、raw変換には適切なpaddingを事前に行います。
 
-    const ATCODER_ARBITRARY_MOD_CONVOLUTION* = 1
-    type ArbitraryModConvolution* = object
-    type ArbitraryModFFTElem* = (mint0, mint1, mint2)
-    proc setLen*(v:var (seq[mint0], seq[mint1], seq[mint2]), n:int) =
-    proc `*=`(a:var ArbitraryModFFTElem, b:ArbitraryModFFTElem) =
-    proc fft*[T:ModInt](t:typedesc[ArbitraryModConvolution], a:seq[T]):auto {.inline.} =
-    proc inplace_partial_dot*(t:typedesc[ArbitraryModConvolution], a:var (seq[mint0], seq[mint1], seq[mint2]), b:(seq[mint0], seq[mint1], seq[mint2]), p:Slice[int]):auto =
-    proc dot*(t:typedesc[ArbitraryModConvolution], a, b:(seq[mint0], seq[mint1], seq[mint2])):auto =
-    proc ifft*[T:ModInt](t:typedesc[ArbitraryModConvolution], a:(seq[mint0], seq[mint1], seq[mint2]), deg = -1):auto {.inline.} =
-    proc convolution*[T:ModInt](t:typedesc[ArbitraryModConvolution], a, b:seq[T]):seq[T] {.inline.} =
+convolutionには非空入力を渡してください。現実装は空の積の結果長を正規化するguardを持ちません。共通のNTT長上限は2^24です。係数を非負代表値として持ち上げた整数畳み込みが3素数の積から一意に復元できる範囲であること、uint中間演算が収まることを確認します。対象modが何でも無制限の係数・長さに対応する意味ではありません。
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+必要変換長LについてO(L log L)時間・O(L)領域、単一mod方式の定数倍です。直接対応modならParticularModConvolution、通常のFPSには[ntt](ntt.html)の選択を利用できます。

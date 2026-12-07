@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>generalized_slope_trick</title>
+  <title>凸区分線形関数の管理（Generalized Slope Trick）</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -61,56 +63,215 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="generalized_slope_trick">generalized_slope_trick</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/structure/generalized_slope_trick
+  <main id="content">
+<span class="legacy-reference-anchor" id="generalized_slope_trick" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
+<h1 id="generalized-slope-trick">凸区分線形関数の管理（Generalized Slope Trick）</h1>
+<p>折れ曲がり点をsplay treeで保持する旧実装です。絶対値や片側の傾きを加え、横方向の移動や区間最小化を行う設計です。現行の <code>SplayTreeNode</code> と型引数が合わず、Nim 1.6.20／2.2.4／2.2.10でこのモジュールのコンパイルに失敗します。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_1">現行の使い方</h2>
+<p>最小値と最小化区間を求めるなら、2つのヒープを使う <a href="slope_trick.html">Slope Trick</a> を利用できます。次の例では |x−2|+|x−6| を表します。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">slope_trick</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">f</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSlopeTrick</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">add_abs</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">add_abs</span><span class="tok-punctuation">(</span><span class="tok-number">6</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">minimum</span> <span class="tok-operator">=</span> <span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">query</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">minimum</span><span class="tok-operator">.</span><span class="tok-identifier">min_f</span> <span class="tok-operator">==</span> <span class="tok-number">4</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">minimum</span><span class="tok-operator">.</span><span class="tok-identifier">lx</span> <span class="tok-operator">==</span> <span class="tok-number">2</span> <span class="tok-keyword">and</span> <span class="tok-identifier">minimum</span><span class="tok-operator">.</span><span class="tok-identifier">rx</span> <span class="tok-operator">==</span> <span class="tok-number">6</span>
 </code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_GENERALIZED_SLOPE_TRICK* = 1
-proc split_lower_bound*[T:SomeSplayTree](self:T, t:T.Node, key:T.D):(T.Node, T.Node) =
-proc merge_wuh*[T:SomeSplayTree](self: T, t1, t2:T.Node):T.Node =
-proc insert_lower_bound*[T:SomeSplayTree](self: var T, t:T.Node, v:T.D):T.Node =
-type GeneralizedSlopeTrick*[T, ST] = object
-proc initGeneralizedSlopeTrick*[T]:auto =
-proc g(a:T, b:int):T = a * b
-proc like*[T, ST](self: GeneralizedSlopeTrick[T, ST]):auto =
-proc push_R*[T](self:var GeneralizedSlopeTrick, a: T) =
-proc top_R*[ST:GeneralizedSlopeTrick](self: var ST):ST.T =
-proc pop_R*[ST:GeneralizedSlopeTrick](self:var ST):ST.T =
-proc push_L*[T](self: var GeneralizedSlopeTrick, a:T) =
-proc top_L*[ST:GeneralizedSlopeTrick](self: var ST):ST.T =
-proc pop_L*[ST:GeneralizedSlopeTrick](self: var ST):ST.T =
-proc len*[T](self:GeneralizedSlopeTrick):int =
-type Query*[T] = object
-proc query*[ST:GeneralizedSlopeTrick](self:var ST):Query[ST.T] =
-proc add_all*[ST:GeneralizedSlopeTrick](self:var ST, a:ST.T) =
-proc add_a_minus_x*[ST:GeneralizedSlopeTrick](self: var ST, a:ST.T) =
-proc add_x_minus_a*[ST:GeneralizedSlopeTrick](self: var ST, a:ST.T) =
-proc add_abs*[ST:GeneralizedSlopeTrick](self: var ST, a:ST.T) =
-proc clear_right*[ST:GeneralizedSlopeTrick](self: var ST) =
-proc clear_left*[ST:GeneralizedSlopeTrick](self: var ST) =
-proc shift*[ST:GeneralizedSlopeTrick](self: var ST, a, b:ST.T) =
-proc shift*[ST:GeneralizedSlopeTrick](self: var ST, a:ST.T) =
-proc get*[ST:GeneralizedSlopeTrick](self: var ST, x:ST.T):ST.T =
-proc merge*[ST:GeneralizedSlopeTrick](self: var ST, g:var ST) =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+<p><code>add_abs</code> は1回 O(log n)、<code>query</code> は O(1) です。n は保持する折れ曲がり点の数で、整数型の範囲内で費用と座標を扱ってください。旧実装の <code>get</code>・<code>merge</code> を置き換える場合は、挙動や計算量を個別に確認してください。</p>
   </main>
 </body>
 </html>

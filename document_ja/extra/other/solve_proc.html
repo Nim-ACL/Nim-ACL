@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>solve_proc</title>
+  <title>解答手続きの生成と出力の比較</title>
   <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
@@ -63,32 +65,28 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#content">本文へ移動</a>
   <header class="site-header">
     <a class="site-brand" href="../../index.html">
       <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
       <span class="site-title">Nim-ACL</span>
     </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
-  <main>
-<h1 id="solve_proc">solve_proc</h1>
-<p>このページは自動生成された下書きです。</p>
-<p>公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。</p>
-<h2 id="import">import</h2>
-<pre><code>import atcoder/extra/other/solve_proc
-</code></pre>
-<h2 id="api">公開 API</h2>
-<pre><code>const ATCODER_EXTRA_OTHER_SOLVE_PROC_HPP* = 1
-proc compare_answer_string*(s, t:string, error:float = NaN):bool =
-macro solveProc*(head, body:untyped):untyped =
-var naiveProcDef = newNimNode(nnkProcDef).add(newNimNode(nnkPostFix).add(ident"*").add(ident"solve_naive")).add(newEmptyNode()).add(newEmptyNode()).add(newNimNode(nnkFormalParams).add(mainParams.copy())).add(discardablePragma).add(newEmptyNode()).add(newEmptyNode())
-proc `procName`*():string {.discardable.} =
-</code></pre>
-<h2 id="_1">概要</h2>
-<p>TODO: このライブラリの用途と使いどころを記述してください。</p>
-<h2 id="_2">使用例</h2>
-<p>TODO: 使用例を追加してください。</p>
-<h2 id="_3">注意</h2>
-<p>TODO: 制約、前提条件、落とし穴を記述してください。</p>
+  <main id="content">
+<span class="legacy-reference-anchor" id="solve_proc" aria-hidden="true"></span>
+<h1 id="_1">解答手続きの生成と出力の比較</h1>
+<p><code>solveProc</code> は解答本体を名前付きprocにまとめ、出力を文字列として返す構文です。既存実装は <code>Check</code>、<code>Naive</code>、<code>Test</code>、<code>Generate</code> を特別な節として解析します。</p>
+<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
+<h2 id="_2">既存実装の読み方</h2>
+<p><code>solveProc solve(n: int):</code> に続く本体を生成したprocへ入れます。生成したprocには出力先を切り替える <code>output_stdout</code> があります。出力比較だけなら <code>compare_answer_string(s, t, error)</code> を使います。既定値NaNでは文字列全体を一致判定し、誤差を指定すると行とトークンを分け、数値として解析できる部分を誤差付きで比較します。比較と記録の費用は出力長に依存し、解法本体の計算量は利用者の実装で決まります。</p>
+<span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
+<span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
+<h2 id="_3">検証範囲</h2>
+<p>このマクロは凍結中です。今回はソースを参照して既存仕様を記載し、マクロの展開・実行試験はSKIPしました。提出用の簡単な入出力なら <a href="../../header.html">基本ヘッダ</a>、対話の出力なら <a href="interactive.html">solveInteractive</a> も参照してください。</p>
+<p>実行確認済みの通常入出力例が必要な場合は <a href="../../header.html">基本ヘッダの使用例</a> を参照してください。本ページのマクロには独立実行例を掲載していません。</p>
+<p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="../../header.html">基本ヘッダ</a></p>
   </main>
 </body>
 </html>
