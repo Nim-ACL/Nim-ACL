@@ -1,30 +1,19 @@
-# dijkstra_result
+# Dijkstra Result：距離と経路復元
 
-このページは自動生成された下書きです。
+非負重みの最短距離と到達済み頂点の経路を検索結果から取得します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import atcoder/extra/graph/[graph_template, dijkstra]
+var g = initGraph(3)
+g.addEdge(0, 1, 2)
+g.addEdge(1, 2, 3)
+var shortest = g.dijkstra(0)
+doAssert shortest[2] == 5
+doAssert shortest.path(2) == @[0, 1, 2]
+```
 
-    import atcoder/extra/graph/dijkstra_result
+## 前提条件・使い分け
 
-## 公開 API
-
-    const ATCODER_DIJKSTRA_RESULT_HPP* = 1
-    type DijkstraResult*[T, U, useId] = object
-    proc contains*[T, U, useId](d:var DijkstraResult[T, U, useId], u:U):bool =
-    proc `[]`*[T, U, useId](d:var DijkstraResult[T, U, useId], u:U):T =
-    proc prev*[T, U, useId](d:var DijkstraResult[T, U, useId], u:U):U =
-    proc path*[T, U, useId](d:var DijkstraResult[T, U, useId], t:U): seq[U] =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+距離が有限のときだけ `path(v)` を呼びます。v0.5.3の `contains(v)` は内部の格納を調べます。到達不能な頂点も格納されるため、到達性は距離と `T.inf` の比較で判断してください。復元は経路長に線形です。[Dijkstra](dijkstra.html)

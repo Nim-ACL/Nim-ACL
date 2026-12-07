@@ -37,12 +37,6 @@
 import atcoder/extra/algorithm/coordinate_compression
 ~~~
 
-ローカル短縮 import も使えます。
-
-~~~nim
-import lib/algorithm/coordinate_compression
-~~~
-
 ## API
 
 ~~~nim

@@ -1,27 +1,20 @@
-# simplex
+# 線形計画の二段階単体法（係数型の制約あり）
 
-このページは自動生成された下書きです。
+`twoStageSimplex(A, b, c)` は非負の変数に対する等式 `A x = b` を満たし、`c・x` を最小化する実装です。返り値は状態・最適値・解の組です。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## コンパイル失敗の再現
 
-## import
+```nim
+import atcoder/extra/math/simplex
 
-    import atcoder/extra/math/simplex
+let (status, optimum, x) = twoStageSimplex(@[@[1.0]], @[3.0], @[2.0])
+doAssert abs(optimum - 6.0) < 1e-8
+doAssert x.len == 1 and abs(x[0] - 3.0) < 1e-8
+echo status
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    const ATCODER_EXTRA_MATH_SIMPLEX_HPP* = 1
-    type TwoStageSimplexResult* = enum
-    proc twoStageSimplex*[T](A: seq[seq[T]], b, c:seq[T]):tuple[status:TwoStageSimplexResult, v:T ,x:seq[T]] =
+Aは少なくとも1行の長方形行列とし、bの長さを行数、cの長さを列数に合わせます。補助変数を含む表の構築にO(N(M+N))の空間が必要です。実行時間はピボット回数に依存します。係数型には演算のほか `getEps` と `clone` が必要です。下の通常のfloat64の呼び出しは3版でコンパイルに失敗しました。Nim-ACLで動作確認済みの一般float64向け代替APIは確認していません。
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+公開版で正常動作する代替の線形計画例は掲載していません。 [公開版の制約](../../guide/development_status.html)

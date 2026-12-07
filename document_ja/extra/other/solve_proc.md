@@ -1,29 +1,15 @@
-# solve_proc
+# 解答手続きの生成と出力の比較
 
-このページは自動生成された下書きです。
+`solveProc` は解答本体を名前付きprocにまとめ、出力を文字列として返す構文です。既存実装は `Check`、`Naive`、`Test`、`Generate` を特別な節として解析します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 既存実装の読み方
 
-## import
+`solveProc solve(n: int):` に続く本体を生成したprocへ入れます。生成したprocには出力先を切り替える `output_stdout` があります。出力比較だけなら `compare_answer_string(s, t, error)` を使います。既定値NaNでは文字列全体を一致判定し、誤差を指定すると行とトークンを分け、数値として解析できる部分を誤差付きで比較します。比較と記録の費用は出力長に依存し、解法本体の計算量は利用者の実装で決まります。
 
-    import atcoder/extra/other/solve_proc
+## 検証範囲
 
-## 公開 API
+このマクロは凍結中です。今回はソースを参照して既存仕様を記載し、マクロの展開・実行試験はSKIPしました。提出用の簡単な入出力なら [基本ヘッダ](../../header.html)、対話の出力なら [solveInteractive](interactive.html) も参照してください。
 
-    const ATCODER_EXTRA_OTHER_SOLVE_PROC_HPP* = 1
-    proc compare_answer_string*(s, t:string, error:float = NaN):bool =
-    macro solveProc*(head, body:untyped):untyped =
-    var naiveProcDef = newNimNode(nnkProcDef).add(newNimNode(nnkPostFix).add(ident"*").add(ident"solve_naive")).add(newEmptyNode()).add(newEmptyNode()).add(newNimNode(nnkFormalParams).add(mainParams.copy())).add(discardablePragma).add(newEmptyNode()).add(newEmptyNode())
-    proc `procName`*():string {.discardable.} =
+実行確認済みの通常入出力例が必要な場合は [基本ヘッダの使用例](../../header.html) を参照してください。本ページのマクロには独立実行例を掲載していません。
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 [基本ヘッダ](../../header.html)

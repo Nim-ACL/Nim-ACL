@@ -1,35 +1,18 @@
-# floor_sum_general
+# 床関数のべき和（旧実装）
 
-このページは自動生成された下書きです。
+xのべきと床関数のべきの積を区間で総和する旧実装。通常のimportはコンパイル未対応。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## コンパイル失敗の再現
 
-## import
+```nim
+import atcoder/extra/math/floor_sum_general
 
-    import atcoder/extra/math/floor_sum_general
+let counts = floor_sum_of_linear_polynomial[int, 0, 1, int](0..3, 2, 1, 3)
+doAssert counts[0][1] == 4
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    const ATCODER_FLOOR_SUM_GENERAL_HPP* = 1
-    proc monoid_pow*[Monoid, U](x: Monoid, exp: U): Monoid =
-    proc floor_monoid_product*[Monoid; X, U](x, y: X, N, a, b, m:U):X =
-    let d = (m * c - b - 1) div a + 1
-    type MonoidForFloorSum*[T; K1, K2: static[int]] = object
-    proc op*[CLASS: MonoidForFloorSum](class: typedesc[CLASS], a, b: CLASS):CLASS =
-    proc unit*[CLASS: MonoidForFloorSum](class: typedesc[CLASS]): CLASS =
-    proc to_x*[CLASS: MonoidForFloorSum](class: typedesc[CLASS]):CLASS =
-    proc to_y*[CLASS: MonoidForFloorSum](class: typedesc[CLASS]):CLASS =
-    proc floor_sum_of_linear_polynomial_nonnegative*[T;K1, K2: static[int]; U](N, a, b, md: U): array[K1 + 1, array[K2 + 1, T]] =
-    proc floor_sum_of_linear_polynomial*[T;K1, K2: static[int];I](rg: Slice[I], a, b, md: I): array[K1 + 1, array[K2 + 1, T]] =
+`floor_sum_of_linear_polynomial` は各i,jについて `x^i floor((ax+b)/m)^j` を区間で足す設計です。mを正にし、積ax+bが中間整数型に収まることを前提とします。ユークリッド型の縮約とモノイド累乗を使いますが、通常のimportでは `Int128` の解決に3版で失敗したため、動作例と計算量の確証は保留です。一次の床関数の和だけなら [floor_sum](../../math.html) を使えます。
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 [標準のfloor_sum](../../math.html)

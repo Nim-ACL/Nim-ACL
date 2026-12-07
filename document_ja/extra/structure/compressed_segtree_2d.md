@@ -3,6 +3,23 @@
 
 `CompressedSegTree2D` は、あらかじめ登録した二次元座標に対して点更新と矩形積を行う、座標圧縮型の二次元セグメント木です。
 
+## 最小実行例
+
+```nim
+import atcoder/extra/structure/compressed_segtree_2d
+proc plus(a, b: int): int = a + b
+proc zero(): int = 0
+type Sum = CommutativeMonoidOf(int, plus, zero)
+var tree = initCompressedSegTree2D(@[(x: -5, y: 2), (x: 8, y: 2)], Sum)
+tree.set(-5, 2, 4)
+tree.combineAt(8, 2, 7)
+doAssert tree.prod(-10, 9, 0, 3) == 11
+tree.set(-5, 2, 1)
+doAssert tree.allProd() == 8
+doAssert tree.pointCount == 2
+doAssert not tree.containsPoint(0, 2)
+```
+
 ## import
 
 ```nim
@@ -108,15 +125,23 @@ let answer =
 
 ## 計算量
 
-登録点数を `N` とします。
+入力座標対の個数を `N` とします（重複も含みます）。各祖先nodeのy列を個別にsortする現在の実装に合わせた最悪計算量です。
 
 | 操作 | 計算量 |
 |---|---:|
-| 構築 | `O(N log N)` |
+| 構築 | `O(N log²(N+1))` |
 | `set` | `O(log^2 N)` |
 | `combineAt` | `O(log^2 N)` |
 | `get` | `O(log N)` |
 | `prod` | `O(log^2 N)` |
 | `allProd` | `O(1)` |
 
-メモリ使用量は `O(N log N)` です。
+メモリ使用量は `O(N log(N+1))` です。
+
+## 前提条件・使い分け
+
+構築後に未登録の座標へset/combineAt/getはできません。containsPointで確認します。queryの矩形端点は登録座標と一致する必要がなく、負の座標も扱えます。現在のprodは逆転した区間も空として単位元を返します。公開xs/ys/segtを直接書き換えると内部の対応が壊れます。
+
+密な格子には[DenseSegTree2D](dense_segtree_2d.html)、未登録位置へ逐次更新したい場合は[SparseSegTree2D](sparse_segtree_2d.html)を比較します。builderに点を追加しても既存treeの構造は変わらず、新しいbuildが必要です。CMの法則、整数演算の範囲、payloadのコピー費用は利用者が確認します。
+
+Nim 1.6.20では既存Monoid依存のimportにoverload曖昧性があります。契約回帰は`tests/extra/structure/compressed_segtree_2d_contract.nim`です。Library CheckerのPoint Add Rectangle Sum等は関連する練習問題で、当ページの例の実行をOJ認証とは扱いません。

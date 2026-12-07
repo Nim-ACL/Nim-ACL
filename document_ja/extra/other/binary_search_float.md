@@ -1,28 +1,30 @@
-# binary_search_float
+# 実数区間の二分探索
 
-このページは自動生成された下書きです。
+単調な判定関数の境界を、型ごとの許容誤差で近似します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import std/math
+import atcoder/extra/other/[binary_search_float, floatutils]
+proc enough(x: float): bool = x * x >= 2.0
+proc feasible(x: float): bool = x * x <= 2.0
+let lower = minLeft(enough, 0.0 .. 2.0)
+let upper = maxRight(feasible, 0.0 .. 2.0)
+doAssert abs(lower - sqrt(2.0)) < 1e-8
+doAssert abs(upper - sqrt(2.0)) < 1e-8
+```
 
-    import atcoder/extra/other/binary_search_float
+## 推奨API
 
-## 公開 API
+`minLeft(f,l..r)`はfalse→trueの境界の右側、`maxRight(f,l..r)`はtrue→falseの境界の左側を返します。前者でf(r)がfalseなら正のINF、後者でf(l)がfalseなら負のINFです。
 
-    const ATCODER_BINARY_SEARCH_FLOAT_HPP* = 1
-    proc minLeft*[Real](f:proc(x:Real):bool, s: Slice[Real]):Real =
-    let m = (l + r) * half
-    proc maxRight*[Real](f:proc(x:Real):bool, s: Slice[Real]):Real =
+## 前提条件・注意
 
-## 概要
+l<=rの有限区間と、目的の向きに単調な判定が必要です。停止条件はfloatutils.valid_rangeで、反復回数の上限はありません。l+rの中間値も有限で、丸めで中点が端点に固定される前に終了できる範囲・正のEPSを選びます。極端に小さいEPSは停止を保証しません。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 計算量・使い分け
 
-## 使用例
+I回の反復でO(I)回の判定とO(1)作業領域。predicateの費用は別です。EPSはReal型全体で共有される設定です。整数の境界を正確に求める場合はbinary_searchを使います。
 
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+[既存APIの使用例](../../guide/api_examples.html) · [バージョンの検証範囲](../../guide/version_compatibility.html)

@@ -1,0 +1,40 @@
+# Formal power-series core
+
+> The older `pow` has precision-boundary limitations for series with leading zeros. Handle a shift completely outside the requested precision at the call site.
+
+Represent coefficients in increasing degree order using sequences. For common Modint use, the [fps facade](fps.html) combines the backend imports. The existing [background explanation](https://trap.jp/post/1657/) is retained.
+
+## Minimal example
+
+```nim
+import atcoder/modint
+import atcoder/extra/math/[ntt, formal_power_series]
+type Mint = modint998244353
+let f = initFormalPowerSeries[Mint](@[1, -1])
+let inverse = f.inv(5)
+doAssert inverse == initFormalPowerSeries[Mint](@[1, 1, 1, 1, 1])
+doAssert (f * inverse).pre(5) == initFormalPowerSeries[Mint](@[1, 0, 0, 0, 0])
+
+```
+
+## Construction and representation
+
+`FormalPowerSeries[T]`, `Poly[T]`, and `FPS[T]` share a sequence representation. `initFormalPowerSeries[T](n)` creates n zeros; the sequence overload or `FormalPowerSeries[T].init(@[...])` constructs coefficients. The core numeric-array overload has a known length-inference limitation; convert with `@array`. The facade's F constructor also supports arrays.
+
+Indices are degrees. Length counts stored coefficients, including trailing zeros. `pre(n)` only truncates; `resize(n)` also zero-pads; `shrink()` removes trailing zeros. Nonnegative `shl` / `shr` shift degrees, and `rev(n)` adjusts stored length before reversal.
+
+## Operations and contracts
+
+Addition/subtraction, multiplication, scalar division, differentiation, integration and evaluation are provided. `/` is FPS division, whereas `div` / `mod` are polynomial quotient/remainder. FPS division may grow to the intermediate product length instead of automatically truncating to the requested working precision. For an inverse alone, `f.inv(n)` is simpler.
+
+`inv(n)` needs a nonempty input with invertible constant term; log needs constant one, exp constant zero. `pow(k,n)` accounts for leading zeros and required precision. Nonnegative exponents are the ordinary case; legacy negative-exponent handling requires an invertible constant term. For positive precision exponent zero returns the unit series. Existing `powMod`, `gcd`, sparse-series and expression-construction APIs remain available.
+
+Even with a prime modulus, integration/log/exp/pow require invertible denominators, normally with requested precision below the modulus. Structural FieldElem checking proves neither field axioms nor primality. A polynomial divisor must be nonempty with an invertible leading coefficient and normalized trailing zeros.
+
+**Empty input and precision zero have operation-specific known limitations.** Handle zero precision by returning an empty sequence; represent zero for exp/sqrt using a positive-length zero sequence. Constant log can return fewer zero coefficients than requested. Existing constant-divisor/empty-remainder defects are not claimed fixed. See [coefficient and precision contracts](fps.html#basic-usage).
+
+## Backends and cost
+
+Use ntt with Modint, or explicitly import fft with this core for floating coefficients. Advanced operations need compatible fft/ifft/dot; multiplication can fall back to a quadratic routine. Check the backend's moduli, transform lengths and CRT bounds.
+
+Stored-length-n addition, differentiation, integration and evaluation take O(n). With convolution cost M(n), inverse/log/exp use doubling, typically O(M(n)); O(M(n) log n) is a conservative general upper bound. Naive multiplication is O(nm). Include coefficient-operation costs for large types. Square roots are a [separate module](formal_power_series_sqrt.html); [polynomial](polynomial.html) is a lightweight small-degree alternative.

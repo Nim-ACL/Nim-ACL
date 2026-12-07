@@ -1,27 +1,21 @@
-# special_judge
+# ローカルの出力検証
 
-このページは自動生成された下書きです。
+解答が出力した文字列をストリームに保存して検証する。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 捕捉を確認した最小例
 
-## import
+```nim
+import std/[streams, strutils]
 
-    import atcoder/extra/other/special_judge
+proc toStr[T](value: T): string = $value
+const DEBUG = true
+include atcoder/extra/other/special_judge
 
-## 公開 API
+echo 7
+check:
+  doAssert strm.readLine() == "7"
+```
 
-    const ATCODER_SPECIAL_JUDGE_HPP* = 1
-    proc echo*(s:varargs[string, toStr]) =
-    template check*(body:untyped):untyped =
+## 仕様と使い分け
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+`DEBUG = true` を定義して `include` すると、`echo` は標準出力とストリームの両方に書き、`check` は先頭へ戻してから検証コードを実行します。例のとおり `streams`、`strutils`、値の変換 `toStr` を用意します。記憶量は捕捉する文字数に比例します。出力の合否は利用者が検査します。対話の応答生成には [対話問題の出力と模擬応答](interactive.html) を参照してください。

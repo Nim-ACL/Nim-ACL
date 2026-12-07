@@ -1,26 +1,25 @@
-# characteristic_polynomial
+# 行列の特性多項式
 
-このページは自動生成された下書きです。
+正方行列 A に対して、特性多項式 det(xI − A) の係数を次数の小さい順に求めます。下の例では x² − 5x − 2 になります。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/modint
+import atcoder/extra/math/[matrix, characteristic_polynomial]
 
-    import atcoder/extra/math/characteristic_polynomial
+type Mint = modint998244353
+type M = DynamicMatrixType(Mint)
+let a = M.init([[1, 2], [3, 4]])
+doAssert a.characteristicPolynomial() == @[Mint(-2), Mint(-5), Mint(1)]
+```
 
-## 公開 API
+## APIと制約
 
-    const ATCODER_CHARACTERISTIC_POLYNOMIAL_HPP* = 1
-    proc characteristicPolynomial*[M:SomeMatrix](A:M):seq[M.T] =
+`characteristicPolynomial(A)` は N×N の静的または動的行列を受け取り、N+1 個の係数を返します。最高次の係数は 1 です。0×0 行列では定数多項式 1 を返します。入力は変更しません。
 
-## 概要
+非零ピボットを逆元で割るため、係数には体の演算が必要です。整数行列や任意の合成数を法とする Modint をそのまま渡す用途には向きません。素数法の Modint を使うと、その法での正確な係数を得られます。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+行列のコピーと Hessenberg 形への変換、係数の漸化式に、係数演算 O(N³)、追加領域 O(N²) を使います。係数が要らず行列式だけを求めるなら、[Matrix の determinant](matrix.html)を使います。
 
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+[Library Checker: Characteristic Polynomial](https://judge.yosupo.jp/problem/characteristic_polynomial)

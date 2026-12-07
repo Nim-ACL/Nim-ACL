@@ -1,0 +1,749 @@
+{
+  "ja": {
+    "links": [
+      "../document_en/index.html",
+      "./appendix.html",
+      "./convolution.html",
+      "./dsu.html",
+      "./dynamic_lazysegtree.html",
+      "./dynamic_segtree.html",
+      "./element_concepts.html",
+      "./extra/algorithm/coordinate_compression.html",
+      "./extra/algorithm/mo.html",
+      "./extra/algorithm/run_length_encoding.html",
+      "./extra/bit/bitmask.html",
+      "./extra/dp/cumulative_sum.html",
+      "./extra/dp/cumulative_sum_2d.html",
+      "./extra/dp/divide_and_conquer_optimization.html",
+      "./extra/dp/dual_cumulative_sum.html",
+      "./extra/dp/dual_cumulative_sum_2d.html",
+      "./extra/dp/edit_distance.html",
+      "./extra/dp/largest_rectangle.html",
+      "./extra/dp/longest_increasing_subsequence.html",
+      "./extra/dp/monotone_minima.html",
+      "./extra/dp/slide_min.html",
+      "./extra/dp/smawk.html",
+      "./extra/geometry/closest_pair.html",
+      "./extra/geometry/geometry.html",
+      "./extra/geometry/geometry_guide.html",
+      "./extra/geometry/geometry_template.html",
+      "./extra/geometry/minimum_enclosing_circle.html",
+      "./extra/geometry/minkowski_sum.html",
+      "./extra/geometry/polygon.html",
+      "./extra/geometry/segment_graph.html",
+      "./extra/geometry/tangent.html",
+      "./extra/geometry/triangle.html",
+      "./extra/geometry/visualizer.html",
+      "./extra/graph/bellman_ford.html",
+      "./extra/graph/bflow.html",
+      "./extra/graph/bipartite_edge_coloring.html",
+      "./extra/graph/boruvka.html",
+      "./extra/graph/chromatic_number.html",
+      "./extra/graph/chu_liu_edmonds.html",
+      "./extra/graph/cycle_detection.html",
+      "./extra/graph/dijkstra.html",
+      "./extra/graph/dijkstra_multi_dimensional.html",
+      "./extra/graph/dijkstra_radix_heap.html",
+      "./extra/graph/dijkstra_result.html",
+      "./extra/graph/dsu_on_tree.html",
+      "./extra/graph/ear_decomposition.html",
+      "./extra/graph/euler_tour.html",
+      "./extra/graph/eulerian_trail.html",
+      "./extra/graph/functional_graph.html",
+      "./extra/graph/gabow_edmonds.html",
+      "./extra/graph/graph.html",
+      "./extra/graph/graph_concept.html",
+      "./extra/graph/graph_template.html",
+      "./extra/graph/graph_template_directed_undirected.html",
+      "./extra/graph/graphviz.html",
+      "./extra/graph/hopcroft_karp.html",
+      "./extra/graph/hungarian.html",
+      "./extra/graph/kruskal.html",
+      "./extra/graph/lowlink.html",
+      "./extra/graph/maxflow_lowerbound.html",
+      "./extra/graph/maximum_independent_set.html",
+      "./extra/graph/mcf_costscaling.html",
+      "./extra/graph/mincostflow_generalized.html",
+      "./extra/graph/mincostflow_lowerbound.html",
+      "./extra/graph/minimum_arborescence.html",
+      "./extra/graph/offline_dynamic_connectivity.html",
+      "./extra/graph/prim.html",
+      "./extra/graph/rerooting_dp.html",
+      "./extra/graph/static_graph.html",
+      "./extra/graph/strong_orientation.html",
+      "./extra/graph/topological_sort.html",
+      "./extra/graph/undirected_decomposition.html",
+      "./extra/graph/virtual_tree.html",
+      "./extra/graph/visualizer.html",
+      "./extra/graph/warshall_floyd.html",
+      "./extra/header/chaemon_core.html",
+      "./extra/math/arbitrary_mod_combination.html",
+      "./extra/math/arbitrary_mod_convolution.html",
+      "./extra/math/berlekamp_massey.html",
+      "./extra/math/bigint.html",
+      "./extra/math/bitwise_convolution.html",
+      "./extra/math/characteristic_polynomial.html",
+      "./extra/math/chirp_z.html",
+      "./extra/math/coef_of_generating_function.html",
+      "./extra/math/combination.html",
+      "./extra/math/combination_table.html",
+      "./extra/math/composition.html",
+      "./extra/math/composition_kinoshita_li.html",
+      "./extra/math/convert_base.html",
+      "./extra/math/convolution_int128.html",
+      "./extra/math/convolution_universal.html",
+      "./extra/math/divisor.html",
+      "./extra/math/eratosthenes.html",
+      "./extra/math/estimate_modint_frac.html",
+      "./extra/math/exp_of_set_power_series.html",
+      "./extra/math/factorial.html",
+      "./extra/math/factorization.html",
+      "./extra/math/fft.html",
+      "./extra/math/fft2d.html",
+      "./extra/math/floor_sum_general.html",
+      "./extra/math/floor_sum_square.html",
+      "./extra/math/formal_power_series.html",
+      "./extra/math/formal_power_series_differential_equation.html",
+      "./extra/math/formal_power_series_sqrt.html",
+      "./extra/math/fps.html",
+      "./extra/math/gaussian_elimination_bit.html",
+      "./extra/math/int128.html",
+      "./extra/math/kitamasa.html",
+      "./extra/math/lagrange_polynomial.html",
+      "./extra/math/log_of_set_power_series.html",
+      "./extra/math/matrix.html",
+      "./extra/math/min_plus_convolution.html",
+      "./extra/math/mod_sqrt.html",
+      "./extra/math/modint61.html",
+      "./extra/math/modint_asm.html",
+      "./extra/math/modint_montgomery.html",
+      "./extra/math/multipoint_evaluation.html",
+      "./extra/math/multipoint_evaluation_slow.html",
+      "./extra/math/newton_method.html",
+      "./extra/math/ntt.html",
+      "./extra/math/ntt_quadratic_field.html",
+      "./extra/math/particular_mod_convolution.html",
+      "./extra/math/polynomial.html",
+      "./extra/math/polynomial_interpolation.html",
+      "./extra/math/polynomial_taylor_shift.html",
+      "./extra/math/power_projection.html",
+      "./extra/math/quadratic_field.html",
+      "./extra/math/rational_approximation.html",
+      "./extra/math/simplex.html",
+      "./extra/math/sqrt_int.html",
+      "./extra/math/static_eratosthenes.html",
+      "./extra/math/subproduct_tree.html",
+      "./extra/math/subset_convolution.html",
+      "./extra/math/xor_basis.html",
+      "./extra/math/zeta_transform.html",
+      "./extra/monoid/monoid.html",
+      "./extra/numeric/int128.html",
+      "./extra/numeric/int256.html",
+      "./extra/other/algorithmutils.html",
+      "./extra/other/assignment_operator.html",
+      "./extra/other/binary_search.html",
+      "./extra/other/binary_search_float.html",
+      "./extra/other/cfor.html",
+      "./extra/other/compress.html",
+      "./extra/other/copy_proc.html",
+      "./extra/other/debug.html",
+      "./extra/other/decimal.html",
+      "./extra/other/decimal_gmp.html",
+      "./extra/other/decimal_mp.html",
+      "./extra/other/decimal_mpfr.html",
+      "./extra/other/dice.html",
+      "./extra/other/direction.html",
+      "./extra/other/divutils.html",
+      "./extra/other/floatutils.html",
+      "./extra/other/fold.html",
+      "./extra/other/format_expression.html",
+      "./extra/other/inf.html",
+      "./extra/other/interactive.html",
+      "./extra/other/interactive_reader.html",
+      "./extra/other/itertools.html",
+      "./extra/other/listutils.html",
+      "./extra/other/operator.html",
+      "./extra/other/random_tree.html",
+      "./extra/other/reader.html",
+      "./extra/other/reference.html",
+      "./extra/other/return_type.html",
+      "./extra/other/seq_array_utils.html",
+      "./extra/other/seq_constructors.html",
+      "./extra/other/shadowing.html",
+      "./extra/other/sliceutils.html",
+      "./extra/other/solution.html",
+      "./extra/other/solve_proc.html",
+      "./extra/other/special_judge.html",
+      "./extra/other/static_var.html",
+      "./extra/other/uncompress.html",
+      "./extra/other/warlus_operator.html",
+      "./extra/other/zip.html",
+      "./extra/string/aho_corasick.html",
+      "./extra/string/kmp.html",
+      "./extra/string/knuth_morris_pratt.html",
+      "./extra/string/manacher.html",
+      "./extra/string/minimum_rotation.html",
+      "./extra/string/palindromic_tree.html",
+      "./extra/string/rolling_hash.html",
+      "./extra/string/run_enumerate.html",
+      "./extra/string/run_length_compress.html",
+      "./extra/string/suffix_array_utils.html",
+      "./extra/string/suffix_automaton.html",
+      "./extra/structure/binary_tree_node_utils.html",
+      "./extra/structure/binary_tree_utils.html",
+      "./extra/structure/binary_trie.html",
+      "./extra/structure/cartesian_tree.html",
+      "./extra/structure/compressed_segtree_2d.html",
+      "./extra/structure/convex_hull_trick_add_monotone.html",
+      "./extra/structure/dense_bitset.html",
+      "./extra/structure/dense_fenwicktree_2d.html",
+      "./extra/structure/disjoint_sparse_table.html",
+      "./extra/structure/dual_fenwicktree.html",
+      "./extra/structure/fast_set.html",
+      "./extra/structure/generalized_slope_trick.html",
+      "./extra/structure/implicit_treap.html",
+      "./extra/structure/kd_tree.html",
+      "./extra/structure/li_chao_tree.html",
+      "./extra/structure/link_cut_tree.html",
+      "./extra/structure/mex_set.html",
+      "./extra/structure/mo.html",
+      "./extra/structure/monoid_segtree.html",
+      "./extra/structure/partially_persistent_dsu.html",
+      "./extra/structure/persistent_array.html",
+      "./extra/structure/persistent_dsu.html",
+      "./extra/structure/persistent_segment_tree.html",
+      "./extra/structure/radix_heap.html",
+      "./extra/structure/randomized_binary_search_tree_with_parent.html",
+      "./extra/structure/range_chmin_chmax_add_range_sum.html",
+      "./extra/structure/red_black_tree.html",
+      "./extra/structure/rollback_dsu.html",
+      "./extra/structure/segtree_2d.html",
+      "./extra/structure/set_map_by_randomized_binary_search_tree.html",
+      "./extra/structure/skew_heap.html",
+      "./extra/structure/sliding_window_aggregation.html",
+      "./extra/structure/slope_trick.html",
+      "./extra/structure/sparse_table.html",
+      "./extra/structure/splay_tree.html",
+      "./extra/structure/sqrt_tree.html",
+      "./extra/structure/succinct_indexable_dictionary.html",
+      "./extra/structure/tree_backends.html",
+      "./extra/structure/trie.html",
+      "./extra/structure/universal_segtree.html",
+      "./extra/structure/wavelet_matrix.html",
+      "./extra/structure/weighted_union_find.html",
+      "./extra/tree/centroid_decomposition.html",
+      "./extra/tree/doubling_lowest_common_ancestor.html",
+      "./extra/tree/heavy_light_decomposition.html",
+      "./extra/tree/rerooting.html",
+      "./extra/tree/tree_diameter.html",
+      "./fenwicktree.html",
+      "./guide/atcoder_algorithm_lectures_coverage.html",
+      "./guide/atcoder_level_guide.html",
+      "./header.html",
+      "./lazysegtree.html",
+      "./math.html",
+      "./maxflow.html",
+      "./mincostflow.html",
+      "./modint.html",
+      "./rangeutils.html",
+      "./scc.html",
+      "./segtree.html",
+      "./string.html",
+      "./twosat.html",
+      "dynamic_lazysegtree.html",
+      "dynamic_segtree.html",
+      "extra/dp/divide_and_conquer_optimization.md",
+      "extra/dp/monotone_minima.md",
+      "extra/graph/biconnected_components.md",
+      "extra/graph/block_cut_tree.md",
+      "extra/graph/two_edge_connected_components.md",
+      "extra/graph/virtual_tree.md",
+      "extra/ja/graph/最小全域有向木.md",
+      "extra/ja/graph/最小全域木.md",
+      "extra/ja/index.md",
+      "extra/ja/structure/素集合データ構造.md",
+      "extra/math/formal_pwoer_series.md",
+      "extra/other/curly_init.md",
+      "extra/other/tuple_index.md",
+      "extra/other/tuple_indexing.md",
+      "extra/structure/compressed_segtree_2d.html",
+      "extra/structure/convex_hull_trick_add_monotone.html",
+      "extra/structure/dense_fenwicktree_2d.html",
+      "extra/structure/dual_fenwicktree.html",
+      "extra/structure/li_chao_tree.html",
+      "extra/structure/partially_persistent_dsu.html",
+      "extra/structure/radix_heap.html",
+      "extra/structure/segtree_2d.html",
+      "extra/structure/set_map.html",
+      "extra/structure/sorted_set_map.html",
+      "extra/structure/sparse_table.html",
+      "extra/structure/succinct_indexable_dictionary.html",
+      "extra/structure/universal_segtree.html",
+      "extra/structure/wavelet_matrix.html",
+      "extra/structure/weighted_union_find.html",
+      "https://atcoder.jp/contests/practice2",
+      "monoid.md"
+    ],
+    "anchors": [
+      {
+        "id": "acatcoder-library-document",
+        "title": "AC(AtCoder) Library Document",
+        "category": null,
+        "section": "top"
+      },
+      {
+        "id": "extra",
+        "title": "Extra / データ構造",
+        "category": "structure"
+      },
+      {
+        "id": "extra_1",
+        "title": "Extra / グラフ",
+        "category": "graph"
+      },
+      {
+        "id": "extra_2",
+        "title": "Extra / 木",
+        "category": "tree"
+      },
+      {
+        "id": "extra_3",
+        "title": "Extra / 数学",
+        "category": "math"
+      },
+      {
+        "id": "extra-dp",
+        "title": "Extra / DP",
+        "category": "dp"
+      },
+      {
+        "id": "extra_4",
+        "title": "Extra / 文字列",
+        "category": "string"
+      },
+      {
+        "id": "extra_5",
+        "title": "Extra / 幾何",
+        "category": "geometry"
+      },
+      {
+        "id": "extra-monoid",
+        "title": "Extra / Monoid",
+        "category": "monoid"
+      },
+      {
+        "id": "extra_6",
+        "title": "Extra / アルゴリズム",
+        "category": "algorithm"
+      },
+      {
+        "id": "extra_7",
+        "title": "Extra / その他",
+        "category": "other"
+      },
+      {
+        "id": "_6",
+        "title": "ガイド",
+        "category": null,
+        "section": "guides"
+      },
+      {
+        "id": "_7",
+        "title": "インストール方法",
+        "category": null,
+        "section": "installation"
+      },
+      {
+        "id": "_8",
+        "title": "お約束",
+        "category": null,
+        "section": "conventions"
+      },
+      {
+        "id": "_9",
+        "title": "リスト",
+        "category": "all"
+      },
+      {
+        "id": "_10",
+        "title": "データ構造",
+        "category": "structure"
+      },
+      {
+        "id": "_11",
+        "title": "数学",
+        "category": "math"
+      },
+      {
+        "id": "_12",
+        "title": "グラフ",
+        "category": "graph"
+      },
+      {
+        "id": "_13",
+        "title": "エキストラライブラリ",
+        "category": "all"
+      },
+      {
+        "id": "_14",
+        "title": "データ構造",
+        "category": "structure"
+      },
+      {
+        "id": "_15",
+        "title": "数学",
+        "category": "math"
+      },
+      {
+        "id": "_16",
+        "title": "グラフ",
+        "category": "graph"
+      },
+      {
+        "id": "_17",
+        "title": "木",
+        "category": "tree"
+      },
+      {
+        "id": "_18",
+        "title": "その他",
+        "category": "other"
+      },
+      {
+        "id": "_19",
+        "title": "付録",
+        "category": null,
+        "section": "appendix"
+      },
+      {
+        "id": "_20",
+        "title": "テスト",
+        "category": null,
+        "section": "verification"
+      },
+      {
+        "id": "_21",
+        "title": "ライセンス",
+        "category": null,
+        "section": "license"
+      },
+      {
+        "id": "facade",
+        "title": "日本語facade",
+        "category": "ja"
+      },
+      {
+        "id": "_22",
+        "title": "グラフ",
+        "category": "graph"
+      },
+      {
+        "id": "_23",
+        "title": "データ構造",
+        "category": "structure"
+      },
+      {
+        "id": "_24",
+        "title": "木アルゴリズム",
+        "category": "tree"
+      },
+      {
+        "id": "dp",
+        "title": "DP最適化",
+        "category": "dp"
+      },
+      {
+        "id": "_25",
+        "title": "自動生成ドキュメント一覧",
+        "category": "all"
+      },
+      {
+        "id": "_26",
+        "title": "標準ライブラリ",
+        "category": "standard"
+      },
+      {
+        "id": "extra_8",
+        "title": "Extra / グラフ",
+        "category": "graph"
+      },
+      {
+        "id": "extra_9",
+        "title": "Extra / 数学",
+        "category": "math"
+      },
+      {
+        "id": "extra_10",
+        "title": "Extra / その他",
+        "category": "other"
+      },
+      {
+        "id": "extra-math",
+        "title": "Extra / Math",
+        "category": "math"
+      },
+      {
+        "id": "extradp",
+        "title": "extra/dp",
+        "category": "dp"
+      },
+      {
+        "id": "extramath",
+        "title": "extra/math",
+        "category": "math"
+      },
+      {
+        "id": "extrageometry",
+        "title": "extra/geometry",
+        "category": "geometry"
+      },
+      {
+        "id": "extraalgorithm",
+        "title": "extra/algorithm",
+        "category": "algorithm"
+      },
+      {
+        "id": "api_2",
+        "title": "日本語API（試験的）",
+        "category": "ja"
+      },
+      {
+        "id": "facade_1",
+        "title": "グラフ facade",
+        "category": "graph"
+      }
+    ]
+  },
+  "en": {
+    "links": [
+      "../document_ja/index.html",
+      "./appendix.html",
+      "./convolution.html",
+      "./dsu.html",
+      "./extra/algorithm/coordinate_compression.html",
+      "./extra/algorithm/mo.html",
+      "./extra/algorithm/run_length_encoding.html",
+      "./extra/dp/cumulative_sum.html",
+      "./extra/dp/cumulative_sum_2d.html",
+      "./extra/dp/divide_and_conquer_optimization.html",
+      "./extra/dp/dual_cumulative_sum.html",
+      "./extra/dp/dual_cumulative_sum_2d.html",
+      "./extra/dp/edit_distance.html",
+      "./extra/dp/largest_rectangle.html",
+      "./extra/dp/longest_increasing_subsequence.html",
+      "./extra/dp/monotone_minima.html",
+      "./extra/dp/slide_min.html",
+      "./extra/dp/smawk.html",
+      "./extra/geometry/closest_pair.html",
+      "./extra/geometry/geometry.html",
+      "./extra/geometry/geometry_guide.html",
+      "./extra/geometry/geometry_template.html",
+      "./extra/geometry/minkowski_sum.html",
+      "./extra/geometry/polygon.html",
+      "./extra/geometry/tangent.html",
+      "./extra/geometry/triangle.html",
+      "./extra/graph/bflow.html",
+      "./extra/graph/biconnected_components.html",
+      "./extra/graph/bipartite_edge_coloring.html",
+      "./extra/graph/block_cut_tree.html",
+      "./extra/graph/boruvka.html",
+      "./extra/graph/dsu_on_tree.html",
+      "./extra/graph/euler_tour.html",
+      "./extra/graph/functional_graph.html",
+      "./extra/graph/graph.html",
+      "./extra/graph/offline_dynamic_connectivity.html",
+      "./extra/graph/rerooting_dp.html",
+      "./extra/graph/two_edge_connected_components.html",
+      "./extra/graph/undirected_decomposition.html",
+      "./extra/header/chaemon_core.html",
+      "./extra/math/arbitrary_mod_combination.html",
+      "./extra/math/berlekamp_massey.html",
+      "./extra/math/combination_table.html",
+      "./extra/math/convert_base.html",
+      "./extra/math/exp_of_set_power_series.html",
+      "./extra/math/factorial.html",
+      "./extra/math/floor_sum_square.html",
+      "./extra/math/fps.html",
+      "./extra/math/log_of_set_power_series.html",
+      "./extra/math/matrix.html",
+      "./extra/math/mod_sqrt.html",
+      "./extra/math/polynomial_interpolation.html",
+      "./extra/math/subset_convolution.html",
+      "./extra/math/xor_basis.html",
+      "./extra/other/itertools.html",
+      "./extra/other/seq_array_utils.html",
+      "./extra/other/seq_constructors.html",
+      "./extra/string/aho_corasick.html",
+      "./extra/string/kmp.html",
+      "./extra/string/manacher.html",
+      "./extra/string/minimum_rotation.html",
+      "./extra/string/palindromic_tree.html",
+      "./extra/string/rolling_hash.html",
+      "./extra/string/suffix_automaton.html",
+      "./extra/structure/binary_trie.html",
+      "./extra/structure/cartesian_tree.html",
+      "./extra/structure/convex_hull_trick_add_monotone.html",
+      "./extra/structure/disjoint_sparse_table.html",
+      "./extra/structure/dual_fenwicktree.html",
+      "./extra/structure/fast_set.html",
+      "./extra/structure/implicit_treap.html",
+      "./extra/structure/kd_tree.html",
+      "./extra/structure/li_chao_tree.html",
+      "./extra/structure/mex_set.html",
+      "./extra/structure/partially_persistent_dsu.html",
+      "./extra/structure/persistent_segment_tree.html",
+      "./extra/structure/radix_heap.html",
+      "./extra/structure/rollback_dsu.html",
+      "./extra/structure/segtree_2d.html",
+      "./extra/structure/set_map.html",
+      "./extra/structure/sorted_set_map.html",
+      "./extra/structure/sparse_table.html",
+      "./extra/structure/sqrt_tree.html",
+      "./extra/structure/succinct_indexable_dictionary.html",
+      "./extra/structure/tree_backends.html",
+      "./extra/structure/wavelet_matrix.html",
+      "./extra/structure/weighted_union_find.html",
+      "./fenwicktree.html",
+      "./guide/atcoder_algorithm_lectures_coverage.html",
+      "./guide/atcoder_level_guide.html",
+      "./lazysegtree.html",
+      "./math.html",
+      "./maxflow.html",
+      "./mincostflow.html",
+      "./modint.html",
+      "./scc.html",
+      "./segtree.html",
+      "./string.html",
+      "./twosat.html",
+      "extra/dp/divide_and_conquer_optimization.md",
+      "extra/dp/monotone_minima.md",
+      "extra/graph/virtual_tree.md",
+      "extra/ja/index.md",
+      "https://atcoder.jp/contests/practice2?lang=en"
+    ],
+    "anchors": [
+      {
+        "id": "acatcoder-library-document",
+        "title": "AC(AtCoder) Library Document",
+        "category": null,
+        "section": "top"
+      },
+      {
+        "id": "guides_1",
+        "title": "Guides",
+        "category": null,
+        "section": "guides"
+      },
+      {
+        "id": "how-to-install",
+        "title": "How to Install",
+        "category": null,
+        "section": "installation"
+      },
+      {
+        "id": "note",
+        "title": "Note",
+        "category": null,
+        "section": "conventions"
+      },
+      {
+        "id": "list",
+        "title": "List",
+        "category": "all"
+      },
+      {
+        "id": "data-structures",
+        "title": "Data Structures",
+        "category": "structure"
+      },
+      {
+        "id": "math",
+        "title": "Math",
+        "category": "math"
+      },
+      {
+        "id": "graphs",
+        "title": "Graphs",
+        "category": "graph"
+      },
+      {
+        "id": "appendix",
+        "title": "Appendix",
+        "category": null,
+        "section": "appendix"
+      },
+      {
+        "id": "test",
+        "title": "Test",
+        "category": null,
+        "section": "verification"
+      },
+      {
+        "id": "license",
+        "title": "License",
+        "category": null,
+        "section": "license"
+      },
+      {
+        "id": "extra-math",
+        "title": "Extra / Math",
+        "category": "math"
+      },
+      {
+        "id": "extradp",
+        "title": "extra/dp",
+        "category": "dp"
+      },
+      {
+        "id": "extramath",
+        "title": "extra/math",
+        "category": "math"
+      },
+      {
+        "id": "extrageometry",
+        "title": "extra/geometry",
+        "category": "geometry"
+      },
+      {
+        "id": "extrastructure",
+        "title": "extra/structure",
+        "category": "structure"
+      },
+      {
+        "id": "extragraph",
+        "title": "extra/graph",
+        "category": "graph"
+      },
+      {
+        "id": "extrastring",
+        "title": "extra/string",
+        "category": "string"
+      },
+      {
+        "id": "extraalgorithm",
+        "title": "extra/algorithm",
+        "category": "algorithm"
+      },
+      {
+        "id": "japanese-api-facades-experimental",
+        "title": "Japanese API facades (experimental)",
+        "category": "ja"
+      },
+      {
+        "id": "tree-algorithms",
+        "title": "Tree algorithms",
+        "category": "tree"
+      },
+      {
+        "id": "dp-optimization",
+        "title": "DP optimization",
+        "category": "dp"
+      },
+      {
+        "id": "curated-graph-facade",
+        "title": "Curated graph facade",
+        "category": "graph"
+      }
+    ]
+  }
+}

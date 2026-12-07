@@ -1,54 +1,18 @@
-# decimal_gmp
+# GMPの任意精度浮動小数点数
 
-このページは自動生成された下書きです。
+GMPのmpfを使い、ビット精度を選んで四則演算する。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## GMPを必要とする最小例
 
-## import
+```nim
+import atcoder/extra/other/decimal_gmp
 
-    import atcoder/extra/other/decimal_gmp
+setPrec(160)
+let a = newDecimal(3.0)
+let b = newDecimal(2.0)
+doAssert a / b == newDecimal(1.5)
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    const ATCODER_DECIMAL_GMP_HPP* = 1
-    type Decimal* = ref mpf_t
-    proc setPrec*(n:int) =
-    proc finalizeDecimal*(z: Decimal) =
-    proc init*(z:var Decimal, prec = -1) =
-    proc clone*(x: Decimal):Decimal =
-    proc newDecimal*(a:float, prec = -1):Decimal =
-    proc `=copy`*(a: var Decimal, b: Decimal) =
-    proc `-`*(a: Decimal):Decimal =
-    proc `+=`*(a: var Decimal, b:Decimal):Decimal {.discardable.} =
-    proc `-=`*(a: var Decimal, b:Decimal):Decimal {.discardable.} =
-    proc `*=`*(a: var Decimal, b:Decimal):Decimal {.discardable.} =
-    proc `/=`*(a: var Decimal, b:Decimal):Decimal {.discardable.} =
-    proc `+`*(a, b:Decimal):Decimal =
-    proc `-`*(a, b:Decimal):Decimal =
-    proc `*`*(a, b:Decimal):Decimal =
-    proc `/`*(a, b:Decimal):Decimal =
-    proc `<`*(a, b:Decimal):bool =
-    proc `>`*(a, b:Decimal):bool =
-    proc `<=`*(a, b:Decimal):bool =
-    proc `>=`*(a, b:Decimal):bool =
-    proc `==`*(a, b:Decimal):bool =
-    proc `$`*(a:Decimal):string =
-    converter toDecimal*(x:int):Decimal =
-    converter toDecimal*(x:float):Decimal =
-    proc sqrt*(a:Decimal):Decimal =
-    proc rem*(a, b:Decimal):Decimal =
-    proc `^`*(a:Decimal, k:int):Decimal =
-    proc floor*(a:Decimal):Decimal =
-    proc machine_epsilon*(): Decimal =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+`setPrec` は以後の既定精度、`newDecimal` はfloatからの生成、`clone` は独立した値の複製に使います。floatから作ると入力の丸めはすでに済んでいます。精度と計算量はGMPの内部演算に依存します。明示的に解放する低レベルAPIとGC管理値の混用は避けてください。GMPのNim bindingとネイティブライブラリが必要です。固定精度でよければ [Float128](../numeric/float128.html) も選べます。

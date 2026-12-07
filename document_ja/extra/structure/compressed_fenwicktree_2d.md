@@ -1,5 +1,37 @@
 # CompressedFenwickTree2D
 
+更新点をすべて事前登録し、座標圧縮したFenwickで点加算・矩形和を処理します。点は(x,y)、四端点は(xLeft,xRight,yLeft,yRight)で半開矩形です。未知の点へオンライン追加する構造ではありません。重複登録は正規化され、空の登録集合も有効です。
+
+CommutativeGroupが必要です。`initCompressedFenwickTree2D(points,Group)`またはbuilderのaddPoint/registerPoint/addPoints→buildで構築します。`containsPoint`、`pointCount`、`add`、`prefixSum`、`sum`、`get`/`[]`、`allSum`を提供します。更新は登録済みの座標だけで、queryの境界は任意の順序付き整数です。
+
+P登録点に対して構築はO(P log²(P+1))以下、領域O(P log(P+1))、通常の更新/照会はO(log²(P+1))。単位元・結合則・逆元だけでなく、分割順に依存しない可換性を利用者が保証します。compilerは代数公理を証明しません。一般の集約・点代入が必要ならCompressedSegTree2Dを選びます。
+
+## 最小例
+
+```nim
+import atcoder/extra/structure/compressed_fenwicktree_2d
+import atcoder/extra/monoid/monoid
+proc plus(a, b: int64): int64 = a + b
+proc zero(): int64 = 0
+proc negate(a: int64): int64 = -a
+type Sum = CommutativeGroupOf(int64, plus, zero, negate)
+var tree = initCompressedFenwickTree2D(@[(x: 1, y: 2), (x: 3, y: 4)], Sum)
+tree.add(1, 2, 7'i64)
+doAssert tree.sum(0, 3, 0, 4) == 7
+doAssert tree.get(1, 2) == 7
+```
+
+## 使い分け・検証
+
+[区間クエリの選択ガイド](../../guide/range_queries.html)と`tests/extra/structure/compressed_fenwicktree_2d_contract.nim`を参照してください。既存の正当性結果はsource同一性を確認して再利用し、Library Checkerでの新しいACとは扱いません。
+
+このfactory例のNim1.6は既知のMonoid overload/typedesc非対応のためSKIPし、過去のFAILを保持します。本体・Nim1.6用候補はここでは変更していません。
+
+
+## 従来の詳細な宣言・説明
+
+## 既存の詳細リファレンス
+
 ## 概要
 
 `CompressedFenwickTree2D` は、事前に登録した疎な二次元座標に対して、

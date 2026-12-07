@@ -1,27 +1,17 @@
 # binary_search
 
-このページは自動生成された下書きです。
+閉区間上で単調な述語が初めて真になる値、または最後に真になる値を求めます。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import atcoder/extra/other/binary_search
+proc atLeastThree(x: int): bool = x >= 3
+proc atMostThree(x: int): bool = x <= 3
+doAssert atLeastThree.minLeft(-10 .. 10) == 3
+doAssert atMostThree.maxRight(-10 .. 10) == 3
+```
 
-    import atcoder/extra/other/binary_search
+## 前提条件・使い分け
 
-## 公開 API
-
-    const ATCODER_BINARY_SEARCH_HPP* = 1
-    proc minLeft*(f:proc(x:int):bool, s:Slice[int]):int =
-    proc maxRight*(f:proc(x:int):bool, s:Slice[int]):int =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+`minLeft` は偽→真、`maxRight` は真→偽を前提にします。探索に使う区間幅と区間外の番兵（下端−1または上端＋1）が `int` に収まるようにしてください。真がない場合は境界外の番兵が返ります。述語評価 O(log(N+1))、追加領域 O(1)。[実数版](binary_search_float.html)

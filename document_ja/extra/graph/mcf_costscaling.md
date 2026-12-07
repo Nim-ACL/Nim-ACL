@@ -1,35 +1,27 @@
-# mcf_costscaling
+# 最小費用流（費用スケーリング）
 
-このページは自動生成された下書きです。
+各頂点の供給量と需要量を満たす容量付きフローを、費用が最小になるように求めます。辺費用に負の整数を使えます。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/graph/mcf_costscaling
 
-    import atcoder/extra/graph/mcf_costscaling
+var g = initMCFCostScaling[int, int, 1, 20](3)
+g.addSupply(0, 2)
+g.addDemand(2, 2)
+discard g.addEdge(0, 2, 2, 6)
+let first = g.addEdge(0, 1, 2, -1)
+let second = g.addEdge(1, 2, 2, 3)
+doAssert g.solve() == 4
+doAssert g.getEdge(first).flow == 2
+doAssert g.getEdge(second).flow == 2
+```
 
-## 公開 API
+## APIと前提
 
-    const ATCODER_MCF_COSTSCALING_HPP* = 1
-    proc initMCFCostScaling*[Cap, Cost; SCALING: static[int] = 1;
-    proc addEdge*[Cap, Cost; SCALING: static[int]; REFINEMENT_ITER: static[int]]( self: var MCFCostScaling[Cap, Cost, SCALING, REFINEMENT_ITER], src, dst: int, capVal: Cap, costVal: Cost ): int {.discardable.} =
-    let scaledCost = costVal * Cost(self.n + 1)
-    proc addSupply*[Cap, Cost; SCALING: static[int]; REFINEMENT_ITER: static[int]]( self: var MCFCostScaling[Cap, Cost, SCALING, REFINEMENT_ITER], v: int, supply: Cap ) =
-    proc addDemand*[Cap, Cost; SCALING: static[int]; REFINEMENT_ITER: static[int]]( self: var MCFCostScaling[Cap, Cost, SCALING, REFINEMENT_ITER], v: int, demand: Cap ) =
-    proc solveAs*[Cap, Cost, RetCost; SCALING: static[int]; REFINEMENT_ITER: static[int]]( self: var MCFCostScaling[Cap, Cost, SCALING, REFINEMENT_ITER], _: typedesc[RetCost] ): RetCost =
-    proc solve*[Cap, Cost; SCALING: static[int]; REFINEMENT_ITER: static[int]]( self: var MCFCostScaling[Cap, Cost, SCALING, REFINEMENT_ITER] ): Cost =
-    proc potential*[Cap, Cost; SCALING: static[int]; REFINEMENT_ITER: static[int]]( self: MCFCostScaling[Cap, Cost, SCALING, REFINEMENT_ITER] ): seq[Cost] =
-    proc getEdge*[Cap, Cost; SCALING: static[int]; REFINEMENT_ITER: static[int]]( self: MCFCostScaling[Cap, Cost, SCALING, REFINEMENT_ITER], e: int ): MCFEdge[Cap, Cost] =
-    proc edges*[Cap, Cost; SCALING: static[int]; REFINEMENT_ITER: static[int]]( self: MCFCostScaling[Cap, Cost, SCALING, REFINEMENT_ITER] ): seq[MCFEdge[Cap, Cost]] =
+`addSupply(v, amount)` と `addDemand(v, amount)` は頂点の純供給量を加減します。頂点は 0 始まりです。容量は非負。供給・需要の総量が釣り合い、入力容量で需要を満たせることを呼出側で保証します。`solve()` は費用を返すと同時に内部の残余容量を変更します。実行後は `getEdge(id).flow` で元の辺の流量を得られます。
 
-## 概要
+費用の異なる型で合計したいときは `solveAs(RetCost)` を使います。辺費用を内部で V+1 倍して逆辺の費用も作るため、最終費用が表現できるだけでは不十分です。中間の費用・potential・流量も型の範囲に収めてください。スケーリング段階ごとに残余辺の走査と流量の調整を行うので、時間は費用の値域とフロー構造に依存し、残余の領域は O(V+E) です。
 
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+実行不可能の判定や辺の流量下限も必要なら、[最小費用B-flow](bflow.html) を選びます。単純な始点・終点と非負費用には [ACL MinCostFlow](../../mincostflow.html) が使えます。

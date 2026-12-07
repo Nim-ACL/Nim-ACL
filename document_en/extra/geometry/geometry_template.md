@@ -140,3 +140,18 @@ Basic operations are constant time.
 
 - Floating-point comparisons use tolerant comparisons.
 - This is a practical competitive-programming geometry template, not an exact geometry package.
+
+## Known unintegrated line-predicate issue
+
+The current `intersect(Line,Line)`, including the facade's `intersects`, uses
+incorrect signed-cross conditions. For example, the x-axis and the line through
+(0,2) and(0,1) meet, but the predicate returns false. It can also return true for
+disjoint parallel lines, affecting line-to-line distance. A minimal independent
+candidate is under validation; the library body on this consolidation branch
+is unchanged. Distinct finite endpoints still reproduce the defect, so this
+is not a degenerate-input or out-of-contract case.
+
+The current `intersect(Line,Segment)` also returns false for ordinary endpoint
+contact or a collinear nondegenerate segment. A separate one-character candidate
+changes `<~` to `<=~` to restore product<EPS. It is being validated independently
+from the line-line candidate and has not been integrated into this source body.

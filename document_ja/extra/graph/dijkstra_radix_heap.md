@@ -1,5 +1,7 @@
 # Radix Heap Dijkstra
 
+> v0.5.3では、到達性の判定には距離を使い、到達不能な頂点に `path` を呼ばないでください。
+
 `dijkstra_radix_heap(g, s)` は、Radix Heap を用いて非負整数重み graph の単一始点最短路を求めます。
 
 通常の `dijkstra(g, s)` と同じく、戻り値は `DijkstraResult` です。距離は `d[v]`、復元経路は `d.path(v)` で取得できます。

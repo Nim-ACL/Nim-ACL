@@ -7,7 +7,5 @@ let
   a = newSeqWith(n, nextInt())
   b = newSeqWith(m, nextInt())
 
-let c = convolution[998244353, int](a, b)
-# or: c = convolution<998244353>(a, b)
-
+let c = convolution(a, b)
 echo c.join(" ")

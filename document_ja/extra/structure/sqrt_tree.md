@@ -47,12 +47,6 @@ query の両端が異なる block に入るなら、
 import atcoder/extra/structure/sqrt_tree
 ~~~
 
-ローカル短縮 import：
-
-~~~nim
-import lib/structure/sqrt_tree
-~~~
-
 ## API
 
 ~~~nim

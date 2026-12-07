@@ -1,51 +1,25 @@
-# modint_montgomery
+# 奇数の法での剰余演算（Montgomery Modint）
 
-このページは自動生成された下書きです。
+整数を法で割った余りとして扱い、Montgomery表現で加減乗算を行います。標準の [Modint](../../modint.html) と用途は似ていますが、内部表現と利用できる法が異なります。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/math/modint_montgomery
 
-    import atcoder/extra/math/modint_montgomery
+type Mint = modint_montgomery_998244353
+let a = Mint.init(-2)
+let b = Mint.init(3)
+doAssert (a*b).val() == 998244347
+doAssert (b*b.inv()).val() == 1
 
-## 公開 API
+type DynamicMint = modint_montgomery
+DynamicMint.setMod(11)
+doAssert (DynamicMint.init(7)*DynamicMint.init(8)).val() == 1
+```
 
-    const ATCODER_MONTGOMERY_MODINT_HPP* = 1
-    type StaticLazyMontgomeryModInt*[M:static[uint32]] = object
-    type DynamicLazyMontgomeryModInt*[T:static[int]] = object
-    proc isStaticModInt*(T:typedesc[LazyMontgomeryModInt]):bool = T is StaticLazyMontgomeryModInt
-    proc isDynamicModInt*(T:typedesc[LazyMontgomeryModInt]):bool = T is DynamicLazyMontgomeryModInt
-    proc isStatic*(T:typedesc[LazyMontgomeryModInt]):bool = T is StaticLazyMontgomeryModInt
-    proc get_r*(M:uint32):auto =
-    proc get_n2*(M:uint32):auto = (((not M.uint) + 1.uint) mod M.uint).uint32
-    proc getParameters*[T:static[int]](t:typedesc[DynamicLazyMontgomeryModInt[T]]):ptr[tuple[M, r, n2:uint32]] =
-    proc setMod*[T:static[int]](self:typedesc[DynamicLazyMontgomeryModInt[T]], M:SomeInteger) =
-    template getMod*[T:StaticLazyMontgomeryModInt](self:T or typedesc[T]):uint32 = T.M.uint32
-    template getMod*[T:static[int]](self:typedesc[DynamicLazyMontgomeryModInt[T]] or DynamicLazyMontgomeryModInt[T]):uint32 =
-    template `mod`*[T:LazyMontgomeryModInt](self:T or typedesc[T]):int = T.get_mod.int
-    proc init*[T:LazyMontgomeryModInt](t:typedesc[T], b:T or SomeInteger):auto {.inline.} =
-    proc unit*[T:LazyMontgomeryModInt](t:typedesc[T] or T):T = T.init(1)
-    proc val*[T:LazyMontgomeryModInt](self: T):int =
-    proc `+=`*[T:LazyMontgomeryModInt](self: var T, b:T):T {.discardable, inline.} =
-    proc `-=`*[T:LazyMontgomeryModInt](self: var T, b:T):T {.discardable, inline.} =
-    proc inc*[T:LazyMontgomeryModInt](self: var T):T {.discardable, inline.} =
-    proc dec*[T:LazyMontgomeryModInt](self: var T):T {.discardable, inline.} =
-    proc `*=`*[T:LazyMontgomeryModInt](self: var T, b:T):T {.discardable, inline.} =
-    proc inv*[T:LazyMontgomeryModInt](self: T):T = self.pow(T.mod - 2)
-    proc `/=`*[T:LazyMontgomeryModInt](self: var T, b:T):T {.discardable, inline.} =
-    proc `$`*(m: LazyMontgomeryModInt): string {.inline.} = $(m.val())
-    proc `-`*[T:LazyMontgomeryModInt](self:T):T = T.init(0) - self
-    template useStaticMontgomery*(name, M) =
-    template useDynamicMontgomery*(name, M) =
+## 使い方と前提
 
-## 概要
+`modint_montgomery_998244353` などの固定型を使うか、動的型では使い始めに `setMod` を呼びます。`init` で整数を取り込み、`val` で通常の剰余を取得します。64ビット環境を前提とし、法は正の奇数で `2^30` 未満としてください。動的型の法を変更すると、同じ型識別子の既存の値は新しい法で再解釈できなくなります。
 
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+加減乗算は定数回の固定幅演算です。累乗は非負指数を二分累乗で処理します。`inv` は `pow(mod - 2)` を使うため、逆元や除算では素数の法と非零の除数を使ってください。特定の法に合わせた型が必要なら [2⁶¹−1専用Modint](modint61.html) も参照できます。

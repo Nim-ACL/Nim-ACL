@@ -69,3 +69,5 @@ doAssert uf.size(3, 0) == 3
 - `size`: `O(log n)`
 
 です。
+
+[辺が変わるグラフと過去の連結性を扱うライブラリの選び方](../../guide/trees.html)

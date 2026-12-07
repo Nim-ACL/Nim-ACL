@@ -67,3 +67,5 @@ Timestamps passed to `merge` are normally expected to be monotonically increasin
 - `merge`: almost `O(α(n))`
 - `leader`, `same`: almost `O(α(n))`
 - `size`: `O(log n)`
+
+[Choosing how to query changing graphs and past connectivity](../../guide/trees.html)

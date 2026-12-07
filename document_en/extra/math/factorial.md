@@ -1,5 +1,7 @@
 # Factorial
 
+> On Nim 1.6.20 with ORC, the inverse-factorial assertion fails. Use Nim 2.2 for this example.
+
 `factorial[ModInt](n)` computes `n!` over a modint type.
 
 ## Import

@@ -1,29 +1,33 @@
-# copy_proc
+# procへのforwarderを作る
 
-このページは自動生成された下書きです。
+引数0..3個のprocへ転送する、新しいproc値を作ります。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import atcoder/extra/other/copy_proc
+proc value(): int = 42
+proc add1(a: int): int = a + 1
+proc add2(a, b: int): int = a + b
+proc add3(a, b, c: int): int = a + b + c
+let f0 = copyProc0(value)
+let f1 = copyProc1(add1)
+let f2 = copyProc2(add2)
+let f3 = copyProc3(add3)
+doAssert f0() == 42 and f1(4) == 5
+doAssert f2(2, 3) == 5 and f3(1, 2, 3) == 6
+```
 
-    import atcoder/extra/other/copy_proc
+## 推奨API
 
-## 公開 API
+`copyProc0`, `copyProc1`, `copyProc2`, `copyProc3`を引数個数に応じて使います。返却procは元のprocを呼び、結果を返します。関数のASTや実装本体を複製するAPIではありません。
 
-    const ATCODER_EXTRA_COPY_PROC_HPP* = 1
-    template copyProc0*[T](f0:proc():T):proc =
-    template copyProc1*[A,T](f0:proc(a:A):T):proc =
-    template copyProc2*[A,B,T](f0:proc(a:A,b:B):T):proc =
-    template copyProc3*[A,B,C,T](f0:proc(a:A,b:B,c:C):T):proc =
+## 前提条件・注意
 
-## 概要
+closureの環境、参照型payload、外部状態を独立cloneするわけではありません。元の関数式を一度だけ評価して固定する保証もなく、必要なら先にletへ保存してください。通常の引数・返却型・calling conventionの制約を満たす必要があります。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 計算量・使い分け
 
-## 使用例
+wrapper自体は1回の転送です。inline指定があっても、全利用形で間接call・copy・allocationが消える性能認証ではありません。直接呼べるprocを無意味に包む必要はありません。
 
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+[既存APIの使用例](../../guide/api_examples.html) · [バージョンの検証範囲](../../guide/version_compatibility.html)

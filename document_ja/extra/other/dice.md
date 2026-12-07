@@ -1,37 +1,31 @@
-# dice
+# 六面体の回転
 
-このページは自動生成された下書きです。
+六面の値を持ち、面の位置を90度ずつ回転して比較します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import atcoder/extra/other/dice
+var die = initDice[int]()
+for face in FACE: die[face] = ord(face) + 1
+let original = die
+for i in 0 ..< 4: die.roll_x()
+doAssert die == original
+die.roll_y()
+doAssert die != original
+doAssert die.equivalent_to(original)
+```
 
-    import atcoder/extra/other/dice
+## 推奨API
 
-## 公開 API
+`initDice[T]()`で構築し、FACEのTOP/BOTTOM/FRONT/BACK/LEFT/RIGHTで読み書きします。`roll_x`, `roll_y`, `roll_z`を使い、`equivalent_to`で回転を許した一致を調べます。`==`は現在の向きでの値の一致です。
 
-    const ATCODER_DICE* = 1
-    type FACE* = enum
-    type dice*[T] = object
-    proc initDice*[T]():dice[T] =
-    proc `[]`*[T](self:dice[T], f:FACE):T = self.val[self.id[f.int]]
-    proc `[]=`*[T](self:var dice[T], f:FACE, t:T) = self.val[self.id[f.int]] = t
-    proc `==`*[T](self, b:dice[T]):bool =
-    proc roll*[T](self: var dice[T], a, b, c, d:FACE) =
-    proc roll_x*[T](self:var dice[T]) = self.roll(TOP, BACK, BOTTOM, FRONT)
-    proc roll_y*[T](self:var dice[T]) = self.roll(TOP, LEFT, BOTTOM, RIGHT)
-    proc roll_z*[T](self:var dice[T]) = self.roll(FRONT, RIGHT, BACK, LEFT)
-    proc all_rolls*[T](self:dice[T]):seq[dice[T]] =
-    proc equivalent_to*[T](self, di: dice[T]):bool =
+## 前提条件・注意
 
-## 概要
+初期の面値はTの既定値で、数字1..6は自動で入りません。roll(a,b,c,d)はa←b←c←d←旧aの循環です。名前付き回転の面順は既存実装に従います。値の参照型payloadまで独立copyする機能ではありません。all_rollsは現行3版でtypedesc[dice]をvarへ入れるコンパイル失敗があり、上の最小例のPASSとは別です。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 計算量・使い分け
 
-## 使用例
+1回の回転・比較は面数6のためO(1)。equivalent_toは最大24向きを比較します。all_rollsの本体修正は未採用なので、回転同値の判定だけなら既存equivalent_toを使います。
 
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+[既存APIの使用例](../../guide/api_examples.html) · [バージョンの検証範囲](../../guide/version_compatibility.html)

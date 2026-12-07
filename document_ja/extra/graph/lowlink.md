@@ -1,45 +1,47 @@
-# lowlink
+# LowLink：関節点と橋
 
-このページは自動生成された下書きです。
+## 何ができるか
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+無向グラフの関節点と橋を列挙します。GraphTemplateの既存APIは、共有の反復low-link実装を使います。
 
-## import
-
-    import atcoder/extra/graph/lowlink
-
-## 公開 API
-
-    const ATCODER_LOWLINK_HPP* = 1
-    proc LowLink*(g:Graph):tuple[articulation:seq[int], bridge:seq[(int,int)]] =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
-
-## 基本例
-
-`LowLink(g)` は、無向 graph の関節点 `articulation` と橋 `bridge` を返します。
+## 最小限の使用例
 
 ```nim
-import atcoder/extra/graph/graph_template
-import atcoder/extra/graph/lowlink
-
-var g = initGraph(4)
-g.addBiEdge(0, 1)
-g.addBiEdge(1, 2)
-g.addBiEdge(1, 3)
-
-let ll = LowLink(g)
-
-doAssert ll.articulation == @[1]
-doAssert (1, 2) in ll.bridge
+import atcoder/extra/graph/[graph_template, lowlink]
+var g = initGraph(5)
+for edge in [(0,1),(1,2),(2,0),(2,3),(3,4),(3,4),(1,1)]:
+  g.addBiEdge(edge[0],edge[1])
+let cuts = g.LowLink()
+doAssert cuts.articulation.len == 2
+doAssert 2 in cuts.articulation and 3 in cuts.articulation
+doAssert cuts.bridge.len == 1
 ```
+
+## 推奨API
+
+`g.LowLink()` は `(articulation: seq[int], bridge: seq[(int,int)])` を返します。
+関節点は頂点番号、橋は端点の組です。永続的な辺IDの返り値ではありません。
+結果は昇順とは限らず、無向辺の向きに意味を持たせないでください。
+
+## 仕様・前提条件・計算量
+
+頂点が0..<g.lenの無向GraphTemplateを使います。通常は `addBiEdge` で構築します。
+手動で有向arcを入れる場合も、自己ループ以外は両方向の本数を対応させる必要があります。
+一方向だけの入力はこのAPIの有効な無向表現ではありません。
+
+非連結グラフと多重辺に対応します。GraphTemplateのself-loopは橋・関節点に影響しないため
+adapterで除外します。一方、専用 `UndirectedGraph.addEdge` はself-loopを拒否する別契約です。
+`rev == -1` の対応arcも端点から組にします。共有coreはparentの頂点全体でなくparent edgeだけを飛ばします。
+
+時間・追加記憶領域はO(V+E)です。端点を組にするtableは通常のhash-table費用を仮定します。
+coreは明示stackによる反復DFSで、このAPIの探索に再帰DFSの深さ制約を追加しません。
+空グラフは空の結果です。辺重みは判定に使いません。
+
+## 応用・使い分け・練習
+
+二重連結成分や辺ID付きの分解には[Undirected Decomposition](undirected_decomposition.html)を使います。
+[SCC](../../scc.html)は有向グラフの強連結成分で別の問題です。
+GraphTemplateと専用無向表現を無理に一つの型へ統一しません。
+
+`tests/documentation/graph_selection.nim` と保存済みGraph Phase1の独立oracleを参照してください。
+新しい使用例検証と、過去に完了した全体監査を区別します。

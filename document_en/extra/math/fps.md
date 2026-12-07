@@ -115,7 +115,7 @@ useFPS(mint{x}, F, prec = 8)
 
 let f = F(1 + x)   # length 8
 let g = f.inv()    # length 8
-let h = f.exp()    # length 8
+let h = F(x).exp() # length 8; constant term zero
 ~~~
 
 An explicit length always overrides the default precision.
@@ -218,3 +218,45 @@ let h = F(f, 2)
 doAssert g.len == 5
 doAssert h.len == 2
 ~~~
+
+## Arrays, precision, and coefficient requirements
+
+`FormalPowerSeries[T]` is a seq of coefficients in ascending degree order. The core array constructor has a known length-inference limitation. Convert it to a seq with `initFormalPowerSeries[T](@a)` or `FormalPowerSeries[T].init(@a)`. The fps facade constructor with a default precision accepts arrays. Existing seq constructors, `useFPS`, and `useFPSDecl` remain available.
+
+An operation's `deg` is a coefficient count: compute modulo x^deg. Its default is the stored input length. `pre(n)` only truncates; use `resize(n)` for an exact stored length. Trailing zeros remain until `shrink()` is called. In particular, the logarithm of a constant can store fewer zero coefficients than a positive requested precision.
+
+- Precision zero and empty inputs have known boundary defects in some operations. Return an empty seq at the call site when no coefficients are needed. For zero inputs to exp/sqrt, resize a zero series to the positive requested precision first.
+- At positive precision, inv needs a nonempty input with a unit constant; log needs a nonempty input with constant one; exp needs a nonempty input with constant zero.
+- pow normally takes a nonnegative integer exponent; existing negative powers of unit series remain available. Exponent zero returns the unit series at positive precision. If the valuation v satisfies v*k >= deg, the result is zero. Otherwise log/exp compute only the remaining precision.
+- sqrt targets odd prime fields: the first nonzero degree must be even and its coefficient must have a square root. Failure is none. General coefficient rings and characteristic two are not promised.
+- Even over a prime modulus, log/exp/integration/pow require invertible integer denominators. Normally keep the coefficient count below the modulus. A composite modulus is not a field.
+- Multiplication requires a matching convolution backend, including its transform-length and CRT reconstruction bounds. The existing fps facade remains the modint entry point. Float users keep the explicit fft plus formal_power_series imports.
+- `/` is FPS division; `div` and `mod` return polynomial quotient and remainder. A polynomial divisor must be nonempty with a nonzero, invertible leading coefficient. Normalize its trailing zeros first.
+- Multipoint evaluation permits repeated points. Interpolation requires equal input lengths, distinct points, and invertible differences. Keep the existing multipoint_evaluation and polynomial_interpolation imports.
+
+<!-- nim-line-numbers -->
+```nim
+import std/options
+import atcoder/extra/math/fps
+
+type mint = modint998244353
+type P = FormalPowerSeries[mint]
+let a = P.init(@[1, 2, 3])
+doAssert a == initFormalPowerSeries[mint](@[1, 2, 3])
+
+doAssert P.init(@[0,0,0]).exp(3) == P.init(@[1, 0, 0])
+doAssert P.init(@[0,0,0]).sqrt(3).get == P.init(@[0, 0, 0])
+
+useFPS(mint{x}, F, prec = 9)
+let dice = F(x + x^3 + x^4 + x^6)
+doAssert dice.pow(2)[7] == 4
+doAssert dice.pow(9) == F(0)
+let e = F(x).exp()
+doAssert e.log() == F(x)
+
+doAssert P.init(@[1, 1]).pow(-1, 4) == P.init(@[1, -1, 1, -1])
+```
+
+## Constructor length versus operation precision
+
+`useFPS(..., prec=n)` sets the default constructor length. It does not automatically truncate every operation to n coefficients. Series division may return a longer product; apply `.pre(n)` when needed. When only an inverse is required, the existing `f.inv(n)` is shorter and avoids unnecessary coefficients.

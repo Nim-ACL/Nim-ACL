@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 
@@ -143,14 +144,31 @@ en_headings = [
     "### Documentation structure",
 ]
 
+def heading_positions(text: str, headings: list[str]) -> list[int]:
+    """Keep the required heading levels, titles and order in either source form.
+
+    Native details use explicit HTML headings because Markdown inside HTML is
+    not enabled. Accept that representation as well as ordinary Markdown.
+    """
+    positions = []
+    for heading in headings:
+        level = len(heading) - len(heading.lstrip("#"))
+        title = heading[level:].strip()
+        markdown = re.search(r"^" + re.escape(heading) + r"[ \t]*$", text, re.MULTILINE)
+        explicit = re.search(
+            r"<h" + str(level) + r"\b[^>]*>\s*" + re.escape(title)
+            + r"\s*</h" + str(level) + r">", text,
+        )
+        matches = [m.start() for m in (markdown, explicit) if m is not None]
+        positions.append(min(matches) if matches else -1)
+    return positions
+
+
 for label, text, headings in (
     ("Japanese", ja, ja_headings),
     ("English", en, en_headings),
 ):
-    positions = [
-        text.find(heading)
-        for heading in headings
-    ]
+    positions = heading_positions(text, headings)
 
     require(
         all(position >= 0 for position in positions),
@@ -181,6 +199,13 @@ if args.html:
         require(
             heading in text,
             f"{label} navigation heading missing",
+        )
+        expected = ja_headings if label.startswith("Japanese") else en_headings
+        positions = heading_positions(text, expected)
+        require(
+            all(position >= 0 for position in positions)
+            and positions == sorted(positions),
+            f"{label} rendered heading levels/titles/order differ",
         )
 
         for fragment in (

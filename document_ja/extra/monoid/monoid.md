@@ -1,152 +1,88 @@
-# monoid
+# モノイド・群・作用を型でまとめる
 
-`MonoidType` は、型 `E`、二項演算 `op`、単位元 `e` から monoid 型を作るための helper です。
+演算と単位元を型へ結び付け、Segment Treeや2Dデータ構造へ渡します。既存の名前・演算順を保ちます。
+
+## 最小実行例：区間加算と区間和
 
 ```nim
 import atcoder/extra/monoid/monoid
-
 proc addInt(a, b: int): int = a + b
 proc zeroInt(): int = 0
-
-type SumMonoid = MonoidType(int, addInt, zeroInt)
-
-doAssert SumMonoid.op(2, 3) == 5
-doAssert SumMonoid.e() == 0
-```
-
-逆元を持つ場合は、4 番目の引数に `inv` を渡せます。
-
-```nim
-proc negInt(a: int): int = -a
-
-type AddGroup = MonoidType(int, addInt, zeroInt, negInt)
-
+proc negateInt(x: int): int = -x
+type
+  Sum = MonoidOf(int, addInt, zeroInt)
+  AddGroup = GroupOf(int, addInt, zeroInt, negateInt)
+  SumLen = tuple[sum, len: int]
+proc combine(a, b: SumLen): SumLen =
+  (sum: a.sum + b.sum, len: a.len + b.len)
+proc empty(): SumLen = (sum: 0, len: 0)
+proc addRange(f: int; x: SumLen): SumLen =
+  (sum: x.sum + f * x.len, len: x.len)
+type
+  Values = MonoidOf(SumLen, combine, empty)
+  AddAction = ActedMonoidOf(Values, Sum, addRange)
+doAssert Sum.op(2, 3) == 5 and Sum.e() == 0
 doAssert AddGroup.inv(3) == -3
+doAssert AddAction.mapping(7, (sum: 10, len: 2)) == (sum: 24, len: 2)
+doAssert AddAction.composition(4, 5) == 9
+let a: SumLen = (sum: 2, len: 1)
+let b: SumLen = (sum: 5, len: 3)
+doAssert AddAction.mapping(3, AddAction.op(a, b)) ==
+  AddAction.op(AddAction.mapping(3, a), AddAction.mapping(3, b))
+doAssert AddAction.mapping(3, AddAction.e()) == AddAction.e()
+# Scalar x+f is not an action on scalar addition for range sums.
+doAssert (2 + 5) + 3 != (2 + 3) + (5 + 3)
 ```
 
-`ActedMonoidType` は、値側 monoid `MS`、作用側 monoid `MF`、作用 `mapping` から acted monoid を作ります。lazy segment tree などで使う `mapping / composition / id` の組をまとめて扱えます。
+## 推奨APIと既存名
+
+`MonoidOf(E,op,e)`、`GroupOf(E,op,e,inv)`、`ActedMonoidOf(MS,MF,mapping)`を使います。従来のMonoidType/ActedMonoidTypeも同じ型を作る既存入口です。名前付き宣言ならuseMonoid/useGroup/useActedMonoidも使えます。
 
 ```nim
-proc addMap(f, x: int): int = x + f
-
-type AddAction = ActedMonoidType(SumMonoid, SumMonoid, addMap)
-
-doAssert AddAction.op(2, 3) == 5
-doAssert AddAction.composition(4, 5) == 9
-doAssert AddAction.mapping(7, 10) == 17
+useMonoid(NamedSum, int, addInt, zeroInt)
+useGroup(NamedGroup, int, addInt, zeroInt, negateInt)
+# 上のSum/AddGroupと同じ演算を別名のtagへまとめます。
 ```
 
+タグから`value_type`, `op`, `e`, `inv`、作用タグから`S`, `F`, `mapping`, `composition`, `id`を呼びます。GroupOfは逆元を付けますが可換性までは要求・証明しません。
+
+<!-- NIM_ACL_ACTION_MONOID_FACADE_START -->
+## 作用の型parameter順序
+
+公開のuseActionMonoidは**作用F、値S**の順です。
+
+```nim
+useActionMonoid(NamedAction, Sum, Values, addRange)
+# 互換入口は値S、作用Fの順を維持します。
+useActedMonoid(CompatAction, Values, Sum, addRange)
+```
+
+MF.opをcompositionとして使うため、MF.op(f,g)を「先にg、次にf」となるよう定義します。加算の例だけでは非可換な合成順を検証できないので、アフィン作用等では順序を明示してください。
+<!-- NIM_ACL_ACTION_MONOID_FACADE_END -->
 
 <!-- COMMUTATIVE-MONOID-DOC:BEGIN -->
-## 可換モノイド
-
-`CommutativeMonoidType` は、既存のmonoid型へ可換性の契約を加える型レベルtagです。
-
-```nim
-type
-  CommutativeSum =
-    CommutativeMonoidOf(
-      int,
-      addInt,
-      zeroInt,
-    )
-```
-
-名前付き宣言には `useCommutativeMonoid` も使用できます。
-
-可換性そのものはcompilerが証明するものではなく、利用者が保証する代数的な前提です。
-<!-- COMMUTATIVE-MONOID-DOC:END -->
-
-## import
+## 可換性のtag
 
 ```nim
 import atcoder/extra/monoid/monoid
+proc addInt(a, b: int): int = a + b
+proc zeroInt(): int = 0
+type CommutativeSum = CommutativeMonoidOf(int, addInt, zeroInt)
+doAssert CommutativeSum.e() == 0
+doAssert CommutativeSum.op(2, 3) == 5
 ```
 
-## 公開 API
+既存型を包むCommutativeMonoidType、名前付きuseCommutativeMonoidもあります。逆元も必要な場合はCommutativeGroupOf/CommutativeGroupType/useCommutativeGroupを選びます。これらは利用者が保証する性質のtagであり、compilerによる数学的証明ではありません。
+<!-- COMMUTATIVE-MONOID-DOC:END -->
 
-- `Monoid`
-- `InversibleMonoid`
-- `ActedMonoid`
-- `MonoidType`
-- `ActedMonoidType`
-- `CommutativeMonoid`
-- `CommutativeMonoidBase`
-- `CommutativeMonoidType`
-- `CommutativeMonoidOf`
-- `useCommutativeMonoid`
-- `value_type`
-- `S`
-- `F`
-- `op`
-- `e`
-- `composition`
-- `id`
-- `mapping`
+## 代数的な条件・注意
 
-## 注意
+Monoidではopの結合則とeの両側単位元、Groupではinvによる逆元が必要です。作用はidの恒等性、compositionとmappingの整合性、`mapping(f,op(x,y))=op(mapping(f,x),mapping(f,y))`を確認します。空区間・余白nodeへの作用も、利用する構造の契約に合わせて確認してください。conceptは呼出しと型を検査するだけです。
 
-`MonoidType` / `ActedMonoidType` は、既存の低レベル API と互換性を保ったまま使うための型生成 helper です。より短い競技プログラミング向け facade は、今後 `fps` と同じ方針で追加できます。
+**スカラーの和に対するx+fだけでは、区間加算・区間和の作用になりません。** 旧例は型の委譲は示せてもこの法則を満たさないため、区間長lenを保持するSumLenへ訂正しました。len=0の単位元も正しく扱います。整数overflow、浮動小数点の丸め、参照payloadの外部変更は別に考慮します。
 
-## facade aliases
+## 費用・使い分け・対応版
 
-`MonoidOf`, `GroupOf`, `ActedMonoidOf` は、既存の `MonoidType` / `ActedMonoidType` の読みやすい別名です。
+型の生成・選択はコンパイル時、各呼出しの費用は与えた演算次第です。tag自体に要素列や実行時の演算closureを保持しません。最適化・特殊化の費用まで一律0とは保証しません。単純な一点更新/区間積はACL形式のsegtreeでも十分です。作用、可換群、semiring/fieldは必要な演算が異なり、一つの契約へ無理にまとめません。
 
-```nim
-type Sum = MonoidOf(int, addInt, zeroInt)
-type AddGroup = GroupOf(int, addInt, zeroInt, negInt)
-type AddAction = ActedMonoidOf(Sum, Sum, addMap)
-```
-
-既存 API と同じ型を作るだけなので、従来の `MonoidType` / `ActedMonoidType` と併用できます。
-
-## useMonoid helpers
-
-`useMonoid`, `useGroup`, `useActedMonoid` を使うと、型名を先に書く形で monoid 型を宣言できます。
-
-```nim
-useMonoid(Sum, int, addInt, zeroInt)
-useGroup(AddGroup, int, addInt, zeroInt, negInt)
-useActedMonoid(AddAction, Sum, Sum, addMap)
-```
-
-これは次と同じ意味です。
-
-```nim
-type Sum = MonoidType(int, addInt, zeroInt)
-type AddGroup = MonoidType(int, addInt, zeroInt, negInt)
-type AddAction = ActedMonoidType(Sum, Sum, addMap)
-```
-
-`useMonoid` 系は、競技プログラミング中に型宣言を短く書くための convenience helper です。
-
-<!-- NIM_ACL_ACTION_MONOID_FACADE_START -->
-
-## ActionMonoidの公開順序
-
-作用を表す公開facadeでは、作用Monoid `F`を値Monoid `S`より
-先に提示します。
-
-```nim
-useActionMonoid(
-  Name,
-  FMonoid,
-  SMonoid,
-  mapping,
-)
-```
-
-内部では既存形式へ委譲します。
-
-```nim
-useActedMonoid(
-  Name,
-  SMonoid,
-  FMonoid,
-  mapping,
-)
-```
-
-`useActedMonoid`は互換APIとして維持されます。
-
-<!-- NIM_ACL_ACTION_MONOID_FACADE_END -->
+この最小例と可換tagの例はNim 2.2.4/2.2.10のC++/refc/checkedで通過しました。現行Nim 1.6.20ではmoduleのvalue_type照合が曖昧となり、import段階でcompile FAILします。既存baseline由来で、専用互換候補は部分改善のまま未統合です。1.6では標準segtree/lazysegtreeへ演算を直接渡す方法も検討してください。最小例の結果と全familyの対応は区別します。[バージョンの範囲](../../guide/version_compatibility.html) · [区間クエリの選び方](../../guide/range_queries.html) · [AAL対応表](../../guide/atcoder_algorithm_lectures_coverage.html)

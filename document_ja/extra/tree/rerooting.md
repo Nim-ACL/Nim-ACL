@@ -1,65 +1,37 @@
 # 全方位木DP
 
-木に対して、全方位木DPを行います。全方位DPについては例えば[https://algo-logic.info/tree-dp/](https://algo-logic.info/tree-dp/)をご覧ください。
+各頂点を根にした木DPの答えを、全頂点について求めます。次は各頂点から最も遠い頂点までの辺数です。
 
-## データ構造の作成
+## 最小例
 
 ```nim
-(1) var a = initRerooting[T, Weight](N:int, f:proc(a:T, c:int, w:Weight), merge:proc(a, b:T):T, mi:T, g:proc(a:T, v:int):T)
-(2) var a = initRerooting[T](N:int, f:proc(a:T, c:int), merge:proc(a, b:T):T, mi:T, g:proc(a:T, v:int):T)
-(3) var a = initRerooting[T, Weight](N:int, f:proc(a:T, c:int, w:Weight), merge:proc(a, b:T):T, mi:T)
+import atcoder/extra/tree/rerooting
+proc extend(a: int, child: int): int = a + 1
+proc merge(a, b: int): int = max(a, b)
+var dp = initReRooting[int](4, extend, merge, 0)
+dp.add_edge(0, 1)
+dp.add_edge(1, 2)
+dp.add_edge(2, 3)
+dp.solve()
+doAssert dp[0] == 3 and dp[1] == 2
+doAssert dp[2] == 2 and dp[3] == 3
+
 ```
 
-全方位木DPによるデータ構造を作ります。ノード数が$N$, 各ノードに$T$型のデータを持ち、各辺には$Weight$型のデータを持ちます。
-頂点$v$とその子$c$について、まず$c$のデータを$f$で加工します。```f(a:T, c:int, w:Weight)```の形で指定できて、$a$が$c$のデータ、$w$が$c\to v$を結ぶ辺の$Weight$で、それに対応するようなprocを指定してください。
-$v$の各子$c$について加工した結果を$merge$関数でマージします。この関数は結合的である必要があります。最後にマージ結果を$g$で加工して、その結果が$v$に格納されます。つまり、各頂点$v$のデータを$T_v$, $v$の子を$c_1, c_2, \ldots, c_k$として$c_i$から$v$への辺の重みを$w_{c_i}$とすると、
-$$
-T_v = g(merge(f(T_{c_1}, {c_1}, w_{c_1}), f(T_{c_2}, {c_2}, w_{c_2}), \ldots, f(T_{c_k}, {c_k}, w_{c_k})), v)
-$$
-といった計算がされます。
+## 推奨API
 
-(2)のように重みを使わない場合は省略可能で、(3)のようにgも省略可能です(省略した場合は$g(a, v) = v$)。
+`initReRooting[T,Weight](N,f,merge,mi,g)`で作ります。fは`f(a,child,weight):T`で子からの情報を加工、mergeは各隣接からの値を結合、miはその単位元、gは`g(merged,vertex):T`で頂点自身を処理します。重みを使わないf(a,child)版、およびgを省略する版もあります。省略したgは`g(a,v)=a`であり、頂点番号を返す関数ではありません。
 
+無重み辺は`add_edge(u,v)`、重み付きは`add_bi_edge(u,v,w)`、向きで重みを変える場合は`add_bi_edge(u,v,w1,w2)`です。重み付きの名前を`addEdge`と説明しません。`solve(root=0)`を実行してから`dp[v]`で答えを取得します。
 
-**@{keyword.constraints}**
+## 前提・費用
 
-- merge関数は結合則が成り立つ。つまり、3つ以上あるデータをどの順番でマージしても結果が同じである
+非空・連結・無向の木で、頂点0..N-1を使います。多重辺・自己ループ・閉路は不可。mergeには結合則と単位元が必要です。**現実装ではsuffixを逆順に畳むため、可換なmergeを使ってください。** 任意の非可換Monoidへ対応した実装とは説明しません。f/g/mergeは入力値を破壊せず、必要な中間値は型に収めてください。
 
-## 辺の追加
-```nim
-(1) a.addEdge(u, v:int)
-(2) a.addEdge(u, v:int, w:Weight)
-(3) a.addEdge(u, v:int, w_1, w_2:Weight)
-```
+callbackをO(1)とすればsolveはO(N)、領域O(N)、結果取得dp[v]はO(deg(v))です。内部は再帰DFSで、深い木のstackに注意してください。辺を変更したらsolveを再実行します。
 
-$u$と$v$の間に双方向の辺を張ります。(2)のように重みを指定したり、(3)のように向きによって重みを変えることもできます。
-(3)の場合、$u$から$v$への辺の重みが$w_1$, $v$から$u$への辺の重みが$w_2$です。
+DPの考え方の参考として[従来の解説リンク](https://algo-logic.info/tree-dp/)を保持します。単なるパス最大長だけなら木の直径、パス集約の更新・照会ならHLDを選べます。
 
-必ず木になるように追加してください。多重辺やループがある場合の動作は未定義です。
-
-**@{keyword.constraints}**
-
-- 追加は木になるように行わなければならない
-
-
-## 計算
-```nim
-a.solve()
-```
-
-**@{keyword.complexity}**
-
-- $O(N)$
-
-## 結果の取得
-```nim
-a[u:int]:T
-```
-
-ノード$u$での結果を取得します。つまり、もとの木において$u$を根として上記の計算をすべての頂点で行った場合に$u$に格納されるデータを返します。
-
-- $O(d)$ ($d$は$u$と隣接する辺の本数)
-
-## @{keyword.examples}
+## 既存の検証問題
 
 @{example.rerooting_practice}

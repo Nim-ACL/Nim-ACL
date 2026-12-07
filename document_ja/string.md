@@ -1,9 +1,23 @@
 # String
 
+整数列に対するZ配列は `seq[int]` を入力に使います。
+
 文字列アルゴリズム詰め合わせです。
 文字列に関する様々なアルゴリズムが入っています。
 
 文字列 `s` の $a$ 番目から $b - 1$ 番目の要素のsubstringを、`s[a..<b]`と表記します。
+
+## 最小実行例
+
+```nim
+import atcoder/string
+let s = "banana"
+let sa = suffix_array(s)
+doAssert sa == @[5, 3, 1, 0, 4, 2]
+doAssert lcp_array(s, sa) == @[1, 3, 0, 0, 2]
+doAssert z_algorithm("aaaa") == @[4, 3, 2, 1]
+doAssert suffix_array("").len == 0
+```
 
 ## suffix_array
 
@@ -66,6 +80,13 @@ $i$ 番目の要素は `s[0..<n]`と`s[i..<n]`のLCP(Longest Common Prefix)の�
 **@{keyword.complexity}**
 
 - $O(n)$
+
+## Nimでの利用例と要素型
+
+seq版の返却型は、要素型によらず添字・長さを表す `seq[int]` です。`suffix_array` には整合する大小比較と等値比較が必要です。`lcp_array` と `z_algorithm` は等値比較だけを使います。ACLの文書にある符号付き・符号なし32/64bit整数のほか、Nimのgeneric版は必要な比較演算を持つ型にも使えます。
+
+
+`lcp_array` は非空入力と、それに対応するsuffix arrayが前提です。`suffix_array` と `z_algorithm` は空入力も扱います。string版はUnicodeのコードポイントではなくバイト単位です。generic版のsuffix arrayはO(n log n)、範囲付き整数版 `suffix_array(a, upper)` はO(n + upper)、LCPとZはO(n)です。
 
 ## @{keyword.examples}
 

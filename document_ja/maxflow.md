@@ -2,10 +2,29 @@
 
 [最大フロー問題](https://ja.wikipedia.org/wiki/%E6%9C%80%E5%A4%A7%E3%83%95%E3%83%AD%E3%83%BC%E5%95%8F%E9%A1%8C) を解くライブラリです。
 
+## 最小実行例
+
+```nim
+import atcoder/maxflow
+var graph = init_mf_graph[int](4)
+let first = graph.add_edge(0, 1, 3)
+graph.add_edge(0, 2, 2)
+graph.add_edge(1, 3, 2)
+graph.add_edge(2, 3, 4)
+graph.add_edge(1, 2, 1)
+doAssert graph.flow(0, 3, 2) == 2
+doAssert graph.flow(0, 3) == 3  # additional flow
+let edge = graph.get_edge(first)
+doAssert edge.src == 0 and edge.dst == 1
+doAssert edge.cap == 3 and edge.flow == 3
+doAssert graph.edges().len == 5
+doAssert graph.min_cut(0) == @[true, false, false, false]
+```
+
 ## コンストラクタ
 
 ```nim
-var graph = init_mf_graph[Cap](n:int)
+var graph = init_mf_graph[Cap](n)
 ```
 
 `n` 頂点 $0$ 辺のグラフを作る。`Cap`は容量の型。
@@ -13,7 +32,7 @@ var graph = init_mf_graph[Cap](n:int)
 **@{keyword.constraints}**
 
 - $0 \leq n \leq 10^8$
-- `Cap` は `int`, `ll`
+- `Cap` はNimの `int` や `int64` などの整数型。組込みの `ll` 別名はない。
 
 **@{keyword.complexity}**
 
@@ -25,7 +44,7 @@ var graph = init_mf_graph[Cap](n:int)
 graph.add_edge(src:int, dst:int, cap:Cap):int
 ```
 
-`from`から`to`へ最大容量`cap`、流量 $0$ の辺を追加し、何番目に追加された辺かを返す。
+`src`から`dst`へ最大容量`cap`、流量 $0$ の辺を追加し、何番目に追加された辺かを返す。
 
 **@{keyword.constraints}**
 
@@ -76,12 +95,10 @@ $m$ を追加された辺数として
 ## get_edge / edges
 
 ```nim
-edge_info[Cap] = object
-  src, dst:int
-  cap, flow:Cap
+MFEdge[Cap]  # 公開フィールド src, dst: int; cap, flow: Cap
 
-(1) graph.get_edge(i:int):edge_info[Cap]
-(2) graph.edges():seq[edge_info[Cap]]
+(1) graph.get_edge(i:int):MFEdge[Cap]
+(2) graph.edges():seq[MFEdge[Cap]]
 ```
 
 - 今の内部の辺の状態を返す
@@ -99,7 +116,7 @@ $m$ を追加された辺数として
 ## change_edge
 
 ```nim
-graph.change_cap(i:int, new_cap:Cap, new_flow:Cap):void
+graph.change_edge(i, new_cap, new_flow)
 ```
 
 $i$ 番目に変更された辺の容量、流量を`new_cap`, `new_flow`に変更する。他の辺の容量、流量は変更しない。詳細は [Appendix](./appendix.html) を参照してください
@@ -115,3 +132,9 @@ $i$ 番目に変更された辺の容量、流量を`new_cap`, `new_flow`に変�
 ## @{keyword.examples}
 
 @{example.maxflow_practice}
+
+## Nimでの契約と使い分け
+
+APIのシグネチャは説明用で、最小実行例はそのままコンパイルできるコードです。既存の `initMaxFlow[Cap](n)` も使えます。辺番号は追加順の0始まりで、多重辺と自己ループも区別します。`flow` は残余容量を変更し、今回**追加した流量**を返します。同じ始点・終点への反復呼出しが可能です。有効な頂点、異なる始点と終点、非負の容量・上限が前提で、全中間値と合計流量がCapに収まる必要があります。構築はO(n)、保持領域はO(n+m)、flowの作業配列はO(n)で、再帰DFSは深さO(n)になり得ます。
+
+`change_edge` は `0 <= new_flow <= new_cap` を検査し、1本の正逆辺を更新します。他の頂点の流量保存則まで直す操作ではありません。再計算する際は実行可能なフローを保ってください。`min_cut` は常に残余グラフの到達可能性を返し、同じ始点・終点の最大流を流し切った場合に最小カットの証明になります。費用がある場合は下の最小費用流、無向の連結判定だけなら[DSU](./dsu.html)を選びます。

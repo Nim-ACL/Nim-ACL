@@ -1,27 +1,29 @@
-# chirp_z
+# 等比点での多項式評価（Chirp Z）
 
-このページは自動生成された下書きです。
+> v0.5.3では単独import時に必要な名前が解決されない場合があります。通常の多点評価を選べる場合は [多点評価](multipoint_evaluation_slow.html) を参照してください。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+多項式 f と初項 A、公比 W から、f(A)、f(AW)、…、f(AW^(N−1)) を順に求めます。評価点が等比数列のときに使います。
 
-## import
+## 最小例
 
-    import atcoder/extra/math/chirp_z
+```nim
+import std/algorithm
+import atcoder/extra/math/[fps, chirp_z]
 
-## 公開 API
+type Mint = modint998244353
+let f = initFormalPowerSeries[Mint](@[1, 1, 1])
+# f(2), f(6), f(18)
+doAssert ChirpZ(f, Mint(3), 3, Mint(2)) ==
+  initFormalPowerSeries[Mint](@[7, 43, 343])
+doAssert ChirpZ(f, Mint(0), 3, Mint(2)) ==
+  initFormalPowerSeries[Mint](@[7, 1, 1])
+doAssert f == initFormalPowerSeries[Mint](@[1, 1, 1])
+```
 
-    const ATCODER_CHIRPZ_HPP* = 1
-    proc ChirpZ*[mint](f:FormalPowerSeries[mint], W: mint, N: int, A: mint): FormalPowerSeries[mint] =
-    proc ChirpZ*[mint](f:FormalPowerSeries[mint], W: mint, N = -1): FormalPowerSeries[mint] =
+## 使い方と前提
 
-## 概要
+`ChirpZ(f, W, N, A)` は長さ N の係数列を返します。A を省略した形では A=1、N を省略または −1 にすると f の長さを使います。N は −1 または非負とします。N=0 なら空列、係数が空なら N 個の零を返します。W=0 の場合、最初の点だけが A、以降は0です。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+W≠0 では W の逆元と、係数型・法・長さに対応する [畳み込み](../../convolution.html) が必要です。係数長を M とすると線形に O(M+N) 個の項を準備し、長さ M と M+N の畳み込みを1回使います。小数の近似評価や任意の点集合とは使い分け、等比でない点の評価には [多点評価](multipoint_evaluation.html) を参照してください。
 
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+掲載例はNim 3版のrefc・ORCで確認済みです。Nim 1.6.20 ORCでは、長い入力の別の回帰例がimport修正前後の両方で誤答しました。

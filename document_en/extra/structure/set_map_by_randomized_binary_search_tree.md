@@ -1,0 +1,18 @@
+# Ordered sets and maps backed by the legacy RBST
+
+Maintain sets or maps in key order with bound searches and rank queries.
+
+## Generic-instantiation reproducer
+
+```nim
+import atcoder/extra/structure/set_map_by_randomized_binary_search_tree
+var s = initSortedSet[int]()
+s.incl 4
+doAssert s.contains(4)
+```
+
+## Contract and alternatives
+
+`initSortedSet`, `initSortedMap` and their multi variants create ordered containers. Search follows a path whose length depends on tree height. The initialization below fails RBST generic instantiation on all three tested versions. The [sequence tree](randomized_binary_search_tree_with_parent.html) is a separate API with a verified minimal example.
+
+The related reference below may have different prerequisites or a different API. [ordered sets](sorted_set_map.html)

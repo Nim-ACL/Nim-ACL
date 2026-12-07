@@ -1,16 +1,30 @@
 # String
 
+> Use strings or `seq[int]` with Z Algorithm in v0.5.3. This release does not contain the fix that returns `seq[int]` for arbitrary element types.
+
 It contains string algorithms.
 
 Let `s` be a string.
 We denote the substring of `s` between $a$-th and $b - 1$-th character by `s[a..b)`.
 
+## Minimal Nim example
+
+```nim
+import atcoder/string
+let s = "banana"
+let sa = suffix_array(s)
+doAssert sa == @[5, 3, 1, 0, 4, 2]
+doAssert lcp_array(s, sa) == @[1, 3, 0, 0, 2]
+doAssert z_algorithm("aaaa") == @[4, 3, 2, 1]
+doAssert suffix_array("").len == 0
+```
+
 ## suffix_array
 
-```cpp
-(1) vector<int> suffix_array(string s)
-(2) vector<int> suffix_array<T>(vector<T> s)
-(3) vector<int> suffix_array(vector<int> s, int upper)
+```nim
+suffix_array(s: string): seq[int]
+suffix_array[T](s: seq[T]): seq[int]
+suffix_array(s: seq[int], upper: int): seq[int]
 ```
 
 Given a string `s` of length $n$, it returns the suffix array of `s`.
@@ -19,7 +33,7 @@ Here, the suffix array `sa` of `s` is a permutation of $0, \cdots, n-1$ such tha
 **@{keyword.constraints}**
 
 - $0 \leq n \leq 10^8$
-- (2) `T` is `int`, `uint`, `ll`, or `ull`.
+- (2) T supports consistent ordering and equality; the Nim extension is not restricted to C++ integer aliases.
 - (3) $0 \leq \mathrm{upper} \leq 10^8$
 - (3) $0 \leq x \leq \mathrm{upper}$ for all elements $x$ of $s$.
 
@@ -31,9 +45,9 @@ Complexity
 
 ## lcp_array
 
-```cpp
-(1) vector<int> lcp_array(string s, vector<int> sa)
-(2) vector<int> lcp_array<T>(vector<T> s, vector<int> sa)
+```nim
+lcp_array(s: string, sa: seq[int]): seq[int]
+lcp_array[T](s: seq[T], sa: seq[int]): seq[int]
 ```
 
 Given a string `s` of length $n$, it returns the LCP array of `s`.
@@ -43,7 +57,7 @@ Here, the LCP array of `s` is the array of length $n-1$, such that the $i$-th el
 
 - `sa` is the suffix array of `s`.
 - $1 \leq n \leq 10^8$
-- (2): `T` is `int`, `uint`, `ll`, or `ull`.
+- (2) T supports equality; integer aliases are examples rather than the complete Nim type contract.
 
 **@{keyword.complexity}**
 
@@ -51,9 +65,9 @@ Here, the LCP array of `s` is the array of length $n-1$, such that the $i$-th el
 
 ## z_algorithm
 
-```cpp
-(1) vector<int> z_algorithm(string s)
-(2) vector<int> z_algorithm<T>(vector<T> s)
+```nim
+z_algorithm(s: string): seq[int]
+z_algorithm[T](s: seq[T]): seq[int]
 ```
 
 Given a string of length $n$, it returns the array of length $n$, such that the $i$-th element is the length of the LCP (Longest Common Prefix) of `s[0..n)` and `s[i..n)`.
@@ -61,11 +75,18 @@ Given a string of length $n$, it returns the array of length $n$, such that the 
 **@{keyword.constraints}**
 
 - $0 \leq n \leq 10^8$
-- (2): `T` is `int`, `uint`, `ll`, or `ull`
+- (2): `T` is `int`, `uint`, `int`, or `uint`
 
 **@{keyword.complexity}**
 
 - $O(n)$
+
+## Nim examples and element types
+
+On v0.5.3 the suffix-array and LCP sequence overloads return indices or lengths. Use `seq[int]` for the Z array of an integer sequence. `suffix_array` needs a consistent ordering and equality; `lcp_array` and `z_algorithm` only compare elements for equality. ACL's documented integer types include signed and unsigned 32/64-bit values. Nim's generic overloads can also use other types with those operations.
+
+
+`lcp_array` requires nonempty input and the corresponding suffix array. Empty input is valid for `suffix_array` and `z_algorithm`. String overloads operate on bytes, not Unicode code points. Generic suffix-array construction takes O(n log n); bounded integer input `suffix_array(a, upper)` takes O(n + upper). LCP and Z take O(n).
 
 ## @{keyword.examples}
 

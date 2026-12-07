@@ -233,3 +233,30 @@ doAssert distance(first, last) == 2
 `kth_element`と`{index}`は現在の公開APIです。
 `[]`／`{}`の割り当てや明示的な順位アクセス名については、
 この文書更新では変更していません。
+
+
+## 比較上の同値性
+
+`comp` は一貫したstrict weak orderingを与える比較関数です。キー`a`、`b`は、
+`not comp(a, b) and not comp(b, a)`なら同値として扱い、`a == b`は要求しません。
+省略時は`<`を使います。Setは最初のキーとiteratorを保持し、Mapの`insert`と`[]=`は
+同値キーがあれば値を更新して最初のキー表現を保持します。Mapの`[]`は存在しなければ
+既定値を挿入する従来の契約です。
+
+MultiSet/MultiMapは同値キーを全て保持し、同値範囲内では挿入順を維持します。
+`find`は最初の同値キー、`erase(key)`は同値範囲全体、`erase(iterator)`はその1要素を対象にします。
+順位は既存の`kth_element`/`{}`、キー未満の個数は`index(lower_bound(key))`で求められます。
+
+比較同値は[C++ associative containersの定義](https://eel.is/c++draft/associative.reqmts#general-3)に対応します。
+Mapの値更新は既存APIの契約であり、C++の`map::insert`とは異なります。
+
+
+## 配列からの構築
+
+配列・seq・openArrayからのconstructorは、宣言した`SortedSet`/`SortedMultiSet`/
+`SortedMap`/`SortedMultiMap`のキー型・値型・`comp`・`countable`を保持します。
+入力順に通常の`insert`を呼ぶため、空入力は空container、重複キーは通常挿入と同じ扱いです。
+ソート済み入力でも構築計算量は`O(n log n)`です。要素型の変換は通常のNimの規則に従い、
+seq全体の暗黙変換は追加しません。`countable`は互換用の引数で、現在のbackendは省略時も順位操作を提供します。
+
+Nim 2.2.4では、`mapIt`による型変換をstatic比較関数付きconstructorの引数に直接書くと、既存のcompiler VMエラーになる場合があります。先に`let`で変換結果を受けてから渡してください。この制約は修正前後で共通です。

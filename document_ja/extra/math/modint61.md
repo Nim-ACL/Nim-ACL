@@ -1,47 +1,22 @@
-# modint61
+# 固定法 2^61−1 の剰余演算（Modint61）
 
-このページは自動生成された下書きです。
+メルセンヌ素数 2^61−1 を固定の法として、整数の加減乗算や逆元を計算します。法を型引数や実行時の値で変える必要がある場合は [Modint](../../modint.html) を使います。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/math/modint61 as mersenne
+type Mint61 = mersenne.modint61
 
-    import atcoder/extra/math/modint61
+let x = Mint61.init(-1)
+let one = Mint61.init(1)
+doAssert $(x + one) == "0"
+doAssert x * x == one
+doAssert Mint61.init(3) * Mint61.init(3).inv() == one
+```
 
-## 公開 API
+## 使い方と前提
 
-    const ATCODER_MODINT61_HPP* = 1
-    type modint61* = object
-    proc init*(_: typedesc[modint61], x:uint32):modint61 = modint61(val: x)
-    proc init*(_: typedesc[modint61], x:uint64):modint61 = modint61(val: x mod MOD)
-    proc init*(_: typedesc[modint61], x:int32):modint61 =
-    proc init*(_: typedesc[modint61], x:int):modint61 =
-    proc getMod*(_: modint61 or typedesc[modint61]): uint = MOD
-    proc `+=`*(self: var modint61, a: modint61):modint61 {.discardable.} =
-    proc `-=`*(self: var modint61, a: modint61):modint61 {.discardable.} =
-    proc `*=`*(self: var modint61, a: modint61): modint61 {.discardable.} =
-    let y = Uint128(self.val) * a.val;
-    proc `-`*(self: modint61):modint61 = modint61.init(if self.val != 0: MOD - self.val else: uint(0))
-    proc inv*(self: modint61):modint61 =
-    proc `/=`*(self: var modint61, a:modint61): modint61 {.discardable.} = self *= a.inv()
-    proc `+`*(self, p: modint61):modint61 = self.dup(+= p)
-    proc `-`*(self, p: modint61):modint61 = self.dup(-= p)
-    proc `*`*(self, p: modint61):modint61 = self.dup(*= p)
-    proc `/`*(self, p: modint61):modint61 = self.dup(/= p)
-    proc `<`*(a, b: modint61):bool = a.val < b.val
-    proc `==`*(a, b: modint61):bool = a.val == b.val
-    proc `!=`*(a, b: modint61):bool = a.val != b.val
-    proc pow*(self: modint61, n:int): modint61 =
-    proc `$`*(self: modint61):string = $(self.val)
+`Mint61.init(x)` に整数を渡し、演算子で剰余を計算します。モジュールと型が同名なので、例のようにimportに別名を付けると型を明示できます。`getMod` は固定の法を返します。`inv` と除算には非零の除数、`pow` には非負の指数が必要です。
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+64ビット環境が前提です。加減乗算は定数回の固定幅演算を使います。累乗は指数のビット長、逆元はEuclidの互除法の反復回数に比例します。掲載例はNim 2.2.4／2.2.10のrefc・ORCで確認済みです。Nim 1.6.20は内部の `uint64` から `uint` への型解決でコンパイルに失敗します。

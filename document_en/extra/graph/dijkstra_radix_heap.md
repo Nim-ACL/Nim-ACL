@@ -1,5 +1,7 @@
 # Radix Heap Dijkstra
 
+> For v0.5.3, use the distance to test reachability. Call `path` only on reached vertices.
+
 `dijkstra_radix_heap(g, s)` computes single-source shortest paths on a graph with non-negative integer edge weights using a radix heap.
 
 The return value is a `DijkstraResult`, like the ordinary `dijkstra(g, s)`. Use `d[v]` to get the distance and `d.path(v)` to restore one shortest path.

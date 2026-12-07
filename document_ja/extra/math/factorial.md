@@ -1,5 +1,7 @@
 # Factorial
 
+> Nim 1.6.20のORCで逆階乗のassertが失敗します。Nim 2.2系を使用してください。
+
 `factorial[ModInt](n)` は、modint 上で `n!` を求めます。
 
 ## import

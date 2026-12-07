@@ -1,26 +1,19 @@
-# visualizer
+# グラフのブラウザ表示
 
-このページは自動生成された下書きです。
+頂点・辺・重みをHTMLに書き、ブラウザでグラフを表示する。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/graph/[graph_template, visualizer]
 
-    import atcoder/extra/graph/visualizer
+proc showGraph() =
+  var g = initGraph(2)
+  g.addEdge(0, 1, 3)
+  visualize(g, @["start", "goal"])
+showGraph()
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    const ATCODER_GRAPH_VISUALIZER_HPP* = 1
-    proc visualize*(g:Graph, labels:seq[string] = @[], base = 0) =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+`visualize(g, labels, base)` は `graph.html` を生成し既定のブラウザを呼び出します。ラベルを指定するなら頂点数と同じ長さにし、JavaScript文字列に直接入るため単純な固定ラベルを使います。無向辺は同じ端点をまとめます。HTML作成は頂点数・辺数とラベル長に比例し、表示時にはvis-networkの読み込みが必要です。例のHTML生成はブラウザ呼び出しをスタブ化して確認しました。PDFが必要なら [Graphviz](graphviz.html) を参照してください。

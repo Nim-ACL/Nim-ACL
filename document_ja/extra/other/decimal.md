@@ -1,42 +1,16 @@
-# decimal
+# GMP多倍長実数の初等関数
 
-このページは自動生成された下書きです。
+GMPの多倍長実数で円周率や指数・三角関数を計算する。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## GMP bindingがない環境での再現
 
-## import
+```nim
+import atcoder/extra/other/[decimal, decimal_gmp]
 
-    import atcoder/extra/other/decimal
+setPrec(160)
+doAssert sin(newDecimal(0.0)) == newDecimal(0.0)
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    proc calcPi*[Real]():Real =
-    let p = s * s / (Real(4) * c)
-    proc exp*(x:Decimal):Decimal =
-    proc initPrec*(Real:typedesc[Decimal], n:int) =
-    proc sin_impl*(x:Decimal):Decimal =
-    let mx2 = - x * x
-    proc sin*(x:Decimal):Decimal =
-    let r = rem(x, ((Decimal$.pi) * 2))
-    proc cos*(x:Decimal):Decimal =
-    proc tan*(x:Decimal):Decimal = sin(x) / cos(x)
-    proc sinh*(x:Decimal):Decimal =
-    proc cosh*(x:Decimal):Decimal =
-    proc hypot*(x, y:Decimal):Decimal = sqrt(x * x + y * y)
-    proc arcsin*(x:Decimal):Decimal =
-    var next = result + p / (2 * n + 1)
-    proc arccos*(x:Decimal):Decimal =
-    proc arctan2*(y, x:Decimal):Decimal =
-    proc arctan*(x:Decimal):Decimal =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+`calcPi`、`initPrec`、`exp`、`sin`、`cos` を提供します。`decimal_gmp` の精度を演算開始前に決め、変数や定数を同じ設定で用意します。収束判定は項が変化しなくなるか、内部の閾値を下回るまで繰り返す実装です。時間は精度、入力、反復回数に依存します。3版でGMPのNim bindingを読み込めず、数値結果は未確認です。四則演算や精度の設定は [Decimal GMP](decimal_gmp.html) を参照してください。

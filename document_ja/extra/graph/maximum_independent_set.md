@@ -1,26 +1,36 @@
-# maximum_independent_set
+# 乱択による独立集合の探索
 
-このページは自動生成された下書きです。
+隣接する二頂点を同時に選ばない、大きな頂点集合を探します。公開名は `maximum_independent_set` ですが、**乱択した貪欲法を複数回試すヒューリスティックで、最大値を保証しません。**
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import std/random
+import atcoder/extra/graph/maximum_independent_set
+randomize(2718)
+let path = @[@[0,1,0,0], @[1,0,1,0], @[0,1,0,1], @[0,0,1,0]]
+let chosen = maximum_independent_set(path, trial=64)
+doAssert chosen.len == 2
+for i in 0..<chosen.len:
+  for j in 0..<i: doAssert path[chosen[i]][chosen[j]] == 0
+```
 
-    import atcoder/extra/graph/maximum_independent_set
+この例のパスでは大きさ2になりますが、一般グラフで同じ保証はありません。中心と葉3個からなる星では、1回の試行が中心だけを選び、真の最大値3に対して大きさ1を返すことがあります。
 
-## 公開 API
+## APIと入力
 
-    const ATCODER_MAXIMUM_INDEPENDENT_SET_HPP* = 1
-    proc maximum_independent_set*[T](g:seq[seq[T]], trial = 1000000):seq[int] =
+`maximum_independent_set(g,trial=1_000_000)` は0始まりの頂点番号を昇順のseqで返します。gはN×Nの対称な隣接行列、N<=64です。例ではintを使い、0が辺なし、非0が辺ありです。対角成分は実装で無視するため、通常の単純無向グラフとして対角を0にしてください。辺の重みは最適化しません。
 
-## 概要
+trialは非負の試行回数です。0回なら空集合を返します。1回以上では頂点順をshuffleし、その順で追加できる頂点を選び、試行中で最も大きかった集合を保存します。入力は変更しません。全試行の解や一様ランダムな独立集合を返す関数ではありません。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 乱数と計算量
 
-## 使用例
+std/randomの共有乱数状態を消費します。再現実験では呼出し前のseedと他の乱数消費を固定します。Nimの異なるバージョン間でshuffleの具体的な列や同点の解が一致する契約はありません。
 
-TODO: 使用例を追加してください。
+前処理O(N²)、探索O(trial·N)、入力を除く領域O(N)です。64ビットの集合表現で隣接判定します。既定100万回は小さなABCの解答でも費用がかかるため、必要な探索予算を指定してください。
 
-## 注意
+## 使い分け・検証
 
-TODO: 制約、前提条件、落とし穴を記述してください。
+厳密な最大値を要求するジャッジへ、この関数名だけを根拠に使用しないでください。二部グラフなら[Hopcroft–Karp](hopcroft_karp.html)の最小頂点被覆の補集合が厳密な最大独立集合になります。一般グラフの厳密解法は別の選択が必要です。
+
+パスの最小例と、128個以内のseedから星の貪欲反例を見つける有限の検証を3バージョンで行います。ヒューリスティックの限界を本体バグや厳密解法のPASSへ置き換えません。

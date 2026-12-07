@@ -1,5 +1,7 @@
 # Minimum-Cost B-Flow
 
+> The cost-scaling example does not resolve its static type parameters on Nim 1.6.20. Use Nim 2.2.
+
 Solves a minimum-cost B-flow problem with lower and upper edge bounds,
 per-vertex supplies and demands, and edge costs.
 

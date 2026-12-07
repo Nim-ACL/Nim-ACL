@@ -1,47 +1,32 @@
-# floatutils
+# 浮動小数点の許容誤差と比較
 
-このページは自動生成された下書きです。
+実数型ごとの許容誤差、π、無限大を保持し、誤差を考慮して値や区間を比較します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小実行例
 
-## import
+```nim
+import atcoder/extra/other/floatutils
+let saved = float.getEPS()
+float.setEPS(1e-10)
+doAssert 1.0 =~ (1.0 + 1e-11)
+doAssert 1.0 <~ 2.0
+doAssert valid_range(0.0, 1e-11)
+let epsilon = machineEpsilon(float)
+doAssert 1.0 + epsilon == 1.0
+doAssert 1.0 + 2.0 * epsilon > 1.0
+float.setEPS(saved)
+```
 
-    import atcoder/extra/other/floatutils
+## 推奨API
 
-## 公開 API
+`float.getEPS()` / `float.setEPS(eps)`、`getPi`、`getINF`を使います。`=~`, `!=~`, `<~`, `>~`, `<=~`, `>=~`は既存の近似比較です。floatの初期EPSは1e-9、float32は1e-7。通常の整数・文字列から実数へのconverterもimportされ、overload解決へ影響し得ます。
 
-    const ATCODER_EXTRA_OTHER_FLOATUTILS_HPP* = 1
-    proc getParameters*(Real: typedesc): ptr[tuple[n: int, pi, eps, inf: Real]] =
-    converter floatConverter*(a: SomeInteger): float = a.float
-    converter float64Converter*(a: SomeInteger): float64 = a.float64
-    converter float32Converter*(a: SomeInteger): float32 = a.float32
-    converter floatConverter*(a: string): float = a.parseFloat
-    converter float64Converter*(a: string): float64 = a.parseFloat.float64
-    converter float32Converter*(a: string): float32 = a.parseFloat.float32
-    proc getPi*(Real: typedesc): Real = Real$.pi
-    proc getEPS*(Real: typedesc): Real = Real$.eps
-    proc getINF*(Real: typedesc): Real = Real$.inf
-    proc setEPS*(Real: typedesc, x: Real) = Real$.eps = x
-    proc valid_range*[Real](l, r: Real): bool =
-    proc machineEpsilon*(Real: typedesc): Real =
-    template initPrec*(Real: typedesc[typed]) =
-    proc `=~`*(a, b: Real): bool = abs(a - b) < Real$.eps
-    proc `!=~`*(a, b: Real): bool = abs(a - b) > Real$.eps
-    proc `<~`*(a, b: Real): bool = a + Real$.eps < b
-    proc `>~`*(a, b: Real): bool = a > b + Real$.eps
-    proc `<=~`*(a, b: Real): bool = a < b + Real$.eps
-    proc `>=~`*(a, b: Real): bool = a + Real$.eps > b
-    proc estimateRational*[Real](x: Real, n: int) =
-    let p = round(x * q.Real)
+## 前提条件・注意
 
-## 概要
+`=~`は絶対差<EPS、`!=~`は絶対差>EPSなので、差がEPSと等しい場合は両方falseです。近似比較を厳密な全順序やsort用の比較と同一視しません。valid_rangeは短い絶対幅、または同符号で十分短い相対幅を判定します。NaN・無限端点や不適切なEPSを二分探索へ渡さないでください。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 計算量・使い分け
 
-## 使用例
+比較・parameter参照はO(1)。machineEpsilonは1+eps==1となった最初の半減値を返すため、通常定義される最小の1増分そのものではありません。getParametersは古い別のtuple格納先で、現在のgetEPS/setEPSが使うstaticVarとは別です。estimateRationalはn個の分母を試して進展をstdoutへ出す補助関数。独自のReal型のinitPrecは追加の演算・π生成と有限精度を必要とします。
 
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+[既存APIの使用例](../../guide/api_examples.html) · [バージョンの検証範囲](../../guide/version_compatibility.html)

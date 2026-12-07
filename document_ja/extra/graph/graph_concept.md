@@ -1,26 +1,29 @@
-# graph_concept
+# GraphC：読み取り用グラフの型制約
 
-このページは自動生成された下書きです。
+整数頂点の隣接辺を列挙するgeneric手続きを、特定の保存形式に固定せず書くためのconceptです。グラフを構築したり変換したりする機能はありません。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/graph/[graph_concept, static_graph]
+proc arcCount[G:GraphC](graph:G):int =
+  for u in 0..<graph.len:
+    for edge in graph[u]:inc result
+var compact=initStaticGraph[int](3)
+compact.addBiEdge(0,1)
+compact.addBiEdge(1,2)
+compact.build()
+doAssert arcCount(compact)==4
+```
 
-    import atcoder/extra/graph/graph_concept
+## 公開APIと条件
 
-## 公開 API
+`GraphC` が要求するのは、`len(g)` が `int`、整数 `u` について `for e in g[u]` が書けること、`e.dst` が `int`、`e.weight` の型が `g.T` であることです。辺の始点・逆辺・更新API・連結性・重みの符号・頂点添字の正しさまでは保証しません。`len` に基づき全頂点を走査する例では、`0..<len(g)` が有効頂点集合である必要があります。
 
-    const ATCODER_EXTRA_GRAPH_CONCEPT_HPP* = 1
-    type GraphC* = concept g
+concept自体に実行時の処理や追加の記憶領域はありません。例の `arcCount` は整数隣接リストと構築済みCSRで $O(n+a)$、追加領域 $O(1)$ です。ここで $a$ は保存された有向arc数で、CSRの無向辺1本は2arcです。
 
-## 概要
+## 使い分け
 
-TODO: このライブラリの用途と使いどころを記述してください。
+上例は構築済み [StaticGraph](static_graph.html) で確認しています。通常の [GraphTemplate](graph_template.html) は `len` フィールドを持ちますが、現行版には対応する `len(g)` 手続きがなく、そのままではこのconceptを満たしません。二つの保存形式が無条件に同じconceptへ適合するという意味ではありません。ただし、既存アルゴリズムの引数が具体的な `Graph` 型等を要求している場合、`GraphC` を満たすだけでは渡せません。辞書ラベルや生成型の表現まで自動的に互換にする仕組みではありません。型ごとの `rev` の意味も変換しません。
 
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+汎用化が不要なら、通常の `proc` と具体的なグラフ型でも十分です。[グラフの選択ガイド](graph.html) も参照してください。

@@ -1,28 +1,19 @@
-# visualizer
+# 平面幾何のデバッグ描画
 
-このページは自動生成された下書きです。
+点・直線・線分などをキャンバスに追加してGUIで確認する。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 制約の再現
 
-## import
+```nim
+import atcoder/extra/geometry/[geometry_template, visualizer]
 
-    import atcoder/extra/geometry/visualizer
+var canvas = initCanvas[float64]()
+canvas.add(initPoint(1.0, 2.0), "P")
+canvas.show()
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    proc initCanvas*[Real]():Canvas[Real] =
-    let D2 = D * 5
-    proc add*[Real](self: var Canvas[Real], p:auto, label = "", color = rgb(0, 0, 0)) =
-    proc show*[Real](self: Canvas[Real]) =
+`initCanvas` で作り、`add` で図形を登録し、`show` でGUIを開きます。記録と描画の費用は登録した図形と描画する線分数に依存します。GUIのNiGuiが必要で、今回の環境ではimportが失敗し表示は未検証です。幾何演算だけなら [平面幾何テンプレート](geometry_template.html) を使用できます。
 
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 [幾何の座標計算](../geometry/geometry.html)

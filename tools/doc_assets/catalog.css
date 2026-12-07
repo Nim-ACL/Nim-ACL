@@ -1,0 +1,101 @@
+/* Index and shared navigation only. Existing reference styles remain in main.css. */
+:root { --page-bg:#fff; --surface:#f5f7fa; --focus:#a94c00; }
+:root[data-theme="dark"] { color-scheme:dark; --page-bg:#141820; --text:#e8edf5; --muted:#b5bfce; --border:#414b5a; --code-bg:#232b37; --table-head-bg:#252e3a; --link:#8fc1ff; --surface:#1c2430; --focus:#ffbf75; }
+body { background:var(--page-bg); }
+:root[data-theme="dark"] blockquote,
+:root[data-theme="dark"] .warning,
+:root[data-theme="dark"] .experimental,
+:root[data-theme="dark"] .problem-examples { background:var(--surface); }
+.site-header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.site-header nav { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; font-size:.9rem; }
+.site-header nav a { color:var(--header-text); }
+button,input,select { font:inherit; }
+button { cursor:pointer; }
+button, input, select { border:1px solid var(--border); border-radius:5px; padding:.4rem .6rem; background:var(--page-bg); color:var(--text); }
+:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.skip-link { position:absolute; top:-5rem; left:1rem; z-index:5; padding:.5rem; background:var(--page-bg); }
+.skip-link:focus { top:.5rem; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+.catalog { max-width:100%; }
+.catalog-quicklinks { margin:.55rem 0 .8rem; }
+.catalog-quicklinks summary { cursor:pointer; color:var(--link); font-size:.93rem; font-weight:600; }
+.catalog-quicklinks h3 { font-size:1rem; margin:.75rem 0 .35rem; }
+.catalog-quicklinks p { margin:.4rem 0; }
+.catalog-controls { display:flex; align-items:flex-end; gap:.75rem; flex-wrap:wrap; }
+.catalog-controls label { display:flex; flex-direction:column; gap:.25rem; font-size:.9rem; }
+.catalog-controls label:first-child { flex:1 1 19rem; }
+.catalog-controls input { width:100%; box-sizing:border-box; }
+.catalog-controls select { min-height:2.6rem; }
+.catalog-help,#catalog-count,#catalog-copy-status { color:var(--muted); font-size:.85rem; margin:.5rem 0; }
+.catalog-table { display:table; width:100%; table-layout:fixed; border-collapse:collapse; font-size:.86rem; }
+.catalog-table th:nth-child(1) { width:20%; }
+.catalog-table th:nth-child(2) { width:25%; }
+.catalog-table th:nth-child(3) { width:34%; }
+.catalog-table th:nth-child(4) { width:21%; }
+.catalog-table th,.catalog-table td { padding:.55rem .65rem; vertical-align:top; overflow-wrap:anywhere; word-break:normal; }
+.catalog-name-note { display:block; font-size:.86em; font-weight:400; line-height:1.25; color:var(--muted); }
+.catalog-table th { text-align:left; }
+.catalog-table code { white-space:normal; overflow-wrap:anywhere; padding:0; background:transparent; font-size:.85em; }
+.catalog-import { display:flex; gap:.5rem; align-items:flex-start; }
+.catalog-import code { flex:1; min-width:0; }
+.copy-import { flex:none; font-size:.78rem; padding:.15rem .4rem; }
+[hidden] { display:none !important; }
+.clipboard-fallback { position:fixed; left:-9999px; }
+@media(min-width:1024px) { main:has(.catalog) { padding:32px 40px 60px; } }
+@media(max-width:767px) {
+  main { padding:24px 16px 48px; }
+  h1 { font-size:1.8rem; } h2 { font-size:1.4rem; }
+  .site-header { padding:12px 16px; align-items:flex-start; }
+  .site-brand { font-size:21px; gap:6px; }
+  .site-logo { width:28px; height:28px; }
+  .site-header nav { justify-content:flex-end; gap:.4rem; font-size:.78rem; }
+  .site-header button { padding:.2rem .4rem; }
+  .catalog-controls { gap:.5rem; }
+  .catalog-controls label:first-child { flex-basis:100%; }
+  .catalog-controls label:nth-child(2) { flex:1; min-width:0; }
+  .catalog-controls select { width:100%; }
+  .catalog-controls label:nth-child(2) { flex-direction:row; align-items:center; white-space:nowrap; gap:.5rem; }
+  .catalog-controls label:nth-child(2) select { min-width:0; }
+  .catalog-table { display:block; border:0; }
+  .catalog-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .catalog-table tbody { display:block; }
+  .catalog-table tr { display:grid; grid-template-columns:minmax(0,1fr); padding:.65rem 0; border-bottom:1px solid var(--border); }
+  .catalog-table td { display:block; padding:.15rem 0; border:0; background:transparent; }
+  .catalog-table td:first-child { font-weight:650; font-size:.98rem; }
+  .catalog-table td:last-child { color:var(--muted); font-size:.83rem; }
+  .catalog-table td:last-child::before { content:'API: '; }
+  .catalog-import { align-items:center; }
+}
+/* Keep discovery controls near the top on small screens. */
+main:has(.catalog)>h1 { font-size:1.85rem; margin-bottom:.75rem; }
+main:has(.catalog)>h2 { margin-top:1rem; margin-bottom:.65rem; }
+main:has(.catalog)>h3 { margin-top:1rem; margin-bottom:.4rem; font-size:1.08rem; }
+main:has(.catalog)>p { margin:.45rem 0; }
+.catalog-table code { color:var(--text); }
+@media(max-width:767px) {
+  main:has(.catalog) { padding-top:16px; }
+  main:has(.catalog)>h1 { font-size:1.5rem; margin-bottom:.4rem; }
+  main:has(.catalog)>h2 { margin-top:.4rem; margin-bottom:.4rem; }
+  main:has(.catalog)>h3 { margin-top:.5rem; margin-bottom:.25rem; font-size:1rem; }
+  main:has(.catalog)>p { margin:.35rem 0; }
+  .copy-import { min-height:36px; min-width:50px; }
+}
+
+/* Mobile reference tables retain their header associations in generated HTML.
+   The catalogue has its own compact four-column/stacked layout above. */
+main p code, main li code, main td code, main dd code { overflow-wrap:anywhere; }
+main h1, main h2, main h3, main h4, main h5, main h6 { overflow-wrap:anywhere; }
+@media(max-width:767px) {
+  main { overflow-wrap:anywhere; }
+  .reference-table { display:block; width:100%; border:0; }
+  .reference-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .reference-table tbody { display:block; }
+  .reference-table tr { display:grid; grid-template-columns:minmax(0,1fr); padding:.5rem 0; border-bottom:1px solid var(--border); }
+  .reference-table td { display:block; min-width:0; border:0; padding:.18rem 0; overflow-wrap:anywhere; }
+  .reference-table td::before { content:attr(data-label) ': '; font-size:.85em; color:var(--muted); }
+  .reference-table td:first-child { font-weight:600; }
+  .reference-table code { white-space:normal; overflow-wrap:anywhere; }
+}
+
+/* Long API links must not enlarge a reference table between breakpoints. */
+.reference-table a { overflow-wrap:anywhere; }

@@ -1,25 +1,20 @@
-# graphviz
+# Graphvizでのグラフ描画
 
-このページは自動生成された下書きです。
+デバッグ時にグラフをDOTへ書き出し、PDFに変換する。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/graph/[graph_template, graphviz]
 
-    import atcoder/extra/graph/graphviz
+const DEBUG = true
+proc saveGraph() =
+  var g = initGraph(2)
+  g.addEdge(0, 1, 3)
+  graphviz(g, "graph.pdf")
+saveGraph()
+```
 
-## 公開 API
+## 仕様と使い分け
 
-    template graphviz*[G:Graph](g:G, fname = "graph.pdf", base = 0) =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+DEBUGをtrueにしたときだけ `graphviz(g,fname,base)` が作動します。頂点・隣接辺を走査してカレントディレクトリの `graph.dot` に書き、`dot` でPDFを作って `evince` を起動します。DOTの生成は頂点数・辺数に比例し、描画コストは外部ツール次第です。出力名は空白を含まない固定名を使います。例のDOT生成は外部コマンドをスタブ化して確認しました。操作できるブラウザ表示には [グラフのブラウザ表示](visualizer.html) を選べます。

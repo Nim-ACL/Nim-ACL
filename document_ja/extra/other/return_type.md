@@ -1,26 +1,14 @@
-# return_type
+# 戻り値の種類を選ぶenum
 
-このページは自動生成された下書きです。
+`ReturnType`は`Length=0`、`Index=1`、`Value=2`、`IndexAndValue=3`のenumです。列挙や探索のAPIが、長さ・添字・値・添字と値のどれを返すか指定するために使います。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+このmoduleだけで探索や戻り値の変換を実行するわけではありません。受け手のAPIがその指定に対応する必要があります。各enum値の意味は使用先の契約を確認してください。宣言だけなので構築・比較はO(1)、追加のcontainerやcallbackはありません。
 
-## import
+## 最小例
 
-    import atcoder/extra/other/return_type
-
-## 公開 API
-
-    const ATCODER_RETURN_TYPE_HPP* = 1
-    type ReturnType* = enum
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+```nim
+import atcoder/extra/other/return_type
+let kind = ReturnType.IndexAndValue
+doAssert ord(kind) == 3
+doAssert ReturnType.Length != ReturnType.Value
+```

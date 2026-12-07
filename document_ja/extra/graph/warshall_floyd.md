@@ -1,57 +1,28 @@
-# ワーシャル・フロイト法
+# Warshall–Floyd法
 
-重みが任意のグラフの全頂点間最短距離を計算します。
+距離行列から全頂点対の最短距離を求めます。小さいグラフや密なグラフに適します。
 
-```nim
-var d = warshall_floyd[T](g:seq[seq[T]])
-```
-
-距離を表す2次元配列$g$のワーシャルフロイト法を実行します。$g[i][j]$には$i\to j$の距離を表します。
-$d$は内部的にはWarshallFloydResultというobjectで渡されていて、下記のような呼び出しが可能です。
-
-## 距離の取得
-```nim
-d[s:int]:seq[T]
-```
-$s$からの距離の配列を返します。
-
-```nim
-d[s, t:int]:T
-```
-$s$から$t$への距離を返します
-
-
-## パスの取得
-```nim
-d.path(s, t)
-```
-$s$から$t$までの最短経路パスを返します
-
-
-**@{keyword.constraints}**
-
-- $0 \leq n \leq 10^8$
-
-**@{keyword.complexity}**
-
-- $O(n^3)$
-
-## 基本例
-
-`warshallFloyd(dist)` は、距離行列 `dist` から全点対最短路を計算します。
+## 最小例
 
 ```nim
 import atcoder/extra/graph/warshall_floyd
+import atcoder/extra/other/inf
+let unreachable = int.inf
+let matrix = @[@[0, 3, 10], @[unreachable, 0, 4], @[unreachable, unreachable, 0]]
+let d = warshallFloyd(matrix)
+doAssert d[0, 2] == 7
+doAssert d.path(0, 2) == @[0, 1, 2]
+doAssert d[2, 0] == unreachable
+doAssert matrix[0][2] == 10
 
-let inf = int.high div 4
-let dist = @[
-  @[0,   3,   10],
-  @[inf, 0,   4],
-  @[inf, inf, 0],
-]
-
-let wf = warshallFloyd(dist)
-
-doAssert wf[0, 2] == 7
-doAssert wf.path(0, 2) == @[0, 1, 2]
 ```
+
+## 初期化とAPI
+
+`warshallFloyd(dist)`はN×Nのseqを受け取ります。対角を0、辺のない位置を**重み型の`T.inf`**にしてください。任意の大きな値を代用すると、到達不能をスキップする判定に一致しません。多重辺は呼出側で最小重みにまとめます。
+
+`d[s,t]`または`d[s][t]`で距離、`d.path(s,t)`で頂点列を取得します。到達不能でpathを呼ぶと旧実装は`@[s,t]`を返すので、先に距離を判定してください。対角で中継点がない場合のpathは`@[s,s]`です。負閉路がある場合は最短路として解釈できず、再帰pathの停止も保証しません。必要なら`d[v,v] < 0`で検出し、影響を受ける組を呼出側で扱います。
+
+負辺は利用できますが、加算する有限距離は型に収まり、番兵より小さい必要があります。空行列は空の結果で、有効な添字はありません。時間O(N³)、距離と中継点にO(N²)領域。正常な単純経路の復元は出力長に比例します。
+
+単一始点や疎なグラフは[Dijkstra / Bellman–Ford](../../guide/shortest_paths.html)を検討してください。

@@ -1,45 +1,36 @@
-# topological_sort
+# Topological Sort
 
-このページは自動生成された下書きです。
+## 何ができるか
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+有向グラフの入次数0の頂点を順に取り出します。DAGなら全頂点のトポロジカル順序を返します。
 
-## import
-
-    import atcoder/extra/graph/topological_sort
-
-## 公開 API
-
-    const ATCODER_TOPOLOGICAL_SORT_HPP* = 1
-    proc topologicalSort*(g:Graph):seq[int] =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
-
-## 基本例
-
-`topologicalSort(g)` は DAG のトポロジカル順序を返します。
+## 最小限の使用例
 
 ```nim
-import atcoder/extra/graph/graph_template
-import atcoder/extra/graph/topological_sort
-
-var g = initGraph(4)
-g.addEdge(0, 1)
-g.addEdge(0, 2)
-g.addEdge(1, 3)
-g.addEdge(2, 3)
-
-let order = topologicalSort(g)
-
-doAssert order.len == 4
+import atcoder/extra/graph/[graph_template, topological_sort]
+var g = initGraph(3)
+g.addEdge(0,1)
+g.addEdge(1,0)
+let order = g.topologicalSort()
+doAssert order == @[2] # a partial prefix, not an empty failure marker
+let isDag = order.len == g.len
+doAssert not isDag
 ```
+
+## 推奨API
+
+`g.topologicalSort(): seq[int]` を使います。`result.len == g.len` ならDAGです。
+閉路がある場合も、取り出せた頂点のprefixが非空で返ることがあります。
+空seqだけを閉路の判定に使わないでください。空グラフは空のDAG順序です。
+
+## 仕様・前提条件・計算量
+
+頂点は0..<g.lenです。時間・追加記憶領域はO(V+E)、再帰DFSは使いません。
+多重辺はそれぞれ入次数に数え、self-loopは閉路になります。非連結DAGも扱えます。
+入次数0の管理はstackなので、辞書順最小の順序は保証しません。
+重みは使わず、入力graphを変更しません。構築後に辺を変えたら順序は再計算してください。
+
+## 応用・使い分け・検証
+
+依存順のDPやスケジュールに使います。閉路を成分として扱うなら[SCC](../../scc.html)を使います。
+`tests/documentation/graph_selection.nim` はDAGの辺順序と、閉路時の非空prefixを確認します。

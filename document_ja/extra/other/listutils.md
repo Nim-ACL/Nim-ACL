@@ -1,27 +1,22 @@
-# listutils
+# 双方向連結リストの分割・連結
 
-このページは自動生成された下書きです。
+標準`DoublyLinkedList`のnodeを付け替えて、splitとmergeをO(1)で行います。値の再配置やコピーによるsnapshotは作りません。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+`split(f,nd)`はnd以降を返し、fにはそれより前を残します。ndは非nilでfに実際に属するnodeとしてください。headで分割すればfは空になります。
 
-## import
+`merge(f,t)`はtをfの末尾へ連結します。**tを空にする処理はありません。** 連結後のtは同じnodeを指すので、独立したリストとして変更しないでください。fが非空ならtも非空が必要です。自己連結・重なったnodeの連結は禁止です。値型・参照型の寿命は標準リストnodeと同じです。順序付き検索が必要ならset/mapや平衡木を選びます。
 
-    import atcoder/extra/other/listutils
+## 最小例
 
-## 公開 API
-
-    const ATCODER_LIST_UTILS_HPP* = 1
-    proc split*[T](f:var DoublyLinkedList[T], nd:DoublyLinkedNode[T]):DoublyLinkedList[T] =
-    proc merge*[T](f, t:var DoublyLinkedList[T]) =
-
-## 概要
-
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+```nim
+import std/lists
+import atcoder/extra/other/listutils
+var a = initDoublyLinkedList[int]()
+a.append 1
+a.append 2
+var b = a.split(a.head.next)
+doAssert a.head.value == 1 and a.tail.value == 1
+doAssert b.head.value == 2
+a.merge(b)
+doAssert a.head.value == 1 and a.tail.value == 2
+```

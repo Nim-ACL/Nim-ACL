@@ -30,26 +30,30 @@ proc initCompressedWaveletMatrix[T](v: seq[T], MAXLOG: static[int]): CompressedW
 
 ~~~nim
 proc access(wm, k): T
-proc rank(wm, r, x): int
+proc rank(wm, x, r): int
 
-proc kth_smallest(wm, l, r, k): T
-proc kth_largest(wm, l, r, k): T
+proc kth_smallest(wm, p: Slice[int], k): T
+proc kth_largest(wm, p: Slice[int], k): T
 
-proc range_freq(wm, l, r, upper): int
-proc range_freq(wm, l, r, lower, upper): int
+proc range_freq(wm, p: Slice[int], upper): int
+proc range_freq(wm, p: Slice[int], lower, upper): int
 
-proc prev_value(wm, l, r, upper): T
-proc next_value(wm, l, r, lower): T
+proc prev_value(wm, p: Slice[int], upper): T
+proc next_value(wm, p: Slice[int], lower): T
 ~~~
 
 主な意味は次の通りです。
 
 - `access(k)`: `v[k]`
-- `rank(r, x)`: `v[0 ..< r]` に含まれる `x` の個数
-- `kth_smallest(l, r, k)`: `v[l ..< r]` の `k` 番目に小さい値
-- `kth_largest(l, r, k)`: `v[l ..< r]` の `k` 番目に大きい値
-- `range_freq(l, r, upper)`: `v[l ..< r]` に含まれる `upper` 未満の個数
-- `range_freq(l, r, lower, upper)`: `lower <= x < upper` を満たす個数
+- `rank(x, r)`: `v[0 ..< r]` に含まれる `x` の個数
+- `kth_smallest(l ..< r, k)`: `v[l ..< r]` の`k`番目に小さい値
+- `kth_largest(l ..< r, k)`: `v[l ..< r]` の`k`番目に大きい値
+- `range_freq(l ..< r, upper)`: `v[l ..< r]`に含まれる`upper`未満の個数
+- `range_freq(l ..< r, lower, upper)`: `lower <= x < upper`を満たす個数
+
+範囲引数は`Slice[int]`です。`l .. r`は両端を含み、半開区間には`l ..< r`を渡します。
+`BackwardsIndex`を含む`RangeType`全体には対応していません。
+順位を取得するqueryでは、区間が非空で`0 <= k < r - l`である必要があります。
 
 ## 使用例
 
@@ -59,10 +63,10 @@ let v = @[3, 1, 4, 1, 5, 9, 2, 6]
 let wm = initWaveletMatrix[int](v, 4)
 
 doAssert wm.access(0) == 3
-doAssert wm.rank(4, 1) == 2
-doAssert wm.kth_smallest(0, 8, 0) == 1
-doAssert wm.kth_largest(0, 8, 0) == 9
-doAssert wm.range_freq(0, 8, 5) == 5
+doAssert wm.rank(1, 4) == 2
+doAssert wm.kth_smallest(0 ..< 8, 0) == 1
+doAssert wm.kth_largest(0 ..< 8, 0) == 9
+doAssert wm.range_freq(0 ..< 8, 5) == 5
 ~~~
 
 ## CompressedWaveletMatrix
@@ -74,7 +78,7 @@ let v = @[100, 10, 100, 50]
 let wm = initCompressedWaveletMatrix[int](v, 2)
 
 doAssert wm.access(0) == 100
-doAssert wm.rank(4, 100) == 2
+doAssert wm.rank(100, 4) == 2
 ~~~
 
 ## 計算量

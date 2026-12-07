@@ -1,37 +1,24 @@
-# range_chmin_chmax_add_range_sum
+# 区間の上限・下限・加算と和（Segment Tree Beats）
 
-このページは自動生成された下書きです。
+区間の各要素を指定値以下または以上にそろえる更新、一定値の加算、区間和を扱います。例えば `chmin(range, x)` は x を超えた要素だけを x に変えます。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 最小例
 
-## import
+```nim
+import atcoder/extra/structure/range_chmin_chmax_add_range_sum
 
-    import atcoder/extra/structure/range_chmin_chmax_add_range_sum
+var tree = initRangeChminChmaxAddRangeSum[int](@[2, 7, 1, 6])
+tree.chmin(0 ..< 4, 5)
+tree.chmax(0 ..< 3, 3)
+tree.add(1 ..< 4, -1)
+doAssert tree[0 ..< 4] == 13
+doAssert tree[1 ..< 3] == 6
+```
 
-## 公開 API
+## 使い方と前提
 
-    const ATCODER_EXTRA_RANGE_CHMIN_CHMAX_ADD_RANGE_SUM_HPP* = 1
-    proc initS*[CLS: RCCARS_Base](cls: typedesc[CLS]):CLS.S =
-    proc initS*[CLS: RCCARS_Base](cls: typedesc[CLS], x:CLS.Num, sz: int):CLS.S =
-    type RangeChminChmaxAddRangeSum*[Num; INF: static[Num]; S, F, base, ST] = object
-    proc Chmin*[CLS: RCCARS_Base](cls: typedesc[CLS], x: CLS.Num): CLS.F = return CLS.initF(-CLS.INF, x, CLS.Num(0))
-    proc Chmax*[CLS: RCCARS_Base](cls: typedesc[CLS], x: CLS.Num): CLS.F = return CLS.initF(x, CLS.INF, CLS.Num(0))
-    proc Add*[CLS: RCCARS_Base](cls: typedesc[CLS], x: CLS.Num): CLS.F = return CLS.initF(-CLS.INF, CLS.INF, x)
-    proc Gen*[CLS: RCCARS_Base](cls: typedesc[CLS], x: CLS.Num, sz = 1):CLS.S = CLS.initS(x, sz)
-    proc initRangeChminChmaxAddRangeSum*[Num](v: int or seq[Num], INF: static[Num] = int.high div 2): auto =
-    proc chmin*[CLS: RangeChminChmaxAddRangeSum](self: var CLS, p:Slice[int], x: CLS.Num) =
-    proc chmax*[CLS: RangeChminChmaxAddRangeSum](self: var CLS, p:Slice[int], x: CLS.Num) =
-    proc add*[CLS: RangeChminChmaxAddRangeSum](self: var CLS, p:Slice[int], x: CLS.Num) =
-    proc `[]`*[CLS: RangeChminChmaxAddRangeSum](self: var CLS, p:Slice[int]): CLS.Num =
+`initRangeChminChmaxAddRangeSum[int](values)` を使い、`chmin`・`chmax`・`add` と `tree[l ..< r]` で更新・取得します。添字は0始まりです。区間は `l ..< r` と書くと右端を除外できます。符号付き整数を使い、集約値・積・累積の加算を型の範囲内に収めてください。内部の番兵 `INF` と実値・更新境界が重ならないようにします。
 
-## 概要
+構築と領域は O(n) です。更新は最大値・最小値とその個数から区間全体を更新できる場合に終了し、条件を満たさない場合は子区間へ降ります。従って1回の更新を最悪 O(log n) とみなせません。上下限を使わず区間加算・区間和だけなら [Lazy Segment Tree](../../lazysegtree.html) で足ります。
 
-TODO: このライブラリの用途と使いどころを記述してください。
-
-## 使用例
-
-TODO: 使用例を追加してください。
-
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+練習問題は [Range Chmin Chmax Add Range Sum](https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum) です。

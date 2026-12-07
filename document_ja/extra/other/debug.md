@@ -1,27 +1,42 @@
-# debug
+# debug出力
 
-このページは自動生成された下書きです。
+const DEBUGで有効化し、式名と値をstderrへ出力します。
 
-公開 API と基本的な import パスを整理しています。詳細な説明、計算量、注意点、使用例は必要に応じて追記してください。
+## 無効時の最小例
 
-## import
+```nim
+import atcoder/extra/other/debug
+var calls = 0
+proc nextValue(): int =
+  inc calls
+  calls
+debug(nextValue())
+doAssert calls == 0
+```
 
-    import atcoder/extra/other/debug
+## 有効時の最小例
 
-## 公開 API
+```nim
+const DEBUG = true
+import std/terminal
+import atcoder/extra/other/[debug, inf]
+var calls = 0
+proc nextValue(): int =
+  inc calls
+  calls
+let value = nextValue()
+debug(value)
+doAssert calls == 1
+```
 
-    const ATCODER_EXTRA_OTHER_DEBUG_HPP* = 1
-    macro debugImpl*(n:varargs[untyped]): untyped =
-    template debug*(n: varargs[untyped]): untyped =
+## 推奨APIと必要なimport
 
-## 概要
+`debug(values...)`はconst DEBUG=trueが見える場合だけ展開します。現在のparseStmt生成は呼出側のstyledWriteLine/fgYellow/infReprを参照するため、有効な例ではstd/terminalとinfもimportしています。debugImplは条件付きではなく直接展開する下位macroです。
 
-TODO: このライブラリの用途と使いどころを記述してください。
+## 評価と名前解決
 
-## 使用例
+無効時は引数を評価しません。有効時のinfReprはtemplateなので評価回数を保証せず、この検証の有限signed int式では3回でした。副作用のある式は先にletへ保存します。無効時も評価を避けたい計算は、そのlet自体をwhen DEBUGの内側に置いてください。式のreprを文字列処理して再parseするため、一般のmacro hygieneや埋込みリテラルの同一性を保証する機能ではありません。
 
-TODO: 使用例を追加してください。
+## 費用・使い分け
 
-## 注意
-
-TODO: 制約、前提条件、落とし穴を記述してください。
+無効時の分岐はコンパイル時に除去され、有効時は値の表示とstderr I/Oの費用がかかります。オンラインjudgeへ提出するstdoutの答えとは区別します。単に1値を表示するだけなら標準のstderr.writeLineも使えます。既定でconst DEBUGがない場合は無効で、コマンドラインのdefineと同じ規則だとは仮定しません。
