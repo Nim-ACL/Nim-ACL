@@ -99,3 +99,14 @@ main h1, main h2, main h3, main h4, main h5, main h6 { overflow-wrap:anywhere; }
 
 /* Long API links must not enlarge a reference table between breakpoints. */
 .reference-table a { overflow-wrap:anywhere; }
+
+.catalog-section { display:block; color:var(--text); font-weight:700; margin:.05rem 0 .4rem; padding-top:.3rem; border-top:2px solid var(--border); }
+.catalog-row-meta { display:block; color:var(--muted); font-size:.8em; font-weight:400; margin-top:.15rem; }
+.catalog-controls label { min-width:0; }
+.catalog-controls select { max-width:100%; }
+#catalog-category { width:min(18rem, 100%); }
+@media(max-width:767px) {
+  .catalog-controls label:nth-child(2) { flex:1 1 100%; }
+  .catalog-controls label:nth-child(n+3) { flex:1 1 6rem; }
+  .catalog-controls label:nth-child(2) select { width:100%; }
+}

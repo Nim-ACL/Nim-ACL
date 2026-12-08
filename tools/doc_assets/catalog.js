@@ -28,12 +28,27 @@
   const quickLinks = document.getElementById('catalog-quicklinks');
   if (quickLinks) quickLinks.open = false;
   const category = document.getElementById('catalog-category');
+  const level = document.getElementById('catalog-level');
+  const order = document.getElementById('catalog-order');
   const showUnavailable = document.getElementById('catalog-show-unavailable');
   if (showUnavailable) {
     document.getElementById('catalog-availability').hidden = false;
     showUnavailable.addEventListener('change', filter);
   }
-  const rows = [...document.querySelectorAll('.catalog-table tbody tr')];
+  const tableBody = document.querySelector('.catalog-table tbody');
+  const rows = [...tableBody.rows];
+  const listed = rows.map((row, index) => ({row, index}));
+  const collator = new Intl.Collator(ja ? 'ja' : 'en', {numeric: true, sensitivity: 'base'});
+  const rank = row => row.dataset.level === 'unrated' ? 6 : Number(row.dataset.level);
+  function sortRows() {
+    listed.sort(({row: a, index: ai}, {row: b, index: bi}) => {
+      if (order.value === 'name') return collator.compare(a.dataset.name, b.dataset.name) || ai - bi;
+      if (order.value === 'level') return rank(a) - rank(b) || ai - bi;
+      return ai - bi;
+    });
+    tableBody.append(...listed.map(({row}) => row));
+    filter();
+  }
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[_\-\u2010-\u2015\u2212]/g, '').replace(/\s+/g, ' ').trim();
   const compact = text => text.replace(/ /g, '');
   const haystacks = rows.map(row => row.dataset.search.split('\n').map(normalize).filter(Boolean));
@@ -43,19 +58,30 @@
     const terms = query.split(' ').filter(Boolean);
     const joined = compact(query);
     let visible = 0;
-    rows.forEach((row, i) => {
+    let previousSubject;
+    const selected = category.value;
+    for (const {row, index: i} of listed) {
       const matches = compactNames[i].some(field => field.includes(joined)) ||
         terms.every(term => haystacks[i].some(field => field.includes(term)));
       const unavailable = row.dataset.releaseUnavailable === 'true' && !query && !showUnavailable?.checked;
-      row.hidden = unavailable || Boolean(category.value && row.dataset.category !== category.value) || !matches;
-      if (!row.hidden) visible++;
-    });
+      const categoryMatch = !selected || [row.dataset.category, row.dataset.group,
+        'legacy:' + row.dataset.legacyCategory].includes(selected);
+      row.hidden = unavailable || !categoryMatch || Boolean(level.value && row.dataset.level !== level.value) || !matches;
+      const showSection = !row.hidden && order.value === 'subject' && previousSubject !== row.dataset.category;
+      row.querySelector('.catalog-section').hidden = !showSection;
+      if (!row.hidden) {
+        visible++;
+        previousSubject = row.dataset.category;
+      }
+    }
     document.getElementById('catalog-count').textContent = ja ? `${visible} / ${rows.length} 件` : `${visible} / ${rows.length} libraries`;
     document.getElementById('catalog-empty').hidden = visible !== 0;
   }
   search.addEventListener('input', filter);
   category.addEventListener('change', filter);
-  document.getElementById('catalog-clear').addEventListener('click', () => { search.value = ''; category.value = ''; filter(); search.focus(); });
+  level.addEventListener('change', filter);
+  order.addEventListener('change', sortRows);
+  document.getElementById('catalog-clear').addEventListener('click', () => { search.value = ''; category.value = ''; level.value = ''; filter(); search.focus(); });
   document.addEventListener('keydown', event => {
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey && !event.isComposing && !event.target.closest('input, textarea, select, [contenteditable="true"]')) { event.preventDefault(); search.focus(); }
   });
@@ -83,7 +109,16 @@
       target.scrollIntoView({block: 'start'});
     }
     if (target && target.dataset.categoryTarget) {
-      category.value = target.dataset.categoryTarget === 'all' ? '' : target.dataset.categoryTarget;
+      const key = target.dataset.categoryTarget;
+      if (key === 'all') category.value = '';
+      else if (target.dataset.categoryName) {
+        const value = 'legacy:' + key;
+        if (![...category.options].some(option => option.value === value)) {
+          category.add(new Option(target.dataset.categoryName, value));
+        }
+        category.value = value;
+      }
+      level.value = '';
       search.value = '';
       filter(); search.scrollIntoView({block: 'center'});
     }
