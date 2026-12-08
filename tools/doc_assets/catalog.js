@@ -35,8 +35,11 @@
     document.getElementById('catalog-availability').hidden = false;
     showUnavailable.addEventListener('change', filter);
   }
-  const tableBody = document.querySelector('.catalog-table tbody');
-  const rows = [...tableBody.rows];
+  const table = document.querySelector('.catalog-table');
+  const tableBody = table.tBodies[0];
+  const subjectOrder = [...tableBody.rows];
+  const rows = subjectOrder.filter(row => row.hasAttribute('data-category'));
+  const headings = subjectOrder.filter(row => row.classList.contains('catalog-heading'));
   const listed = rows.map((row, index) => ({row, index}));
   const collator = new Intl.Collator(ja ? 'ja' : 'en', {numeric: true, sensitivity: 'base'});
   const rank = row => row.dataset.level === 'unrated' ? 6 : Number(row.dataset.level);
@@ -46,7 +49,8 @@
       if (order.value === 'level') return rank(a) - rank(b) || ai - bi;
       return ai - bi;
     });
-    tableBody.append(...listed.map(({row}) => row));
+    table.dataset.order = order.value;
+    tableBody.append(...(order.value === 'subject' ? subjectOrder : listed.map(({row}) => row)));
     filter();
   }
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[_\-\u2010-\u2015\u2212]/g, '').replace(/\s+/g, ' ').trim();
@@ -58,7 +62,8 @@
     const terms = query.split(' ').filter(Boolean);
     const joined = compact(query);
     let visible = 0;
-    let previousSubject;
+    const visibleSubjects = new Set();
+    const visibleGroups = new Set();
     const selected = category.value;
     for (const {row, index: i} of listed) {
       const matches = compactNames[i].some(field => field.includes(joined)) ||
@@ -67,12 +72,16 @@
       const categoryMatch = !selected || [row.dataset.category, row.dataset.group,
         'legacy:' + row.dataset.legacyCategory].includes(selected);
       row.hidden = unavailable || !categoryMatch || Boolean(level.value && row.dataset.level !== level.value) || !matches;
-      const showSection = !row.hidden && order.value === 'subject' && previousSubject !== row.dataset.category;
-      row.querySelector('.catalog-section').hidden = !showSection;
       if (!row.hidden) {
         visible++;
-        previousSubject = row.dataset.category;
+        visibleSubjects.add(row.dataset.category);
+        visibleGroups.add(row.dataset.group);
       }
+    }
+    for (const heading of headings) {
+      const hasMatch = heading.dataset.subjectHeading ? visibleSubjects.has(heading.dataset.subjectHeading)
+        : visibleGroups.has(heading.dataset.groupHeading);
+      heading.hidden = order.value !== 'subject' || !hasMatch;
     }
     document.getElementById('catalog-count').textContent = ja ? `${visible} / ${rows.length} 件` : `${visible} / ${rows.length} libraries`;
     document.getElementById('catalog-empty').hidden = visible !== 0;

@@ -175,7 +175,7 @@ def render(rows, taxonomy, lang, old):
            '<p id="catalog-help" class="catalog-help">' + ('日英名・略称に対応。複数語はスペース区切り。検索: /' if ja else 'Names and aliases in both languages. Separate terms with spaces; / to search.') + '</p>',
            level_legend(lang),
            f'<p id="catalog-count" role="status" aria-live="polite">{len(rows)} ' + ('件' if ja else 'libraries') + '</p>',
-           '<table class="catalog-table" role="table"><caption class="sr-only">' + ('Nim-ACLライブラリ一覧' if ja else 'Nim-ACL libraries') + '</caption>',
+           '<table class="catalog-table" role="table" data-order="subject"><caption class="sr-only">' + ('Nim-ACLライブラリ一覧' if ja else 'Nim-ACL libraries') + '</caption>',
            '<thead role="rowgroup"><tr role="row">' + ''.join(f'<th scope="col" role="columnheader">{x}</th>' for x in labels) + '</tr></thead><tbody role="rowgroup">']
     anchors = []
     placed = {}
@@ -191,17 +191,20 @@ def render(rows, taxonomy, lang, old):
     out[2:2] = placed.get('top', [])
     anchor_position = next(i for i, line in enumerate(out) if line.startswith('<section class="catalog"'))
     out[anchor_position:anchor_position] = anchors
-    previous_subject = None
+    previous_subject = previous_group = None
     for row in rows:
         name, purpose = row['name_' + lang], row['purpose_' + lang]
         subject, group, level = row['subject'], row['group'], row['level']
-        heading_hidden = ' hidden' if previous_subject == subject['id'] else ''
-        previous_subject = subject['id']
-        heading = f'<span class="catalog-section"{heading_hidden}>{esc(subject[lang])}</span>'
-        label = group[lang]
-        if level != 'unrated':
-            label += f' · Lv.{level} {LEVELS[level][ln]}'
-        metadata = f'<span class="catalog-row-meta">{esc(label)}</span>'
+        for key, entry, previous, depth in (
+            ('subject', subject, previous_subject, 4), ('group', group, previous_group, 5),
+        ):
+            if previous != entry['id']:
+                out.append(f'<tr role="row" class="catalog-heading catalog-heading-{key}" data-{key}-heading="{esc(entry["id"])}">'
+                           f'<th colspan="4"><span role="heading" aria-level="{depth}">{esc(entry[lang])}</span></th></tr>')
+        previous_subject, previous_group = subject['id'], group['id']
+        context = f'<span class="catalog-row-context">{esc(subject[lang])} › {esc(group[lang])}</span>'
+        level_name = '' if level == 'unrated' else f'Lv.{level} {LEVELS[level][ln]}'
+        metadata = context + (f'<span class="catalog-row-meta">{esc(level_name)}</span>' if level_name else '')
         terms = '\n'.join([row['name_ja'], row['name_en'], row['purpose_ja'], row['purpose_en'],
                            row['module'], row['import_code'], row.get('algorithm', ''),
                            subject['ja'], subject['en'], group['ja'], group['en']] +
@@ -227,7 +230,7 @@ def render(rows, taxonomy, lang, old):
 
         out.append(f'<tr role="row" data-category="{esc(subject["id"])}" data-group="{esc(group["id"])}" '
                    f'data-legacy-category="{esc(row["category"])}" data-level="{level}" data-name="{esc(name)}" data-search="{search_terms}"{availability_marker}>'
-                   f'<td role="cell" data-label="{labels[0]}">{heading}<a href="{esc(url)}"{title}>{display_name(row, lang)}</a>{metadata}</td>'
+                   f'<td role="cell" data-label="{labels[0]}"><a href="{esc(url)}"{title}>{display_name(row, lang)}</a>{metadata}</td>'
                    f'<td role="cell" data-label="{labels[1]}">{esc(purpose)}</td>'
                    f'<td role="cell" data-label="{labels[2]}">{import_cell}</td>'
                    f'<td role="cell" data-label="{labels[3]}">{api}</td></tr>')

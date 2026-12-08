@@ -1,121 +1,6 @@
 {
   "categories": [
     {
-      "id": "basics",
-      "ja": "基本操作・競プロ支援",
-      "en": "Contest basics",
-      "groups": [
-        {
-          "id": "io",
-          "ja": "入出力・解答",
-          "en": "Input, output and solutions",
-          "levels": {
-            "1": {
-              "ja": "標準入出力と解答の入口",
-              "en": "Standard I/O and solution entry points",
-              "modules": [
-                "header",
-                "extra/other/reader",
-                "extra/other/solution",
-                "extra/header/header",
-                "extra/header/chaemon_header"
-              ]
-            },
-            "2": {
-              "ja": "逐次入力、対話、検証用ストリーム",
-              "en": "Streaming input, interaction or output checks",
-              "modules": [
-                "extra/other/interactive_reader",
-                "extra/other/interactive",
-                "extra/other/special_judge"
-              ]
-            },
-            "3": {
-              "ja": "解答ルーチンの生成と対照実行",
-              "en": "Generated solution routines and reference checks",
-              "modules": [
-                "extra/other/solve_proc"
-              ]
-            }
-          }
-        },
-        {
-          "id": "arrays",
-          "ja": "配列・範囲・基本操作",
-          "en": "Arrays, ranges and operators",
-          "levels": {
-            "1": {
-              "ja": "添字・範囲・集計などの基礎操作",
-              "en": "Indexing, ranges and basic accumulation",
-              "modules": [
-                "rangeutils",
-                "extra/other/sliceutils",
-                "extra/other/seq_array_utils",
-                "extra/other/zip",
-                "extra/other/assignment_operator",
-                "extra/other/direction",
-                "extra/other/inf",
-                "extra/other/divutils",
-                "extra/other/floatutils"
-              ]
-            },
-            "2": {
-              "ja": "コンテナの型や演算規則",
-              "en": "Container types and operation contracts",
-              "modules": [
-                "extra/other/fold",
-                "extra/other/listutils",
-                "extra/other/tuple_indexing",
-                "extra/other/reference",
-                "extra/other/dice"
-              ]
-            }
-          }
-        },
-        {
-          "id": "search",
-          "ja": "探索・列挙・前処理",
-          "en": "Search, enumeration and preprocessing",
-          "levels": {
-            "1": {
-              "ja": "単調な境界の探索",
-              "en": "Searching a monotone boundary",
-              "modules": [
-                "extra/other/binary_search",
-                "extra/other/binary_search_float"
-              ]
-            },
-            "2": {
-              "ja": "順列・組合せ、座標や連続要素の圧縮",
-              "en": "Permutations, combinations and compression",
-              "modules": [
-                "extra/other/itertools",
-                "extra/other/algorithmutils",
-                "extra/algorithm/coordinate_compression",
-                "extra/other/compress",
-                "extra/algorithm/run_length_encoding"
-              ]
-            }
-          }
-        },
-        {
-          "id": "bits",
-          "ja": "ビット・部分集合",
-          "en": "Bits and subsets",
-          "levels": {
-            "2": {
-              "ja": "ビットマスクと部分集合の整数表現",
-              "en": "Integer representations of masks and subsets",
-              "modules": [
-                "extra/bit/bitmask",
-                "extra/other/bitutils"
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "structures",
       "ja": "データ構造",
       "en": "Data structures",
@@ -639,6 +524,154 @@
       ]
     },
     {
+      "id": "optimization",
+      "ja": "DP・数理最適化",
+      "en": "DP and optimization",
+      "groups": [
+        {
+          "id": "dp",
+          "ja": "基本DP・単調性",
+          "en": "Basic DP and monotonicity",
+          "levels": {
+            "2": {
+              "ja": "列や文字列のDP状態、単調スタック",
+              "en": "Sequence/string DP states or monotone stacks",
+              "modules": [
+                "extra/dp/longest_increasing_subsequence",
+                "extra/dp/edit_distance",
+                "extra/dp/largest_rectangle"
+              ]
+            },
+            "4": {
+              "ja": "遷移の単調性や凸性の前提",
+              "en": "Monotone or convex transition assumptions",
+              "modules": [
+                "extra/dp/divide_and_conquer_optimization",
+                "extra/dp/monotone_minima",
+                "extra/dp/smawk",
+                "extra/math/min_plus_convolution"
+              ]
+            }
+          }
+        },
+        {
+          "id": "convex",
+          "ja": "直線・区分線形最適化",
+          "en": "Line and piecewise-linear optimization",
+          "levels": {
+            "3": {
+              "ja": "一次関数の最小値と座標範囲",
+              "en": "Line minima and coordinate ranges",
+              "modules": [
+                "extra/structure/li_chao_tree"
+              ]
+            },
+            "4": {
+              "ja": "傾き・クエリ順や区分線形凸性",
+              "en": "Slope/query order or piecewise-linear convexity",
+              "modules": [
+                "extra/structure/convex_hull_trick_add_monotone",
+                "extra/structure/slope_trick",
+                "extra/structure/generalized_slope_trick"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lp",
+          "ja": "線形計画",
+          "en": "Linear programming",
+          "levels": {
+            "5": {
+              "ja": "実行可能性、基底、数値誤差",
+              "en": "Feasibility, bases and numerical error",
+              "modules": [
+                "extra/math/simplex"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "ja": "文字列",
+      "en": "Strings",
+      "groups": [
+        {
+          "id": "matching-string",
+          "ja": "パターン照合・辞書",
+          "en": "Matching and dictionaries",
+          "levels": {
+            "2": {
+              "ja": "接頭辞とパターンの一致",
+              "en": "Prefix and pattern matches",
+              "modules": [
+                "extra/structure/trie",
+                "extra/string/kmp",
+                "extra/string/knuth_morris_pratt"
+              ]
+            },
+            "3": {
+              "ja": "失敗リンク、複数パターン、ハッシュ",
+              "en": "Failure links, multiple patterns or hashes",
+              "modules": [
+                "extra/string/aho_corasick",
+                "extra/string/rolling_hash"
+              ]
+            }
+          }
+        },
+        {
+          "id": "substring",
+          "ja": "部分文字列・回文・周期",
+          "en": "Substrings, palindromes and periods",
+          "levels": {
+            "2": {
+              "ja": "連続する同一文字の区間",
+              "en": "Consecutive equal-character runs",
+              "modules": [
+                "extra/string/run_length_compress"
+              ]
+            },
+            "3": {
+              "ja": "回文半径、回転、接尾辞の順序",
+              "en": "Palindrome radii, rotations or suffix order",
+              "modules": [
+                "string",
+                "extra/string/manacher",
+                "extra/string/minimum_rotation",
+                "extra/string/suffix_array_utils"
+              ]
+            },
+            "4": {
+              "ja": "異なる部分文字列の状態や周期構造",
+              "en": "Distinct-substring states or periodic structure",
+              "modules": [
+                "extra/string/palindromic_tree",
+                "extra/string/suffix_automaton",
+                "extra/string/run_enumerate"
+              ]
+            }
+          }
+        },
+        {
+          "id": "parsing",
+          "ja": "式の字句処理",
+          "en": "Expression tokenization",
+          "levels": {
+            "2": {
+              "ja": "式のトークンと暗黙の積",
+              "en": "Expression tokens and implicit multiplication",
+              "modules": [
+                "extra/other/format_expression"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "integers",
       "ja": "整数論",
       "en": "Number theory",
@@ -1001,154 +1034,6 @@
       ]
     },
     {
-      "id": "optimization",
-      "ja": "DP・数理最適化",
-      "en": "DP and optimization",
-      "groups": [
-        {
-          "id": "dp",
-          "ja": "基本DP・単調性",
-          "en": "Basic DP and monotonicity",
-          "levels": {
-            "2": {
-              "ja": "列や文字列のDP状態、単調スタック",
-              "en": "Sequence/string DP states or monotone stacks",
-              "modules": [
-                "extra/dp/longest_increasing_subsequence",
-                "extra/dp/edit_distance",
-                "extra/dp/largest_rectangle"
-              ]
-            },
-            "4": {
-              "ja": "遷移の単調性や凸性の前提",
-              "en": "Monotone or convex transition assumptions",
-              "modules": [
-                "extra/dp/divide_and_conquer_optimization",
-                "extra/dp/monotone_minima",
-                "extra/dp/smawk",
-                "extra/math/min_plus_convolution"
-              ]
-            }
-          }
-        },
-        {
-          "id": "convex",
-          "ja": "直線・区分線形最適化",
-          "en": "Line and piecewise-linear optimization",
-          "levels": {
-            "3": {
-              "ja": "一次関数の最小値と座標範囲",
-              "en": "Line minima and coordinate ranges",
-              "modules": [
-                "extra/structure/li_chao_tree"
-              ]
-            },
-            "4": {
-              "ja": "傾き・クエリ順や区分線形凸性",
-              "en": "Slope/query order or piecewise-linear convexity",
-              "modules": [
-                "extra/structure/convex_hull_trick_add_monotone",
-                "extra/structure/slope_trick",
-                "extra/structure/generalized_slope_trick"
-              ]
-            }
-          }
-        },
-        {
-          "id": "lp",
-          "ja": "線形計画",
-          "en": "Linear programming",
-          "levels": {
-            "5": {
-              "ja": "実行可能性、基底、数値誤差",
-              "en": "Feasibility, bases and numerical error",
-              "modules": [
-                "extra/math/simplex"
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "strings",
-      "ja": "文字列",
-      "en": "Strings",
-      "groups": [
-        {
-          "id": "matching-string",
-          "ja": "パターン照合・辞書",
-          "en": "Matching and dictionaries",
-          "levels": {
-            "2": {
-              "ja": "接頭辞とパターンの一致",
-              "en": "Prefix and pattern matches",
-              "modules": [
-                "extra/structure/trie",
-                "extra/string/kmp",
-                "extra/string/knuth_morris_pratt"
-              ]
-            },
-            "3": {
-              "ja": "失敗リンク、複数パターン、ハッシュ",
-              "en": "Failure links, multiple patterns or hashes",
-              "modules": [
-                "extra/string/aho_corasick",
-                "extra/string/rolling_hash"
-              ]
-            }
-          }
-        },
-        {
-          "id": "substring",
-          "ja": "部分文字列・回文・周期",
-          "en": "Substrings, palindromes and periods",
-          "levels": {
-            "2": {
-              "ja": "連続する同一文字の区間",
-              "en": "Consecutive equal-character runs",
-              "modules": [
-                "extra/string/run_length_compress"
-              ]
-            },
-            "3": {
-              "ja": "回文半径、回転、接尾辞の順序",
-              "en": "Palindrome radii, rotations or suffix order",
-              "modules": [
-                "string",
-                "extra/string/manacher",
-                "extra/string/minimum_rotation",
-                "extra/string/suffix_array_utils"
-              ]
-            },
-            "4": {
-              "ja": "異なる部分文字列の状態や周期構造",
-              "en": "Distinct-substring states or periodic structure",
-              "modules": [
-                "extra/string/palindromic_tree",
-                "extra/string/suffix_automaton",
-                "extra/string/run_enumerate"
-              ]
-            }
-          }
-        },
-        {
-          "id": "parsing",
-          "ja": "式の字句処理",
-          "en": "Expression tokenization",
-          "levels": {
-            "2": {
-              "ja": "式のトークンと暗黙の積",
-              "en": "Expression tokens and implicit multiplication",
-              "modules": [
-                "extra/other/format_expression"
-              ]
-            }
-          }
-        }
-      ]
-    },
-    {
       "id": "geometry",
       "ja": "計算幾何",
       "en": "Computational geometry",
@@ -1276,6 +1161,121 @@
                 "extra/structure/binary_tree_node_utils",
                 "extra/structure/binary_tree_utils",
                 "extra/structure/tree_backends"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "basics",
+      "ja": "基本操作・競プロ支援",
+      "en": "Contest basics",
+      "groups": [
+        {
+          "id": "io",
+          "ja": "入出力・解答",
+          "en": "Input, output and solutions",
+          "levels": {
+            "1": {
+              "ja": "標準入出力と解答の入口",
+              "en": "Standard I/O and solution entry points",
+              "modules": [
+                "header",
+                "extra/other/reader",
+                "extra/other/solution",
+                "extra/header/header",
+                "extra/header/chaemon_header"
+              ]
+            },
+            "2": {
+              "ja": "逐次入力、対話、検証用ストリーム",
+              "en": "Streaming input, interaction or output checks",
+              "modules": [
+                "extra/other/interactive_reader",
+                "extra/other/interactive",
+                "extra/other/special_judge"
+              ]
+            },
+            "3": {
+              "ja": "解答ルーチンの生成と対照実行",
+              "en": "Generated solution routines and reference checks",
+              "modules": [
+                "extra/other/solve_proc"
+              ]
+            }
+          }
+        },
+        {
+          "id": "arrays",
+          "ja": "配列・範囲・基本操作",
+          "en": "Arrays, ranges and operators",
+          "levels": {
+            "1": {
+              "ja": "添字・範囲・集計などの基礎操作",
+              "en": "Indexing, ranges and basic accumulation",
+              "modules": [
+                "rangeutils",
+                "extra/other/sliceutils",
+                "extra/other/seq_array_utils",
+                "extra/other/zip",
+                "extra/other/assignment_operator",
+                "extra/other/direction",
+                "extra/other/inf",
+                "extra/other/divutils",
+                "extra/other/floatutils"
+              ]
+            },
+            "2": {
+              "ja": "コンテナの型や演算規則",
+              "en": "Container types and operation contracts",
+              "modules": [
+                "extra/other/fold",
+                "extra/other/listutils",
+                "extra/other/tuple_indexing",
+                "extra/other/reference",
+                "extra/other/dice"
+              ]
+            }
+          }
+        },
+        {
+          "id": "search",
+          "ja": "探索・列挙・前処理",
+          "en": "Search, enumeration and preprocessing",
+          "levels": {
+            "1": {
+              "ja": "単調な境界の探索",
+              "en": "Searching a monotone boundary",
+              "modules": [
+                "extra/other/binary_search",
+                "extra/other/binary_search_float"
+              ]
+            },
+            "2": {
+              "ja": "順列・組合せ、座標や連続要素の圧縮",
+              "en": "Permutations, combinations and compression",
+              "modules": [
+                "extra/other/itertools",
+                "extra/other/algorithmutils",
+                "extra/algorithm/coordinate_compression",
+                "extra/other/compress",
+                "extra/algorithm/run_length_encoding"
+              ]
+            }
+          }
+        },
+        {
+          "id": "bits",
+          "ja": "ビット・部分集合",
+          "en": "Bits and subsets",
+          "levels": {
+            "2": {
+              "ja": "ビットマスクと部分集合の整数表現",
+              "en": "Integer representations of masks and subsets",
+              "modules": [
+                "extra/bit/bitmask",
+                "extra/other/bitutils"
               ]
             }
           }

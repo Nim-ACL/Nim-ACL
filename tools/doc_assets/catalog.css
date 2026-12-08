@@ -28,10 +28,10 @@ button, input, select { border:1px solid var(--border); border-radius:5px; paddi
 .catalog-controls select { min-height:2.6rem; }
 .catalog-help,#catalog-count,#catalog-copy-status { color:var(--muted); font-size:.85rem; margin:.5rem 0; }
 .catalog-table { display:table; width:100%; table-layout:fixed; border-collapse:collapse; font-size:.86rem; }
-.catalog-table th:nth-child(1) { width:20%; }
-.catalog-table th:nth-child(2) { width:25%; }
-.catalog-table th:nth-child(3) { width:34%; }
-.catalog-table th:nth-child(4) { width:21%; }
+.catalog-table thead th:nth-child(1) { width:20%; }
+.catalog-table thead th:nth-child(2) { width:25%; }
+.catalog-table thead th:nth-child(3) { width:34%; }
+.catalog-table thead th:nth-child(4) { width:21%; }
 .catalog-table th,.catalog-table td { padding:.55rem .65rem; vertical-align:top; overflow-wrap:anywhere; word-break:normal; }
 .catalog-name-note { display:block; font-size:.86em; font-weight:400; line-height:1.25; color:var(--muted); }
 .catalog-table th { text-align:left; }
@@ -100,7 +100,16 @@ main h1, main h2, main h3, main h4, main h5, main h6 { overflow-wrap:anywhere; }
 /* Long API links must not enlarge a reference table between breakpoints. */
 .reference-table a { overflow-wrap:anywhere; }
 
-.catalog-section { display:block; color:var(--text); font-weight:700; margin:.05rem 0 .4rem; padding-top:.3rem; border-top:2px solid var(--border); }
+/* Classification rows share the table grid with the four library columns. */
+.catalog-heading-subject th { padding:.48rem .65rem; background:var(--table-head-bg); font-size:1rem; font-weight:750; border-top:2px solid var(--border); }
+.catalog-heading-group th { padding:.3rem .65rem; background:var(--surface); color:var(--text); font-weight:650; }
+.catalog-heading-group span { display:block; padding-inline-start:.65rem; border-inline-start:2px solid var(--border); }
+.catalog-row-context { display:block; color:var(--muted); font-size:.8em; font-weight:400; margin-top:.15rem; }
+.catalog-table[data-order="subject"] .catalog-row-context { display:none; }
+@media(max-width:767px) {
+  .catalog-table .catalog-heading { padding:0; border:0; }
+  .catalog-table .catalog-heading th { display:block; padding-inline:.6rem; }
+}
 .catalog-row-meta { display:block; color:var(--muted); font-size:.8em; font-weight:400; margin-top:.15rem; }
 .catalog-controls label { min-width:0; }
 .catalog-controls select { max-width:100%; }
