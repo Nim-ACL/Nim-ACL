@@ -110,3 +110,8 @@ main h1, main h2, main h3, main h4, main h5, main h6 { overflow-wrap:anywhere; }
   .catalog-controls label:nth-child(n+3) { flex:1 1 6rem; }
   .catalog-controls label:nth-child(2) select { width:100%; }
 }
+
+#catalog-level-legend summary { cursor:pointer; color:var(--link); }
+#catalog-level-legend dl { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:.2rem .7rem; margin:.4rem 0; }
+#catalog-level-legend dt { font-weight:650; }
+#catalog-level-legend dd { margin:0; }

@@ -276,8 +276,8 @@
               "ja": "rank/selectと区間順位",
               "en": "Rank/select and range order statistics",
               "modules": [
-                "extra/structure/succinct_indexable_dictionary",
-                "extra/structure/wavelet_matrix"
+                "extra/structure/wavelet_matrix",
+                "extra/structure/succinct_indexable_dictionary"
               ]
             }
           }
@@ -1086,8 +1086,7 @@
               "modules": [
                 "extra/structure/trie",
                 "extra/string/kmp",
-                "extra/string/knuth_morris_pratt",
-                "string"
+                "extra/string/knuth_morris_pratt"
               ]
             },
             "3": {
@@ -1116,6 +1115,7 @@
               "ja": "回文半径、回転、接尾辞の順序",
               "en": "Palindrome radii, rotations or suffix order",
               "modules": [
+                "string",
                 "extra/string/manacher",
                 "extra/string/minimum_rotation",
                 "extra/string/suffix_array_utils"
@@ -1379,6 +1379,13 @@
     ],
     "extra/math/estimate_modint_frac": [
       "Modint"
+    ],
+    "string": [
+      "パターン照合",
+      "接頭辞一致",
+      "pattern matching",
+      "prefix matching",
+      "Z algorithm"
     ]
   }
 }

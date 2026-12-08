@@ -23,7 +23,7 @@ LEGACY_CATEGORIES = {
 LEVELS = {
     '1': ('入門', 'Introductory'), '2': ('基礎', 'Foundational'),
     '3': ('標準', 'Intermediate'), '4': ('応用', 'Advanced'),
-    '5': ('発展', 'Specialized'), 'unrated': ('対象外', 'Unrated'),
+    '5': ('発展', 'Specialized'), 'unrated': ('習熟度なし', 'Unrated'),
 }
 
 
@@ -114,6 +114,30 @@ def catalog_options(taxonomy, lang):
     return ''.join(fields), ''.join(levels)
 
 
+LEVEL_CRITERIA = (
+    ('基本的なNimの構文や入出力で使える。', 'Use with basic Nim syntax or I/O.'),
+    ('数列、グラフ、整数などの代表的な操作と前提を知っている。', 'Know common operations and constraints on sequences, graphs or integers.'),
+    ('半開区間、単調性、モノイドなど、API固有の契約を判断する。', 'Choose the API using contracts such as half-open ranges, monotonicity or monoids.'),
+    ('複数の手法を組み合わせるか、代数・更新順序などの強い前提を確認する。', 'Combine techniques or check stronger assumptions about algebra or update order.'),
+    ('形式級数、動的木、数値最適化などの専門知識を前提にする。', 'Apply specialized knowledge such as formal series, dynamic trees or numerical optimization.'),
+    ('内部部品や非公開試作。必要に応じて上位APIを参照する。', 'Internal helpers or private prototypes. Refer to the higher-level API when applicable.'),
+)
+
+
+def level_legend(lang):
+    ja = lang == 'ja'
+    ln = 0 if ja else 1
+    summary = '習熟度の目安（判定基準）' if ja else 'What the learning levels mean'
+    explanation = ('APIを使うために必要な知識の目安です。AtCoder公式Difficultyとは別の指標です。'
+                   if ja else 'Levels describe the knowledge needed to use an API. AtCoder problem Difficulty is a separate measure.')
+    rows = []
+    for (key, names), criteria in zip(LEVELS.items(), LEVEL_CRITERIA, strict=True):
+        title = names[ln] if key == 'unrated' else f'Lv.{key} {names[ln]}'
+        rows.append(f'<dt>{esc(title)}</dt><dd>{esc(criteria[ln])}</dd>')
+    return (f'<details id="catalog-level-legend" class="catalog-help"><summary>{esc(summary)}</summary>'
+            f'<p>{esc(explanation)}</p><dl>{"".join(rows)}</dl></details>')
+
+
 def render(rows, taxonomy, lang, old):
     ja = lang == 'ja'; ln = 0 if ja else 1
     legacy = json.loads(DATA.with_name('document_catalog_legacy.json').read_text())[lang]
@@ -143,13 +167,13 @@ def render(rows, taxonomy, lang, old):
            f'<label for="catalog-category">' + ('分野' if ja else 'Category') + f'<select id="catalog-category">{categories}</select></label>',
            '<label for="catalog-level">' + ('習熟度' if ja else 'Learning level') + f'<select id="catalog-level">{levels}</select></label>',
            '<label for="catalog-order">' + ('並び順' if ja else 'Sort by') + f'<select id="catalog-order">{sort_options}</select></label>',
-           '<button type="button" id="catalog-clear">' + ('クリア' if ja else 'Clear') + '</button></div>',
+           '<button type="button" id="catalog-clear">' + ('絞り込み解除' if ja else 'Clear filters') + '</button></div>',
            ('<p class="catalog-help" id="catalog-availability" hidden><label>'
             '<input id="catalog-show-unavailable" type="checkbox"> '
             + ('v0.5.3に非収録の項目も表示' if ja else 'Show items unavailable in v0.5.3')
             + '</label></p>') if any(row.get('release_unavailable') for row in rows) else '',
            '<p id="catalog-help" class="catalog-help">' + ('日英名・略称に対応。複数語はスペース区切り。検索: /' if ja else 'Names and aliases in both languages. Separate terms with spaces; / to search.') + '</p>',
-           '<p class="catalog-help">' + ('Lv.1〜5はAPIを使うために必要な知識の目安です。AtCoder公式Difficultyとは別の指標です。' if ja else 'Lv.1–5 describe the knowledge needed to use an API. AtCoder problem Difficulty is a separate measure.') + '</p>',
+           level_legend(lang),
            f'<p id="catalog-count" role="status" aria-live="polite">{len(rows)} ' + ('件' if ja else 'libraries') + '</p>',
            '<table class="catalog-table" role="table"><caption class="sr-only">' + ('Nim-ACLライブラリ一覧' if ja else 'Nim-ACL libraries') + '</caption>',
            '<thead role="rowgroup"><tr role="row">' + ''.join(f'<th scope="col" role="columnheader">{x}</th>' for x in labels) + '</tr></thead><tbody role="rowgroup">']
