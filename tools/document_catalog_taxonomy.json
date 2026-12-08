@@ -1,0 +1,1391 @@
+{
+  "categories": [
+    {
+      "id": "structures",
+      "ja": "データ構造",
+      "en": "Data structures",
+      "groups": [
+        {
+          "id": "range-static",
+          "ja": "静的区間・ウィンドウ",
+          "en": "Static ranges and windows",
+          "levels": {
+            "2": {
+              "ja": "累積和・差分の区間境界",
+              "en": "Prefix and difference array boundaries",
+              "modules": [
+                "extra/dp/cumulative_sum",
+                "extra/dp/dual_cumulative_sum",
+                "extra/dp/slide_min"
+              ]
+            },
+            "3": {
+              "ja": "冪等・結合的集約や単調キュー",
+              "en": "Idempotent/associative aggregation or monotone queues",
+              "modules": [
+                "extra/structure/sparse_table",
+                "extra/structure/disjoint_sparse_table",
+                "extra/structure/sliding_window_aggregation",
+                "extra/structure/sqrt_tree"
+              ]
+            }
+          }
+        },
+        {
+          "id": "range-dynamic",
+          "ja": "更新付き区間クエリ",
+          "en": "Range queries with updates",
+          "levels": {
+            "2": {
+              "ja": "加算、累積和、半開区間",
+              "en": "Additive operations and half-open ranges",
+              "modules": [
+                "fenwicktree",
+                "extra/structure/dual_fenwicktree"
+              ]
+            },
+            "3": {
+              "ja": "モノイドや遅延作用の設計",
+              "en": "Monoids and lazy actions",
+              "modules": [
+                "segtree",
+                "extra/structure/monoid_segtree",
+                "lazysegtree",
+                "dynamic_segtree",
+                "dynamic_lazysegtree",
+                "extra/structure/universal_segtree"
+              ]
+            },
+            "4": {
+              "ja": "遅延で処理可能な更新と償却解析",
+              "en": "Conditional lazy updates and amortization",
+              "modules": [
+                "extra/structure/range_chmin_chmax_add_range_sum"
+              ]
+            }
+          }
+        },
+        {
+          "id": "range-offline",
+          "ja": "オフライン区間クエリ",
+          "en": "Offline range queries",
+          "levels": {
+            "3": {
+              "ja": "クエリの再順序化と可逆な更新",
+              "en": "Query reordering and reversible updates",
+              "modules": [
+                "extra/algorithm/mo",
+                "extra/structure/mo"
+              ]
+            }
+          }
+        },
+        {
+          "id": "rectangle",
+          "ja": "二次元・矩形クエリ",
+          "en": "2D ranges and rectangles",
+          "levels": {
+            "2": {
+              "ja": "行列の二次元累積和と差分",
+              "en": "2D prefix and difference arrays",
+              "modules": [
+                "extra/dp/cumulative_sum_2d",
+                "extra/dp/dual_cumulative_sum_2d"
+              ]
+            },
+            "3": {
+              "ja": "二次元の集約、更新と座標モデル",
+              "en": "2D aggregation, updates and coordinate models",
+              "modules": [
+                "extra/structure/dense_fenwicktree_2d",
+                "extra/structure/dense_range_fenwicktree_2d",
+                "extra/structure/dense_dual_segtree_2d",
+                "extra/structure/dense_segtree_2d",
+                "extra/structure/segtree_2d",
+                "extra/structure/dense_sparse_table_2d",
+                "extra/structure/dense_disjoint_sparse_table_2d"
+              ]
+            },
+            "4": {
+              "ja": "疎・圧縮座標、掃き出し、二次元順位",
+              "en": "Sparse/compressed coordinates, sweeps or 2D rank",
+              "modules": [
+                "extra/structure/compressed_fenwicktree_2d",
+                "extra/structure/compressed_range_fenwicktree_2d",
+                "extra/structure/compressed_dual_fenwicktree_2d",
+                "extra/structure/compressed_segtree_2d",
+                "extra/structure/compressed_dual_segtree_2d",
+                "extra/structure/sparse_fenwicktree_2d",
+                "extra/structure/sparse_range_fenwicktree_2d",
+                "extra/structure/sparse_dual_fenwicktree_2d",
+                "extra/structure/sparse_segtree_2d",
+                "extra/structure/sparse_dual_segtree_2d",
+                "extra/structure/offline_point_add_rectangle_sum",
+                "extra/structure/offline_rectangle_add_point_get",
+                "extra/structure/offline_rectangle_add_rectangle_sum",
+                "extra/structure/static_rectangle_sum",
+                "extra/structure/static_wavelet_matrix_2d"
+              ]
+            }
+          }
+        },
+        {
+          "id": "sets",
+          "ja": "集合・順位・連結",
+          "en": "Sets, rank and connectivity",
+          "levels": {
+            "2": {
+              "ja": "集合・代表元・有界キー",
+              "en": "Sets, representatives and bounded keys",
+              "modules": [
+                "dsu",
+                "extra/ja/structure/素集合データ構造",
+                "extra/structure/dense_bitset",
+                "extra/other/bitset",
+                "extra/structure/fast_set",
+                "extra/structure/mex_set"
+              ]
+            },
+            "3": {
+              "ja": "重み差分、順序付き集合、二進トライ",
+              "en": "Weighted differences, ordered sets or binary tries",
+              "modules": [
+                "extra/structure/weighted_union_find",
+                "extra/structure/set_map",
+                "extra/structure/sorted_set_map",
+                "extra/structure/set_map_by_randomized_binary_search_tree",
+                "extra/structure/binary_trie"
+              ]
+            },
+            "4": {
+              "ja": "rank/selectと区間順位",
+              "en": "Rank/select and range order statistics",
+              "modules": [
+                "extra/structure/wavelet_matrix",
+                "extra/structure/succinct_indexable_dictionary"
+              ]
+            }
+          }
+        },
+        {
+          "id": "heaps",
+          "ja": "優先度付きキュー",
+          "en": "Priority queues",
+          "levels": {
+            "3": {
+              "ja": "有効な優先度順やヒープの併合",
+              "en": "Priority order restrictions or heap melding",
+              "modules": [
+                "extra/structure/skew_heap",
+                "extra/structure/radix_heap"
+              ]
+            }
+          }
+        },
+        {
+          "id": "sequence",
+          "ja": "列・平衡木",
+          "en": "Sequences and balanced trees",
+          "levels": {
+            "3": {
+              "ja": "ヒープ順と中順の対応",
+              "en": "Heap order and inorder traversal",
+              "modules": [
+                "extra/structure/cartesian_tree"
+              ]
+            },
+            "4": {
+              "ja": "木の回転、部分列集約、償却解析",
+              "en": "Rotations, subsequence aggregation and amortization",
+              "modules": [
+                "extra/structure/implicit_treap",
+                "extra/structure/splay_tree",
+                "extra/structure/red_black_tree",
+                "extra/structure/randomized_binary_search_tree_with_parent"
+              ]
+            }
+          }
+        },
+        {
+          "id": "history",
+          "ja": "永続化・巻き戻し",
+          "en": "Persistence and rollback",
+          "levels": {
+            "3": {
+              "ja": "変更履歴と逆操作",
+              "en": "Change history and undo",
+              "modules": [
+                "extra/structure/rollback_dsu"
+              ]
+            },
+            "4": {
+              "ja": "版の管理と更新時の構造共有",
+              "en": "Versioning and structural sharing",
+              "modules": [
+                "extra/structure/persistent_array",
+                "extra/structure/partially_persistent_dsu",
+                "extra/structure/persistent_dsu",
+                "extra/structure/persistent_segment_tree"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "ja": "グラフ",
+      "en": "Graphs",
+      "groups": [
+        {
+          "id": "representation",
+          "ja": "グラフ表現・基本探索",
+          "en": "Representations and basic traversal",
+          "levels": {
+            "2": {
+              "ja": "頂点、辺、隣接リストと探索",
+              "en": "Vertices, edges, adjacency and traversal",
+              "modules": [
+                "extra/graph/graph",
+                "extra/graph/graph_template",
+                "extra/graph/graph_template_directed_undirected",
+                "extra/graph/static_graph",
+                "extra/graph/topological_sort",
+                "extra/graph/cycle_detection",
+                "extra/graph/functional_graph"
+              ]
+            },
+            "3": {
+              "ja": "実装共通のグラフ型契約",
+              "en": "Shared graph interface contracts",
+              "modules": [
+                "extra/graph/graph_concept"
+              ]
+            }
+          }
+        },
+        {
+          "id": "shortest",
+          "ja": "最短経路",
+          "en": "Shortest paths",
+          "levels": {
+            "2": {
+              "ja": "非負の重みと距離緩和",
+              "en": "Nonnegative weights and distance relaxation",
+              "modules": [
+                "extra/graph/dijkstra",
+                "extra/graph/dijkstra_result"
+              ]
+            },
+            "3": {
+              "ja": "負辺、全点対、単調距離キュー",
+              "en": "Negative edges, all pairs or monotone queues",
+              "modules": [
+                "extra/graph/bellman_ford",
+                "extra/graph/warshall_floyd",
+                "extra/graph/dijkstra_radix_heap"
+              ]
+            },
+            "4": {
+              "ja": "座標など複合状態の暗黙グラフ",
+              "en": "Implicit graphs with composite states",
+              "modules": [
+                "extra/graph/dijkstra_multi_dimensional"
+              ]
+            }
+          }
+        },
+        {
+          "id": "components",
+          "ja": "連結性・成分分解",
+          "en": "Connectivity and decompositions",
+          "levels": {
+            "3": {
+              "ja": "DFSの順序と強連結・lowlink",
+              "en": "DFS order, SCCs and lowlink",
+              "modules": [
+                "scc",
+                "extra/graph/lowlink",
+                "extra/graph/two_edge_connected_components",
+                "extra/graph/biconnected_components",
+                "extra/graph/block_cut_tree",
+                "extra/graph/undirected_decomposition"
+              ]
+            },
+            "4": {
+              "ja": "辺の区間とロールバック、耳分解",
+              "en": "Edge lifetimes and rollback, or ear decomposition",
+              "modules": [
+                "extra/graph/offline_dynamic_connectivity",
+                "extra/graph/ear_decomposition"
+              ]
+            }
+          }
+        },
+        {
+          "id": "spanning",
+          "ja": "全域木・全域森",
+          "en": "Spanning trees and forests",
+          "levels": {
+            "2": {
+              "ja": "連結判定と貪欲法",
+              "en": "Connectivity and greedy selection",
+              "modules": [
+                "extra/graph/kruskal",
+                "extra/ja/graph/最小全域木",
+                "extra/graph/prim"
+              ]
+            },
+            "3": {
+              "ja": "成分ごとの最小辺",
+              "en": "Minimum outgoing edges per component",
+              "modules": [
+                "extra/graph/boruvka"
+              ]
+            },
+            "4": {
+              "ja": "有向根付き木と有向閉路の縮約",
+              "en": "Rooted directed trees and cycle contraction",
+              "modules": [
+                "extra/graph/minimum_arborescence",
+                "extra/ja/graph/最小全域有向木",
+                "extra/graph/chu_liu_edmonds"
+              ]
+            }
+          }
+        },
+        {
+          "id": "flow",
+          "ja": "最大流・最小費用流",
+          "en": "Flows and circulations",
+          "levels": {
+            "3": {
+              "ja": "残余辺と流量制約",
+              "en": "Residual edges and capacity constraints",
+              "modules": [
+                "maxflow",
+                "mincostflow"
+              ]
+            },
+            "4": {
+              "ja": "下限・需給・負費用・費用スケーリング",
+              "en": "Lower bounds, balances, negative costs or cost scaling",
+              "modules": [
+                "extra/graph/maxflow_lowerbound",
+                "extra/graph/mincostflow_generalized",
+                "extra/graph/mincostflow_lowerbound",
+                "extra/graph/bflow",
+                "extra/graph/mcf_costscaling"
+              ]
+            }
+          }
+        },
+        {
+          "id": "matching",
+          "ja": "マッチング・割当",
+          "en": "Matching and assignment",
+          "levels": {
+            "3": {
+              "ja": "二部グラフと増加路",
+              "en": "Bipartite graphs and augmenting paths",
+              "modules": [
+                "extra/graph/hopcroft_karp",
+                "extra/graph/hungarian"
+              ]
+            },
+            "4": {
+              "ja": "一般マッチングまたは二部辺彩色",
+              "en": "General matching or bipartite edge coloring",
+              "modules": [
+                "extra/graph/gabow_edmonds",
+                "extra/graph/bipartite_edge_coloring"
+              ]
+            }
+          }
+        },
+        {
+          "id": "orientation",
+          "ja": "巡回・向き付け",
+          "en": "Trails and orientations",
+          "levels": {
+            "3": {
+              "ja": "次数条件と全辺巡回",
+              "en": "Degree conditions and traversal of all edges",
+              "modules": [
+                "extra/graph/eulerian_trail"
+              ]
+            },
+            "4": {
+              "ja": "橋と強連結性の条件",
+              "en": "Bridges and strong connectivity requirements",
+              "modules": [
+                "extra/graph/strong_orientation"
+              ]
+            }
+          }
+        },
+        {
+          "id": "constraints",
+          "ja": "彩色・独立集合・充足性",
+          "en": "Coloring, independent sets and satisfiability",
+          "levels": {
+            "3": {
+              "ja": "含意グラフと強連結成分",
+              "en": "Implication graphs and SCCs",
+              "modules": [
+                "twosat"
+              ]
+            },
+            "4": {
+              "ja": "部分集合探索と計算量の制約",
+              "en": "Subset search and complexity limits",
+              "modules": [
+                "extra/graph/chromatic_number",
+                "extra/graph/maximum_independent_set"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "ja": "木",
+      "en": "Trees",
+      "groups": [
+        {
+          "id": "paths",
+          "ja": "根付き木・パス",
+          "en": "Rooted trees and paths",
+          "levels": {
+            "2": {
+              "ja": "木上の距離やDFS順",
+              "en": "Tree distances and DFS order",
+              "modules": [
+                "extra/tree/tree_diameter",
+                "extra/graph/euler_tour"
+              ]
+            },
+            "3": {
+              "ja": "祖先、倍加、パス分解",
+              "en": "Ancestors, binary lifting and path decomposition",
+              "modules": [
+                "extra/tree/doubling_lowest_common_ancestor",
+                "extra/tree/heavy_light_decomposition"
+              ]
+            },
+            "4": {
+              "ja": "対象頂点と祖先からの圧縮",
+              "en": "Compression using selected vertices and ancestors",
+              "modules": [
+                "extra/graph/virtual_tree"
+              ]
+            }
+          }
+        },
+        {
+          "id": "tree-dp",
+          "ja": "木DP・分解・列挙",
+          "en": "Tree DP, decomposition and enumeration",
+          "levels": {
+            "3": {
+              "ja": "子から親への集約と根の変更",
+              "en": "Subtree aggregation and rerooting",
+              "modules": [
+                "extra/tree/rerooting",
+                "extra/graph/rerooting_dp"
+              ]
+            },
+            "4": {
+              "ja": "重心分解、小さい集合の併合、Prüfer列",
+              "en": "Centroids, small-to-large merging or Prüfer sequences",
+              "modules": [
+                "extra/tree/centroid_decomposition",
+                "extra/graph/dsu_on_tree",
+                "extra/other/random_tree"
+              ]
+            }
+          }
+        },
+        {
+          "id": "dynamic-trees",
+          "ja": "動的木",
+          "en": "Dynamic trees",
+          "levels": {
+            "5": {
+              "ja": "補助木と動的パス集約",
+              "en": "Auxiliary trees and dynamic path aggregation",
+              "modules": [
+                "extra/structure/link_cut_tree"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "optimization",
+      "ja": "DP・数理最適化",
+      "en": "DP and optimization",
+      "groups": [
+        {
+          "id": "dp",
+          "ja": "基本DP・単調性",
+          "en": "Basic DP and monotonicity",
+          "levels": {
+            "2": {
+              "ja": "列や文字列のDP状態、単調スタック",
+              "en": "Sequence/string DP states or monotone stacks",
+              "modules": [
+                "extra/dp/longest_increasing_subsequence",
+                "extra/dp/edit_distance",
+                "extra/dp/largest_rectangle"
+              ]
+            },
+            "4": {
+              "ja": "遷移の単調性や凸性の前提",
+              "en": "Monotone or convex transition assumptions",
+              "modules": [
+                "extra/dp/divide_and_conquer_optimization",
+                "extra/dp/monotone_minima",
+                "extra/dp/smawk",
+                "extra/math/min_plus_convolution"
+              ]
+            }
+          }
+        },
+        {
+          "id": "convex",
+          "ja": "直線・区分線形最適化",
+          "en": "Line and piecewise-linear optimization",
+          "levels": {
+            "3": {
+              "ja": "一次関数の最小値と座標範囲",
+              "en": "Line minima and coordinate ranges",
+              "modules": [
+                "extra/structure/li_chao_tree"
+              ]
+            },
+            "4": {
+              "ja": "傾き・クエリ順や区分線形凸性",
+              "en": "Slope/query order or piecewise-linear convexity",
+              "modules": [
+                "extra/structure/convex_hull_trick_add_monotone",
+                "extra/structure/slope_trick",
+                "extra/structure/generalized_slope_trick"
+              ]
+            }
+          }
+        },
+        {
+          "id": "lp",
+          "ja": "線形計画",
+          "en": "Linear programming",
+          "levels": {
+            "5": {
+              "ja": "実行可能性、基底、数値誤差",
+              "en": "Feasibility, bases and numerical error",
+              "modules": [
+                "extra/math/simplex"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "ja": "文字列",
+      "en": "Strings",
+      "groups": [
+        {
+          "id": "matching-string",
+          "ja": "パターン照合・辞書",
+          "en": "Matching and dictionaries",
+          "levels": {
+            "2": {
+              "ja": "接頭辞とパターンの一致",
+              "en": "Prefix and pattern matches",
+              "modules": [
+                "extra/structure/trie",
+                "extra/string/kmp",
+                "extra/string/knuth_morris_pratt"
+              ]
+            },
+            "3": {
+              "ja": "失敗リンク、複数パターン、ハッシュ",
+              "en": "Failure links, multiple patterns or hashes",
+              "modules": [
+                "extra/string/aho_corasick",
+                "extra/string/rolling_hash"
+              ]
+            }
+          }
+        },
+        {
+          "id": "substring",
+          "ja": "部分文字列・回文・周期",
+          "en": "Substrings, palindromes and periods",
+          "levels": {
+            "2": {
+              "ja": "連続する同一文字の区間",
+              "en": "Consecutive equal-character runs",
+              "modules": [
+                "extra/string/run_length_compress"
+              ]
+            },
+            "3": {
+              "ja": "回文半径、回転、接尾辞の順序",
+              "en": "Palindrome radii, rotations or suffix order",
+              "modules": [
+                "string",
+                "extra/string/manacher",
+                "extra/string/minimum_rotation",
+                "extra/string/suffix_array_utils"
+              ]
+            },
+            "4": {
+              "ja": "異なる部分文字列の状態や周期構造",
+              "en": "Distinct-substring states or periodic structure",
+              "modules": [
+                "extra/string/palindromic_tree",
+                "extra/string/suffix_automaton",
+                "extra/string/run_enumerate"
+              ]
+            }
+          }
+        },
+        {
+          "id": "parsing",
+          "ja": "式の字句処理",
+          "en": "Expression tokenization",
+          "levels": {
+            "2": {
+              "ja": "式のトークンと暗黙の積",
+              "en": "Expression tokens and implicit multiplication",
+              "modules": [
+                "extra/other/format_expression"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "integers",
+      "ja": "整数論",
+      "en": "Number theory",
+      "groups": [
+        {
+          "id": "divisibility",
+          "ja": "素数・約数・因数分解",
+          "en": "Primes, divisors and factoring",
+          "levels": {
+            "2": {
+              "ja": "約数と篩の範囲",
+              "en": "Divisors and sieve bounds",
+              "modules": [
+                "extra/math/divisor",
+                "extra/math/eratosthenes",
+                "extra/math/static_eratosthenes"
+              ]
+            },
+            "3": {
+              "ja": "大整数の素数判定と因数分解",
+              "en": "Primality and factorization of large integers",
+              "modules": [
+                "extra/math/factorization"
+              ]
+            }
+          }
+        },
+        {
+          "id": "integer-arithmetic",
+          "ja": "整数式・合同式・近似",
+          "en": "Integer formulas, congruences and approximation",
+          "levels": {
+            "1": {
+              "ja": "整数の表記と基数",
+              "en": "Integer representation and bases",
+              "modules": [
+                "extra/math/convert_base",
+                "extra/math/sqrt_int"
+              ]
+            },
+            "3": {
+              "ja": "合同式、中国剰余定理や床関数和",
+              "en": "Congruences, CRT or floor sums",
+              "modules": [
+                "math",
+                "extra/math/mod_sqrt",
+                "extra/math/rational_approximation"
+              ]
+            },
+            "4": {
+              "ja": "重み付き床関数の高次和",
+              "en": "Higher moments of floor sums",
+              "modules": [
+                "extra/math/floor_sum_square",
+                "extra/math/floor_sum_general"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "combinatorics",
+      "ja": "組合せ数学",
+      "en": "Combinatorics",
+      "groups": [
+        {
+          "id": "counting",
+          "ja": "組合せ数・階乗",
+          "en": "Counting and factorials",
+          "levels": {
+            "2": {
+              "ja": "二項係数とパスカルの漸化式",
+              "en": "Binomial coefficients and Pascal recurrence",
+              "modules": [
+                "extra/math/combination_table",
+                "extra/math/combination"
+              ]
+            },
+            "3": {
+              "ja": "階乗の前処理と法の制約",
+              "en": "Factorial precomputation and modulus constraints",
+              "modules": [
+                "extra/math/factorial",
+                "extra/math/arbitrary_mod_combination"
+              ]
+            }
+          }
+        },
+        {
+          "id": "subset-algebra",
+          "ja": "部分集合変換",
+          "en": "Subset transforms",
+          "levels": {
+            "4": {
+              "ja": "部分集合格子と変換・畳み込み",
+              "en": "Subset lattices, transforms and convolution",
+              "modules": [
+                "extra/math/zeta_transform",
+                "extra/math/bitwise_convolution",
+                "extra/math/subset_convolution"
+              ]
+            },
+            "5": {
+              "ja": "集合級数における形式演算",
+              "en": "Formal operations on set power series",
+              "modules": [
+                "extra/math/exp_of_set_power_series",
+                "extra/math/log_of_set_power_series"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "ja": "数値型・剰余演算",
+      "en": "Numeric types and modular arithmetic",
+      "groups": [
+        {
+          "id": "modular",
+          "ja": "Modint・拡大体",
+          "en": "Modint and extensions",
+          "levels": {
+            "2": {
+              "ja": "法の選択と逆元の存在条件",
+              "en": "Choosing a modulus and conditions for inverses",
+              "modules": [
+                "modint",
+                "extra/math/modint61"
+              ]
+            },
+            "3": {
+              "ja": "剰余表現、対応する法と互換性",
+              "en": "Residue representations, supported moduli and compatibility",
+              "modules": [
+                "extra/math/modint_montgomery",
+                "extra/math/modint_asm",
+                "extra/math/estimate_modint_frac"
+              ]
+            },
+            "4": {
+              "ja": "有限体の二次拡大と基底",
+              "en": "Quadratic field extensions and their basis",
+              "modules": [
+                "extra/math/quadratic_field"
+              ]
+            }
+          }
+        },
+        {
+          "id": "wide-integers",
+          "ja": "拡張整数",
+          "en": "Wide integers",
+          "levels": {
+            "2": {
+              "ja": "整数精度、範囲と変換",
+              "en": "Integer precision, ranges and conversions",
+              "modules": [
+                "extra/math/bigint",
+                "extra/numeric/int128",
+                "extra/numeric/int256",
+                "extra/math/int128"
+              ]
+            }
+          }
+        },
+        {
+          "id": "precision",
+          "ja": "拡張・多倍長実数",
+          "en": "Extended and arbitrary-precision real types",
+          "levels": {
+            "3": {
+              "ja": "浮動小数点の精度と丸め",
+              "en": "Floating-point precision and rounding",
+              "modules": [
+                "extra/numeric/float128",
+                "extra/numeric/float256",
+                "extra/other/decimal_gmp"
+              ]
+            },
+            "4": {
+              "ja": "外部実数型の精度設定と関数",
+              "en": "Precision controls and functions for external numeric types",
+              "modules": [
+                "extra/other/decimal",
+                "extra/other/decimal_mp",
+                "extra/other/decimal_mpfr"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "polynomials",
+      "ja": "畳み込み・多項式",
+      "en": "Convolution and polynomials",
+      "groups": [
+        {
+          "id": "convolution",
+          "ja": "畳み込み・FFT・NTT",
+          "en": "Convolution, FFT and NTT",
+          "levels": {
+            "2": {
+              "ja": "係数列と積の次数",
+              "en": "Coefficient arrays and product degree",
+              "modules": [
+                "convolution"
+              ]
+            },
+            "3": {
+              "ja": "法・誤差・畳み込み対象の違い",
+              "en": "Moduli, error bounds and convolution domains",
+              "modules": [
+                "extra/math/fft",
+                "extra/math/ntt",
+                "extra/math/particular_mod_convolution",
+                "extra/math/arbitrary_mod_convolution",
+                "extra/math/fft2d"
+              ]
+            },
+            "4": {
+              "ja": "CRTの復元範囲、係数体、拡大変換",
+              "en": "CRT reconstruction bounds, coefficient fields or extension transforms",
+              "modules": [
+                "extra/math/convolution_int128",
+                "extra/math/convolution_universal",
+                "extra/math/ntt_quadratic_field"
+              ]
+            }
+          }
+        },
+        {
+          "id": "evaluation",
+          "ja": "評価・補間・シフト",
+          "en": "Evaluation, interpolation and shifts",
+          "levels": {
+            "2": {
+              "ja": "係数と単一点の評価",
+              "en": "Coefficients and single-point evaluation",
+              "modules": [
+                "extra/math/polynomial"
+              ]
+            },
+            "3": {
+              "ja": "標本点の条件と補間",
+              "en": "Sample-point requirements and interpolation",
+              "modules": [
+                "extra/math/lagrange_polynomial",
+                "extra/math/polynomial_interpolation",
+                "extra/math/polynomial_taylor_shift"
+              ]
+            },
+            "4": {
+              "ja": "積木・多点評価・等比点",
+              "en": "Product trees, multipoint evaluation or geometric points",
+              "modules": [
+                "extra/math/subproduct_tree",
+                "extra/math/multipoint_evaluation_slow",
+                "extra/math/multipoint_evaluation",
+                "extra/math/chirp_z"
+              ]
+            }
+          }
+        },
+        {
+          "id": "series",
+          "ja": "形式的べき級数",
+          "en": "Formal power series",
+          "levels": {
+            "3": {
+              "ja": "打ち切りと定数項条件",
+              "en": "Truncation and constant-term conditions",
+              "modules": [
+                "extra/math/formal_power_series",
+                "extra/math/fps",
+                "extra/math/formal_power_series_sqrt"
+              ]
+            },
+            "4": {
+              "ja": "合成の引数順、Newton反復と方程式",
+              "en": "Composition order, Newton iteration and power-series equations",
+              "modules": [
+                "extra/math/composition",
+                "extra/math/composition_kinoshita_li",
+                "extra/math/newton_method",
+                "extra/math/formal_power_series_differential_equation"
+              ]
+            },
+            "5": {
+              "ja": "係数抽出を複数べきへ同時に適用",
+              "en": "Coefficient extraction across multiple powers",
+              "modules": [
+                "extra/math/power_projection"
+              ]
+            }
+          }
+        },
+        {
+          "id": "recurrences",
+          "ja": "漸化式・母関数",
+          "en": "Recurrences and generating functions",
+          "levels": {
+            "4": {
+              "ja": "線形漸化式と有理母関数の係数",
+              "en": "Linear recurrences and rational-series coefficients",
+              "modules": [
+                "extra/math/berlekamp_massey",
+                "extra/math/coef_of_generating_function",
+                "extra/math/kitamasa"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "linear",
+      "ja": "線形代数",
+      "en": "Linear algebra",
+      "groups": [
+        {
+          "id": "matrix",
+          "ja": "行列・線形方程式",
+          "en": "Matrices and linear systems",
+          "levels": {
+            "3": {
+              "ja": "行列積と線形方程式",
+              "en": "Matrix products and linear systems",
+              "modules": [
+                "extra/math/matrix"
+              ]
+            },
+            "4": {
+              "ja": "体上の行列式と特性多項式",
+              "en": "Determinants and characteristic polynomials over fields",
+              "modules": [
+                "extra/math/characteristic_polynomial"
+              ]
+            }
+          }
+        },
+        {
+          "id": "gf2",
+          "ja": "GF(2)・XOR基底",
+          "en": "GF(2) and XOR bases",
+          "levels": {
+            "3": {
+              "ja": "XORを加法とするベクトル空間",
+              "en": "Vector spaces with XOR as addition",
+              "modules": [
+                "extra/math/xor_basis",
+                "extra/math/gaussian_elimination_bit"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "geometry",
+      "ja": "計算幾何",
+      "en": "Computational geometry",
+      "groups": [
+        {
+          "id": "primitives",
+          "ja": "点・直線・円・多角形",
+          "en": "Points, lines, circles and polygons",
+          "levels": {
+            "2": {
+              "ja": "平面座標と向き・交差",
+              "en": "Plane coordinates, orientation and intersections",
+              "modules": [
+                "extra/geometry/geometry",
+                "extra/geometry/geometry_template",
+                "extra/geometry/triangle",
+                "extra/geometry/polygon"
+              ]
+            },
+            "3": {
+              "ja": "距離、接線と数値誤差",
+              "en": "Distances, tangents and numerical tolerance",
+              "modules": [
+                "extra/geometry/tangent"
+              ]
+            }
+          }
+        },
+        {
+          "id": "spatial",
+          "ja": "空間探索・凸集合",
+          "en": "Spatial queries and convex sets",
+          "levels": {
+            "3": {
+              "ja": "最近傍の距離と空間分割",
+              "en": "Nearest-neighbor distance and spatial partitioning",
+              "modules": [
+                "extra/geometry/closest_pair",
+                "extra/structure/kd_tree"
+              ]
+            },
+            "4": {
+              "ja": "多角形や線分の構造、確率的手法",
+              "en": "Polygon/segment structure or randomized geometry",
+              "modules": [
+                "extra/geometry/minimum_enclosing_circle",
+                "extra/geometry/minkowski_sum",
+                "extra/geometry/segment_graph"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "ja": "開発支援・内部機能",
+      "en": "Development and internals",
+      "groups": [
+        {
+          "id": "dev-tools",
+          "ja": "デバッグ・可視化・環境",
+          "en": "Debugging, visualization and environment",
+          "levels": {
+            "1": {
+              "ja": "式と実行時の値の出力",
+              "en": "Printing runtime values and expressions",
+              "modules": [
+                "extra/other/debug"
+              ]
+            },
+            "2": {
+              "ja": "外部ツール・形式・ライブラリの前提",
+              "en": "External tools, formats or library requirements",
+              "modules": [
+                "extra/graph/graphviz",
+                "extra/graph/visualizer",
+                "extra/geometry/visualizer",
+                "extra/other/uncompress"
+              ]
+            }
+          }
+        },
+        {
+          "id": "language",
+          "ja": "Nim構文・型の補助",
+          "en": "Nim syntax and type helpers",
+          "levels": {
+            "2": {
+              "ja": "反復・束縛・初期化のNim構文",
+              "en": "Nim loops, bindings and initialization",
+              "modules": [
+                "extra/other/cfor",
+                "extra/other/curly_init",
+                "extra/other/shadowing",
+                "extra/other/seq_constructors",
+                "extra/other/warlus_operator"
+              ]
+            },
+            "3": {
+              "ja": "汎用型の操作・概念・マクロ",
+              "en": "Generic operations, concepts or metaprogramming",
+              "modules": [
+                "element_concepts",
+                "extra/monoid/monoid",
+                "extra/other/copy_proc",
+                "extra/other/operator",
+                "extra/other/return_type",
+                "extra/other/static_var"
+              ]
+            }
+          }
+        },
+        {
+          "id": "internals",
+          "ja": "内部機能・非公開試作",
+          "en": "Internals and private prototypes",
+          "levels": {
+            "unrated": {
+              "ja": "上位APIの内部処理や非公開試作のため習熟度なし",
+              "en": "Internal helpers or private prototypes without a learning level",
+              "modules": [
+                "extra/header/chaemon_core",
+                "extra/other/tuple_index",
+                "extra/structure/binary_tree_node_utils",
+                "extra/structure/binary_tree_utils",
+                "extra/structure/tree_backends"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "basics",
+      "ja": "基本操作・競プロ支援",
+      "en": "Contest basics",
+      "groups": [
+        {
+          "id": "io",
+          "ja": "入出力・解答",
+          "en": "Input, output and solutions",
+          "levels": {
+            "1": {
+              "ja": "標準入出力と解答の入口",
+              "en": "Standard I/O and solution entry points",
+              "modules": [
+                "header",
+                "extra/other/reader",
+                "extra/other/solution",
+                "extra/header/header",
+                "extra/header/chaemon_header"
+              ]
+            },
+            "2": {
+              "ja": "逐次入力、対話、検証用ストリーム",
+              "en": "Streaming input, interaction or output checks",
+              "modules": [
+                "extra/other/interactive_reader",
+                "extra/other/interactive",
+                "extra/other/special_judge"
+              ]
+            },
+            "3": {
+              "ja": "解答ルーチンの生成と対照実行",
+              "en": "Generated solution routines and reference checks",
+              "modules": [
+                "extra/other/solve_proc"
+              ]
+            }
+          }
+        },
+        {
+          "id": "arrays",
+          "ja": "配列・範囲・基本操作",
+          "en": "Arrays, ranges and operators",
+          "levels": {
+            "1": {
+              "ja": "添字・範囲・集計などの基礎操作",
+              "en": "Indexing, ranges and basic accumulation",
+              "modules": [
+                "rangeutils",
+                "extra/other/sliceutils",
+                "extra/other/seq_array_utils",
+                "extra/other/zip",
+                "extra/other/assignment_operator",
+                "extra/other/direction",
+                "extra/other/inf",
+                "extra/other/divutils",
+                "extra/other/floatutils"
+              ]
+            },
+            "2": {
+              "ja": "コンテナの型や演算規則",
+              "en": "Container types and operation contracts",
+              "modules": [
+                "extra/other/fold",
+                "extra/other/listutils",
+                "extra/other/tuple_indexing",
+                "extra/other/reference",
+                "extra/other/dice"
+              ]
+            }
+          }
+        },
+        {
+          "id": "search",
+          "ja": "探索・列挙・前処理",
+          "en": "Search, enumeration and preprocessing",
+          "levels": {
+            "1": {
+              "ja": "単調な境界の探索",
+              "en": "Searching a monotone boundary",
+              "modules": [
+                "extra/other/binary_search",
+                "extra/other/binary_search_float"
+              ]
+            },
+            "2": {
+              "ja": "順列・組合せ、座標や連続要素の圧縮",
+              "en": "Permutations, combinations and compression",
+              "modules": [
+                "extra/other/itertools",
+                "extra/other/algorithmutils",
+                "extra/algorithm/coordinate_compression",
+                "extra/other/compress",
+                "extra/algorithm/run_length_encoding"
+              ]
+            }
+          }
+        },
+        {
+          "id": "bits",
+          "ja": "ビット・部分集合",
+          "en": "Bits and subsets",
+          "levels": {
+            "2": {
+              "ja": "ビットマスクと部分集合の整数表現",
+              "en": "Integer representations of masks and subsets",
+              "modules": [
+                "extra/bit/bitmask",
+                "extra/other/bitutils"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "tags": {
+    "convolution": [
+      "多項式",
+      "polynomial"
+    ],
+    "extra/math/bitwise_convolution": [
+      "ビット演算",
+      "bitwise"
+    ],
+    "extra/math/subset_convolution": [
+      "多項式",
+      "polynomial"
+    ],
+    "extra/math/min_plus_convolution": [
+      "畳み込み",
+      "convolution"
+    ],
+    "extra/math/kitamasa": [
+      "線形代数",
+      "linear algebra"
+    ],
+    "extra/math/characteristic_polynomial": [
+      "多項式",
+      "polynomial"
+    ],
+    "extra/structure/link_cut_tree": [
+      "データ構造",
+      "data structures"
+    ],
+    "extra/structure/cartesian_tree": [
+      "木",
+      "trees"
+    ],
+    "extra/graph/offline_dynamic_connectivity": [
+      "DSU",
+      "ロールバック",
+      "rollback"
+    ],
+    "extra/graph/hungarian": [
+      "最適化",
+      "optimization"
+    ],
+    "extra/graph/rerooting_dp": [
+      "DP",
+      "グラフ",
+      "graph"
+    ],
+    "extra/graph/dsu_on_tree": [
+      "DP",
+      "グラフ",
+      "graph"
+    ],
+    "extra/structure/kd_tree": [
+      "データ構造",
+      "data structures"
+    ],
+    "extra/dp/edit_distance": [
+      "文字列",
+      "strings"
+    ],
+    "extra/other/random_tree": [
+      "乱択",
+      "randomized"
+    ],
+    "extra/math/quadratic_field": [
+      "畳み込み",
+      "convolution",
+      "NTT"
+    ],
+    "extra/structure/weighted_union_find": [
+      "グラフ",
+      "graphs",
+      "potential DSU"
+    ],
+    "extra/graph/euler_tour": [
+      "グラフ",
+      "graphs"
+    ],
+    "extra/structure/trie": [
+      "データ構造",
+      "data structures"
+    ],
+    "extra/other/itertools": [
+      "組合せ数学",
+      "combinatorics"
+    ],
+    "extra/graph/visualizer": [
+      "グラフ",
+      "graphs"
+    ],
+    "extra/geometry/visualizer": [
+      "計算幾何",
+      "geometry"
+    ],
+    "extra/math/estimate_modint_frac": [
+      "Modint"
+    ],
+    "string": [
+      "パターン照合",
+      "接頭辞一致",
+      "pattern matching",
+      "prefix matching",
+      "Z algorithm"
+    ]
+  }
+}
