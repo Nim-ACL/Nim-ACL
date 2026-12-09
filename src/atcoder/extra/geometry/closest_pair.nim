@@ -2,7 +2,6 @@ when not declared ATCODER_CLOSEST_PAIR_HPP:
   const ATCODER_CLOSEST_PAIR_HPP* = 1
   import std/algorithm
   import atcoder/extra/other/internal_complex
-  import atcoder/extra/other/floatutils
   import atcoder/extra/geometry/geometry_template
 
   proc inplace_merge*[T](v: var seq[T], left, mid, right: int, cmp:proc(a,b:T):bool) =
@@ -24,34 +23,42 @@ when not declared ATCODER_CLOSEST_PAIR_HPP:
   
   # http://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_5_A
   proc closest_pair*[Real](ps: seq[Point[Real]]):Real =
-  #  if ps.len <= 1: throw (0)
-    if ps.len <= 1: assert(false)
+    assert ps.len >= 2
     var ps = ps
     ps.sort() do (x, y:Point[Real]) -> int:
-      if x <~ y: -1
-      elif x >~ y: 1
-      else: 0
+      let byX = cmp(x.re, y.re)
+      if byX != 0: byX else: cmp(x.im, y.im)
   
     proc compare_y(a, b:Point[Real]):bool =
-      return a.im <~ b.im
+      return a.im < b.im
   
     var beet = newSeq[Point[Real]](ps.len)
-    let INF = 1e+100
   
     proc rec(left, right:int):Real =
-      if right - left <= 1: return INF
-      let mid = (left + right) shr 1
+      let count = right - left
+      if count <= 3:
+        # Every recursive call has at least two points. Return an actual
+        # pair distance and leave this slice sorted by y for the merge.
+        result = abs(ps[left] - ps[left + 1])
+        if count == 3:
+          result = min(result, abs(ps[left] - ps[left + 2]))
+          result = min(result, abs(ps[left + 1] - ps[left + 2]))
+        for i in left + 1 ..< right:
+          var j = i
+          while j > left and compare_y(ps[j], ps[j - 1]):
+            swap(ps[j], ps[j - 1])
+            dec j
+        return
+      let mid = left + (count shr 1)
       let x = ps[mid].re
       result = min(rec(left, mid), rec(mid, right))
-      # TODO
-  #    inplace_merge(begin(ps) + left, begin(ps) + mid, begin(ps) + right, compare_y);
       ps.inplace_merge(left, mid, right, compare_y)
       var p = 0;
       for i in left..<right:
-        if abs(ps[i].re - x) >=~ result: continue
+        if abs(ps[i].re - x) >= result: continue
         for j in 0..<p:
           let luz = ps[i] - beet[p - j - 1]
-          if luz.im >=~ result: break
+          if luz.im >= result: break
           result = min(result, abs(luz))
         beet[p] = ps[i];
         p += 1
