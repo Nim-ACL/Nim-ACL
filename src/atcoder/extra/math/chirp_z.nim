@@ -1,7 +1,7 @@
 when not declared ATCODER_CHIRPZ_HPP:
   const ATCODER_CHIRPZ_HPP* = 1
   import atcoder/extra/math/formal_power_series
-  import std/sequtils
+  import std/[algorithm, sequtils]
   # f(A W^0), f(A W^1), ..., f(A W^{N-1}) を返す
   proc ChirpZ*[mint](f:FormalPowerSeries[mint], W: mint, N: int, A: mint): FormalPowerSeries[mint] =
     mixin init, inv
