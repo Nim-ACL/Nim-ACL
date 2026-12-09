@@ -34,8 +34,7 @@ when not declared ATCODER_EXTRA_GRAPH_MAXFLOW_LOWERBOUND_HPP:
     if not self.built:
       self.build()
       self.built = true
-    var ret = self.flow.flow(self.X, self.Y)
-    echo "base: ", ret
+    let ret = self.flow.flow(self.X, self.Y)
     return ret >= self.sum
   
   proc can_flow*[Cap](self: var MaxFlowLowerBound[Cap], s, t:int):bool =
