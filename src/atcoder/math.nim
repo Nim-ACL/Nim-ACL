@@ -4,20 +4,31 @@ when not declared ATCODER_MATH_HPP:
   import atcoder/internal_math
   import std/math as math_lib_of_math
 
+  # The Barrett path multiplies in a single uint. Large moduli need the
+  # full product before reduction, like calc_mul in internal_math.
+  proc powModWideMul(a, b, m: uint): uint {.importcpp: "((unsigned __int128)(#) * (#) % (#))", nodecl.}
+
   proc pow_mod*(x,n,m:int):int =
     assert 0 <= n and 1 <= m
     if m == 1: return 0
-    let bt = initBarrett(m.uint)
     var
       r = 1.uint
       y = x.floorMod(m).uint
       n = n
-    while n != 0:
-      if (n and 1) != 0: r = bt.mul(r, y)
-      y = bt.mul(y, y)
-      n = n shr 1
+    template raisePower(multiply: untyped) =
+      while n != 0:
+        if (n and 1) != 0: r = multiply(r, y)
+        y = multiply(y, y)
+        n = n shr 1
+    if m.uint <= uint32.high.uint:
+      let bt = initBarrett(m.uint)
+      template multiplySmall(a,b: uint): uint = bt.mul(a,b)
+      raisePower(multiplySmall)
+    else:
+      template multiplyWide(a,b: uint): uint = powModWideMul(a,b,m.uint)
+      raisePower(multiplyWide)
     return r.int
-  
+
   proc inv_mod*(x, m:int):int =
     assert 1 <= m
     let z = inv_gcd(x, m)
