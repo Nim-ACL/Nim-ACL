@@ -42,16 +42,19 @@ when not declared ATCODER_MULTIPRECISION_HPP:
     bigint(neg:n, dat:d)
   
   proc initbigint*(x:SomeInteger): bigint =
-    var
-      neg = false
-      dat = newSeq[int32]()
-      x = x
+    var magnitude: uint64
     when x is SomeSignedInt:
-      if x < 0:
-        neg = true
-        x = -x
-    while x != 0: dat.add(int32(x mod D)); x = x div D
-    return bigint(neg: neg, dat:dat)
+      result.neg = x < 0
+      if result.neg:
+        # Negate only after stepping away from the minimum signed value.
+        magnitude = uint64(-(int64(x) + 1)) + 1'u64
+      else:
+        magnitude = uint64(x)
+    else:
+      magnitude = uint64(x)
+    while magnitude != 0:
+      result.dat.add(int32(magnitude mod uint64(D)))
+      magnitude = magnitude div uint64(D)
   
   proc initbigint*(S:string):bigint =
     assert S.len > 0
