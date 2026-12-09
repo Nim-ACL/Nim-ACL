@@ -468,8 +468,10 @@ when not declared ATCODER_MULTIPRECISION_HPP:
   ##  return a * powl(10, b);
   ##}
   proc to_int*(self: bigint):int =
-    var res = inner_to_int(self.dat)
-    return if self.neg: -res else: res
+    if not self.neg: return inner_to_int(self.dat)
+    # Accumulate the negative prefixes, since abs(int.low) cannot fit.
+    for i in countdown(self.dat.len - 1, 0):
+      result = result * D - int(self.dat[i])
   proc to_i128*(self: bigint): Int128 =
     var res = inner_to_int128(self.dat)
     return if self.neg: -res else: res
