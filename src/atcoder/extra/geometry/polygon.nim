@@ -54,8 +54,13 @@ when not declared ATCODER_POLYGON_HPP:
       let
         now = U[i]
         nxt = U[(i + 1) mod U.len]
-      if ccw(l.a, l.b, now) != CCWState.CLOCKWISE: result.add(now)
-      if ccw(l.a, l.b, now).int * ccw(l.a, l.b, nxt).int < 0:
+        side = ccw(l.a, l.b, now)
+        nextSide = ccw(l.a, l.b, nxt)
+      if side != CCWState.CLOCKWISE: result.add(now)
+      # All three collinear states belong to the cut line. Only strictly
+      # opposite sides produce an intersection in the interior of an edge.
+      if (side == CCWState.CLOCKWISE and nextSide == CCWState.COUNTER_CLOCKWISE) or
+          (side == CCWState.COUNTER_CLOCKWISE and nextSide == CCWState.CLOCKWISE):
         result.add(crosspoint(initLine(now, nxt), l))
   
   # http://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_4_B
