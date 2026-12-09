@@ -32,6 +32,8 @@ when not declared ATCODER_RANDOM_TREE_HPP:
       next = true
     while next:
       yield pruefer_decode(code)
+      if code.len == 0:
+        break
       for i in 0 ..< code.len:
         if code[i] < n - 1:
           code[i].inc
