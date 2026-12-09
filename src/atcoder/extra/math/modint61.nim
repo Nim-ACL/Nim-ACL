@@ -6,7 +6,7 @@ when not declared ATCODER_MODINT61_HPP:
   type modint61* = object
     val: uint
   proc init*(_: typedesc[modint61], x:uint32):modint61 = modint61(val: x)
-  proc init*(_: typedesc[modint61], x:uint64):modint61 = modint61(val: x mod MOD)
+  proc init*(_: typedesc[modint61], x:uint64):modint61 = modint61(val: uint(x mod uint64(MOD)))
   proc init*(_: typedesc[modint61], x:int32):modint61 =
     modint61(val: uint(if x < 0: x + int(MOD) else: x))
   proc init*(_: typedesc[modint61], x:int):modint61 =
@@ -61,5 +61,5 @@ when not declared ATCODER_MODINT61_HPP:
     while n > 0:
       if (n and 1) != 0: result *= mul
       mul *= mul; n = n shr 1
-  proc `$`*(self: modint61):string = $(self.val)
+  proc `$`*(self: modint61):string = $(uint64(self.val))
 
