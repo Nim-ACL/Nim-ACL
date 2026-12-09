@@ -194,6 +194,8 @@ trap nacl_finish EXIT
     tests/test_extra_universal_segtree_stress.nim
     tests/test_dsu.nim
     tests/test_fenwicktree.nim
+    tests/test_fenwick_reinit_contract.nim
+    tests/test_fenwick_reinit_custom_type.nim
     tests/test_bigint_to_int_contract.nim
     tests/test_bigint_native_constructor_contract.nim
     tests/test_bigint_ntt_multiplication.nim
