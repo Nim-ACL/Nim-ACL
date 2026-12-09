@@ -1,6 +1,6 @@
 # 等比点での多項式評価（Chirp Z）
 
-> v0.5.3では単独import時に必要な名前が解決されない場合があります。通常の多点評価を選べる場合は [多点評価](multipoint_evaluation_slow.html) を参照してください。
+> v0.5.3では単独importで必要な名前が解決されない場合があります。[master の修正コミット](https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4)ではimportを修復しました。Nim 1.6.20 ORCでの別の既知誤答は下記を参照してください。
 
 多項式 f と初項 A、公比 W から、f(A)、f(AW)、…、f(AW^(N−1)) を順に求めます。評価点が等比数列のときに使います。
 

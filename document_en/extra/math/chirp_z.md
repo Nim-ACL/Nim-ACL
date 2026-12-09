@@ -1,6 +1,6 @@
 # Polynomial evaluation at geometric points (Chirp Z)
 
-> In v0.5.3 a standalone import can leave a required name unresolved. See [multipoint evaluation](multipoint_evaluation_slow.html) for the general problem.
+> A standalone import can fail on v0.5.3. The import is fixed in [the master fix](https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4). The separate incorrect-result case on Nim 1.6.20 with ORC is described below.
 
 Given a polynomial f, first point A, and ratio W, evaluate f(A), f(AW), …, f(AW^(N−1)) in that order.
 
