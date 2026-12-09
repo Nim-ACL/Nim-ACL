@@ -194,6 +194,9 @@ trap nacl_finish EXIT
     tests/test_extra_universal_segtree_stress.nim
     tests/test_dsu.nim
     tests/test_fenwicktree.nim
+    tests/test_itertools_distinct_ordinal.nim
+    tests/test_itertools_ordinal_boundary.nim
+    tests/test_itertools_ordinal_high.nim
     tests/test_chirp_z_regression.nim
     tests/test_maxflow_lowerbound_silent.nim
     tests/test_segtree.nim

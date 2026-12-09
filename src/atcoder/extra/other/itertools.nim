@@ -198,6 +198,8 @@ when not declared ATCODER_EXTRA_OTHER_ITERTOOLS_HPP:
 
     for value in pool:
       result.pool.add(value)
+      if pool.b <= value:
+        break
 
   iterator items*[T](
       power: CartesianPower[T]
