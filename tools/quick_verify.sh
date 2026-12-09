@@ -194,6 +194,9 @@ trap nacl_finish EXIT
     tests/test_extra_universal_segtree_stress.nim
     tests/test_dsu.nim
     tests/test_fenwicktree.nim
+    tests/test_zeta_transform_contract.nim
+    tests/test_zeta_transform_oracle.nim
+    tests/test_zeta_transform_ownership.nim
     tests/test_itertools_distinct_ordinal.nim
     tests/test_itertools_ordinal_boundary.nim
     tests/test_itertools_ordinal_high.nim
