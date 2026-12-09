@@ -13,8 +13,12 @@ when not declared ATCODER_FENWICKTREE_HPP:
   proc init*(self:typedesc[FenwickTree], n:int):auto =
     return self(len:n, data:newSeqWith(n, self.U(0)))
   proc init*(self:var FenwickTree, n:int) =
+    if n < 0:
+      raise newException(RangeDefect, "Fenwick tree length must be nonnegative")
     if self.data.len < n: self.data.setLen(n)
-    self.data.fill(0, n - 1, self.U(0))
+    let zero = self.U(0)
+    for i in 0 ..< n:
+      self.data[i] = zero
     self.len = n
 
   template FenwickTreeType*(T:typedesc):typedesc[FenwickTree] =
