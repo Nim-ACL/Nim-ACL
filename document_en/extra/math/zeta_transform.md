@@ -2,11 +2,10 @@
 
 Aggregate values over subsets or supersets and undo that transform.
 
-> The current baseline fails during import on Nim 2.2.4/2.2.10 while checking a default callback. This example ran on Nim 1.6.20. Explicit callbacks do not bypass the newer-version failure. No implementation repair has been adopted.
+> On v0.5.3 the default callback fails type checking on Nim 2.2.4 and 2.2.10. This was corrected in [the master fix](https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4).
 
 ## Minimal example
 
-> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 2.2.4, 2.2.10. It ran with Nim 1.6.20 (C++, ORC, checks enabled).
 
 ```nim
 import std/sequtils

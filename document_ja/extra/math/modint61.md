@@ -4,7 +4,7 @@
 
 ## 最小例
 
-> **Nim版・構成による制約** v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。
+> v0.5.3ではNim 1.6.20の型変換に失敗します。[master の修正コミット](https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4)ではNim 1.6.20／2.2.4／2.2.10で対象例が通ります。
 
 ```nim
 import atcoder/extra/math/modint61 as mersenne
