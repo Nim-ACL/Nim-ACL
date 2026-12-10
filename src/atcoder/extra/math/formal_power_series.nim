@@ -217,7 +217,7 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
     parseStmt(fmt"""let {a.repr} = if {a.repr} == -1: {b.repr} else: {a.repr}""")
   proc shrink*[T](self: var FormalPowerSeries[T]) =
     while self.len > 0 and EQUAL(self[^1], T(0)): discard self.pop()
-  proc resize*[T](self: var FormalPowerSeries[T], n:int, v = T.init(0)) =
+  proc resize*[T](self: var FormalPowerSeries[T], n:int, v:T = T.init(0)) =
     mixin setLen
     let l = self.len
     self.setLen(n)
