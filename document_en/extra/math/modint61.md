@@ -4,7 +4,7 @@ Add, subtract, multiply and invert residues modulo the fixed Mersenne prime 2^61
 
 ## Minimal example
 
-> **Nim version or configuration restriction** The v0.5.3 check failed with Nim 1.6.20. It ran with Nim 2.2.4, 2.2.10 (C++, ORC, checks enabled).
+> The integer conversion fails on Nim 1.6.20 with v0.5.3. The example passes on Nim 1.6.20, 2.2.4 and 2.2.10 with [the master fix](https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4).
 
 ```nim
 import atcoder/extra/math/modint61 as mersenne

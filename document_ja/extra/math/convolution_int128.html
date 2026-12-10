@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>整数畳み込みの128ビット出力（既知の誤答あり）</title>
+  <title>整数畳み込みの128ビット出力</title>
   <link rel="stylesheet" href="../../lib/main.css">
   <link rel="stylesheet" href="../../lib/catalog.css">
   <script defer src="../../lib/catalog.js"></script>
@@ -75,12 +75,12 @@
   </header>
   <main id="content">
 <span class="legacy-reference-anchor" id="convolution_int128" aria-hidden="true"></span>
-<h1 id="128">整数畳み込みの128ビット出力（既知の誤答あり）</h1>
+<h1 id="128">整数畳み込みの128ビット出力</h1>
 <p><code>convolution_int128</code> は通常の整数列を受け取り、3つの法での畳み込みを合わせて <code>seq[Int128]</code> を返す実装です。入力は任意の128ビット整数列ではありません。</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h2 id="_1">誤答の再現</h2>
 <blockquote>
-<p><strong>既知の不具合の再現</strong> v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。 係数が符号付き64ビットに収まる場合は <a href="../../convolution.html">convolution_ll</a> を使えます。</p>
+<p>この例はv0.5.3で誤答を再現し、<a href="https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4" target="_blank" rel="noopener">master の修正コミット</a>では正答します。</p>
 </blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">convolution_int128</span>
 <span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">numeric</span><span class="tok-operator">/</span><span class="tok-identifier">int128</span>
@@ -92,12 +92,12 @@
 </code></pre>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
 <h2 id="_2">仕様と使い分け</h2>
-<p>下の正の小整数例でも正解 <code>@[8, 22, 15]</code> と一致しません。Nim 1.6.20／2.2.4／2.2.10で再現しました。空入力では空列を返します。非空の場合は3回の畳み込みと出力長に比例する復元処理を行います。結果が符号付き64ビット範囲に収まるなら <a href="../../convolution.html">convolution_ll</a> を使えます。</p>
+<p>空入力では空列を返します。非空の場合は3回の畳み込みと出力長に比例する復元処理を行います。結果が符号付き64ビット範囲に収まるなら <a href="../../convolution.html">convolution_ll</a> を使えます。</p>
 <span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="_3">修正候補の保証範囲</h2>
-<p>修正候補が扱える真の係数の範囲は、三つの法の積をMとして −⌊M/2⌋〜⌊M/2⌋ です。Mは59501818244292734739283969です。Int128の全範囲とは異なります。非負入力でも、真の係数が上限を超える場合には負の代表元を返し得ます。係数が範囲内かは復元結果から検出できません。各入力の絶対値上限をA、Bとしたとき、短い方の長さにAとBを掛けた値が⌊M/2⌋以下なら十分です。検証した候補は統合前です。</p>
+<p>修正版が扱える真の係数の範囲は、三つの法の積をMとして −⌊M/2⌋〜⌊M/2⌋ です。Mは59501818244292734739283969です。Int128の全範囲とは異なります。非負入力でも、真の係数が上限を超える場合には負の代表元を返し得ます。係数が範囲内かは復元結果から検出できません。各入力の絶対値上限をA、Bとしたとき、短い方の長さにAとBを掛けた値が⌊M/2⌋以下なら十分です。</p>
 <p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="../../convolution.html">標準畳み込み</a></p>
   </main>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Integer convolution with 128-bit output (known incorrect results)</title>
+  <title>Integer convolution with 128-bit output</title>
   <link rel="stylesheet" href="../../lib/main.css">
   <link rel="stylesheet" href="../../lib/catalog.css">
   <script defer src="../../lib/catalog.js"></script>
@@ -74,17 +74,18 @@
     <nav aria-label="Documentation"><a href="../../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
   <main id="content">
+<span class="legacy-reference-anchor" id="integer-convolution-with-128-bit-output-known-incorrect-results" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="convolution-int128" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="detailed-reference-japanese" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="convolution_int128" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
-<h1 id="integer-convolution-with-128-bit-output-known-incorrect-results">Integer convolution with 128-bit output (known incorrect results)</h1>
+<h1 id="integer-convolution-with-128-bit-output">Integer convolution with 128-bit output</h1>
 <p><code>convolution_int128</code> accepts ordinary integer sequences and combines convolution results from three moduli into <code>seq[Int128]</code>.</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
 <h2 id="incorrect-result-reproducer">Incorrect-result reproducer</h2>
 <blockquote>
-<p><strong>Known library failure</strong> The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10. Use <a href="../../convolution.html">convolution_ll</a> if the coefficients fit in signed 64 bits.</p>
+<p>This example reproduces an incorrect result on v0.5.3 and returns the expected result with <a href="https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4" target="_blank" rel="noopener">the master fix</a>.</p>
 </blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">convolution_int128</span>
 <span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">numeric</span><span class="tok-operator">/</span><span class="tok-identifier">int128</span>
@@ -99,12 +100,12 @@
 <span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h2 id="contract-and-alternatives">Contract and alternatives</h2>
-<p>Even this small positive example disagrees with the expected <code>@[8, 22, 15]</code> on Nim 1.6.20, 2.2.4 and 2.2.10. An empty input returns an empty sequence. Other inputs require three convolutions and a reconstruction pass linear in output length. Use <a href="../../convolution.html">convolution_ll</a> when all outputs fit in signed 64 bits.</p>
+<p>An empty input returns an empty sequence. Other inputs require three convolutions and a reconstruction pass linear in output length. Use <a href="../../convolution.html">convolution_ll</a> when all outputs fit in signed 64 bits.</p>
 <span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="range-of-the-proposed-correction">Range of the proposed correction</h2>
-<p>The candidate requires each true coefficient to lie between −⌊M/2⌋ and ⌊M/2⌋, where M = 59501818244292734739283969 is the product of the three moduli. This range is narrower than Int128. Even nonnegative inputs can give a negative representative when the true coefficient exceeds the bound. The reconstructed value cannot detect that violation. A sufficient bound is the shorter sequence length times the two maximum coefficient magnitudes. The verified candidate is awaiting integration.</p>
+<p>The corrected implementation requires each true coefficient to lie between −⌊M/2⌋ and ⌊M/2⌋, where M = 59501818244292734739283969 is the product of the three moduli. This range is narrower than Int128. Even nonnegative inputs can give a negative representative when the true coefficient exceeds the bound. The reconstructed value cannot detect that violation. A sufficient bound is the shorter sequence length times the two maximum coefficient magnitudes.</p>
 <p>The related reference below may have different prerequisites or a different API. <a href="../../convolution.html">standard convolution</a></p>
   </main>
 </body>

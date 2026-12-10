@@ -260,7 +260,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h2 id="_1">最小例</h2>
 <blockquote>
-<p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
+<p>v0.5.3ではNim 1.6.20の型変換に失敗します。<a href="https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4" target="_blank" rel="noopener">master の修正コミット</a>ではNim 1.6.20／2.2.4／2.2.10で対象例が通ります。</p>
 </blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">modint61</span> <span class="tok-keyword">as</span> <span class="tok-identifier">mersenne</span>
 <span class="tok-keyword">type</span> <span class="tok-identifier">Mint61</span> <span class="tok-operator">=</span> <span class="tok-identifier">mersenne</span><span class="tok-operator">.</span><span class="tok-identifier">modint61</span>

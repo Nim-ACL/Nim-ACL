@@ -267,7 +267,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h2 id="_2">仕様と使い分け</h2>
-<p>十進文字列は <code>initBigInt</code>、出力は <code>$</code>、算術は通常の演算子を使います。内部では基数10⁹の桁列を持ち、加減算は桁数に比例します。小さい乗算は桁同士の積を使い、両方が128内部桁を超える乗算は、既知の誤答がある <a href="convolution_int128.html">Convolution Int128</a> を通ります。下の例で確認したのは短い桁列の演算です。ビット幅が確定している場合は <a href="../numeric/int128.html">Int128</a> も参照してください。</p>
+<p>十進文字列は <code>initBigInt</code>、出力は <code>$</code>、算術は通常の演算子を使います。内部では基数10⁹の桁列を持ち、加減算は桁数に比例します。小さい乗算は桁同士の積を使い、両方が128内部桁を超える乗算は、<a href="convolution_int128.html">Convolution Int128</a> を通ります。大桁乗算のv0.5.3での誤答とネイティブ整数境界の不具合は<a href="https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4" target="_blank" rel="noopener">master の修正コミット</a>で修復されました。Expanderのplain/embedには既知の制約があり、bundleを使用してください。下の例で確認したのは短い桁列の演算です。ビット幅が確定している場合は <a href="../numeric/int128.html">Int128</a> も参照してください。</p>
   </main>
 </body>
 </html>
