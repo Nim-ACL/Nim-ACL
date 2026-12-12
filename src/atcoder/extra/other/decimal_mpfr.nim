@@ -428,7 +428,9 @@ proc pow*(s, z: cmpfr): cmpfr = # s^z
 proc sqrt*(z: cmpfr): cmpfr =
   let a = z.abs()
   let half = half()
-  cmpfr(re: sqrt((a+z.re) * half), im: sqrt((a-z.re) * half) * sign(z.im).float)
+  result = cmpfr(re: sqrt((a+z.re) * half), im: sqrt((a-z.re) * half))
+  if sign(z.im) != 0:
+    discard mpfr_neg(result.im, result.im, mpfr_rand)
 
 proc log*(z: cmpfr): cmpfr = cmpfr(re: z.abs.log, im: z.arg)
 proc exp*(z: cmpfr): cmpfr = cmpfr(re: e(), im: 0.itom).pow(z)
