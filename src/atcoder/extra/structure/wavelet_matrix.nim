@@ -11,6 +11,14 @@ when not declared ATCODER_WAVELET_MATRIX_HPP:
     matrix*: array[MAXLOG, SuccinctIndexableDictionary]
     mid*: array[MAXLOG, int]
 
+  func waveletOrderKey[T](value: T, width: static[int]): T {.inline.} =
+    # At full signed width, toggling the sign bit maps signed order to
+    # lexicographic bit order. Applying the same operation decodes the value.
+    when T is SomeSignedInt and width == sizeof(T) * 8:
+      value xor low(T)
+    else:
+      value
+
   proc initWaveletMatrix*[T](v: seq[T], MAXLOG: static[int]): WaveletMatrix[T, MAXLOG] =
     var v = v
     result.len = v.len
@@ -26,8 +34,14 @@ when not declared ATCODER_WAVELET_MATRIX_HPP:
         left = 0
         right = 0
 
+      when T is SomeSignedInt and MAXLOG == sizeof(T) * 8:
+        let flip = level == MAXLOG - 1
+
       for i in 0..<v.len:
-        if (((v[i] shr level) and 1) != 0):
+        var bit = ((v[i] shr level) and 1) != 0
+        when T is SomeSignedInt and MAXLOG == sizeof(T) * 8:
+          bit = bit xor flip
+        if bit:
           result.matrix[level].set(i)
           r[right] = v[i]
           right.inc
@@ -68,6 +82,8 @@ when not declared ATCODER_WAVELET_MATRIX_HPP:
 
       k = self.matrix[level].rank(f, k) + self.mid[level] * f.int
 
+    result = waveletOrderKey(result, self.MAXLOG)
+
   proc `[]`*(self: WaveletMatrix, k: int): self.T =
     self.access(k)
 
@@ -82,8 +98,9 @@ when not declared ATCODER_WAVELET_MATRIX_HPP:
       l = 0
       r = r
 
+    let key = waveletOrderKey(x, self.MAXLOG)
     for level in countdown(self.MAXLOG - 1, 0):
-      (l, r) = self.succ(((x shr level) and 1) != 0, l ..< r, level)
+      (l, r) = self.succ(((key shr level) and 1) != 0, l ..< r, level)
 
     return r - l
 
@@ -105,6 +122,8 @@ when not declared ATCODER_WAVELET_MATRIX_HPP:
 
       (l, r) = self.succ(f, l ..< r, level)
 
+    result = waveletOrderKey(result, self.MAXLOG)
+
   proc kth_largest*(self: WaveletMatrix, p: Slice[int], k: int): self.T =
     let (l, r) = p.halfOpenEndpoints
     assert 0 <= k and k < r - l
@@ -121,9 +140,10 @@ when not declared ATCODER_WAVELET_MATRIX_HPP:
       if (upper shr self.MAXLOG) != self.T(0): return r - l
 
     result = 0
+    let key = waveletOrderKey(upper, self.MAXLOG)
 
     for level in countdown(self.MAXLOG - 1, 0):
-      let f = (((upper shr level) and 1) != 0)
+      let f = (((key shr level) and 1) != 0)
 
       if f:
         result += self.matrix[level].rank(false, r) - self.matrix[level].rank(false, l)
