@@ -36,3 +36,5 @@ doAssert fw[0 ..< ^0] == 8
 ## 既存の検証問題
 
 @{example.fenwick_practice}
+
+`init(0)` は既存の木を長さ0に初期化します。

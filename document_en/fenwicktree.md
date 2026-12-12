@@ -36,3 +36,5 @@ For assignments or general folds use Segment Tree; for range updates use Lazy Se
 ## Existing verification example
 
 @{example.fenwick_practice}
+
+`init(0)` resets an existing tree to an empty one.
