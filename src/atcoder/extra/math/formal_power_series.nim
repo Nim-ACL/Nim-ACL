@@ -9,10 +9,11 @@ when not declared ATCODER_FORMAL_POWER_SERIES:
   type FPS*[T:FieldElem] = FormalPowerSeries[T]
 
   proc toStr*[T](f:FormalPowerSeries[T]): string {.inline.} =
-    var s:seq[int]
-    for i in f.len:
-      s.add $(f[i]) & " x^" & i
-    return s.join("+")
+    for i, coefficient in f:
+      if i > 0: result.add '+'
+      result.add $coefficient
+      result.add " x^"
+      result.add $i
   type hasFFTC* = concept x, var v, type T
     fft(@[v])
 
