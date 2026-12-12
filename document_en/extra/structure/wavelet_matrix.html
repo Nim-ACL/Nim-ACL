@@ -291,7 +291,7 @@ pre.nim-line-numbers .code-line::before {
 <li><code>range_freq(l ..&lt; r, upper)</code>: counts values <code>&lt; upper</code> in <code>v[l ..&lt; r]</code></li>
 <li><code>range_freq(l ..&lt; r, lower, upper)</code>: counts values <code>lower &lt;= x &lt; upper</code></li>
 </ul>
-<p>For raw matrices, use nonnegative values that fit in MAXLOG bits. Full-width signed keys containing negatives are ordered by their bit patterns. Use the compressed matrix for signed numeric order. The updated range counts handle thresholds outside the stored value range, including an upper bound above the largest compressed key. Raw rank also accepts narrow unsigned types such as <code>uint8</code>. These fixes are absent from the v0.5.3 tag.</p>
+<p>With a signed integer type and <code>MAXLOG == sizeof(T) * 8</code>, the full range is ordered numerically. The top level in <code>matrix</code> stores the inverted sign bit. Access and order statistics return the original values. Narrower raw matrices require nonnegative values that fit in the specified width. Use the compressed matrix for negative values with a narrower width. Range counts accept thresholds outside the stored range, and raw rank supports narrow unsigned types such as <code>uint8</code>. These fixes are absent from the v0.5.3 tag.</p>
 <h2 id="example">Example</h2>
 <!-- nim-line-numbers -->
 
