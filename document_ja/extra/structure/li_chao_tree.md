@@ -43,6 +43,8 @@ proc query[T](cht: LiChaoTree[T], k: int): T
 
 <!-- nim-line-numbers -->
 ~~~nim
+import atcoder/extra/structure/li_chao_tree
+
 const INF = int.high div 4
 
 var cht = initLiChaoTree[int](@[0, 1, 2, 3, 4, 5], INF)
@@ -59,6 +61,8 @@ doAssert cht.query(5) == 5
 
 <!-- nim-line-numbers -->
 ~~~nim
+import atcoder/extra/structure/li_chao_tree
+
 const INF = int.high div 4
 var cht = initLiChaoTree[int](@[0, 1, 2, 3, 4, 5], INF)
 
