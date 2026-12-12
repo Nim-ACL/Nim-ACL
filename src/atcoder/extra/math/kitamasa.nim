@@ -17,9 +17,11 @@ when not declared ATCODER_KITAMASA_HPP:
     a[1] = 1
     while k > 0:
       if k mod 2 == 1:
-        p = p * a mod c
+        let product = p * a
+        p = product mod c
       k = k div 2
-      a = a * a mod c
+      let square = a * a
+      a = square mod c
     result = M.initVector(n)
     block:
       var b = b
