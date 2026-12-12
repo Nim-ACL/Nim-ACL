@@ -73,18 +73,18 @@ when not declared ATCODER_QUADRATIC_FIELD_HPP:
   proc `*=`*(x: var QF, y: SomeInteger) = x *= QF.init(y)
   proc `/=`*(x: var QF, y: SomeInteger) = x /= QF.init(y)
 
-  proc `+`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) + y
-  proc `+`*[T;d:static[int]](x:QF[T, d], y:T):QF = x + QF.init(y)
-  proc `-`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) - y
-  proc `-`*[T;d:static[int]](x:QF[T, d], y:T):QF = x - QF.init(y)
-  proc `*`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) * y
-  proc `*`*[T;d:static[int]](x:QF[T, d], y:T):QF = x * QF.init(y)
-  proc `/`*[T;d:static[int]](x:T, y:QF[T, d]):QF = QF.init(x) / y
-  proc `/`*[T;d:static[int]](x:QF[T, d], y:T):QF = x / QF.init(y)
-  proc `+=`*[T;d:static[int]](x: var QF[T, d], y: T) = x += QF.init(y)
-  proc `-=`*[T;d:static[int]](x: var QF[T, d], y: T) = x -= QF.init(y)
-  proc `*=`*[T;d:static[int]](x: var QF[T, d], y: T) = x *= QF.init(y)
-  proc `/=`*[T;d:static[int]](x: var QF[T, d], y: T) = x /= QF.init(y)
+  proc `+`*[T;d:static[int]](x:T, y:QF[T, d]):QF[T, d] = QF[T, d].init(x) + y
+  proc `+`*[T;d:static[int]](x:QF[T, d], y:T):QF[T, d] = x + QF[T, d].init(y)
+  proc `-`*[T;d:static[int]](x:T, y:QF[T, d]):QF[T, d] = QF[T, d].init(x) - y
+  proc `-`*[T;d:static[int]](x:QF[T, d], y:T):QF[T, d] = x - QF[T, d].init(y)
+  proc `*`*[T;d:static[int]](x:T, y:QF[T, d]):QF[T, d] = QF[T, d].init(x) * y
+  proc `*`*[T;d:static[int]](x:QF[T, d], y:T):QF[T, d] = x * QF[T, d].init(y)
+  proc `/`*[T;d:static[int]](x:T, y:QF[T, d]):QF[T, d] = QF[T, d].init(x) / y
+  proc `/`*[T;d:static[int]](x:QF[T, d], y:T):QF[T, d] = x / QF[T, d].init(y)
+  proc `+=`*[T;d:static[int]](x: var QF[T, d], y: T) = x += QF[T, d].init(y)
+  proc `-=`*[T;d:static[int]](x: var QF[T, d], y: T) = x -= QF[T, d].init(y)
+  proc `*=`*[T;d:static[int]](x: var QF[T, d], y: T) = x *= QF[T, d].init(y)
+  proc `/=`*[T;d:static[int]](x: var QF[T, d], y: T) = x /= QF[T, d].init(y)
 
 
   when NimMajor == 1:
