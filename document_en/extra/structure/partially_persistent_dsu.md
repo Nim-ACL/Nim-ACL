@@ -29,9 +29,9 @@ Creates a partially persistent DSU with `n` vertices.
 ~~~nim
 proc merge(uf: var PartiallyPersistentDSU, t, x, y: int): bool
 
-proc leader(uf: var PartiallyPersistentDSU, t, x: int): int
-proc same(uf: var PartiallyPersistentDSU, t, x, y: int): bool
-proc size(uf: var PartiallyPersistentDSU, t, x: int): int
+proc leader(uf: PartiallyPersistentDSU, t, x: int): int
+proc same(uf: PartiallyPersistentDSU, t, x, y: int): bool
+proc size(uf: PartiallyPersistentDSU, t, x: int): int
 ~~~
 
 - `merge(t, x, y)` merges `x` and `y` at time `t`.
@@ -43,6 +43,8 @@ proc size(uf: var PartiallyPersistentDSU, t, x: int): int
 
 <!-- nim-line-numbers -->
 ~~~nim
+import atcoder/extra/structure/partially_persistent_dsu
+
 var uf = initPartiallyPersistentDSU(4)
 
 discard uf.merge(1, 0, 1)
@@ -56,16 +58,19 @@ doAssert uf.same(3, 0, 2) == true
 doAssert uf.size(0, 0) == 1
 doAssert uf.size(1, 0) == 2
 doAssert uf.size(3, 0) == 3
+discard uf.merge(high(int), 2, 3)
+doAssert uf.size(high(int) - 1, 0) == 3
+doAssert uf.size(high(int), 0) == 4
 ~~~
 
 ## Constraints
 
-Timestamps passed to `merge` are normally expected to be monotonically increasing.
+Pass nondecreasing timestamps to `merge`. Several merges may share a timestamp. A query at that timestamp includes the merges already made at that time. The full `int` range, including `low(int)` and `high(int)`, is supported.
 
 ## Complexity
 
-- `merge`: almost `O(α(n))`
-- `leader`, `same`: almost `O(α(n))`
+- `merge`: `O(log n)` worst case
+- `leader`, `same`: `O(log n)` worst case
 - `size`: `O(log n)`
 
 [Choosing how to query changing graphs and past connectivity](../../guide/trees.html)
