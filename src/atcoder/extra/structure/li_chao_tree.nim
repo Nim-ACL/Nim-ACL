@@ -27,6 +27,9 @@ when not declared ATCODER_LI_CHAO_TREE_HPP:
     xs.sort
     xs = xs.deduplicate(true)
 
+    if xs.len == 0:
+      return LiChaoTree[T](len: 0, xs: xs)
+
     var len = 1
     while len < xs.len:
       len = len shl 1
@@ -77,6 +80,8 @@ when not declared ATCODER_LI_CHAO_TREE_HPP:
     self.updateSegment(line, ql, qr, 2 * k + 2, m, r)
 
   proc update*[T](self: var LiChaoTree[T], a, b: T, s: Slice[int]) =
+    if self.len == 0: return
+
     let
       ql = max(0, s.a)
       qr = min(self.len - 1, s.b) + 1
@@ -87,7 +92,8 @@ when not declared ATCODER_LI_CHAO_TREE_HPP:
       self.updateSegment(initLine(a, b), ql, qr, 0, 0, self.len)
 
   proc update*[T](self: var LiChaoTree[T], a, b: T) =
-    self.updateLine(initLine(a, b), 0, 0, self.len)
+    if self.len > 0:
+      self.updateLine(initLine(a, b), 0, 0, self.len)
 
   proc query*[T](self: LiChaoTree[T], k: int): T =
     assert 0 <= k and k < self.len
