@@ -486,6 +486,7 @@ pre.nim-line-numbers .code-line::before {
 <h2 id="wide-arithmetic">内部wide arithmetic</h2>
 <p>256 bit乗算の完全な512 bit積には内部の8-limb表現を利用している。</p>
 <p>この内部<code>UInt512</code>表現は<code>atcoder/extra/numeric/int256</code>のpublic APIとしてexportしない。将来の<code>Float256</code>実装などから利用するwide arithmetic基盤として分離している。</p>
+<p>Int128とInt256を併用する場合、通常importとExpanderのplain・embed・bundleを確認済みです。plain・embedではモジュール名で修飾せず、引数でoverloadを選択できます。</p>
   </main>
 </body>
 </html>

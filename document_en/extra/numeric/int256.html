@@ -299,6 +299,7 @@ pre.nim-line-numbers .code-line::before {
 <p>Addition, subtraction and multiplication wrap to 256 bits, even in checked builds. The <code>wrappingAdd</code>, <code>wrappingSub</code> and <code>wrappingMul</code> names express that behavior explicitly. Use <code>overflowingAdd</code>, <code>overflowingSub</code> and <code>overflowingMul</code> to receive the wrapped value and an overflow flag. Use their <code>saturating</code> counterparts to clamp the result to the type’s range.</p>
 <p>Signed <code>div</code> truncates toward zero and <code>mod</code> gives a remainder with the dividend’s sign. Use <code>floorDiv</code> and <code>floorMod</code> when you need division rounded toward negative infinity. Division by zero raises <code>DivByZeroDefect</code>. Bitwise operators and shifts work on the fixed-width representation.</p>
 <p>Each arithmetic operation works on a fixed number of machine words. Parsing and formatting additionally depend on the number of digits. Choose the narrowest type that covers your intermediate results. See <a href="int128.html">128-bit integers</a> for the other supported width and <a href="../../../document_ja/extra/numeric/int256.html">the detailed Japanese reference</a> for the full conversion and bit API.</p>
+<p>Int128 and Int256 can be used together with ordinary imports and Expander's plain, embed, and bundle modes. In plain and embed output, select overloads by their arguments instead of qualifying them with a module name.</p>
   </main>
 </body>
 </html>

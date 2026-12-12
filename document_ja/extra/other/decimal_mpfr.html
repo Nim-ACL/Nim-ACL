@@ -78,23 +78,16 @@
 <h1 id="mpfr">MPFRの多倍長実数・複素数</h1>
 <p>MPFRの実数を生成し、丸めを伴う実数・複素数演算を行う。</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
-<h2 id="_1">リンク制約の再現</h2>
-<blockquote>
-<p><strong>外部依存・環境制約</strong> MPFRと対応するNimバインディングが必要です。 3版とも実行PASSに含めていません。</p>
-</blockquote>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">decimal_mpfr</span>
-
-<span class="tok-keyword">let</span> <span class="tok-identifier">x</span> <span class="tok-operator">=</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;1.5&quot;</span><span class="tok-punctuation">)</span>
-<span class="tok-keyword">let</span> <span class="tok-identifier">y</span> <span class="tok-operator">=</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;2&quot;</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">x</span> <span class="tok-operator">*</span> <span class="tok-identifier">y</span> <span class="tok-operator">==</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;3&quot;</span><span class="tok-punctuation">)</span>
-</code></pre>
+<h2 id="_1">使用例</h2>
+<p>Apple Silicon上のmacOSではインストール済みのMPFR・GMPをライブラリ検索パスからリンクします。検索パス外にある場合はコンパイラのリンクオプションで指定してください。Nim 3版で確認済みです。Intel Mac・Linux・Windowsは実行未確認です。Windowsは従来からC生成時に <code>clong</code> の型不一致があります。</p>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">decimal_mpfr</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">x</span> <span class="tok-operator">=</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;1.5&quot;</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">y</span> <span class="tok-operator">=</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;2&quot;</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">result</span> <span class="tok-operator">=</span> <span class="tok-identifier">x</span> <span class="tok-operator">*</span> <span class="tok-identifier">y</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">result</span> <span class="tok-operator">==</span> <span class="tok-number">3.0</span></span><span class="code-line"><span class="tok-identifier">mpfr_clear</span><span class="tok-punctuation">(</span><span class="tok-identifier">result</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">mpfr_clear</span><span class="tok-punctuation">(</span><span class="tok-identifier">y</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">mpfr_clear</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">)</span></span></code></pre>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="_2">仕様と使い分け</h2>
-<p><code>newMpfr</code> は文字列や浮動小数点値から実数を作り、<code>newCmpfr</code> は実部・虚部をまとめます。精度と丸めはMPFR側の設定に従い、任意精度でも一般に誤差はあります。演算の費用は値の精度に依存します。現行のリンク指定はLinux x86-64の共有ライブラリ絶対パスを含み、macOSの3構成ではリンクできませんでした。外部依存が不要な固定幅なら <a href="../numeric/float128.html">Float128</a> を参照してください。</p>
+<p><code>newMpfr</code> は文字列や浮動小数点値から実数を作り、<code>newCmpfr</code> は実部・虚部をまとめます。精度と丸めはMPFR側の設定に従い、任意精度でも一般に誤差はあります。演算の費用は値の精度に依存します。外部依存が不要な固定幅なら <a href="../numeric/float128.html">Float128</a> を参照してください。</p>
 <p>高精度実数には外部MPFRが必要です。剰余計算には別のライブラリを使えます。 <a href="../../modint.html">剰余演算にはModint</a></p>
   </main>
 </body>

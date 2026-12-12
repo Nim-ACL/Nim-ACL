@@ -82,16 +82,10 @@
 <p>Construct MPFR values for rounded real and complex arithmetic.</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
-<h2 id="linking-limitation-reproducer">Linking limitation reproducer</h2>
-<blockquote>
-<p><strong>External dependency or environment requirement</strong> Requires MPFR and its Nim bindings. No successful run is recorded for any of the three versions.</p>
-</blockquote>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">decimal_mpfr</span>
-
-<span class="tok-keyword">let</span> <span class="tok-identifier">x</span> <span class="tok-operator">=</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;1.5&quot;</span><span class="tok-punctuation">)</span>
-<span class="tok-keyword">let</span> <span class="tok-identifier">y</span> <span class="tok-operator">=</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;2&quot;</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">x</span> <span class="tok-operator">*</span> <span class="tok-identifier">y</span> <span class="tok-operator">==</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;3&quot;</span><span class="tok-punctuation">)</span>
-</code></pre>
+<span class="legacy-reference-anchor" id="linking-limitation-reproducer" aria-hidden="true"></span>
+<h2 id="example">Example</h2>
+<p>On macOS, the linker searches for installed MPFR and GMP. Supply a linker search path if the installation is outside the default paths. This was tested on Apple Silicon with all three Nim versions. Execution on Intel Mac, Linux, and Windows is unverified. Windows has an existing C generation error involving <code>clong</code>.</p>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">decimal_mpfr</span></span><span class="code-line"></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">x</span> <span class="tok-operator">=</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;1.5&quot;</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">y</span> <span class="tok-operator">=</span> <span class="tok-identifier">newMpfr</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;2&quot;</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-keyword">let</span> <span class="tok-identifier">result</span> <span class="tok-operator">=</span> <span class="tok-identifier">x</span> <span class="tok-operator">*</span> <span class="tok-identifier">y</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">result</span> <span class="tok-operator">==</span> <span class="tok-number">3.0</span></span><span class="code-line"><span class="tok-identifier">mpfr_clear</span><span class="tok-punctuation">(</span><span class="tok-identifier">result</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">mpfr_clear</span><span class="tok-punctuation">(</span><span class="tok-identifier">y</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">mpfr_clear</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">)</span></span></code></pre>
 <span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
@@ -100,7 +94,7 @@
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="contract-and-alternatives">Contract and alternatives</h2>
-<p><code>newMpfr</code> constructs real values from text or floats and <code>newCmpfr</code> combines real and imaginary parts. Rounding and precision follow the MPFR settings. Arbitrary precision still permits rounding error. Arithmetic cost depends on precision. The current linker flags include an absolute Linux x86-64 library path, so linking failed on all three macOS profiles. See <a href="../numeric/float128.html">Float128</a> for software fixed-width arithmetic.</p>
+<p><code>newMpfr</code> constructs real values from text or floats and <code>newCmpfr</code> combines real and imaginary parts. Rounding and precision follow the MPFR settings. Arbitrary precision still permits rounding error. Arithmetic cost depends on precision. See <a href="../numeric/float128.html">Float128</a> for software fixed-width arithmetic.</p>
 <p>High-precision reals require MPFR. For modular arithmetic, use a separate library. <a href="../../modint.html">Modint for modular arithmetic</a></p>
   </main>
 </body>
