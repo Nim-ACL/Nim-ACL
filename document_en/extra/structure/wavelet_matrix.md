@@ -51,7 +51,7 @@ Main meanings:
 - `range_freq(l ..< r, upper)`: counts values `< upper` in `v[l ..< r]`
 - `range_freq(l ..< r, lower, upper)`: counts values `lower <= x < upper`
 
-For raw matrices, use nonnegative values that fit in MAXLOG bits. Full-width signed keys containing negatives are ordered by their bit patterns. Use the compressed matrix for signed numeric order. The updated range counts handle thresholds outside the stored value range, including an upper bound above the largest compressed key. Raw rank also accepts narrow unsigned types such as `uint8`. These fixes are absent from the v0.5.3 tag.
+With a signed integer type and `MAXLOG == sizeof(T) * 8`, the full range is ordered numerically. The top level in `matrix` stores the inverted sign bit. Access and order statistics return the original values. Narrower raw matrices require nonnegative values that fit in the specified width. Use the compressed matrix for negative values with a narrower width. Range counts accept thresholds outside the stored range, and raw rank supports narrow unsigned types such as `uint8`. These fixes are absent from the v0.5.3 tag.
 
 ## Example
 
