@@ -1330,7 +1330,7 @@ proc saturatingMul*(
   else:
     calculation.value
 
-func countLeadingZeroBits64(
+func int256CountLeadingZeroBits64(
     value: uint64,
 ): int =
   if value == 0'u64:
@@ -1347,7 +1347,7 @@ func countLeadingZeroBits64(
     mask =
       mask shr 1
 
-func countTrailingZeroBits64(
+func int256CountTrailingZeroBits64(
     value: uint64,
 ): int =
   if value == 0'u64:
@@ -1364,7 +1364,7 @@ func countTrailingZeroBits64(
     mask =
       mask shl 1
 
-func popcount64(
+func int256Popcount64(
     value: uint64,
 ): int =
   var remaining =
@@ -1384,22 +1384,22 @@ func countLeadingZeroBits*(
     value: UInt256,
 ): int =
   if value.limb3 != 0'u64:
-    countLeadingZeroBits64(
+    int256CountLeadingZeroBits64(
       value.limb3
     )
   elif value.limb2 != 0'u64:
     64 +
-      countLeadingZeroBits64(
+      int256CountLeadingZeroBits64(
         value.limb2
       )
   elif value.limb1 != 0'u64:
     128 +
-      countLeadingZeroBits64(
+      int256CountLeadingZeroBits64(
         value.limb1
       )
   else:
     192 +
-      countLeadingZeroBits64(
+      int256CountLeadingZeroBits64(
         value.limb0
       )
 
@@ -1407,32 +1407,32 @@ func countTrailingZeroBits*(
     value: UInt256,
 ): int =
   if value.limb0 != 0'u64:
-    countTrailingZeroBits64(
+    int256CountTrailingZeroBits64(
       value.limb0
     )
   elif value.limb1 != 0'u64:
     64 +
-      countTrailingZeroBits64(
+      int256CountTrailingZeroBits64(
         value.limb1
       )
   elif value.limb2 != 0'u64:
     128 +
-      countTrailingZeroBits64(
+      int256CountTrailingZeroBits64(
         value.limb2
       )
   else:
     192 +
-      countTrailingZeroBits64(
+      int256CountTrailingZeroBits64(
         value.limb3
       )
 
 func popcount*(
     value: UInt256,
 ): int =
-  popcount64(value.limb0) +
-  popcount64(value.limb1) +
-  popcount64(value.limb2) +
-  popcount64(value.limb3)
+  int256Popcount64(value.limb0) +
+  int256Popcount64(value.limb1) +
+  int256Popcount64(value.limb2) +
+  int256Popcount64(value.limb3)
 
 func countLeadingZeroBits*(
     value: Int256,
@@ -1455,7 +1455,7 @@ func popcount*(
     asUInt256(value)
   )
 
-func normalizedRotation(
+func int256NormalizedRotation(
     distance: int,
 ): int =
   result =
@@ -1470,7 +1470,7 @@ func rotateLeft*(
     distance: int,
 ): UInt256 =
   let shift =
-    normalizedRotation(distance)
+    int256NormalizedRotation(distance)
 
   if shift == 0:
     value
@@ -1488,7 +1488,7 @@ func rotateRight*(
     distance: int,
 ): UInt256 =
   let shift =
-    normalizedRotation(distance)
+    int256NormalizedRotation(distance)
 
   if shift == 0:
     value
