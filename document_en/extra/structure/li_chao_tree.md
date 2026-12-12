@@ -55,6 +55,12 @@ doAssert cht.query(0) == 3
 doAssert cht.query(5) == 5
 ~~~
 
+## Limits
+
+- Supply at least one coordinate. Query indices refer to the sorted unique coordinates.
+- A closed update interval may end at `high(int)`. The tree clips it to its index range before computing the exclusive end. Padding also supports `high(T)` for integer coordinates.
+- Choose `inf_val` above the values you intend to query. The multiplication and the subsequent addition in `a * x + b` each need to fit in `T`.
+
 ## Complexity
 
 For `n` coordinates:
