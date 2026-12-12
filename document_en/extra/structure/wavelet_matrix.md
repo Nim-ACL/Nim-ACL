@@ -32,24 +32,24 @@ proc initCompressedWaveletMatrix[T](v: seq[T], MAXLOG: static[int]): CompressedW
 proc access(wm, k): T
 proc rank(wm, x, r): int
 
-proc kth_smallest(wm, l, r, k): T
-proc kth_largest(wm, l, r, k): T
+proc kth_smallest(wm, p: Slice[int], k): T
+proc kth_largest(wm, p: Slice[int], k): T
 
-proc range_freq(wm, l, r, upper): int
-proc range_freq(wm, l, r, lower, upper): int
+proc range_freq(wm, p: Slice[int], upper): int
+proc range_freq(wm, p: Slice[int], lower, upper): int
 
-proc prev_value(wm, l, r, upper): T
-proc next_value(wm, l, r, lower): T
+proc prev_value(wm, p: Slice[int], upper): T
+proc next_value(wm, p: Slice[int], lower): T
 ~~~
 
 Main meanings:
 
 - `access(k)`: returns `v[k]`
 - `rank(x, r)`: counts `x` in `v[0 ..< r]`
-- `kth_smallest(l, r, k)`: the `k`-th smallest value in `v[l ..< r]`
-- `kth_largest(l, r, k)`: the `k`-th largest value in `v[l ..< r]`
-- `range_freq(l, r, upper)`: counts values `< upper` in `v[l ..< r]`
-- `range_freq(l, r, lower, upper)`: counts values `lower <= x < upper`
+- `kth_smallest(l ..< r, k)`: the `k`-th smallest value in `v[l ..< r]`
+- `kth_largest(l ..< r, k)`: the `k`-th largest value in `v[l ..< r]`
+- `range_freq(l ..< r, upper)`: counts values `< upper` in `v[l ..< r]`
+- `range_freq(l ..< r, lower, upper)`: counts values `lower <= x < upper`
 
 For raw matrices, use nonnegative values that fit in MAXLOG bits. Full-width signed keys containing negatives are ordered by their bit patterns. Use the compressed matrix for signed numeric order. The updated range counts handle thresholds outside the stored value range, including an upper bound above the largest compressed key. Raw rank also accepts narrow unsigned types such as `uint8`. These fixes are absent from the v0.5.3 tag.
 
@@ -61,10 +61,10 @@ let v = @[3, 1, 4, 1, 5, 9, 2, 6]
 let wm = initWaveletMatrix[int](v, 4)
 
 doAssert wm.access(0) == 3
-doAssert wm.rank(4, 1) == 2
-doAssert wm.kth_smallest(0, 8, 0) == 1
-doAssert wm.kth_largest(0, 8, 0) == 9
-doAssert wm.range_freq(0, 8, 5) == 5
+doAssert wm.rank(1, 4) == 2
+doAssert wm.kth_smallest(0 ..< 8, 0) == 1
+doAssert wm.kth_largest(0 ..< 8, 0) == 9
+doAssert wm.range_freq(0 ..< 8, 5) == 5
 ~~~
 
 ## CompressedWaveletMatrix
@@ -76,7 +76,7 @@ let v = @[100, 10, 100, 50]
 let wm = initCompressedWaveletMatrix[int](v, 2)
 
 doAssert wm.access(0) == 100
-doAssert wm.rank(4, 100) == 2
+doAssert wm.rank(100, 4) == 2
 ~~~
 
 ## Complexity
