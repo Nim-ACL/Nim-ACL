@@ -104,6 +104,18 @@ doAssert Other.init(1000000010).val == 1
 
 The arithmetic contract follows [ACL Modint](https://atcoder.github.io/ac-library/production/document_en/modint.html). Nim names, construction, integer conversion, and `getMod` types follow this implementation.
 
+## estimateRational
+
+Use `x.estimateRational(ub)` to display a small fraction congruent to a static or dynamic Modint. It considers reduced fractions with positive denominators up to `ub` (default `int(sqrt(modulus))`). For each denominator it uses the centered numerator in `(-m/2, m/2]` for modulus `m`, then minimizes `(abs(numerator) + denominator, numerator, denominator)` in lexicographic order. Use `ub >= 1` and keep intermediate integers representable. Recovering a particular original fraction requires a uniqueness bound on the candidate fractions.
+
+```nim
+import atcoder/modint
+
+type Mint = modint998244353
+let x = Mint.init(-2) / Mint.init(3)
+doAssert x.estimateRational(10) == "-2/3"
+```
+
 ## @{keyword.examples}
 
 @{example.modint_usage}

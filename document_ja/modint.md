@@ -104,6 +104,18 @@ doAssert Other.init(1000000010).val == 1
 
 算術の共通契約は [ACL Modint](https://atcoder.github.io/ac-library/production/document_ja/modint.html) に対応します。構築方法、整数変換、`getMod` の型はNim実装に従います。
 
+## estimateRational
+
+static・dynamic Modintの値を小さな合同分数として表示するには `x.estimateRational(ub)` を使います。分母が正で `ub` 以下（既定値は `int(sqrt(modulus))`）の既約分数を対象にし、法 `m` に対して各分母の分子を `(-m/2, m/2]` に取ります。`(abs(分子) + 分母, 分子, 分母)` が辞書順で最小の候補を返します。`ub >= 1` とし、中間整数が表現可能な範囲で使用してください。元の分数を特定するには、その分数が候補の中で一意になる範囲条件が別途必要です。
+
+```nim
+import atcoder/modint
+
+type Mint = modint998244353
+let x = Mint.init(-2) / Mint.init(3)
+doAssert x.estimateRational(10) == "-2/3"
+```
+
 ## @{keyword.examples}
 
 @{example.modint_usage}
