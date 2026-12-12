@@ -3211,7 +3211,7 @@
         "Signed and unsigned 256-bit integer arithmetic",
         "UInt256 / Int256"
       ],
-      "source_sha256": "8e33a50364ba7053c7d56a01e9de9fef6962b8edeea287c8ac0c4639b8dd7485",
+      "source_sha256": "df8772b4d247cecc54362376412944aa572268f845309c52433ee5eddff330c4",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Int256 / UInt256",
       "name_style": "secondary"
@@ -3498,7 +3498,7 @@
         "Bindings for MPFR arbitrary-precision arithmetic",
         "Decimal Mpfr"
       ],
-      "source_sha256": "4b46516547c5c3cd2b277364333966f8786a8a7b46f5f980b6e69721109aef77",
+      "source_sha256": "09005201b3a2f646665c1ba7980328d1452c8de555be66812fc2f9eea778e609",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "availability": "environment-specific"
     },
