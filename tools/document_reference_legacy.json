@@ -2719,19 +2719,20 @@
   },
   "document_en/extra/math/convolution_universal.md": {
     "convolution-universal": "convolution-for-extensible-coefficient-fields",
-    "import": "known-failure-reproducer",
+    "import": "example",
     "main-apis": "contract-and-alternatives",
     "detailed-reference-japanese": "convolution-for-extensible-coefficient-fields",
     "convolution_universal": "convolution-for-extensible-coefficient-fields",
-    "import_1": "known-failure-reproducer",
+    "import_1": "example",
     "api": "contract-and-alternatives",
     "_1": "convolution-for-extensible-coefficient-fields",
     "_2": "contract-and-alternatives",
     "_3": "contract-and-alternatives",
-    "compile-failure-reproducer": "known-failure-reproducer",
+    "compile-failure-reproducer": "example",
     "content": "contract-and-alternatives",
     "nim-acl-highlight-style-v1": "contract-and-alternatives",
-    "theme-toggle": "contract-and-alternatives"
+    "theme-toggle": "contract-and-alternatives",
+    "known-failure-reproducer": "example"
   },
   "document_en/extra/math/power_projection.md": {
     "power-projection": "coefficients-across-powers-of-a-series",
