@@ -38,3 +38,16 @@ doAssert (f * inverse).pre(5) == initFormalPowerSeries[Mint](@[1, 0, 0, 0, 0])
 Modintはntt、float等はfftとcoreを明示importします。適切なfft/ifft/dotがない場合、高度な演算は利用できず、積が素朴計算へ落ちる経路もあります。必要な代数と畳み込みの対応mod・NTT長・CRT条件を確認してください。
 
 保存長nの加減算/微積分/evalはO(n)。畳み込み費用をM(n)とすると、対応backendを使う逆数・log/expは通常O(M(n))規模のNewton doubling、一般的な安全な上界はO(M(n) log n)です。素朴積ならO(nm)。係数演算自体が重い型ではその費用も掛かります。sqrtは[別module](formal_power_series_sqrt.html)、軽い小次数の素朴多項式は[polynomial](polynomial.html)です。
+
+## 係数の文字列化
+
+`toStr` は保存されているゼロ係数を含め、各係数を次数順に `係数 x^次数` として `+` で結びます。空の係数列は空文字列になります。係数の表記には各型の `$` を使います。
+
+```nim
+import atcoder/modint
+import atcoder/extra/math/formal_power_series
+type Mint = modint998244353
+let coefficients = initFormalPowerSeries[Mint](@[2, 0, 5])
+doAssert coefficients.toStr == "2 x^0+0 x^1+5 x^2"
+doAssert initFormalPowerSeries[Mint](0).toStr == ""
+```
