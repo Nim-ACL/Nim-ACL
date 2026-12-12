@@ -382,8 +382,8 @@ proc `-=`*(x: var cmpfr, y: cmpfr) = x = x-y
 proc `*=`*(x: var cmpfr, y: cmpfr) = x = x*y
 proc `/=`*(x: var cmpfr, y: cmpfr) = x = x/y
 
-proc `+=`*(x: var cmpfr, y: float) = x.re+=y; x.im+=y
-proc `-=`*(x: var cmpfr, y: float) = x.re-=y; x.im-=y
+proc `+=`*(x: var cmpfr, y: float) = x.re += y
+proc `-=`*(x: var cmpfr, y: float) = x.re -= y
 proc `*=`*(x: var cmpfr, y: float) = x.re*=y; x.im*=y
 proc `/=`*(x: var cmpfr, y: float) = x.re/=y; x.im/=y
 
