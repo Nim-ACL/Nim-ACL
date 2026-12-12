@@ -21,7 +21,7 @@ when not declared ATCODER_PARTIALLY_PERSISTENT_DSU_HPP:
   proc leader*(self: PartiallyPersistentDSU, t, x: int): int =
     assert 0 <= x and x < self.data.len
 
-    if t < self.last[x]:
+    if self.data[x] < 0 or t < self.last[x]:
       return x
 
     return self.leader(t, self.data[x])
