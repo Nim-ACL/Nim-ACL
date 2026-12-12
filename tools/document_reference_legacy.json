@@ -3061,18 +3061,19 @@
   },
   "document_en/extra/other/decimal_mpfr.md": {
     "decimal-mpfr": "multiple-precision-real-and-complex-values-with-mpfr",
-    "import": "linking-limitation-reproducer",
+    "import": "example",
     "main-apis": "contract-and-alternatives",
     "detailed-reference-japanese": "multiple-precision-real-and-complex-values-with-mpfr",
     "decimal_mpfr": "multiple-precision-real-and-complex-values-with-mpfr",
-    "import_1": "linking-limitation-reproducer",
+    "import_1": "example",
     "api": "contract-and-alternatives",
     "_1": "multiple-precision-real-and-complex-values-with-mpfr",
     "_2": "contract-and-alternatives",
     "_3": "contract-and-alternatives",
     "content": "contract-and-alternatives",
     "nim-acl-highlight-style-v1": "contract-and-alternatives",
-    "theme-toggle": "contract-and-alternatives"
+    "theme-toggle": "contract-and-alternatives",
+    "linking-limitation-reproducer": "example"
   },
   "document_en/extra/other/interactive.md": {
     "interactive": "interactive-output-and-simulated-replies",
