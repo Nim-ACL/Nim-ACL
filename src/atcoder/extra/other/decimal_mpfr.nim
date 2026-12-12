@@ -9,7 +9,10 @@
 
 #{.passL: "-lmpfr -lgmp".} # libs required
 
-{.passL: "/usr/lib/x86_64-linux-gnu/libmpfr.so.6 -lgmp".} # libs required
+when defined(macosx):
+  {.passL: "-lmpfr -lgmp".}
+else:
+  {.passL: "/usr/lib/x86_64-linux-gnu/libmpfr.so.6 -lgmp".} # libs required
 
 const mpfr_header* = "<mpfr.h>"
 
