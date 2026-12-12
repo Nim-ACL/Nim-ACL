@@ -372,12 +372,12 @@ proc `/`*(x, y: cmpfr): cmpfr =
   result.im = (x.im*y.re)-(x.re*y.im)
   result.im/=d
 
-proc copyScalarImaginary(x: mpfr): mpfr =
+proc copyMpfrAtSourcePrecision(x: mpfr): mpfr =
   mpfr_init2(result, x.mpfr_prec)
   discard mpfr_set(result, x, mpfr_rand)
 
-proc `+`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re + y, im: copyScalarImaginary(x.im))
-proc `-`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re - y, im: copyScalarImaginary(x.im))
+proc `+`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re + y, im: copyMpfrAtSourcePrecision(x.im))
+proc `-`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re - y, im: copyMpfrAtSourcePrecision(x.im))
 proc `*`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re * y, im: x.im * y)
 proc `/`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re / y, im: x.im / y)
 
@@ -396,8 +396,19 @@ proc pow3*(z: cmpfr): cmpfr = z*z*z
 proc pow4*(z: cmpfr): cmpfr = z*z*z*z
 proc pow5*(z: cmpfr): cmpfr = z*z*z*z*z
 proc pown*(z: cmpfr, n: int): cmpfr =
-  result = z
-  for i in 1..n: result*=z
+  if n < 0:
+    return z
+  if n == 0:
+    return cmpfr(re: itom(1), im: itom(0))
+  mpfr_init2(result.re, z.re.mpfr_prec)
+  mpfr_init2(result.im, z.im.mpfr_prec)
+  discard mpfr_set(result.re, z.re, mpfr_rand)
+  discard mpfr_set(result.im, z.im, mpfr_rand)
+  for _ in 2 .. n:
+    let previous = result
+    result = previous * z
+    mpfr_clear(previous.re)
+    mpfr_clear(previous.im)
 
 proc pow*(z: cmpfr, n: int): cmpfr =
   let
