@@ -24,3 +24,15 @@ doAssert tree.prod(0 ..< 2) == 7
 Pass an associative operation and its identity to `initSplayTree(merge, identity)` to enable aggregation. `insert_index(i,x)` inserts before i. Use the current length to append. `erase_index(i)` removes an element at a valid index. `prod(l ..< r)` excludes the right endpoint. A query may reshape the internal tree through splaying.
 
 The basic operations take amortized O(log n) time and O(n) storage. For reversal or lazy updates, select a constructor that supports those operations and supply compatible callbacks. The example was run on Nim 2.2.4 and 2.2.10 under refc and ORC. Nim 1.6.20 fails to resolve the aggregate procedure in this example.
+
+## Default node initialization
+
+Use the owning tree’s `initNode()` to create a detached node with key zero for a type that accepts zero. The explicit-key overload is also available.
+
+```nim
+import atcoder/extra/structure/splay_tree
+var tree = initSplayTree[int]()
+let first = tree.initNode()
+tree.push_front_node(tree.root, first)
+doAssert first.key == 0 and tree.toSeq() == @[0]
+```
