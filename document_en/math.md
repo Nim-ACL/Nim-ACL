@@ -93,4 +93,4 @@ It returns $\sum_{i = 0}^{n - 1} \mathrm{floor}(\frac{a \times i + b}{m})$.
 
 ## Nim integer limits
 
-The return type is Nim int (64 bits on the tested target), not a C++ `ll` alias. pow_mod uses the internal Barrett implementation; use its supported machine-word modulus range, including ACL's usual m≤2×10^9. This is not arbitrary-precision modular arithmetic. CRT requires the combined modulus to fit. If an exact signed floor_sum is needed, its mathematical answer must also fit int.
+The return type is Nim int (64 bits on the tested target), not a C++ `ll` alias. `pow_mod` uses Barrett reduction through `high(uint32)`. On 64-bit targets, larger positive moduli representable as `int` use a widened product and require C++ compiler support for `unsigned __int128`. CRT requires the combined modulus to fit. If an exact signed floor_sum is needed, its mathematical answer must also fit int.

@@ -475,7 +475,7 @@
         "Closest pair distance in the plane",
         "Closest Pair"
       ],
-      "source_sha256": "6cd1ec5b07c48f3b679e9a2c85d3a32f4937b32b507cf17b777a950894d9c504",
+      "source_sha256": "2412d6dc20eac2def90b513b1eb4b2126b78fd65618c2f382cbdd9e099c19d2e",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Closest Pair",
       "name_style": "secondary"
@@ -588,7 +588,7 @@
         "多角形の面積・凸包・切断・内外判定を行う",
         "Polygon area, convex hulls, cuts and containment"
       ],
-      "source_sha256": "87b3e2109098eff01b67c07f0c012d5138c4e074f66bbc884668285554681657",
+      "source_sha256": "5743c495aa9bfd0a7d923471fcceaf250243579aef6108d2d8d980722d7be636",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -1331,7 +1331,7 @@
         "Maximum flow with edge lower bounds",
         "Maxflow Lowerbound"
       ],
-      "source_sha256": "99eee3029253c62e5ee782537bd611776f9a6a8c3d72929b26fb19e2d2c6fec4",
+      "source_sha256": "205ff431e1cf3330b2c1b86c7e630f8be85ee1e5134506477d25d5dc2371fc00",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -1823,7 +1823,7 @@
         "NTTに適さない法でも数列の畳み込みを計算する",
         "Convolution under arbitrary moduli"
       ],
-      "source_sha256": "285c583575bc9f91887a74bf8379ce566d2acc28658aa5d5436e18e77551911e",
+      "source_sha256": "38359b60604bc519bb074568d49c657b7a326772a6d83abd812f8f36c90409ba",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -1871,7 +1871,7 @@
         "Arbitrary-precision integer arithmetic",
         "Bigint"
       ],
-      "source_sha256": "1c739d3729dd477c475b410d74d17471919dcdb07aabed93017e80cbff544bab",
+      "source_sha256": "ab4d14129fa8f3b3a03619307955a350817ce7697ef9fe8a44be4252698c3699",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -1931,7 +1931,7 @@
         "Evaluate polynomials on geometric progressions",
         "Chirp Z"
       ],
-      "source_sha256": "8109172ab5e5b254ffde337f59313a38d697d90010551d992ee83e727673274f",
+      "source_sha256": "f0e13f043442d9e2a114426de7b8caa2f647ec54f8adc0a4d3fb748a6e81f7cb",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Chirp Z",
       "name_style": "secondary"
@@ -2099,7 +2099,7 @@
         "Convolution with 128-bit integer coefficients",
         "Convolution Int128"
       ],
-      "source_sha256": "e3489ca673b135b0a97bea5ef8ad69d850d973e019310e6850bfba46269381e0",
+      "source_sha256": "274f62463bdd90f3ced66d26e7f01b86b093ee8df3f9797dd786d2486a020ef4",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2120,7 +2120,7 @@
         "Convolution for selectable coefficient types",
         "Convolution Universal"
       ],
-      "source_sha256": "c216b77ac70ee112604ec60c8d73fae2e511ce2afe163a32638bd30328e9af25",
+      "source_sha256": "e4dfc9b6679ce82b43df1dd4ce202fcaeee2783d7c1f4de0ed88286786eb1cea",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2363,7 +2363,7 @@
         "形式的べき級数ライブラリ",
         "Formal Power Series"
       ],
-      "source_sha256": "7a8fb127b7a36d7658b329922b8d1604d81edc2252b39b5b4ba71f4b33bc9a8a",
+      "source_sha256": "c0e3eade3dcc925cc8e05ba7bdd601c8a784b5fe49f7eeff79041c9b8e73e041",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "FPS",
       "abbreviations": [
@@ -2495,7 +2495,7 @@
         "行列から定まる線形漸化式で行列累乗を作用させる",
         "Apply matrix powers through their linear recurrences"
       ],
-      "source_sha256": "41752f56ea00a8d77bf6d44a33da1999dfebf87d925c8fcf24a40f88f43e12d5",
+      "source_sha256": "473719f650c469f056e2f7b8b8284cae17721d8b21817473a1a0c6a2816d3b31",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2628,7 +2628,7 @@
         "固定法 2^61−1 の剰余演算",
         "Arithmetic Modulo 2^61−1"
       ],
-      "source_sha256": "3ed084dd55024633851fd69a6f55a1ef038c1205417b98a8da2c29f64f76652c",
+      "source_sha256": "f9539ef0c4c3ef7fd790a3e06bf7788f8256bd9a2db4ba08cfec651bc72a5dec",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2817,7 +2817,7 @@
         "NTTs and convolutions for supported moduli",
         "Particular Mod Convolution"
       ],
-      "source_sha256": "87fe0a88a3464bc38ebe5d8c1098c4f531f754b0a6a64329979e78501d60b727",
+      "source_sha256": "5712e805093627f01859f30f79ea81a0f6712ca0f1cf70cb72d9db2cd52c7e82",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2924,7 +2924,7 @@
         "二次拡大の元",
         "Quadratic Extension Elements"
       ],
-      "source_sha256": "0f9ee0d8c82d60a9a8fb08c12890881d7e9067149f238659ed1fda2d520e9677",
+      "source_sha256": "4b27251ff173a4f2b70902486aaa8fc81b91a89cc6562d95846d9ac3135fa6fb",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Quadratic Field",
       "name_style": "secondary"
@@ -3095,7 +3095,7 @@
         "部分集合・上位集合のゼータ変換と反転を行う",
         "Subset and superset zeta and Mobius transforms"
       ],
-      "source_sha256": "fbe1e456c4b72a76e951bd88053004f02cf89644e39def32c95e698a79a82195",
+      "source_sha256": "1fb53832ceb7718cb4db61b379a3f489dd4e9037e446991cf4ecc1dcf09a424a",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -3720,7 +3720,7 @@
         "combinations",
         "product"
       ],
-      "source_sha256": "cf2b18ddbaa66fc72ff99722dd43f1a50930427da8b69393c00d0dcbe1cd182c",
+      "source_sha256": "21f26e6180d20d3675bf1998889f50d00905d1082b42c37500d5d9ad566aadbc",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -3789,7 +3789,7 @@
         "Prüfer列を辺に復元し、同じ頂点数の木の乱択・全列挙に使う",
         "Decode Prüfer sequences into edges to sample or enumerate labeled trees."
       ],
-      "source_sha256": "51e1c9f454d056c52c02348f74264248deb18603926b6b04b9e28a01ff0f4d85",
+      "source_sha256": "58fa1e71da881371fcc80975047483ddaf0f75004a90f401f4f5bfd96a1cb6a7",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Prüfer Code"
     },
@@ -4088,7 +4088,7 @@
         "Uncompress",
         "zlib"
       ],
-      "source_sha256": "599d35639c190dd6305a20993ff672b9c8d3c730c5f49fbca2c40db7111990f9",
+      "source_sha256": "862cfb1b798277e71df8e6b6042c12e45d8cc667489f2938e8c6ccfa6bb5f4fe",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -4615,7 +4615,7 @@
         "Line minima and maxima with monotone slopes",
         "ConvexHullTrickAddMonotone"
       ],
-      "source_sha256": "2ef38e9f58a03cae454f3ef09727e0993b1d46b2cd83813c5656601b62e827c3",
+      "source_sha256": "7b337e06021acbe266e1023b7e563cf43f7e4e6a7d8aa202c2bcbc2bd3ed540c",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Convex Hull Trick"
     },
@@ -4935,7 +4935,7 @@
         "Insert lines and query their minimum at a coordinate",
         "LiChaoTree"
       ],
-      "source_sha256": "c351a1ce9625d046c0151501abc0b0b7a0537eb19bd6e17990e8e2080fb423d9",
+      "source_sha256": "6971db3c755342f6cd2cd04b6e016341fa9875b8496a18a8f33849ff6d49f851",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Li Chao Tree"
     },
@@ -5836,7 +5836,7 @@
         "WM",
         "ウェーブレット行列"
       ],
-      "source_sha256": "4432d84cc8b3e89f5a1163d9ceb577a62bdfccf448e4291299e8cf967da92370",
+      "source_sha256": "313430da52858b1b810fb41452f50b14972d429d45f1501ef82d36ac235a7202",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -6001,7 +6001,7 @@
         "フェニック木",
         "Fenwick Tree"
       ],
-      "source_sha256": "b64fefe32640f78f9a5e6c6696fd9d87ff77ea98fb05920c4b1aefc84bd87b15",
+      "source_sha256": "2f7f7ef37c124d67171e5a0dd1a7e393ac91017d23243c70fa4f28b24dea6f92",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Fenwick Tree",
       "abbreviations": [
@@ -6082,7 +6082,7 @@
         "合同式の計算や中国剰余定理・床関数和を求める",
         "Modular arithmetic, CRT and floor sums"
       ],
-      "source_sha256": "6097fe2a60f612fc6dbf71e07d9fb717eefb031908ade11e4132be119a644c0d",
+      "source_sha256": "15dae9dbe98d5fdb0665ef147049aa6a304bd3a9cba738eaf92cbff5f3b0f1db",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {

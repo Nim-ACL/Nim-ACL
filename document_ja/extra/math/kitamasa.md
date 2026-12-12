@@ -4,7 +4,7 @@
 
 ## 既知の失敗を再現する
 
-> **既知の不具合の再現** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。 小規模な漸化式には [行列累乗](matrix.html) を使えます。
+> **Nim 1.6.20 ORC** この例で誤答が残ります。検証したNim 1.6.20 refcとNim 2.2.4・2.2.10 ORCでは期待値に一致します。
 
 ```nim
 import atcoder/modint
@@ -17,8 +17,6 @@ let b = Mat.initVector([1, 0])
 doAssert a.kitamasa(b, 10) == Mat.initVector([89, 55])
 doAssert a.kitamasa(b, 0) == b
 ```
-
-このFibonacci対照はNim 2.2.10のORC・checked構成で期待値と一致しません。行列累乗の作用が必要な場合は [Matrix](matrix.html) の例を参照してください。
 
 ## 推奨API
 

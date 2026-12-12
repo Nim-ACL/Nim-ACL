@@ -1,7 +1,5 @@
 # Quadratic extension elements (Quadratic Field)
 
-> The example fails to resolve a type name on Nim 1.6.20. Use Nim 2.2.
-
 Represent a+b√d as a pair of modular coefficients and reduce (√d)² to d during arithmetic. All operations stay in the coefficient type.
 
 ## Minimal example
@@ -32,4 +30,4 @@ For a modular field, a nonsquare d gives a quadratic extension field. The module
 
 See [FFT](fft.html) for approximate real convolution and [NTT](ntt.html) for ordinary modular coefficient sequences.
 
-The example was checked with Nim 2.2.4 and 2.2.10 under refc and ORC. Nim 1.6.20 fails to resolve the typed `init` declaration.
+The current typed constructor works on Nim 1.6.20. Transform backends on Nim 1.x can use `get_pow2_root_typed(E)` to resolve the root for the extension type.

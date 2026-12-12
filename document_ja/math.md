@@ -19,7 +19,7 @@ doAssert floor_sum(3, 5, -2, 3) == -1
 pow_mod(x:int, n:int, m:int):int
 ```
 
-$x^n \bmod m$ を返します。
+$x^n \bmod m$ を返します。法が `high(uint32)` 以下ならBarrett還元を使います。64ビット環境でこれを超える正の `int` の法には、C++コンパイラの `unsigned __int128` 対応が必要です。
 
 **@{keyword.constraints}**
 

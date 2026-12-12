@@ -102,3 +102,7 @@ Returns the diameter of a convex polygon: the maximum distance between two verti
 - `convexHull`: `O(n log n)`
 - `isConvex`: `O(n)`
 - `convex_diameter`: `O(n)`
+
+## convex_cut
+
+`convex_cut(poly, line)` keeps the closed left half-plane of the directed line. Vertices on the line are retained. It adds intersections only for edges with endpoints strictly on opposite sides. The operation takes O(n).

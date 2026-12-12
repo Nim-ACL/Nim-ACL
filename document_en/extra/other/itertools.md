@@ -114,3 +114,5 @@ A single row and the saved pool must still fit in memory.
 `std/algorithm.product(pools)` eagerly returns all rows and has a different signature.
 Legacy `algorithmutils.permutation` and `combination` remain compatibility entry points.
 Seq assignment can copy contents in Nim; product may copy n elements into each of its d internal pools, so the table gives that upper bound.
+
+Slice-based ordinal iterators stop after the inclusive endpoint, including when it is the maximum value of the type.

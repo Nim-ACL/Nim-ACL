@@ -33,5 +33,5 @@ Decoding uses a priority queue of leaves and takes O(N log N) time and O(N) spac
 ## Two vertices
 
 For two vertices, decoding an empty Prüfer sequence with `pruefer_decode` gives the only tree, with edge `(0, 1)`.
-The current `enumerate_tree(2)` yields that tree repeatedly. Decode the empty sequence directly for this case.
+The current `enumerate_tree(2)` yields that tree once and stops. On v0.5.3 the iterator repeatedly yields the same tree. Decode the empty sequence directly on that version.
 `random_tree(2)` decodes an empty Prüfer sequence and returns one edge.
