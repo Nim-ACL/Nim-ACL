@@ -39,7 +39,7 @@ when not declared ATCODER_MULTIPRECISION_HPP:
     bigint(neg:false)
   
   proc initbigint*(n:bool, d:seq[int32]): bigint =
-    bigint(neg:n, dat:d)
+    bigint(neg: n and d.len > 0, dat: d)
   
   proc initbigint*(x:SomeInteger): bigint =
     var magnitude: uint64
@@ -74,7 +74,7 @@ when not declared ATCODER_MULTIPRECISION_HPP:
         dat.add(x)
         ie -= logD
     while dat.len > 0 and dat[^1] == 0: discard dat.pop()
-    return bigint(neg: neg, dat:dat)
+    return bigint(neg: neg and dat.len > 0, dat:dat)
   converter toBigInt*(x: SomeInteger): bigint = initbigint(x)
   converter toBigInt*(S: string): bigint = initbigint(S)
   

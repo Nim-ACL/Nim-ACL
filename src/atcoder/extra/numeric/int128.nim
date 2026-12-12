@@ -188,7 +188,7 @@ when not declared ATCODER_EXTRA_NUMERIC_INT128_HPP:
   ): bool {.inline.} =
     b <= a
 
-  func cmp*[T: UInt128 or Int128](
+  func compare128Words[T: UInt128 or Int128](
       a,
       b: T,
   ): int {.inline.} =
@@ -198,6 +198,12 @@ when not declared ATCODER_EXTRA_NUMERIC_INT128_HPP:
       0
     else:
       1
+
+  func cmp*[T: UInt128 or Int128](
+      a,
+      b: T,
+  ): int {.inline.} =
+    compare128Words(a, b)
 
   # Preserve the 128-bit operand's domain before converters participate in
   # common-type inference. The generic same-type entry points remain available.
@@ -234,12 +240,12 @@ when not declared ATCODER_EXTRA_NUMERIC_INT128_HPP:
   func cmp*[T: UInt128 or Int128; U: SomeInteger](
       a: T, b: U,
   ): int {.inline.} =
-    cmp(a, T(b))
+    compare128Words(a, T(b))
 
   func cmp*[T: UInt128 or Int128; U: SomeInteger](
       a: U, b: T,
   ): int {.inline.} =
-    cmp(T(a), b)
+    compare128Words(T(a), b)
 
   func `and`*(
       a,
