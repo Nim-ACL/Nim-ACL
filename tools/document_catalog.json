@@ -1871,7 +1871,7 @@
         "Arbitrary-precision integer arithmetic",
         "Bigint"
       ],
-      "source_sha256": "ab4d14129fa8f3b3a03619307955a350817ce7697ef9fe8a44be4252698c3699",
+      "source_sha256": "44fb05b4e4ce591326fe5c7ea040a33ad31ff26c4d77ca65873475bb92d42baf",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2363,7 +2363,7 @@
         "形式的べき級数ライブラリ",
         "Formal Power Series"
       ],
-      "source_sha256": "c0e3eade3dcc925cc8e05ba7bdd601c8a784b5fe49f7eeff79041c9b8e73e041",
+      "source_sha256": "2cc5c59b6333d9422f2c94456da4c62bf1dc86a8025f368903d7186489e8913d",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "FPS",
       "abbreviations": [
@@ -3186,7 +3186,7 @@
         "Signed and unsigned 128-bit integer arithmetic",
         "128-bit integer"
       ],
-      "source_sha256": "6867dbd2d480b6ba3c4117d9503df9a03cdd9e50c3d73d50ef7d78593fc40b15",
+      "source_sha256": "94ad14e3b164516eedb3dee4ab7e01a4edd4dc6d922a179672e8a4286d441b6b",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Int128 / UInt128",
       "name_style": "secondary"
