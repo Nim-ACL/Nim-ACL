@@ -79,20 +79,18 @@
 <span class="legacy-reference-anchor" id="convolution_universal" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
 <h1 id="convolution-for-extensible-coefficient-fields">Convolution for extensible coefficient fields</h1>
-<p>Convolve sequences over a field supplying power-of-two roots. The standard integer entry point has a type-resolution limitation.</p>
+<p>Convolve sequences over a field supplying power-of-two roots. The integer overload accepts an optional modulus.</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="compile-failure-reproducer" aria-hidden="true"></span>
-<h2 id="known-failure-reproducer">Known failure reproducer</h2>
-<blockquote>
-<p><strong>Known library failure</strong> The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10. Use <a href="../../convolution.html">Convolution</a> for modular convolution with a supported modulus.</p>
-</blockquote>
+<span class="legacy-reference-anchor" id="known-failure-reproducer" aria-hidden="true"></span>
+<h2 id="example">Example</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">convolution_universal</span>
 
 <span class="tok-keyword">let</span> <span class="tok-identifier">c</span> <span class="tok-operator">=</span> <span class="tok-identifier">convolution</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">c</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">,</span> <span class="tok-number">8</span><span class="tok-punctuation">]</span>
 </code></pre>
-<p>On Nim 2.2.10, this example compiles and stops at an assertion in the module. See <a href="../../convolution.html">standard Convolution</a> for a standalone runnable example.</p>
+<p>With the v0.5.3 tag, this standalone import fails type resolution.</p>
 <span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
@@ -101,8 +99,8 @@
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="contract-and-alternatives">Contract and alternatives</h2>
-<p><code>convolution</code> uses the coefficient type’s <code>get_pow2_root</code>, with direct multiplication for short sequences and transforms for larger ones. Costs are O(nm) or O(L log L) for transform length L. The example below fails a compile-time type constraint on all three tested versions. Use <a href="../../convolution.html">standard convolution</a> for ordinary integer sequences.</p>
-<p>The related reference below may have different prerequisites or a different API. <a href="../../convolution.html">standard convolution</a></p>
+<p><code>convolution</code> uses the coefficient type’s <code>get_pow2_root</code>. It uses direct multiplication in O(nm) for short inputs and an O(L log L) number-theoretic transform of length L for longer inputs. The default integer modulus is 998244353.</p>
+<p>Use ordinary imports or the Expander’s bundle mode alongside <a href="../../convolution.html">standard Convolution</a>, Convolution Int128, ParticularMod, or ArbitraryMod. Plain and embed flatten the module namespaces, so the standard and Universal public names collide.</p>
   </main>
 </body>
 </html>

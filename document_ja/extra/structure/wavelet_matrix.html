@@ -294,6 +294,7 @@ pre.nim-line-numbers .code-line::before {
 <p>範囲引数は<code>Slice[int]</code>です。<code>l .. r</code>は両端を含み、半開区間には<code>l ..&lt; r</code>を渡します。
 <code>BackwardsIndex</code>を含む<code>RangeType</code>全体には対応していません。
 順位を取得するqueryでは、区間が非空で<code>0 &lt;= k &lt; r - l</code>である必要があります。</p>
+<p>非圧縮版には MAXLOG ビットに収まる非負の値を渡してください。負値を含む符号付き全幅入力はビット列順になり、符号付きの数値順が必要な場合は座標圧縮版を使います。修正版の範囲頻度は格納値域の外の境界を扱えます。圧縮版で最大値を超える上限も対象です。非圧縮版の rank は <code>uint8</code> などの狭い符号なし整数にも対応します。これらの修正はタグ v0.5.3 には含まれません。</p>
 <h2 id="_4">使用例</h2>
 <!-- nim-line-numbers -->
 
