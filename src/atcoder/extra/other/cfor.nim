@@ -1,11 +1,11 @@
 when not declared ATCODER_CFOR_HPP:
   import std/macros
   const ATCODER_CFOR_HPP* = 1
-  macro For*(preLoop, condition, postLoop, body:untyped):NimNode =
+  macro For*(preLoop, condition, postLoop, body:untyped):untyped =
     var
-      preLoop = if preLoop.repr == "()": ident("discard") else: preLoop
-      condition = if condition.repr == "()": ident("true") else: condition
-      postLoop = if postLoop.repr == "()": ident("discard") else: postLoop
+      preLoop = if preLoop.repr == "()": newTree(nnkDiscardStmt, newEmptyNode()) else: preLoop
+      condition = if condition.repr == "()": newLit(true) else: condition
+      postLoop = if postLoop.repr == "()": newTree(nnkDiscardStmt, newEmptyNode()) else: postLoop
     quote do:
       `preLoop`
       var start_cfor {.gensym.} = true
@@ -17,5 +17,5 @@ when not declared ATCODER_CFOR_HPP:
         if not `condition`:
           break
         `body`
-  template cfor*(preLoop, condition, postLoop, body:untyped):NimNode =
+  template cfor*(preLoop, condition, postLoop, body:untyped):untyped =
     For(preLoop, condition, postLoop, body)
