@@ -3,7 +3,7 @@ when not declared ATCODER_ARBITRARY_MOD_CONVOLUTION:
   when not declared ATCODER_CONVOLUTION_HPP:
     import atcoder/convolution
     discard
-  import atcoder/modint, atcoder/convolution
+  import atcoder/modint
   import atcoder/extra/math/particular_mod_convolution
   import std/sequtils
 

@@ -26,13 +26,13 @@ when not declared ATCODER_PARTICULAR_MOD_CONVOLUTION:
     bind butterfly_inv
     mixin init, inv
     result = a
-    result.butterfly_inv
+    butterfly_inv(result)
     let iz = T.init(a.len).inv()
     result.applyIt(it * iz)
   proc inplace_ifft*[T](t:typedesc[ParticularModConvolution], a:var seq[T]) {.inline.} =
     bind butterfly_inv
     mixin init, inv
-    a.butterfly_inv
+    butterfly_inv(a)
     let iz = T.init(a.len).inv()
     a.applyIt(it * iz)
 
