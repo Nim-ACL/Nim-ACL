@@ -20,6 +20,12 @@ doAssert (r * r).a == Mint(3)
 doAssert (r * r).b == Mint(0)
 let unit = x * x.inv()
 doAssert unit.a == Mint(1) and unit.b == Mint(0)
+
+let c = Mint.init(4)
+let sum = x + c
+let diff = c - x
+doAssert sum.a == Mint.init(6) and sum.b == Mint.init(1)
+doAssert diff.a == Mint.init(2) and diff.b == Mint.init(-1)
 ```
 
 ## 使い方と前提
@@ -27,6 +33,10 @@ doAssert unit.a == Mint(1) and unit.b == Mint(0)
 `QF[T,d]` の T は係数型、d はコンパイル時の整数です。`E.init(a,b)` で二つの成分を初期化し、公開フィールド `a`・`b` で係数を取得できます。加減算と乗算は係数型の演算だけで行います。逆元と除算にはノルム a²−db² の逆元が必要です。
 
 剰余体で d が平方非剰余なら二次拡大体になります。このモジュールは d の平方非剰余性を検査しません。d が平方剰余の場合は非零でも逆元を持たない元があります。`pow` は非負整数指数を使います。加減乗算は定数回の係数演算、逆元には係数型での逆元計算、累乗には指数に対し対数回の乗算が必要です。
+
+係数型の値と混ぜて加減乗除する場合は、左右どちらの順序でも呼び出せます。除算の分母には逆元が必要です。
+
+既存の展開上の制約として、Modintとの併用をplain/embedで展開すると `get_pow2_root` の宣言が衝突する構成があります。その構成では通常のimportまたはモジュール境界を保つbundleを使えます。
 
 実数係数の近似畳み込みには [FFT](fft.html)、通常の剰余係数列には [NTT](ntt.html) を参照してください。
 
