@@ -54,7 +54,9 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
       que_min = newSeq[int]()
       que = newSeq[MCFQ[Cost]]()
     proc dual_ref(g:csr[MCFInternalEdge[Cap, Cost]]):bool =
-      for i in 0..<self.n: dual_dist[i].dist = Cost.high
+      for i in 0..<self.n:
+        dual_dist[i].dist = Cost.high
+        prev_e[i] = -1
       vis.fill(false)
       que_min.setLen(0)
       que.setLen(0)
@@ -63,6 +65,7 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
       var heap_r = 0
 
       dual_dist[s].dist = 0
+      prev_e[s] = 0 # The source is reached without a predecessor.
       que_min.add(s)
       while que_min.len > 0 or que.len > 0:
         var v:int
@@ -88,8 +91,10 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
           if e.cap == Cap(0): continue
           ## |-dual[e.to] + dual[v]| <= (n-1)C
           ## cost <= C - -(n-1)C + 0 = nC
-          let cost = e.cost - dual_dist[e.dst].dual + dual_v
-          if dual_dist[e.dst].dist - dist_v > cost:
+          let cost = e.cost + (dual_v - dual_dist[e.dst].dual)
+          let slack = dual_dist[e.dst].dist - dist_v
+          # Cost.high can be a valid distance as well as the initial value.
+          if slack > cost or (slack == cost and prev_e[e.dst] < 0):
             let dist_to = dist_v + cost
             dual_dist[e.dst].dist = dist_to
             prev_e[e.dst] = e.rev
