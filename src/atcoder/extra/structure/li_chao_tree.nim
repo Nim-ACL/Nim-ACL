@@ -32,6 +32,11 @@ when not declared ATCODER_LI_CHAO_TREE_HPP:
       len = len shl 1
 
     while xs.len < len:
+      when T is SomeInteger:
+        # Repeating the last coordinate keeps the padded sequence sorted.
+        if xs[^1] == high(T):
+          xs.add(xs[^1])
+          continue
       xs.add(xs[^1] + T(1))
 
     return LiChaoTree[T](
@@ -74,7 +79,7 @@ when not declared ATCODER_LI_CHAO_TREE_HPP:
   proc update*[T](self: var LiChaoTree[T], a, b: T, s: Slice[int]) =
     let
       ql = max(0, s.a)
-      qr = min(self.len, s.b + 1)
+      qr = min(self.len - 1, s.b) + 1
 
     assert ql <= qr
 
