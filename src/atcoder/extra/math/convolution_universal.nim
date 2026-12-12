@@ -3,7 +3,7 @@ when not declared ATCODER_CONVOLUTION_UNIVERSAL_HPP:
 
   import std/math, std/sequtils, std/sugar
   import atcoder/internal_math, atcoder/internal_bit
-  import atcoder/element_concepts
+  import atcoder/element_concepts, atcoder/modint
 
   type fft_info*[mint:FiniteFieldElem; rank2:static[int]] = object
     m: int
@@ -12,11 +12,21 @@ when not declared ATCODER_CONVOLUTION_UNIVERSAL_HPP:
     rate2, irate2: array[max(0, rank2 - 2 + 1), mint]
     rate3, irate3: array[max(0, rank2 - 3 + 1), mint]
 
-  proc initFFTInfo*[mint:FiniteFieldElem]():auto =
+  when NimMajor == 1:
+    proc universalModintPow2Root[M: static[int]](_: typedesc[StaticModInt[M]]): auto =
+      bind get_pow2_root
+      get_pow2_root[StaticModInt[M]]()
+
+  proc universalInitFFTInfo[mint]():auto =
     #const g = primitive_root[mint.mod]()
     #const rank2 = bsf(mint.mod - 1)
-    mixin get_pow2_root
-    const (g, m, rank2) = get_pow2_root[mint]()
+    mixin get_pow2_root, get_pow2_root_typed
+    when NimMajor == 1 and mint is StaticModInt:
+      const (g, m, rank2) = universalModintPow2Root(mint)
+    elif NimMajor == 1 and compiles(get_pow2_root_typed(mint)):
+      const (g, m, rank2) = get_pow2_root_typed(mint)
+    else:
+      const (g, m, rank2) = get_pow2_root[mint]()
     var root, iroot:array[rank2 + 1, mint]
     var rate2, irate2: array[max(0, rank2 - 2 + 1), mint]
     var rate3, irate3: array[max(0, rank2 - 3 + 1), mint]
@@ -47,14 +57,15 @@ when not declared ATCODER_CONVOLUTION_UNIVERSAL_HPP:
         irate3[i] = iroot[i + 3] * iprod
         prod *= iroot[i + 3]
         iprod *= root[i + 3]
-    return fft_info[mint, rank2](g: g, m: m, root:root, iroot:iroot, rate2:rate2, irate2:irate2, rate3: rate3, irate3:irate3)
+    return (g: g, m: m, root: root, iroot: iroot,
+            rate2: rate2, irate2: irate2, rate3: rate3, irate3: irate3)
   
-  proc butterfly*[mint:FiniteFieldElem](a:var seq[mint]) =
+  proc universalButterfly[mint](a:var seq[mint]) =
     mixin init
     let n = a.len
     let h = ceil_pow2(n)
 
-    const info = initFFTInfo[mint]()
+    const info = universalInitFFTInfo[mint]()
 
     var len = 0  # a[i, i+(n>>len), i+2*(n>>len), ..] is transformed
     while len < h:
@@ -97,12 +108,12 @@ when not declared ATCODER_CONVOLUTION_UNIVERSAL_HPP:
             rot *= info.rate3[bsf(not s.uint)]
         len += 2
   
-  proc butterfly_inv*[mint:FiniteFieldElem](a:var seq[mint]) =
+  proc universalButterflyInv[mint](a:var seq[mint]) =
     let n = a.len
     let h = ceilpow2(n)
     mixin init
 
-    const info = initFFTInfo[mint]()
+    const info = universalInitFFTInfo[mint]()
   
     var len = h;  # a[i, i+(n>>len), i+2*(n>>len), ..] is transformed
     while len > 0:
@@ -146,7 +157,7 @@ when not declared ATCODER_CONVOLUTION_UNIVERSAL_HPP:
             irot *= info.irate3[bsf(not s.uint)]
         len -= 2
 
-  proc convolution_naive*[mint:FiniteFieldElem](a, b:seq[mint]):seq[mint] =
+  proc universalNaive[mint](a, b:seq[mint]):seq[mint] =
     mixin `+=`
     let (n, m) = (a.len, b.len)
     result = newSeq[mint](n + m - 1)
@@ -159,40 +170,49 @@ when not declared ATCODER_CONVOLUTION_UNIVERSAL_HPP:
         for j in 0..<m:
           result[i + j] += a[i] * b[j]
 
-  proc convolution_fft*[mint:FiniteFieldElem](a, b:seq[mint]):seq[mint] =
+  proc universalFFT[mint](a, b:seq[mint]):seq[mint] =
     mixin init, inv
     let
       (n, m) = (a.len, b.len)
       z = 1 shl ceil_pow2(n + m - 1)
     var (a, b) = (a, b)
     a.setLen(z)
-    butterfly(a)
+    universalButterfly(a)
     b.setLen(z)
-    butterfly(b)
+    universalButterfly(b)
     for i in 0..<z:
       a[i] *= b[i];
-    butterfly_inv(a)
+    universalButterflyInv(a)
     a.setLen(n + m - 1)
     let iz = mint.init(z).inv()
     for i in 0..<n + m - 1: a[i] *= iz
     return a
 
-  proc convolution*[mint:FiniteFieldElem](a, b:seq[mint]):seq[mint] =
+  proc universalFieldConvolution[mint](a, b:seq[mint]):seq[mint] =
     let (n, m) = (a.len, b.len)
     if n == 0 or m == 0: return
-    if min(n, m) <= 60: return convolution_naive(a, b)
-    return convolution_fft(a, b)
+    if min(n, m) <= 60: return universalNaive(a, b)
+    return universalFFT(a, b)
 
-  import atcoder/modint
+  # The private kernels also serve the integer adapters, whose concrete Modint
+  # must work without bringing Modint operators into the caller's scope.
+  proc initFFTInfo*[mint:FiniteFieldElem]():auto =
+    const info = universalInitFFTInfo[mint]()
+    return fft_info[mint, info.root.len - 1](
+      g: info.g, m: info.m, root: info.root, iroot: info.iroot,
+      rate2: info.rate2, irate2: info.irate2, rate3: info.rate3, irate3: info.irate3)
+  proc butterfly*[mint:FiniteFieldElem](a:var seq[mint]) = universalButterfly(a)
+  proc butterfly_inv*[mint:FiniteFieldElem](a:var seq[mint]) = universalButterflyInv(a)
+  proc convolution_naive*[mint:FiniteFieldElem](a, b:seq[mint]):seq[mint] = universalNaive(a, b)
+  proc convolution_fft*[mint:FiniteFieldElem](a, b:seq[mint]):seq[mint] = universalFFT(a, b)
+  proc convolution*[mint:FiniteFieldElem](a, b:seq[mint]):seq[mint] = universalFieldConvolution(a, b)
+
   proc convolution*[T:SomeInteger](a, b:seq[T], M:static[uint] = 998244353):seq[T] =
     let (n, m) = (a.len, b.len)
     if n == 0 or m == 0: return newSeq[T]()
   
     type mint = StaticModInt[M.int]
-    static:
-      assert mint is FieldElem
-      assert mint is FiniteFieldElem
-    return convolution(
+    return universalFieldConvolution(
       a.map((x:T) => initModInt(x, M.int)), 
       b.map((x:T) => initModInt(x, M.int))
     ).map((x:mint) => T(x.val()))
@@ -213,6 +233,7 @@ when not declared ATCODER_CONVOLUTION_UNIVERSAL_HPP:
       i2 = inv_gcd((MOD1 * MOD3).int, MOD2.int)[1].uint
       i3 = inv_gcd((MOD1 * MOD2).int, MOD3.int)[1].uint
     
+    bind convolution
     let
       c1 = convolution(a, b, MOD1)
       c2 = convolution(a, b, MOD2)

@@ -33,6 +33,7 @@ when not declared ATCODER_EXTRA_CONVOLUTION128_HPP:
           result[i] = int(uint64(value) mod uint64(prime))
         else:
           result[i] = int(value) mod int(prime)
+    bind convolution
     let
       c1 = convolution(residues(a, MOD1), residues(b, MOD1), MOD1)
       c2 = convolution(residues(a, MOD2), residues(b, MOD2), MOD2)
