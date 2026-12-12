@@ -217,6 +217,6 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
     assert 0 <= cost
     var m = self.edges.len
     assert i in 0 ..< m
-    edges[i].cap = cap
-    edges[i].cost = cost
+    self.edges[i].cap = cap
+    self.edges[i].cost = cost
 
