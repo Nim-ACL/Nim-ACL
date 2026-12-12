@@ -372,8 +372,12 @@ proc `/`*(x, y: cmpfr): cmpfr =
   result.im = (x.im*y.re)-(x.re*y.im)
   result.im/=d
 
-proc `+`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re + y, im: x.im + y)
-proc `-`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re - y, im: x.im - y)
+proc copyScalarImaginary(x: mpfr): mpfr =
+  mpfr_init2(result, x.mpfr_prec)
+  discard mpfr_set(result, x, mpfr_rand)
+
+proc `+`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re + y, im: copyScalarImaginary(x.im))
+proc `-`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re - y, im: copyScalarImaginary(x.im))
 proc `*`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re * y, im: x.im * y)
 proc `/`*(x: cmpfr, y: float): cmpfr = cmpfr(re: x.re / y, im: x.im / y)
 
@@ -382,8 +386,8 @@ proc `-=`*(x: var cmpfr, y: cmpfr) = x = x-y
 proc `*=`*(x: var cmpfr, y: cmpfr) = x = x*y
 proc `/=`*(x: var cmpfr, y: cmpfr) = x = x/y
 
-proc `+=`*(x: var cmpfr, y: float) = x.re+=y; x.im+=y
-proc `-=`*(x: var cmpfr, y: float) = x.re-=y; x.im-=y
+proc `+=`*(x: var cmpfr, y: float) = x.re += y
+proc `-=`*(x: var cmpfr, y: float) = x.re -= y
 proc `*=`*(x: var cmpfr, y: float) = x.re*=y; x.im*=y
 proc `/=`*(x: var cmpfr, y: float) = x.re/=y; x.im/=y
 
