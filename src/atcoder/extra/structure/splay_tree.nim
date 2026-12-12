@@ -65,7 +65,7 @@ when not declared ATCODER_SPLAY_TREE_HPP:
     when hasRev: result.rev = false
     when hasSum: result.sum = key
     when L isnot void: result.lazy = self.OM0
-  proc initNode*[ST:SomeSplayTree](self:var ST):auto = ST.initNode(ST.D(0))
+  proc initNode*[ST:SomeSplayTree](self:var ST):auto = self.initNode(ST.D(0))
 
   proc init*[ST:SomeSplayTree](self: var ST, root: ST.Node = nil, leaf:ST.Node = nil) =
     var leaf = leaf
