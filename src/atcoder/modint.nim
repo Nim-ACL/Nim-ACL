@@ -168,6 +168,7 @@ when not declared ATCODER_MODINT_HPP:
   useDynamicModInt(modint, -1)
 
   import std/math as math_lib_modint
+  from std/algorithm import sort
   proc estimateRational*(a:ModInt, ub:int = int(sqrt(float(ModInt.mod))), output_stderr:static[bool] = false):string =
     var v:seq[tuple[s, n, d: int]]
     for d in 1 .. ub:
