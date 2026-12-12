@@ -14,6 +14,20 @@ doAssert (amount,cost) == (2,6)
 doAssert graph.get_edge(first).flow == 2
 ```
 
+### Largest representable distance
+
+A reachable shortest distance can be `high(Cost)`. The example uses nonnegative original costs and sends one unit to keep the total cost representable. Residual reverse edges can carry negative costs. Reduced costs, potentials, products and cumulative costs must fit the chosen `Cost`. Call `reset()` before solving the same graph again.
+
+```nim
+import atcoder/mincostflow
+var graph = initMCFGraph[int, int](3)
+discard graph.add_edge(0, 1, 1, high(int) - 1)
+discard graph.add_edge(1, 2, 1, 1)
+doAssert graph.slope(0, 2, 1) == @[(0, 0), (1, high(int))]
+graph.reset()
+doAssert graph.flow(0, 2, 1) == (1, high(int))
+```
+
 ## Constructor
 
 ```nim

@@ -14,6 +14,20 @@ doAssert (amount,cost) == (2,6)
 doAssert graph.get_edge(first).flow == 2
 ```
 
+### 表現可能な最大距離
+
+到達可能な最短距離は `high(Cost)` になり得ます。この例では元の辺の費用を非負とし、総費用が型の範囲に収まるよう流量を1にしています。残余グラフの逆辺の費用は負になり得ます。被約費用、ポテンシャル、積、累積費用は選択した `Cost` に収まる必要があります。同じグラフを解き直す前に `reset()` を呼び出します。
+
+```nim
+import atcoder/mincostflow
+var graph = initMCFGraph[int, int](3)
+discard graph.add_edge(0, 1, 1, high(int) - 1)
+discard graph.add_edge(1, 2, 1, 1)
+doAssert graph.slope(0, 2, 1) == @[(0, 0), (1, high(int))]
+graph.reset()
+doAssert graph.flow(0, 2, 1) == (1, high(int))
+```
+
 ## コンストラクタ
 
 ```nim
