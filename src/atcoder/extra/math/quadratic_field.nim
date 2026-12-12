@@ -17,8 +17,8 @@ when not declared ATCODER_QUADRATIC_FIELD_HPP:
   proc init*[Q: QF](self: typedesc[Q]; a: SomeInteger, b = 0):Q =
     type T = Q.T
     Q(a: T.init(a), b: T.init(b))
-  proc init*[Q: QF](self: typedesc[Q]; a: Q.T, b = Q.T.init(0)):Q =
-    Q(a: a, b: b)
+  proc init*[T; d: static[int]](self: typedesc[QF[T, d]]; a: T, b: T = T.init(0)): QF[T, d] =
+    QF[T, d](a: a, b: b)
 
   template `{}`*[M: static[int]](t: typedesc[StaticModInt[M]], d: static[int]): typedesc = QF[StaticModInt[M], d]
   
@@ -53,10 +53,12 @@ when not declared ATCODER_QUADRATIC_FIELD_HPP:
     if n mod 2 == 1:
       result *= x
   proc `^`*[T: QF](x: T, n:int):T = pow(x, n)
-  proc get_pow2_root*[Q: QF](): tuple[g: Q, m, r: int] =
+  proc quadraticPow2Root[Q: QF](): tuple[g: Q, m, r: int] =
     type mint = Q.T
-    const (g, m, r) = get_pow2_root[mint]()
+    const (g, m, r) = modint.get_pow2_root[mint]()
     return (Q.init(g), m, r)
+  proc get_pow2_root*[Q: QF](): tuple[g: Q, m, r: int] =
+    quadraticPow2Root[Q]()
   #proc `mod`*(self: typedesc[QF]): int = self.T.mod
   proc `+`*(x:SomeInteger, y:QF):QF = QF.init(x) + y
   proc `+`*(x:QF, y:SomeInteger):QF = x + QF.init(y)
@@ -84,3 +86,7 @@ when not declared ATCODER_QUADRATIC_FIELD_HPP:
   proc `*=`*[T;d:static[int]](x: var QF[T, d], y: T) = x *= QF.init(y)
   proc `/=`*[T;d:static[int]](x: var QF[T, d], y: T) = x /= QF.init(y)
 
+
+  when NimMajor == 1:
+    proc get_pow2_root_typed*[T; d: static[int]](_: typedesc[QF[T, d]]): auto =
+      quadraticPow2Root[QF[T, d]]()

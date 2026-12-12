@@ -9,9 +9,11 @@ when not declared ATCODER_PARTICULAR_MOD_CONVOLUTION:
     discard
   #type ParticularModFFTType*[T:FiniteFieldElem] = seq[T]
   proc fft*[T:FiniteFieldElem](t:typedesc[ParticularModConvolution], a:seq[T]):seq[T] {.inline.} =
+    bind butterfly
     result = a
     butterfly(result)
   proc inplace_fft*[T:FiniteFieldElem](t:typedesc[ParticularModConvolution], a:var seq[T]) {.inline.} =
+    bind butterfly
     butterfly(a)
   proc inplace_partial_dot*[T](t:typedesc[ParticularModConvolution], a:var seq[T], b:seq[T], p:Slice[int]) =
     for i in p:
@@ -21,21 +23,26 @@ when not declared ATCODER_PARTICULAR_MOD_CONVOLUTION:
     inplace_partial_dot(t, result, b, 0..<a.len)
 
   proc ifft*[T](t:typedesc[ParticularModConvolution], a:seq[T]):seq[T] {.inline.} =
+    bind butterfly_inv
     mixin init, inv
     result = a
     result.butterfly_inv
     let iz = T.init(a.len).inv()
     result.applyIt(it * iz)
   proc inplace_ifft*[T](t:typedesc[ParticularModConvolution], a:var seq[T]) {.inline.} =
+    bind butterfly_inv
     mixin init, inv
     a.butterfly_inv
     let iz = T.init(a.len).inv()
     a.applyIt(it * iz)
 
-  proc convolution*[T:FiniteFieldElem](t:typedesc[ParticularModConvolution], a, b:seq[T]):auto {.inline.} = convolution(a, b)
+  proc convolution*[T:FiniteFieldElem](t:typedesc[ParticularModConvolution], a, b:seq[T]):auto {.inline.} =
+    bind convolution
+    convolution(a, b)
   proc ntt_doubling*[T](t:typedesc[ParticularModConvolution], a:var seq[T]) =
     let M = a.len
     var b = a
+    bind initFFTInfo
     const fftInfo = initFFTInfo[T]()
     t.inplace_ifft(b)
     var
