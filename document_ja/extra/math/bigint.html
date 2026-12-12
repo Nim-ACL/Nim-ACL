@@ -265,10 +265,17 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-identifier">doAssert</span> <span class="tok-operator">$</span><span class="tok-punctuation">(</span><span class="tok-identifier">a</span> <span class="tok-operator">*</span> <span class="tok-identifier">initBigInt</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">3</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;-300000000000000000000&quot;</span>
 </code></pre>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
-<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h2 id="_2">仕様と使い分け</h2>
 <p>十進文字列は <code>initBigInt</code>、出力は <code>$</code>、算術は通常の演算子を使います。内部では基数10⁹の桁列を持ち、加減算は桁数に比例します。小さい乗算は桁同士の積を使い、両方が128内部桁を超える乗算は、<a href="convolution_int128.html">Convolution Int128</a> を通ります。大桁乗算のv0.5.3での誤答とネイティブ整数境界の不具合は<a href="https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4" target="_blank" rel="noopener">master の修正コミット</a>で修復されました。Expanderのplain/embedには既知の制約があり、bundleを使用してください。下の例で確認したのは短い桁列の演算です。ビット幅が確定している場合は <a href="../numeric/int128.html">Int128</a> も参照してください。</p>
 <p>ネイティブ整数からの構築は符号付き最小値と符号なし整数の全範囲に対応します。<code>to_int</code> は <code>low(int)</code> を含む Nim の <code>int</code> 範囲内で使ってください。</p>
+<h2 id="_3">ゼロの正規化</h2>
+<p>符号付き十進文字列のゼロと空桁列を同じ非負のゼロに正規化します。文字列化、比較、整数変換で同じ結果になります。plain・embedでInt128のモジュール修飾名が失われる場合、BigIntにはbundle展開を使用してください。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">bigint</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">fromText</span> <span class="tok-operator">=</span> <span class="tok-identifier">initBigInt</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;-000&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">fromLimbs</span> <span class="tok-operator">=</span> <span class="tok-identifier">initBigInt</span><span class="tok-punctuation">(</span><span class="tok-identifier">true</span><span class="tok-punctuation">,</span> <span class="tok-identifier">newSeq</span><span class="tok-punctuation">[</span><span class="tok-identifier">int32</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">fromText</span> <span class="tok-operator">==</span> <span class="tok-identifier">fromLimbs</span> <span class="tok-keyword">and</span> <span class="tok-identifier">fromLimbs</span><span class="tok-operator">.</span><span class="tok-identifier">to_int</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-operator">$</span><span class="tok-identifier">fromText</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;0&quot;</span>
+</code></pre>
   </main>
 </body>
 </html>

@@ -446,6 +446,14 @@ modular powerで法が0の場合は <code>DivByZeroDefect</code> となる。</p
 </code></pre>
 <p>この旧pathはcanonical implementationをre-exportする互換shimである。
 新規コードでは <code>atcoder/extra/numeric/int128</code> を推奨する。</p>
+<h2 id="_9">組み込み整数との比較</h2>
+<p><code>cmp</code> は引数の順序にかかわらず、組み込み整数を128ビット側の型に変換して比較します。負の組み込み整数を <code>UInt128</code> に変換すると2^128を法として折り返します。<code>Int128</code> と <code>UInt128</code> 同士の比較では使う型を明示します。Nim 1.6.20では比較演算子の一部の明示的generic呼び出しに曖昧性が残ります。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">numeric</span><span class="tok-operator">/</span><span class="tok-identifier">int128</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">wide</span> <span class="tok-operator">=</span> <span class="tok-identifier">toInt128</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">cmp</span><span class="tok-punctuation">(</span><span class="tok-identifier">wide</span><span class="tok-punctuation">,</span> <span class="tok-operator">-</span><span class="tok-number">2&#39;i16</span><span class="tok-punctuation">)</span> <span class="tok-operator">&lt;</span> <span class="tok-number">0</span> <span class="tok-keyword">and</span> <span class="tok-identifier">cmp</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">2&#39;i16</span><span class="tok-punctuation">,</span> <span class="tok-identifier">wide</span><span class="tok-punctuation">)</span> <span class="tok-operator">&gt;</span> <span class="tok-number">0</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">top</span> <span class="tok-operator">=</span> <span class="tok-identifier">parseUInt128</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;340282366920938463463374607431768211455&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">cmp</span><span class="tok-punctuation">(</span><span class="tok-identifier">top</span><span class="tok-punctuation">,</span> <span class="tok-operator">-</span><span class="tok-number">1&#39;i8</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
+</code></pre>
   </main>
 </body>
 </html>

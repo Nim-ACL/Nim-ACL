@@ -74,7 +74,6 @@
     <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
   </header>
   <main id="content">
-<span class="legacy-reference-anchor" id="_4" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h1 id="core">形式的べき級数のcore</h1>
 <blockquote>
@@ -105,6 +104,15 @@
 <h2 id="backend">backend・費用・使い分け</h2>
 <p>Modintはntt、float等はfftとcoreを明示importします。適切なfft/ifft/dotがない場合、高度な演算は利用できず、積が素朴計算へ落ちる経路もあります。必要な代数と畳み込みの対応mod・NTT長・CRT条件を確認してください。</p>
 <p>保存長nの加減算/微積分/evalはO(n)。畳み込み費用をM(n)とすると、対応backendを使う逆数・log/expは通常O(M(n))規模のNewton doubling、一般的な安全な上界はO(M(n) log n)です。素朴積ならO(nm)。係数演算自体が重い型ではその費用も掛かります。sqrtは<a href="formal_power_series_sqrt.html">別module</a>、軽い小次数の素朴多項式は<a href="polynomial.html">polynomial</a>です。</p>
+<h2 id="_4">係数の文字列化</h2>
+<p><code>toStr</code> は保存されているゼロ係数を含め、各係数を次数順に <code>係数 x^次数</code> として <code>+</code> で結びます。空の係数列は空文字列になります。係数の表記には各型の <code>$</code> を使います。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">formal_power_series</span>
+<span class="tok-keyword">type</span> <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">coefficients</span> <span class="tok-operator">=</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">coefficients</span><span class="tok-operator">.</span><span class="tok-identifier">toStr</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;2 x^0+0 x^1+5 x^2&quot;</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">toStr</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;&quot;</span>
+</code></pre>
   </main>
 </body>
 </html>

@@ -38,3 +38,16 @@ Even with a prime modulus, integration/log/exp/pow require invertible denominato
 Use ntt with Modint, or explicitly import fft with this core for floating coefficients. Advanced operations need compatible fft/ifft/dot; multiplication can fall back to a quadratic routine. Check the backend's moduli, transform lengths and CRT bounds.
 
 Stored-length-n addition, differentiation, integration and evaluation take O(n). With convolution cost M(n), inverse/log/exp use doubling, typically O(M(n)); O(M(n) log n) is a conservative general upper bound. Naive multiplication is O(nm). Include coefficient-operation costs for large types. Square roots are a [separate module](formal_power_series_sqrt.html); [polynomial](polynomial.html) is a lightweight small-degree alternative.
+
+## Formatting coefficients
+
+`toStr` prints all stored coefficients in degree order, including stored zeros, as `coefficient x^degree` joined with `+`. An empty sequence produces the empty string. Coefficients use their own `$` representation.
+
+```nim
+import atcoder/modint
+import atcoder/extra/math/formal_power_series
+type Mint = modint998244353
+let coefficients = initFormalPowerSeries[Mint](@[2, 0, 5])
+doAssert coefficients.toStr == "2 x^0+0 x^1+5 x^2"
+doAssert initFormalPowerSeries[Mint](0).toStr == ""
+```
