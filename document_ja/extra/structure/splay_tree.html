@@ -277,10 +277,17 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">prod</span><span class="tok-punctuation">(</span><span class="tok-number">0</span> <span class="tok-operator">..&lt;</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">7</span>
 </code></pre>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
-<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h2 id="_2">使い方と前提</h2>
 <p>集約つきの <code>initSplayTree(merge, identity)</code> に結合的な演算と単位元を渡します。<code>insert_index(i,x)</code> は位置 i の直前に挿入し、末尾への追加には現在の長さを指定します。<code>erase_index(i)</code> は有効な位置の要素を削除します。<code>prod(l ..&lt; r)</code> の右端は含みません。読み取りでもsplayにより木の内部形状が変化します。</p>
 <p>基本操作は償却 O(log n)、保存領域は O(n) です。反転や遅延更新が必要な場合は対応する型のコンストラクタを選び、演算・反転・更新を整合させます。掲載例はNim 2.2.4／2.2.10のrefc・ORCで実行済みです。Nim 1.6.20では、この集約procの型解決で失敗します。</p>
+<h2 id="_3">引数なしのノード初期化</h2>
+<p>ゼロを受け付けるキー型では、所有する木の <code>initNode()</code> でキーがゼロの未挿入ノードを作れます。キーを明示するoverloadも利用できます。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">splay_tree</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">tree</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSplayTree</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">first</span> <span class="tok-operator">=</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">initNode</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">push_front_node</span><span class="tok-punctuation">(</span><span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">root</span><span class="tok-punctuation">,</span> <span class="tok-identifier">first</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">first</span><span class="tok-operator">.</span><span class="tok-identifier">key</span> <span class="tok-operator">==</span> <span class="tok-number">0</span> <span class="tok-keyword">and</span> <span class="tok-identifier">tree</span><span class="tok-operator">.</span><span class="tok-identifier">toSeq</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0</span><span class="tok-punctuation">]</span>
+</code></pre>
   </main>
 </body>
 </html>
