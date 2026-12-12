@@ -1,6 +1,9 @@
 when not declared ATCODER_UNCOMPRESS_HPP:
   const ATCODER_UNCOMPRESS_HPP* = 1
-  const libz = "libz.so.1"
+  when defined(macosx):
+    const libz = "libz.1.dylib"
+  else:
+    const libz = "libz.so.1"
   type
     Uint* = cuint
     Ulong* = culong

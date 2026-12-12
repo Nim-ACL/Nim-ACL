@@ -3,6 +3,7 @@ when not declared ATCODER_LI_CHAO_TREE_HPP:
   const ATCODER_LI_CHAO_TREE_HPP* = 1
   import std/algorithm
   import std/sequtils
+  import atcoder/extra/numeric/int128
 
   type
     Line*[T] = object
@@ -16,11 +17,44 @@ when not declared ATCODER_LI_CHAO_TREE_HPP:
   proc initLine*[T](a, b: T): Line[T] =
     Line[T](a: a, b: b)
 
+  proc evalLiChaoLine[T](line: Line[T], x: T): auto {.inline.} =
+    when T is SomeSignedInt:
+      when sizeof(T) < 8:
+        int64(line.a) * int64(x) + int64(line.b)
+      else:
+        toInt128(line.a) * toInt128(x) + toInt128(line.b)
+    elif T is SomeUnsignedInt:
+      when sizeof(T) < 8:
+        uint64(line.a) * uint64(x) + uint64(line.b)
+      else:
+        toUInt128(line.a) * toUInt128(x) + toUInt128(line.b)
+    else:
+      # Preserve the original get return conversion for generic numeric types.
+      let value: T = line.a * x + line.b
+      value
+
+  proc narrowLiChaoValue[T, Value](_: typedesc[T], value: Value): T {.inline.} =
+    when T is SomeInteger:
+      when sizeof(T) == 8:
+        when T is SomeSignedInt:
+          if value < toInt128(low(T)) or value > toInt128(high(T)):
+            raise newException(OverflowDefect, "Li Chao evaluation is outside its result type")
+        else:
+          if high64(value) != 0:
+            raise newException(OverflowDefect, "Li Chao evaluation is outside its result type")
+        cast[T](low64(value))
+      else:
+        if value < low(T) or value > high(T):
+          raise newException(OverflowDefect, "Li Chao evaluation is outside its result type")
+        T(value)
+    else:
+      value
+
   proc get*[T](self: Line[T], x: T): T =
-    self.a * x + self.b
+    narrowLiChaoValue(T, evalLiChaoLine(self, x))
 
   proc over*[T](self, b: Line[T], x: T): bool =
-    self.get(x) < b.get(x)
+    evalLiChaoLine(self, x) < evalLiChaoLine(b, x)
 
   proc initLiChaoTree*[T](x: seq[T], inf_val: T): LiChaoTree[T] =
     var xs = x
@@ -101,8 +135,15 @@ when not declared ATCODER_LI_CHAO_TREE_HPP:
     let x = self.xs[k]
     var k = k + self.len - 1
 
-    result = self.seg[k].get(x)
+    var best = evalLiChaoLine(self.seg[k], x)
 
     while k > 0:
       k = (k - 1) shr 1
-      result = min(result, self.seg[k].get(x))
+      let candidate = evalLiChaoLine(self.seg[k], x)
+      when T is SomeInteger:
+        if candidate < best:
+          best = candidate
+      else:
+        best = min(best, candidate)
+
+    result = narrowLiChaoValue(T, best)
