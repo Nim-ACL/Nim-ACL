@@ -4,7 +4,7 @@ Reduce x^k modulo the characteristic polynomial to compute A^k b. Its arguments 
 
 ## Known failure reproducer
 
-> **Known library failure** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10. For small recurrences, use [matrix exponentiation](matrix.html).
+> **Nim 1.6.20 ORC:** This example can return a wrong answer. The tested Nim 1.6.20 refc and Nim 2.2.4/2.2.10 ORC profiles pass.
 
 ```nim
 import atcoder/modint
@@ -17,8 +17,6 @@ let b = Mat.initVector([1, 0])
 doAssert a.kitamasa(b, 10) == Mat.initVector([89, 55])
 doAssert a.kitamasa(b, 0) == b
 ```
-
-This Fibonacci example fails against its expected result with Nim 2.2.10, ORC and checks enabled. For a runnable matrix-power example, see [Matrix](matrix.html).
 
 ## Recommended API
 

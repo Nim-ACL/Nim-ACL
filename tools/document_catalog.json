@@ -2495,7 +2495,7 @@
         "行列から定まる線形漸化式で行列累乗を作用させる",
         "Apply matrix powers through their linear recurrences"
       ],
-      "source_sha256": "41752f56ea00a8d77bf6d44a33da1999dfebf87d925c8fcf24a40f88f43e12d5",
+      "source_sha256": "473719f650c469f056e2f7b8b8284cae17721d8b21817473a1a0c6a2816d3b31",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -4088,7 +4088,7 @@
         "Uncompress",
         "zlib"
       ],
-      "source_sha256": "599d35639c190dd6305a20993ff672b9c8d3c730c5f49fbca2c40db7111990f9",
+      "source_sha256": "862cfb1b798277e71df8e6b6042c12e45d8cc667489f2938e8c6ccfa6bb5f4fe",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -4935,7 +4935,7 @@
         "Insert lines and query their minimum at a coordinate",
         "LiChaoTree"
       ],
-      "source_sha256": "c351a1ce9625d046c0151501abc0b0b7a0537eb19bd6e17990e8e2080fb423d9",
+      "source_sha256": "6971db3c755342f6cd2cd04b6e016341fa9875b8496a18a8f33849ff6d49f851",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Li Chao Tree"
     },

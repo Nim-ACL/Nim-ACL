@@ -59,7 +59,7 @@ doAssert cht.query(5) == 5
 
 - Query indices refer to the sorted unique coordinates. An empty coordinate list is allowed. Line and segment updates then have no effect, and no query index is valid.
 - A closed update interval may end at `high(int)`. The tree clips it to its index range before computing the exclusive end. Padding also supports `high(T)` for integer coordinates.
-- Choose `inf_val` above the values you intend to query. The multiplication and the subsequent addition in `a * x + b` each need to fit in `T`.
+- Choose `inf_val` above the values you intend to query. Integer evaluation and comparison use widened arithmetic. `Line.get` and `query` raise `OverflowDefect` if their final integer result is outside `T`, including release builds. An out-of-range value on a losing line does not prevent a query.
 
 ## Complexity
 

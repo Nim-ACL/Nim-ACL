@@ -2915,18 +2915,19 @@
   },
   "document_en/extra/other/uncompress.md": {
     "uncompress": "decompression-of-zlib-and-gzip-data",
-    "import": "limitation-reproducer",
+    "import": "example",
     "main-apis": "contract-and-alternatives",
     "detailed-reference-japanese": "decompression-of-zlib-and-gzip-data",
     "uncompress_1": "decompression-of-zlib-and-gzip-data",
-    "import_1": "limitation-reproducer",
+    "import_1": "example",
     "api": "contract-and-alternatives",
     "_1": "decompression-of-zlib-and-gzip-data",
     "_2": "contract-and-alternatives",
     "_3": "contract-and-alternatives",
     "content": "contract-and-alternatives",
     "nim-acl-highlight-style-v1": "contract-and-alternatives",
-    "theme-toggle": "contract-and-alternatives"
+    "theme-toggle": "contract-and-alternatives",
+    "limitation-reproducer": "example"
   },
   "document_en/extra/structure/binary_tree_utils.md": {
     "binary-tree-utils": "lookup-helpers-for-ordered-binary-trees",
