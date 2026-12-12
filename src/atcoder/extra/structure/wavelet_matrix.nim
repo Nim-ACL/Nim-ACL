@@ -74,12 +74,16 @@ when not declared ATCODER_WAVELET_MATRIX_HPP:
   proc rank*(self: WaveletMatrix, x: self.T, r: int): int =
     assert 0 <= r and r <= self.len
 
+    when self.T is SomeInteger and self.MAXLOG < sizeof(self.T) * 8:
+      if x < self.T(0) or (x shr self.MAXLOG) != self.T(0):
+        return 0
+
     var
       l = 0
       r = r
 
     for level in countdown(self.MAXLOG - 1, 0):
-      (l, r) = self.succ(((x shr level) and 1), l ..< r, level)
+      (l, r) = self.succ(((x shr level) and 1) != 0, l ..< r, level)
 
     return r - l
 
@@ -109,6 +113,12 @@ when not declared ATCODER_WAVELET_MATRIX_HPP:
   proc range_freq*(self: WaveletMatrix, p: Slice[int], upper: self.T): int =
     var (l, r) = p.halfOpenEndpoints
     assert 0 <= l and l <= r and r <= self.len
+
+    # Query bounds can lie outside the stored bit width, notably when a
+    # compressed matrix uses every code and lowerBound returns its length.
+    when self.T is SomeInteger and self.MAXLOG < sizeof(self.T) * 8:
+      if upper < self.T(0): return 0
+      if (upper shr self.MAXLOG) != self.T(0): return r - l
 
     result = 0
 
