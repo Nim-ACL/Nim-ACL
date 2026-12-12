@@ -261,7 +261,7 @@ pre.nim-line-numbers .code-line::before {
 <h2 id="pow_mod">pow_mod</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-identifier">pow_mod</span><span class="tok-punctuation">(</span><span class="tok-identifier">x</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">n</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">m</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span><span class="tok-identifier">int</span>
 </code></pre>
-<p>$x^n \bmod m$ を返します。</p>
+<p>$x^n \bmod m$ を返します。法が <code>high(uint32)</code> 以下ならBarrett還元を使います。64ビット環境でこれを超える正の <code>int</code> の法には、C++コンパイラの <code>unsigned __int128</code> 対応が必要です。</p>
 <p><strong><h4 class="doc-keyword">制約</h4></strong></p>
 <ul>
 <li>$0 \le n$</li>

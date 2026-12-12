@@ -285,7 +285,7 @@ pre.nim-line-numbers .code-line::before {
 <p><a href="https://info.atcoder.jp/entry/algorithm_lectures/prufer_code" target="_blank" rel="noopener">AtCoder Algorithm Lectures: Prüfer Code</a></p>
 <h2 id="two-vertices">Two vertices</h2>
 <p>For two vertices, decoding an empty Prüfer sequence with <code>pruefer_decode</code> gives the only tree, with edge <code>(0, 1)</code>.
-The current <code>enumerate_tree(2)</code> yields that tree repeatedly. Decode the empty sequence directly for this case.
+The current <code>enumerate_tree(2)</code> yields that tree once and stops. On v0.5.3 the iterator repeatedly yields the same tree. Decode the empty sequence directly on that version.
 <code>random_tree(2)</code> decodes an empty Prüfer sequence and returns one edge.</p>
   </main>
 </body>

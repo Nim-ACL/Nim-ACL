@@ -76,9 +76,6 @@
   <main id="content">
 <span class="legacy-reference-anchor" id="quadratic_field" aria-hidden="true"></span>
 <h1 id="quadratic-field">二次拡大の元（Quadratic Field）</h1>
-<blockquote>
-<p>Nim 1.6.20でこの例をコンパイルすると型名の解決に失敗します。Nim 2.2系を使用してください。</p>
-</blockquote>
 <p>剰余係数の組で a+b√d を表し、√d の二乗を d に置き換えて計算します。平方根の浮動小数点近似は必要ありません。</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h2 id="_1">最小例</h2>
@@ -108,7 +105,7 @@
 <p><code>QF[T,d]</code> の T は係数型、d はコンパイル時の整数です。<code>E.init(a,b)</code> で二つの成分を初期化し、公開フィールド <code>a</code>・<code>b</code> で係数を取得できます。加減算と乗算は係数型の演算だけで行います。逆元と除算にはノルム a²−db² の逆元が必要です。</p>
 <p>剰余体で d が平方非剰余なら二次拡大体になります。このモジュールは d の平方非剰余性を検査しません。d が平方剰余の場合は非零でも逆元を持たない元があります。<code>pow</code> は非負整数指数を使います。加減乗算は定数回の係数演算、逆元には係数型での逆元計算、累乗には指数に対し対数回の乗算が必要です。</p>
 <p>実数係数の近似畳み込みには <a href="fft.html">FFT</a>、通常の剰余係数列には <a href="ntt.html">NTT</a> を参照してください。</p>
-<p>掲載例は Nim 2.2.4／2.2.10 の refc・ORC で確認済みです。Nim 1.6.20 では型付きの <code>init</code> 宣言の解決時に失敗します。</p>
+<p>現行の型付きコンストラクタはNim 1.6.20でも利用できます。Nim 1.xの変換バックエンドは <code>get_pow2_root_typed(E)</code> で拡大体の根を解決できます。</p>
   </main>
 </body>
 </html>

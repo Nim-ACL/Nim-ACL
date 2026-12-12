@@ -67,3 +67,5 @@ doAssert cht.query(2) == 4
 - `query_monotone_inc`, `query_monotone_dec`: 償却 `O(1)`
 
 です。
+
+符号付き整数は拡幅して比較します。選択された値が `T` の範囲を超える場合は `OverflowDefect` が発生します。

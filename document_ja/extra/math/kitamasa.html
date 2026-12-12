@@ -80,7 +80,7 @@
 <p>特性多項式で x^k を剰余化し、A^k b を求めます。係数列だけを受け取る一般的なkitamasa APIとは引数が異なります。</p>
 <h2 id="_2">既知の失敗を再現する</h2>
 <blockquote>
-<p><strong>既知の不具合の再現</strong> v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。 小規模な漸化式には <a href="matrix.html">行列累乗</a> を使えます。</p>
+<p><strong>Nim 1.6.20 ORC</strong> この例で誤答が残ります。検証したNim 1.6.20 refcとNim 2.2.4・2.2.10 ORCでは期待値に一致します。</p>
 </blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
 <span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">ntt</span><span class="tok-punctuation">,</span> <span class="tok-identifier">formal_power_series</span><span class="tok-punctuation">]</span>
@@ -92,7 +92,6 @@
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">kitamasa</span><span class="tok-punctuation">(</span><span class="tok-identifier">b</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">Mat</span><span class="tok-operator">.</span><span class="tok-identifier">initVector</span><span class="tok-punctuation">(</span><span class="tok-punctuation">[</span><span class="tok-number">89</span><span class="tok-punctuation">,</span> <span class="tok-number">55</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">kitamasa</span><span class="tok-punctuation">(</span><span class="tok-identifier">b</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">b</span>
 </code></pre>
-<p>このFibonacci対照はNim 2.2.10のORC・checked構成で期待値と一致しません。行列累乗の作用が必要な場合は <a href="matrix.html">Matrix</a> の例を参照してください。</p>
 <h2 id="api">推奨API</h2>
 <p><code>A.kitamasa(b,k)</code> を使い、Aはn×nのMatrix、bは長さnのVector、kは非負intです。現実装はa[1]を書き込むためn&gt;=2が必要です。n=0/1を自動処理するAPIではありません。</p>
 <h2 id="_3">前提条件・注意</h2>

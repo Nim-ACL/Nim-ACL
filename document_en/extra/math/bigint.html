@@ -270,6 +270,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h2 id="contract-and-alternatives">Contract and alternatives</h2>
 <p>Use <code>initBigInt</code> for decimal text, <code>$</code> for formatting, and the usual arithmetic operators. Addition and subtraction are linear in the number of base-10⁹ limbs. Small multiplication uses a direct limb product, while multiplication with more than 128 limbs on both sides uses <a href="convolution_int128.html">Convolution Int128</a>, whose v0.5.3 incorrect results were corrected in <a href="https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4" target="_blank" rel="noopener">the master fix</a>. That commit also fixes native integer boundaries. BigInt has a known plain/embed expansion limitation; use bundle expansion. The example checks small limb counts. See <a href="../numeric/int128.html">Int128</a> when a fixed-width bound is known.</p>
+<p>The native integer constructor accepts signed minima and the full range of unsigned inputs. Use <code>to_int</code> only when the value fits Nim <code>int</code>, including <code>low(int)</code>.</p>
   </main>
 </body>
 </html>

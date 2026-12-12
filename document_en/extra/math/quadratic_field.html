@@ -79,9 +79,6 @@
 <span class="legacy-reference-anchor" id="quadratic_field" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
 <h1 id="quadratic-extension-elements-quadratic-field">Quadratic extension elements (Quadratic Field)</h1>
-<blockquote>
-<p>The example fails to resolve a type name on Nim 1.6.20. Use Nim 2.2.</p>
-</blockquote>
 <p>Represent a+b√d as a pair of modular coefficients and reduce (√d)² to d during arithmetic. All operations stay in the coefficient type.</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
@@ -101,7 +98,7 @@
 <p>In <code>QF[T,d]</code>, T is the coefficient type and d is a compile-time integer. Construct a value with <code>E.init(a,b)</code> and read its coefficients through the public fields <code>a</code> and <code>b</code>. Addition, subtraction, and multiplication use operations on the coefficient type. Inversion and division require the norm a²−db² to be invertible.</p>
 <p>For a modular field, a nonsquare d gives a quadratic extension field. The module does not check this property. If d is a square, a nonzero element can have no inverse. Use a nonnegative exponent with <code>pow</code>. Addition, subtraction, and multiplication use a constant number of coefficient operations. Inversion requires a coefficient inverse, and powering uses logarithmically many multiplications in the exponent.</p>
 <p>See <a href="fft.html">FFT</a> for approximate real convolution and <a href="ntt.html">NTT</a> for ordinary modular coefficient sequences.</p>
-<p>The example was checked with Nim 2.2.4 and 2.2.10 under refc and ORC. Nim 1.6.20 fails to resolve the typed <code>init</code> declaration.</p>
+<p>The current typed constructor works on Nim 1.6.20. Transform backends on Nim 1.x can use <code>get_pow2_root_typed(E)</code> to resolve the root for the extension type.</p>
   </main>
 </body>
 </html>

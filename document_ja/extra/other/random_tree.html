@@ -300,7 +300,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h2 id="2">頂点数が2のとき</h2>
 <p>頂点が2個なら、空のPrüfer列を <code>pruefer_decode</code> で復元した辺 <code>(0, 1)</code> が唯一の木です。
-現行の <code>enumerate_tree(2)</code> は同じ木を繰り返し返すため、この場合は直接復元してください。
+現行の <code>enumerate_tree(2)</code> は唯一の木を1回だけ返して終了します。v0.5.3では同じ木を繰り返し返すため、その版では空のPrüfer列を直接復号してください。
 <code>random_tree(2)</code> は空のPrüfer列を復元して1本の辺を返します。</p>
   </main>
 </body>

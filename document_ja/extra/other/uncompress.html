@@ -78,7 +78,7 @@
 <h1 id="zlibgzip">zlib・gzipデータの展開</h1>
 <p>zlibまたはgzipのバイト列をzlibライブラリで展開する。</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
-<h2 id="_1">制約の再現</h2>
+<h2 id="_1">使用例</h2>
 <blockquote>
 <p><strong>外部依存・環境制約</strong> libz.so.1が必要です。検証用macOSではロードに失敗しました。 3版とも実行PASSに含めていません。</p>
 </blockquote>
@@ -93,8 +93,7 @@
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="_2">仕様と使い分け</h2>
-<p><code>uncompress</code> は圧縮バイト列と長さ、または文字列を受け取ります。戻り値は展開済みのバイト列です。zlibが入力を読みながら、出力バッファを必要に応じて倍増します。時間は圧縮入力と展開した出力の量に依存し、メモリは展開量に比例します。現行コードは <code>libz.so.1</code> を指定しており、macOSではコンパイル後のロードが3版とも失敗しました。</p>
-<p>圧縮解除の例には対応する共有ライブラリが必要です。 <a href="../../guide/installation.html">導入手順</a></p>
+<p><code>uncompress</code> は圧縮バイト列と長さ、または文字列を受け取ります。戻り値は展開済みのバイト列です。zlibが入力を読みながら、出力バッファを必要に応じて倍増します。時間は圧縮入力と展開した出力の量に依存し、メモリは展開量に比例します。macOSではシステムの <code>libz.1.dylib</code> を読み込みます。他の環境では従来の <code>libz.so.1</code> の指定を使用します。実行時に対応するzlibが必要です。</p>
   </main>
 </body>
 </html>

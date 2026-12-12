@@ -137,3 +137,5 @@ CartesianPowerは0/負repeatでも入力全体を保存します。不要初期�
 `std/algorithm.product(pools)`は全結果を返すeager APIです。lazy版とは引数も契約も異なります。
 旧`algorithmutils.permutation` / `combination`は同じ実装への互換入口として維持します。
 Nimのseq代入は内容コピーを伴う場合があり、productは内部のd個のpoolへ各n要素をコピーする上界を記載しています。
+
+閉区間を使う順序型イテレータは終端を返して停止します。終端が型の最大値の場合も同じです。

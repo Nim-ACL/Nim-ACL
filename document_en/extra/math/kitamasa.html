@@ -89,7 +89,7 @@
 <span class="legacy-reference-anchor" id="minimal-example" aria-hidden="true"></span>
 <h2 id="known-failure-reproducer">Known failure reproducer</h2>
 <blockquote>
-<p><strong>Known library failure</strong> The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10. For small recurrences, use <a href="matrix.html">matrix exponentiation</a>.</p>
+<p><strong>Nim 1.6.20 ORC:</strong> This example can return a wrong answer. The tested Nim 1.6.20 refc and Nim 2.2.4/2.2.10 ORC profiles pass.</p>
 </blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
 <span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">ntt</span><span class="tok-punctuation">,</span> <span class="tok-identifier">formal_power_series</span><span class="tok-punctuation">]</span>
@@ -101,7 +101,6 @@
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">kitamasa</span><span class="tok-punctuation">(</span><span class="tok-identifier">b</span><span class="tok-punctuation">,</span> <span class="tok-number">10</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">Mat</span><span class="tok-operator">.</span><span class="tok-identifier">initVector</span><span class="tok-punctuation">(</span><span class="tok-punctuation">[</span><span class="tok-number">89</span><span class="tok-punctuation">,</span> <span class="tok-number">55</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">a</span><span class="tok-operator">.</span><span class="tok-identifier">kitamasa</span><span class="tok-punctuation">(</span><span class="tok-identifier">b</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">b</span>
 </code></pre>
-<p>This Fibonacci example fails against its expected result with Nim 2.2.10, ORC and checks enabled. For a runnable matrix-power example, see <a href="matrix.html">Matrix</a>.</p>
 <h2 id="recommended-api">Recommended API</h2>
 <p>Use <code>A.kitamasa(b,k)</code> with an n×n Matrix, an n-element vector and nonnegative int k. The implementation writes a[1], so n&gt;=2 is required; n=0/1 are not automatically handled.</p>
 <h2 id="preconditions-and-limitations">Preconditions and limitations</h2>

@@ -65,3 +65,5 @@ If slopes are not monotonic, consider using Li Chao Tree.
 - `add`: amortized `O(1)`
 - `query`: `O(log n)`
 - `query_monotone_inc`, `query_monotone_dec`: amortized `O(1)`
+
+For signed integers the hull compares widened values. A selected result outside `T` raises `OverflowDefect`.

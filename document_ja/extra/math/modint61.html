@@ -275,7 +275,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h2 id="_2">使い方と前提</h2>
 <p><code>Mint61.init(x)</code> に整数を渡し、演算子で剰余を計算します。モジュールと型が同名なので、例のようにimportに別名を付けると型を明示できます。<code>getMod</code> は固定の法を返します。<code>inv</code> と除算には非零の除数、<code>pow</code> には非負の指数が必要です。</p>
-<p>64ビット環境が前提です。加減乗算は定数回の固定幅演算を使います。累乗は指数のビット長、逆元はEuclidの互除法の反復回数に比例します。掲載例はNim 2.2.4／2.2.10のrefc・ORCで確認済みです。Nim 1.6.20は内部の <code>uint64</code> から <code>uint</code> への型解決でコンパイルに失敗します。</p>
+<p>64ビット環境が前提です。加減乗算は定数回の固定幅演算を使います。累乗は指数のビット長、逆元はEuclidの互除法の反復回数に比例します。Nim 1.6.20での <code>uint64</code> から <code>uint</code> への変換エラーはv0.5.3で発生します。掲載例は現行実装を対象とします。</p>
   </main>
 </body>
 </html>

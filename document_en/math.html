@@ -325,7 +325,7 @@ for i in 0..&lt;t:
   echo floor_sum(n, m, a, b)</div>
 
 <h2 id="nim-integer-limits">Nim integer limits</h2>
-<p>The return type is Nim int (64 bits on the tested target), not a C++ <code>ll</code> alias. pow_mod uses the internal Barrett implementation; use its supported machine-word modulus range, including ACL's usual m≤2×10^9. This is not arbitrary-precision modular arithmetic. CRT requires the combined modulus to fit. If an exact signed floor_sum is needed, its mathematical answer must also fit int.</p>
+<p>The return type is Nim int (64 bits on the tested target), not a C++ <code>ll</code> alias. <code>pow_mod</code> uses Barrett reduction through <code>high(uint32)</code>. On 64-bit targets, larger positive moduli representable as <code>int</code> use a widened product and require C++ compiler support for <code>unsigned __int128</code>. CRT requires the combined modulus to fit. If an exact signed floor_sum is needed, its mathematical answer must also fit int.</p>
   </main>
 </body>
 </html>
