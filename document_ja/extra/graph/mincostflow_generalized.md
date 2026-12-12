@@ -21,7 +21,7 @@ doAssert (amount, cost) == (3, 0)
 
 - `GRAPHTYPE_POSITIVEEDGE` は元の辺費用が非負のとき。
 - `GRAPHTYPE_DAG` は入力が有向非巡回グラフのとき。負費用を許します。
-- `GRAPHTYPE_GENERAL` は Bellman–Ford 型の初期化を使います。負閉路のある入力には使わないでください。
+- `GRAPHTYPE_GENERAL` は Bellman–Ford 型の初期化を使います。初期緩和では容量 0 の辺を除きます。フローを流せる辺に負閉路がないグラフに使用します。
 
 `flow` と `slope` は残余フローを変更します。別の質問を解くときは新しいグラフを作るか `reset()` で流量を消して始めます。距離・ポテンシャル・費用の積和が整数型に収まる必要があります。残余辺の領域は O(V+E) です。時間は最短増加路の反復回数に依存します。DAG の初期化は O(V+E)、GENERAL の初期化は O(VE) です。
 
