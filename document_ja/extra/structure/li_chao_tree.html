@@ -293,7 +293,7 @@ pre.nim-line-numbers .code-line::before {
 <h2 id="_5">制約</h2>
 <ul>
 <li>この実装は最小値用です。</li>
-<li>座標は1個以上必要です。<code>query(k)</code> は昇順かつ重複を除いた座標列の <code>k</code> 番目を参照します。</li>
+<li><code>query(k)</code> は昇順かつ重複を除いた座標列の <code>k</code> 番目を参照します。空の座標列でも初期化できます。直線・線分を追加しても状態は変わらず、有効な取得添字はありません。</li>
 <li>閉区間更新の上端には <code>high(int)</code> を指定できます。木の添字範囲に制限してから半開区間に変換します。整数座標の補完でも <code>high(T)</code> を扱えます。</li>
 <li>番兵 <code>inf_val</code> は取得したい値より大きくします。整数の <code>a * x + b</code> は乗算と加算の各結果が <code>T</code> に収まる必要があります。</li>
 <li>任意の座標値を直接渡すのではなく、あらかじめ座標を与えておく必要があります。</li>
