@@ -611,7 +611,7 @@
         "線分配置グラフ",
         "Segment arrangement graph"
       ],
-      "source_sha256": "1dcf098e31d6bb6ec428c453103209e3f3da6c426bf8e25b9c785ffc179086d8",
+      "source_sha256": "aad5a4b0abc865962785d34a237711de5476700fdbbe23edadfb4823d75472c4",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
