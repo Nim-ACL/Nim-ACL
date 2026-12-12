@@ -5122,7 +5122,7 @@
         "Union-find queries at historical timestamps",
         "PartiallyPersistentDSU"
       ],
-      "source_sha256": "32c69317c330af897124b45f3c3c5b8e4b84afeea31509d71e7c46b11050ba70",
+      "source_sha256": "fa9d9f6e4c7664bc502e5ea99fd275ef6c92c258b8d81d2c3666fc8abe70fd41",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -6153,7 +6153,7 @@
         "剰余を自動で取る整数型で四則演算を行う",
         "Arithmetic with static or dynamic moduli"
       ],
-      "source_sha256": "e56292697c331060f9b66d88b3d364d62b0f03d5c2b5cb2bb06750708ccc068a",
+      "source_sha256": "217e5cf3b90c427fb4ec239a871125d8fc2d8b02a7a547842b4740f4d0dc535a",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {

@@ -29,9 +29,9 @@ proc initPartiallyPersistentDSU(n: int): PartiallyPersistentDSU
 ~~~nim
 proc merge(uf: var PartiallyPersistentDSU, t, x, y: int): bool
 
-proc leader(uf: var PartiallyPersistentDSU, t, x: int): int
-proc same(uf: var PartiallyPersistentDSU, t, x, y: int): bool
-proc size(uf: var PartiallyPersistentDSU, t, x: int): int
+proc leader(uf: PartiallyPersistentDSU, t, x: int): int
+proc same(uf: PartiallyPersistentDSU, t, x, y: int): bool
+proc size(uf: PartiallyPersistentDSU, t, x: int): int
 ~~~
 
 - `merge(t, x, y)` は時刻 `t` に `x` と `y` を併合します。
@@ -43,6 +43,8 @@ proc size(uf: var PartiallyPersistentDSU, t, x: int): int
 
 <!-- nim-line-numbers -->
 ~~~nim
+import atcoder/extra/structure/partially_persistent_dsu
+
 var uf = initPartiallyPersistentDSU(4)
 
 discard uf.merge(1, 0, 1)
@@ -56,16 +58,19 @@ doAssert uf.same(3, 0, 2) == true
 doAssert uf.size(0, 0) == 1
 doAssert uf.size(1, 0) == 2
 doAssert uf.size(3, 0) == 3
+discard uf.merge(high(int), 2, 3)
+doAssert uf.size(high(int) - 1, 0) == 3
+doAssert uf.size(high(int), 0) == 4
 ~~~
 
 ## 制約
 
-`merge` に渡す時刻は、通常は単調増加にしてください。
+`merge` には非減少順で時刻を渡します。同じ時刻に複数の併合が可能です。その時刻の問い合わせには、その時点までに実行した同時刻の併合が反映されます。`low(int)` と `high(int)` を含む `int` 全域を使用できます。
 
 ## 計算量
 
-- `merge`: ほぼ `O(α(n))`
-- `leader`, `same`: ほぼ `O(α(n))`
+- `merge`: 最悪 `O(log n)`
+- `leader`, `same`: 最悪 `O(log n)`
 - `size`: `O(log n)`
 
 です。
