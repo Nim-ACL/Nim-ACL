@@ -3320,7 +3320,7 @@
         "C風の初期化・条件・更新を持つ反復を記述する",
         "C-style loops with initialization, condition and update"
       ],
-      "source_sha256": "368d6cce5479dc001f0b09298c04ae0f8be3eadb31ef1882498dd47009566a69",
+      "source_sha256": "f4ed7af9fa7bb58a14bdc0098900e3f53dd54494e686544af6f36b264ab342c4",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -3498,7 +3498,7 @@
         "Bindings for MPFR arbitrary-precision arithmetic",
         "Decimal Mpfr"
       ],
-      "source_sha256": "09005201b3a2f646665c1ba7980328d1452c8de555be66812fc2f9eea778e609",
+      "source_sha256": "34be76d3b351db898212f1020868e2154465fac7b162a4f02dc5d45525ac5ecb",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "availability": "environment-specific"
     },
@@ -5643,7 +5643,7 @@
         "Sequence splits, joins and folds with splay trees",
         "Splay Tree"
       ],
-      "source_sha256": "546ba6cf11edd3cdf6df0ec2744edf7698236ba3ac9abfc2b1c6525d2ba9f7f1",
+      "source_sha256": "540c71b0ae987ec7aab6ee02abda27028bfe7aa5e5d93dab8924e6db92e81950",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Splay Tree",
       "name_style": "secondary"
