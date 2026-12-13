@@ -24,4 +24,16 @@ for i in 0..<values.len:
 
 Use `multiply_naive` for short, nonempty sequences. It takes O(nm) time and returns n+m−1 coefficients. The low-level `inplace_fft` and `inplace_ifft` take a nonempty sequence of power-of-two length L. The base type must support a root of unity of that length. Divide by L after the inverse transform to normalize the result. Each transform uses O(L log L) time and O(L) auxiliary storage.
 
-The example was checked with Nim 2.2.4 and 2.2.10. In the current implementation, `ifft` passes an extra argument to the inverse transform. This prevents instantiation of `multiply_fft` and of `multiply`, which refers to it. Nim 1.6.20 fails during type resolution in the underlying [quadratic extension module](quadratic_field.html).
+The example was checked with Nim 2.2.4 and 2.2.10. `ifft(spectrum, E)` returns the unnormalized inverse, so a forward and inverse transform gives L times the original input. `multiply_fft` normalizes its own result. Plain and embed retain the existing `get_pow2_root` name collision when flattening dependencies. Normal imports and bundle passed the inverse regression.
+
+## Forward and inverse transform
+
+```nim
+import atcoder/modint
+import atcoder/extra/math/[quadratic_field, ntt_quadratic_field]
+
+type Quad = QF[modint998244353, 5]
+let input = @[Quad.init(2, 3), Quad.init(4, 5)]
+let restored = input.fft().ifft(Quad)
+doAssert restored == @[Quad.init(4, 6), Quad.init(8, 10)]
+```

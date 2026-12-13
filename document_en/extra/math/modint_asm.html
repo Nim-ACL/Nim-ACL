@@ -79,13 +79,11 @@
 <span class="legacy-reference-anchor" id="modint_asm" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
 <h1 id="legacy-modular-arithmetic-with-fixed-or-dynamic-modulus">Legacy modular arithmetic with fixed or dynamic modulus</h1>
-<p>Represent residues with a fixed or dynamic modulus. Fixed-type arithmetic has a known type constraint issue.</p>
+<p>Represent residues with a fixed or dynamic modulus.</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
 <h2 id="limitation-reproducer">Limitation reproducer</h2>
-<blockquote>
-<p><strong>Known library failure</strong> The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10. Use <a href="../../modint.html">DynamicModInt</a> for a runtime modulus.</p>
-</blockquote>
+<p>This example passes after the fixed-type repair.</p>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">modint_asm</span>
 
 <span class="tok-keyword">let</span> <span class="tok-identifier">a</span> <span class="tok-operator">=</span> <span class="tok-identifier">initModInt</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">3</span><span class="tok-punctuation">,</span> <span class="tok-number">17</span><span class="tok-punctuation">)</span>
@@ -100,7 +98,7 @@
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="contract-and-alternatives">Contract and alternatives</h2>
-<p><code>initModInt</code> constructs a fixed-modulus value and <code>setMod</code> configures a dynamic modulus. Arithmetic uses fixed-width integers. Dynamic reduction has separate ARM and non-ARM paths. The multiplication below fails to compile on all three tested Nim versions because <code>ModIntC</code> cannot access the private field <code>v</code>. Use <a href="../../modint.html">standard Modint</a> for general arithmetic.</p>
+<p><code>initModInt</code> constructs a fixed-modulus value and <code>setMod</code> configures a dynamic modulus. Arithmetic uses fixed-width integers. Dynamic reduction has separate ARM and non-ARM paths. Fixed modulus arithmetic accepts its own residue type. Fixed values format as normalized decimal residues. Dynamic formatting follows the existing type and Nim resolution. Use <a href="../../modint.html">standard Modint</a> for general arithmetic.</p>
 <p>The related reference below may have different prerequisites or a different API. <a href="../../modint.html">standard Modint</a></p>
 <h2 id="arm-dynamic-residues">ARM dynamic residues</h2>
 <p>For a positive modulus, <code>fastMod</code> returns a residue in <code>0 ..&lt; m</code> on ARM, including for negative inputs. Execution was verified on Apple Silicon. x86 and 32-bit ARM remain unverified.</p>
