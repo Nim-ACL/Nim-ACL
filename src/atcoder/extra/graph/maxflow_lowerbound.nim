@@ -10,7 +10,7 @@ when not declared ATCODER_EXTRA_GRAPH_MAXFLOW_LOWERBOUND_HPP:
     #latte, malta:int
     X, Y, V: int
     sum: Cap
-    built: bool
+    built, balancesBuilt: bool
   
   proc initMaxFlowLowerBound*[Cap](V:int):MaxFlowLowerBound[Cap] =
     MaxFlowLowerBound[Cap](V:V, flow:initMFGraph[Cap](V + 2), X:V, Y:V + 1, sum:Cap(0), in_cap:newSeq[Cap](V), built: false)
@@ -23,12 +23,14 @@ when not declared ATCODER_EXTRA_GRAPH_MAXFLOW_LOWERBOUND_HPP:
     self.up_cap.add(high)
   
   proc build*[Cap](self: var MaxFlowLowerBound[Cap]) =
+    if self.balancesBuilt: return
     for i in 0..<self.V:
       if self.in_cap[i] > 0:
         self.flow.add_edge(self.X, i, self.in_cap[i]) # TODO: cost直す
         self.sum += self.in_cap[i]
       elif self.in_cap[i] < 0:
         self.flow.add_edge(i, self.Y, -self.in_cap[i])
+    self.balancesBuilt = true
   
   proc can_flow*[Cap](self: var MaxFlowLowerBound[Cap]):bool =
     if not self.built:
