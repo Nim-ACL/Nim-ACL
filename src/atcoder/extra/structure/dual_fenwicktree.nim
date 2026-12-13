@@ -13,7 +13,8 @@ when not declared ATCODER_EXTRA_DUAL_FENWICKTREE_HPP:
     return self(len:n, data:newSeqWith(n, self.U(0)))
   proc init*(self:var DualFenwickTree, n:int) =
     if self.data.len < n: self.data.setLen(n)
-    self.data.fill(0, n - 1, self.U(0))
+    for i in 0..<n:
+      self.data[i] = self.U(0)
     self.len = n
 
   template DualFenwickTreeType*(T:typedesc):typedesc[DualFenwickTree] =
