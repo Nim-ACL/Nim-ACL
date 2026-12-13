@@ -1,0 +1,13 @@
+diff --git a/src/gmp/pure.nim b/src/gmp/pure.nim
+index ac00167..8217501 100644
+--- a/src/gmp/pure.nim
++++ b/src/gmp/pure.nim
+@@ -1512 +1512 @@ proc finalize_mpf*(x: ref mm_mpf_struct) =
+-when NimMajor >= 2:
++when NimMajor >= 2 and not defined(gcRefc):
+@@ -1520 +1520 @@ when NimMajor >= 2:
+-    mpf_clear(a.addr)
++    if a.mp_d != nil: mpf_clear(a.addr)
+@@ -1529 +1529 @@ else:
+-    mpf_clear(a.addr)
++    if a.mp_d != nil: mpf_clear(a.addr)
