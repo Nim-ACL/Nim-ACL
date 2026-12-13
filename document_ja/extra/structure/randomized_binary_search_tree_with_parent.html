@@ -272,6 +272,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
 <h2 id="_3">仕様と使い分け</h2>
 <p><code>initRandomizedBinarySearchTree</code> で初期化し、<code>build</code> で列を構築します。<code>split</code> と <code>merge</code> はランダム化された木の経路をたどり、釣り合いの期待値に基づき期待O(log n)です。型指定によって部分木の集約や遅延作用を追加します。ノードや木を分割前のsnapshotとして再利用する用途には向きません。キー順の集合・辞書とは区別し、<a href="set_map_by_randomized_binary_search_tree.html">順序付き容器の参照</a>も確認してください。</p>
+<p>ノード指定の分割では、分割後の両方の木に親リンクを対応させます。結合後の根には親がありません。入力の木が所有するノードを渡してください。</p>
   </main>
 </body>
 </html>

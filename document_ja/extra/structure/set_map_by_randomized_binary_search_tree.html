@@ -84,7 +84,7 @@
 </blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">set_map_by_randomized_binary_search_tree</span>
 <span class="tok-keyword">var</span> <span class="tok-identifier">s</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSortedSet</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">incl</span> <span class="tok-number">4</span>
+<span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">insert</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">contains</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
 </code></pre>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
@@ -94,7 +94,7 @@
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="_2">仕様と使い分け</h2>
 <p><code>initSortedSet</code>、<code>initSortedMap</code> と重複を許すMulti版があります。探索は木の高さに比例する設計です。現行コンパイラの3版では、下の初期化がRBST型の実体化で失敗しました。列を直接管理する <a href="randomized_binary_search_tree_with_parent.html">親参照付き二分木</a> の最小例は別に動作確認済みです。</p>
-<p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="sorted_set_map.html">順序付き集合</a></p>
+<p>集合・辞書とMulti版は親付きRBSTを使います。探索と順位の取得は木の高さに比例します。独立した番兵を持つインスタンスは個別に初期化してください。代入によるコピーはノードを共有します。位置による分割・結合、集約、遅延更新には <a href="randomized_binary_search_tree_with_parent.html">列用RBST</a> を使えます。</p>
   </main>
 </body>
 </html>

@@ -379,6 +379,16 @@ for sorted input. Element conversion follows normal Nim rules; no implicit
 sequence-wide conversion is added. <code>countable</code> remains a compatibility argument;
 the current backend supports rank operations even when it is omitted.</p>
 <p>In Nim 2.2.4, passing an inline <code>mapIt</code> conversion to a constructor with a static comparator can trigger an existing compiler VM error. Store the converted sequence in a <code>let</code> first. This limitation is shared by the old and corrected implementations.</p>
+<h2 id="using-the-tree-utilities-directly">Using the tree utilities directly</h2>
+<p>The wrapper re-exports the same utility declarations. Both import paths can be used with the same container and node types.</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">binary_tree_utils</span> <span class="tok-keyword">as</span> <span class="tok-identifier">raw</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-identifier">sorted_set_map</span> <span class="tok-keyword">as</span> <span class="tok-identifier">ordered</span>
+
+<span class="tok-keyword">var</span> <span class="tok-identifier">values</span> <span class="tok-operator">=</span> <span class="tok-identifier">ordered</span><span class="tok-operator">.</span><span class="tok-identifier">initSortedMultiSet</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">discard</span> <span class="tok-identifier">raw</span><span class="tok-operator">.</span><span class="tok-identifier">insert</span><span class="tok-punctuation">(</span><span class="tok-identifier">values</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">discard</span> <span class="tok-identifier">ordered</span><span class="tok-operator">.</span><span class="tok-identifier">insert</span><span class="tok-punctuation">(</span><span class="tok-identifier">values</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">raw</span><span class="tok-operator">.</span><span class="tok-identifier">upper_bound</span><span class="tok-punctuation">(</span><span class="tok-identifier">values</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">key</span> <span class="tok-operator">==</span> <span class="tok-number">5</span>
+</code></pre>
   </main>
 </body>
 </html>
