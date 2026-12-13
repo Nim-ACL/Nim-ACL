@@ -173,3 +173,17 @@ doAssert p.im == 1.0
 同じ本体の`intersect(Line,Segment)`も、非退化な線分の端点接触や共線の場合にfalseを返します。
 `<~`を`<=~`へ直す1文字の独立候補で、元のproduct<EPSの契約を検証中です。
 直線間候補とは別branchで評価し、この本体にはまだ取り込んでいません。
+
+## 2本の直線に一意な交点があるかの判定
+
+有効な2本の直線に対する `intersect(l, m)` は、既存の絶対EPSで方向ベクトルが平行かを判定します。平行な別直線と同一直線のどちらでもfalseを返します。2点から直線を作るときは異なる端点を指定してください。
+
+```nim
+import atcoder/extra/geometry/geometry_template
+
+let axis = initLine(1.0, 0.0, 0.0)
+let parallelLine = initLine(1.0, 0.0, 3.0)
+let crossingLine = initLine(0.0, 1.0, 2.0)
+doAssert not intersect(axis, parallelLine)
+doAssert intersect(axis, crossingLine)
+```

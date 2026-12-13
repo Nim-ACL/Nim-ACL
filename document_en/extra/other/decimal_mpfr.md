@@ -58,3 +58,19 @@ doAssert system.`==`(mpfr_get_d(squared.im, mpfr_rand), -4.0)
 for component in [squared.re, squared.im, root.re, root.im, z.re, z.im]:
   mpfr_clear(component)
 ```
+
+## Real arctangent with two arguments
+
+Use `arctan2(y, x)` to obtain the angle of the vector `(x, y)` from the positive real axis. The result follows the active MPFR precision and rounding settings. Release the returned MPFR value with `mpfr_clear`.
+
+```nim
+import atcoder/extra/other/decimal_mpfr
+
+let y = itom(0)
+let x = itom(1)
+let angle = arctan2(y, x)
+doAssert system.`==`(mpfr_get_d(angle, mpfr_rand), 0.0)
+mpfr_clear(angle)
+mpfr_clear(y)
+mpfr_clear(x)
+```

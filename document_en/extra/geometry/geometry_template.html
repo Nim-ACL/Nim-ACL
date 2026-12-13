@@ -350,6 +350,16 @@ is not a degenerate-input or out-of-contract case.</p>
 contact or a collinear nondegenerate segment. A separate one-character candidate
 changes <code>&lt;~</code> to <code>&lt;=~</code> to restore product&lt;EPS. It is being validated independently
 from the line-line candidate and has not been integrated into this source body.</p>
+<h2 id="unique-intersection-of-two-lines">Unique intersection of two lines</h2>
+<p>For two valid lines, <code>intersect(l, m)</code> tests whether their direction vectors are nonparallel under the existing absolute EPS rule. Parallel and coincident lines both return false for this overload. Use distinct endpoints when constructing a line from points.</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span><span class="tok-operator">/</span><span class="tok-identifier">geometry_template</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">axis</span> <span class="tok-operator">=</span> <span class="tok-identifier">initLine</span><span class="tok-punctuation">(</span><span class="tok-number">1.0</span><span class="tok-punctuation">,</span> <span class="tok-number">0.0</span><span class="tok-punctuation">,</span> <span class="tok-number">0.0</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">parallelLine</span> <span class="tok-operator">=</span> <span class="tok-identifier">initLine</span><span class="tok-punctuation">(</span><span class="tok-number">1.0</span><span class="tok-punctuation">,</span> <span class="tok-number">0.0</span><span class="tok-punctuation">,</span> <span class="tok-number">3.0</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">crossingLine</span> <span class="tok-operator">=</span> <span class="tok-identifier">initLine</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">,</span> <span class="tok-number">1.0</span><span class="tok-punctuation">,</span> <span class="tok-number">2.0</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-keyword">not</span> <span class="tok-identifier">intersect</span><span class="tok-punctuation">(</span><span class="tok-identifier">axis</span><span class="tok-punctuation">,</span> <span class="tok-identifier">parallelLine</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">intersect</span><span class="tok-punctuation">(</span><span class="tok-identifier">axis</span><span class="tok-punctuation">,</span> <span class="tok-identifier">crossingLine</span><span class="tok-punctuation">)</span>
+</code></pre>
   </main>
 </body>
 </html>
