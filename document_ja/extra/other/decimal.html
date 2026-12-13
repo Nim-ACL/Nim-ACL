@@ -260,18 +260,20 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h2 id="gmp-binding">GMP bindingがない環境での再現</h2>
 <blockquote>
-<p><strong>外部依存・環境制約</strong> GMPと対応するNimバインディングが必要です。 3版とも実行PASSに含めていません。</p>
+<p>以前の検証では必要なGMPバインディングが利用できませんでした。現行の例は固定バインディングと既存のネイティブGMPを使い、Apple SiliconのNim 1.6.20、2.2.4、2.2.10のrefc・ORCで確認しました。Intel Mac、Linux、Windowsの実行は未確認です。</p>
 </blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">decimal</span><span class="tok-punctuation">,</span> <span class="tok-identifier">decimal_gmp</span><span class="tok-punctuation">]</span>
 
-<span class="tok-identifier">setPrec</span><span class="tok-punctuation">(</span><span class="tok-number">160</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">Decimal</span><span class="tok-operator">.</span><span class="tok-identifier">initPrec</span><span class="tok-punctuation">(</span><span class="tok-number">160</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">sin</span><span class="tok-punctuation">(</span><span class="tok-identifier">newDecimal</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">newDecimal</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">)</span>
 </code></pre>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h2 id="_1">仕様と使い分け</h2>
-<p><code>calcPi</code>、<code>initPrec</code>、<code>exp</code>、<code>sin</code>、<code>cos</code> を提供します。<code>decimal_gmp</code> の精度を演算開始前に決め、変数や定数を同じ設定で用意します。収束判定は項が変化しなくなるか、内部の閾値を下回るまで繰り返す実装です。時間は精度、入力、反復回数に依存します。3版でGMPのNim bindingを読み込めず、数値結果は未確認です。四則演算や精度の設定は <a href="decimal_gmp.html">Decimal GMP</a> を参照してください。</p>
+<p><code>calcPi</code>、<code>initPrec</code>、<code>exp</code>、<code>sin</code>、<code>cos</code> を提供します。<code>decimal_gmp</code> の精度を演算開始前に決め、変数や定数を同じ設定で用意します。収束判定は項が変化しなくなるか、内部の閾値を下回るまで繰り返す実装です。時間は精度、入力、反復回数に依存します。四則演算や精度の設定は <a href="decimal_gmp.html">Decimal GMP</a> を参照してください。</p>
+<p><code>bash tools/gmp-binding/prepare.sh /path/to/new-binding</code> で依存を準備します。通常ソースやExpander出力のコンパイルには <code>--path:/path/to/new-binding/src</code> とネイティブGMPの検索先を指定します。既存の <code>USE_GMP_HEADER</code> 経路は検証環境でimportに失敗します。正式性能は未測定です。</p>
+<p><code>Decimal.initPrec</code> はπを使う三角関数より先に呼びます。低レベルの <code>setPrec</code> はGMPの既定精度だけを変更します。</p>
   </main>
 </body>
 </html>

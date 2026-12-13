@@ -264,11 +264,11 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
 <h2 id="blocked-by-the-gmp-binding">Blocked by the GMP binding</h2>
 <blockquote>
-<p><strong>External dependency or environment requirement</strong> Requires GMP and its Nim bindings. No successful run is recorded for any of the three versions.</p>
+<p>The previous fixture lacked the required GMP binding. The current example uses the pinned binding and native GMP. On Apple Silicon the setup passed with Nim 1.6.20, 2.2.4 and 2.2.10 using refc and ORC. Intel Mac, Linux and Windows execution is unverified.</p>
 </blockquote>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">decimal</span><span class="tok-punctuation">,</span> <span class="tok-identifier">decimal_gmp</span><span class="tok-punctuation">]</span>
 
-<span class="tok-identifier">setPrec</span><span class="tok-punctuation">(</span><span class="tok-number">160</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">Decimal</span><span class="tok-operator">.</span><span class="tok-identifier">initPrec</span><span class="tok-punctuation">(</span><span class="tok-number">160</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">sin</span><span class="tok-punctuation">(</span><span class="tok-identifier">newDecimal</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-identifier">newDecimal</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">)</span>
 </code></pre>
 <span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
@@ -276,7 +276,9 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h2 id="contract-and-alternatives">Contract and alternatives</h2>
-<p><code>calcPi</code>, <code>initPrec</code>, <code>exp</code>, <code>sin</code> and <code>cos</code> build on <code>decimal_gmp</code>. Set the precision before creating values and constants for an operation. Iterations stop when values cease changing or meet an internal threshold. Runtime depends on input, precision and the number of iterations. The Nim GMP binding was unavailable on all three test profiles, so numerical results remain unverified. See <a href="decimal_gmp.html">Decimal GMP</a> for arithmetic and precision management.</p>
+<p><code>calcPi</code>, <code>initPrec</code>, <code>exp</code>, <code>sin</code> and <code>cos</code> build on <code>decimal_gmp</code>. Set the precision before creating values and constants for an operation. Iterations stop when values cease changing or meet an internal threshold. Runtime depends on input, precision and the number of iterations. See <a href="decimal_gmp.html">Decimal GMP</a> for arithmetic and precision management.</p>
+<p>Set up the pinned binding with <code>bash tools/gmp-binding/prepare.sh /path/to/new-binding</code>. Compile source or Expander output with <code>--path:/path/to/new-binding/src</code> and the native library search paths. The existing <code>USE_GMP_HEADER</code> import path fails in the tested configuration. Formal performance is unmeasured.</p>
+<p>Call <code>Decimal.initPrec</code> before the trigonometric functions that use π. The lower-level <code>setPrec</code> changes the GMP default precision only.</p>
   </main>
 </body>
 </html>
