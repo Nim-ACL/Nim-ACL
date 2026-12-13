@@ -1,6 +1,7 @@
 when not declared ATCODER_FLOOR_SUM_GENERAL_HPP:
   const ATCODER_FLOOR_SUM_GENERAL_HPP* = 1
   import std/math
+  import atcoder/extra/numeric/int128
   
   type has_power_method = concept x, type T
     T.power(x, 10)
@@ -17,7 +18,7 @@ when not declared ATCODER_FLOOR_SUM_GENERAL_HPP:
       while exp > 0:
         if (exp and U(1)) != U(0): res = Monoid.op(res, x)
         x = Monoid.op(x, x)
-        exp = exp shr U(1)
+        exp = exp shr 1
       return res
   
   #line 3 "library/mod/floor_monoid_product.hpp"
@@ -63,7 +64,7 @@ when not declared ATCODER_FLOOR_SUM_GENERAL_HPP:
   #    T dx, dy;
   #  };
   
-  proc op*[CLASS: MonoidForFloorSum](class: typedesc[CLASS], a, b: CLASS):CLASS =
+  proc combineMoments[CLASS: MonoidForFloorSum](class: typedesc[CLASS], a, b: CLASS, trackEnd: static bool):CLASS =
     const
       (K1, K2) = (CLASS.K1, CLASS.K2)
       n = max(K1, K2)
@@ -94,8 +95,13 @@ when not declared ATCODER_FLOOR_SUM_GENERAL_HPP:
       for i in countdown(K1, 0):
         for k in i .. K1: a.dp[k][j] += comb[k][i] * pow_x[k - i] * b.dp[i][j]
   
-    a.dx += b.dx; a.dy += b.dy
+    when trackEnd:
+      a.dx += b.dx
+      a.dy += b.dy
     return a
+
+  proc op*[CLASS: MonoidForFloorSum](class: typedesc[CLASS], a, b: CLASS):CLASS =
+    class.combineMoments(a, b, true)
   
   proc unit*[CLASS: MonoidForFloorSum](class: typedesc[CLASS]): CLASS =
     result.dx = CLASS.T(0)
@@ -133,19 +139,18 @@ when not declared ATCODER_FLOOR_SUM_GENERAL_HPP:
       assert I is int or I is Int128
     let
       L = rg.a
-      R = rg.b + 1
-    assert L <= R and md > 0
+      last = rg.b
+      N = (last - L) + 1
+    assert N >= 0 and md > 0
     if a < 0:
-      var ANS = floor_sum_of_linear_polynomial[T, K1, K2, I](-R + 1 .. -L, -a, b, md)
+      var ANS = floor_sum_of_linear_polynomial[T, K1, K2, I](-last .. -L, -a, b, md)
       for i in 0 .. K1:
         if i mod 2 == 1:
           for j in 0 .. K2:
             ANS[i][j] = -ANS[i][j]
       return ANS
     assert a >= 0
-    let
-      ADD_X = L
-      N = R - L
+    let ADD_X = L
     var b = b
     b += a * L
     let ADD_Y = b.floorDiv(md)
@@ -160,5 +165,5 @@ when not declared ATCODER_FLOOR_SUM_GENERAL_HPP:
       A = floor_monoid_product[Mono, Mono, I](Mono.to_x(), Mono.to_y(), N, a, b, md)
       offset = Mono.unit()
     offset.dx = T(ADD_X); offset.dy = T(ADD_Y)
-    A = Mono.op(offset, A)
+    A = Mono.combineMoments(offset, A, false)
     return A.dp

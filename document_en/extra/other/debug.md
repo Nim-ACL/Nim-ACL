@@ -18,24 +18,22 @@ doAssert calls == 0
 
 ```nim
 const DEBUG = true
-import std/terminal
-import atcoder/extra/other/[debug, inf]
+import atcoder/extra/other/debug
 var calls = 0
 proc nextValue(): int =
   inc calls
   calls
-let value = nextValue()
-debug(value)
+debug(nextValue())
 doAssert calls == 1
 ```
 
 ## Recommended API and imports
 
-`debug(values...)` expands only when const DEBUG=true is visible. Current parseStmt-generated code refers to caller-visible styledWriteLine/fgYellow/infRepr; the enabled example therefore imports std/terminal and inf too. debugImpl is the unconditional lower-level macro.
+A visible const DEBUG = true enables debug. The module binds its output helpers internally. debugImpl is unconditional. Disabled arguments are not evaluated. Enabled nonliteral arguments are evaluated once, in argument order, before formatting.
 
 ## Evaluation and name lookup
 
-Disabled arguments are not evaluated. Enabled infRepr is a template with no once-only guarantee; the tested finite signed-int expression ran three times. Bind side-effectful expressions to let before logging. To avoid that calculation when debugging is disabled, put the let itself inside when DEBUG. Re-parsing a modified repr string does not guarantee general macro hygiene or unchanged embedded literals.
+The fixed expansion retains the original expression labels and sends values to stderr.
 
 ## Cost and alternatives
 

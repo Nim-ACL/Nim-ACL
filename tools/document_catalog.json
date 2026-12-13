@@ -2318,7 +2318,7 @@
         "Generalized sums and products involving floors",
         "Floor Sum General"
       ],
-      "source_sha256": "04932247350e2650195f47694dfaf0c50aba6113c379405fbeecbe7e222fa2bb",
+      "source_sha256": "964839e33178cbf257622471e05fec0e281654c1c2ce04bd88b6c16413df6d31",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2791,7 +2791,7 @@
         "二次拡大係数の数論変換",
         "NTT for Quadratic Extensions"
       ],
-      "source_sha256": "aad80a24d3c8327cf5d6acecfd0f8c37f905a7b204d7715a64efc20d4c7e2c39",
+      "source_sha256": "1c1b525a00b0aa9abd87d87e2866268195d3f8b770d429d6404edfd017a28046",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "NTT",
       "name_style": "inline"
@@ -3405,7 +3405,7 @@
         "式の名前と値をデバッグ用に出力する",
         "Print expression names and values for debugging"
       ],
-      "source_sha256": "85dd9b65e248e31188653bfc1b393f043766ea7a988bb2ffe60bbc07bb8f80df",
+      "source_sha256": "dd37566202ca6b8d79800af4b1c426069cb5267217647b22831d9897172e45c5",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -3498,7 +3498,7 @@
         "Bindings for MPFR arbitrary-precision arithmetic",
         "Decimal Mpfr"
       ],
-      "source_sha256": "952d71a5f89ffdf46db8001b2a20480e736609cd6d16844e9d15f8e5f999ebed",
+      "source_sha256": "4245db8664355b84a98d3d409c5d2a08ed09d2d3c5350c298685cd42cd67b349",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "availability": "environment-specific"
     },
@@ -3814,7 +3814,7 @@
         "Read integer, floating-point and string tokens",
         "Reader"
       ],
-      "source_sha256": "c5074171a5f43b9e239a15b1d31ade4f35d498c65aa10a983d68a1d004b6599b",
+      "source_sha256": "88b5b227c2f23acfb44d11fa7b3156c2869f0c8ee36b1de0c8b21d8c65511446",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "verification_scope": "frozen legacy; docs review only",
       "algorithm": "Reader",

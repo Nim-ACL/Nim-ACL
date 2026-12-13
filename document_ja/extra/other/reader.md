@@ -22,6 +22,6 @@ input.close()
 ## 仕様と前提
 
 
-`Stream` は `readChar` がEOFでNULを返します。最後の非空トークンは読めますが、トークンがない状態で再度読むと終了しないため、件数が明確な入力に使ってください。対話入力で明示した `File` の契約が必要な場合は [interactive_reader](interactive_reader.html) を参照してください。
+StreamではreadCharがEOFでNULを返します。最後のトークンは読み取れ、トークン前にEOFへ達した場合はEOFErrorを送出します。print0にseqを渡すと、各要素を既存の文字列表現で出力し、空白でつなぎます。対話入力のFileについては [interactive_reader](interactive_reader.html) を参照してください。
 
 トークン読み取りは、読み飛ばす区切りとトークンの長さに比例します。`print0` は区切りを指定でき、末尾に改行を付けて書き込んだ文字列を返します。

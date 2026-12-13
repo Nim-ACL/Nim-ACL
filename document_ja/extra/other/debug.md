@@ -18,24 +18,22 @@ doAssert calls == 0
 
 ```nim
 const DEBUG = true
-import std/terminal
-import atcoder/extra/other/[debug, inf]
+import atcoder/extra/other/debug
 var calls = 0
 proc nextValue(): int =
   inc calls
   calls
-let value = nextValue()
-debug(value)
+debug(nextValue())
 doAssert calls == 1
 ```
 
 ## 推奨APIと必要なimport
 
-`debug(values...)`はconst DEBUG=trueが見える場合だけ展開します。現在のparseStmt生成は呼出側のstyledWriteLine/fgYellow/infReprを参照するため、有効な例ではstd/terminalとinfもimportしています。debugImplは条件付きではなく直接展開する下位macroです。
+const DEBUG = trueが見える位置ではdebugを有効にします。出力に必要な名前はモジュール内で解決します。debugImplは常に展開します。無効時は引数を評価せず、有効時は非リテラル引数を左から一度ずつ評価してから整形します。
 
 ## 評価と名前解決
 
-無効時は引数を評価しません。有効時のinfReprはtemplateなので評価回数を保証せず、この検証の有限signed int式では3回でした。副作用のある式は先にletへ保存します。無効時も評価を避けたい計算は、そのlet自体をwhen DEBUGの内側に置いてください。式のreprを文字列処理して再parseするため、一般のmacro hygieneや埋込みリテラルの同一性を保証する機能ではありません。
+修正版は式名を保持し、stderrへ出力します。
 
 ## 費用・使い分け
 
