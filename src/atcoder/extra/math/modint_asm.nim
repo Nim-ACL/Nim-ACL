@@ -75,7 +75,7 @@ converter to{t.repr}*(a:SomeInteger):{t.repr} = initModInt(a, {Mod.repr})
    
   # Operations {{{
   type ModIntC* = concept x, type T
-    x.v
+    x is ModInt or compiles(x.v)
   #  x.v is int32
   #  x.getMod() is int32
   #  when T isnot ModInt: setMod(T, int)
@@ -128,6 +128,7 @@ declareDMintConverter({t.repr})
     if self.v == 0: return self
     else: return self.init(self.getMod() - self.v)
   proc `$`*(a:ModIntC):string = return $(a.v)
+  proc `$`*[M: static[int]](a: ModInt[M]): string = $(a.v)
    
   proc `+=`*(self:var ModIntC; a:SomeIntC) =
     self.v += self.init(a).v
