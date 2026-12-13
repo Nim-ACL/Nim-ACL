@@ -155,3 +155,17 @@ The current `intersect(Line,Segment)` also returns false for ordinary endpoint
 contact or a collinear nondegenerate segment. A separate one-character candidate
 changes `<~` to `<=~` to restore product<EPS. It is being validated independently
 from the line-line candidate and has not been integrated into this source body.
+
+## Unique intersection of two lines
+
+For two valid lines, `intersect(l, m)` tests whether their direction vectors are nonparallel under the existing absolute EPS rule. Parallel and coincident lines both return false for this overload. Use distinct endpoints when constructing a line from points.
+
+```nim
+import atcoder/extra/geometry/geometry_template
+
+let axis = initLine(1.0, 0.0, 0.0)
+let parallelLine = initLine(1.0, 0.0, 3.0)
+let crossingLine = initLine(0.0, 1.0, 2.0)
+doAssert not intersect(axis, parallelLine)
+doAssert intersect(axis, crossingLine)
+```
