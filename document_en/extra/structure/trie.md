@@ -13,20 +13,20 @@ words.add("abc", 30)
 words.add("ab", 21)
 var found: seq[int]
 proc visit(id: int) = found.add(id)
-words.query("abx", visit, 0, words.root)
+words.query("abx", visit)
 doAssert found == @[10, 20, 21]
 doAssert words.count == 4
 # Empty words are queryable but excluded from root.exist/count.
 words.add("", 99)
 found.setLen(0)
-words.query("abx", visit, 0, words.root)
+words.query("abx", visit)
 doAssert found == @[99, 10, 20, 21]
 doAssert words.count == 4
 ```
 
 ## Recommended API
 
-Use `initTrie[alphabetSize, firstByteOrdinal]()`, `add(word, id)` and `query(text, callback, 0, words.root)`. The shorter query(text,callback) overload currently omits its receiver when forwarding and fails to compile in all three tested versions; the example uses the existing explicit entry point. The callback receives each registered id whose word is a prefix of text. It does not enumerate all stored words starting with text. Shorter matching prefixes are visited first; ids for the same word retain insertion order.
+Use `initTrie[alphabetSize, firstByteOrdinal]()`, `add(word, id)` and `query(text, callback, 0, words.root)`. The short form `query(text, callback)` starts from the root at position zero. The explicit position and starting-node overload remains available. The callback receives each registered id whose word is a prefix of text. It does not enumerate all stored words starting with text. Shorter matching prefixes are visited first; ids for the same word retain insertion order.
 
 ## Boundaries and complexity
 

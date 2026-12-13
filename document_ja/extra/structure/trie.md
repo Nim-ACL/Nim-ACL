@@ -13,20 +13,20 @@ words.add("abc", 30)
 words.add("ab", 21)
 var found: seq[int]
 proc visit(id: int) = found.add(id)
-words.query("abx", visit, 0, words.root)
+words.query("abx", visit)
 doAssert found == @[10, 20, 21]
 doAssert words.count == 4
 # Empty words are queryable but excluded from root.exist/count.
 words.add("", 99)
 found.setLen(0)
-words.query("abx", visit, 0, words.root)
+words.query("abx", visit)
 doAssert found == @[99, 10, 20, 21]
 doAssert words.count == 4
 ```
 
 ## 推奨API
 
-`initTrie[文字種類数, 最初の文字のord]()`、`add(word, id)`、`query(text, callback, 0, words.root)`を使います。短縮形query(text,callback)は現行3版でselfの転送が抜けたcompile FAILがあるため、例では既存の明示入口を使います。queryは登録したwordがtextの接頭辞である場合、そのidをcallbackへ渡します。textを接頭辞に持つ全登録語を列挙するAPIではありません。短い接頭辞から処理し、同じ語の複数idは登録順で通知します。
+`initTrie[文字種類数, 最初の文字のord]()`、`add(word, id)`、`query(text, callback, 0, words.root)`を使います。短縮形 `query(text, callback)` は位置0から根を起点に走査します。位置と開始ノードを指定するオーバーロードも利用できます。queryは登録したwordがtextの接頭辞である場合、そのidをcallbackへ渡します。textを接頭辞に持つ全登録語を列挙するAPIではありません。短い接頭辞から処理し、同じ語の複数idは登録順で通知します。
 
 ## 境界・計算量
 

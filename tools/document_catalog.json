@@ -1189,7 +1189,7 @@
         "Graph types that distinguish directedness",
         "Graph Template Directed Undirected"
       ],
-      "source_sha256": "74f708747cbd6207e5dbbd102a8bc30054ee9294d40e9b8b11cc563e769ac8da",
+      "source_sha256": "18ace94a023f0c286f714c894d45ed5cd9dbf3e5b4352aecb7d5dbe7f587b693",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2650,7 +2650,7 @@
         "Alternative static and dynamic modular arithmetic",
         "Modint Asm"
       ],
-      "source_sha256": "39ec02ee30db561b5ec35de821f8be468fa36fd2d35447a2981584ebe0d22d6e",
+      "source_sha256": "e098ecaae7062367ad4ece2c6f28448a2c2a1c6af8fcc3707fe8aecacb58cd7a",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -5787,7 +5787,7 @@
         "入力文字列の接頭辞と一致する登録語のIDを列挙する",
         "List the IDs of registered words that are prefixes of the query string."
       ],
-      "source_sha256": "dd5e0b018836276fb1feaaf46c769f05ac4effde2b03bbfbe981aa271294f89e",
+      "source_sha256": "26aeb6baec948ae76595e850e6e23a3e49d05d6eba4500616385177ba5bb132a",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Trie"
     },
