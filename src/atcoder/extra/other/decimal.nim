@@ -1,6 +1,5 @@
 import atcoder/extra/other/decimal_gmp
 import atcoder/extra/other/floatutils
-import atcoder/extra/other/static_var
 
 #converter toDecimal*(a:int):Decimal = Decimal(a)
 #converter toDecimal*(s:string):Decimal = Decimal(s)
@@ -52,7 +51,7 @@ proc initPrec*(Real:typedesc[Decimal], n:int) =
   # とりあえずINFは呼ばないように
   var INF_VAL = Decimal(0)
   #mpd_setspecial(INF_VAL[], MPD_POS, MPD_INF)
-  #Decimal$.pi = calcPi[Real]()
+  #Decimal.getParameters()[].pi = calcPi[Real]()
   #Decimal$.eps = Decimal(10)^(-(n div 5 - 5))
   #Decimal$.eps = Decimal(1) / Decimal(10)^(n div 4)
   #Decimal$.inf = INF_VAL
@@ -65,7 +64,7 @@ proc sin_impl*(x:Decimal):Decimal =
   let mx2 = - x * x
   var
     i = 1
-    p = x
+    p = x.clone()
   while true:
     var next = result + p
     if next == result: break
@@ -74,7 +73,7 @@ proc sin_impl*(x:Decimal):Decimal =
     i += 2
 
 proc sin*(x:Decimal):Decimal =
-  let r = rem(x, ((Decimal$.pi) * 2))
+  let r = rem(x, ((Decimal.getParameters()[].pi) * 2))
   return sin_impl(r)
 
 proc cos_impl(x:Decimal):Decimal =
@@ -91,7 +90,7 @@ proc cos_impl(x:Decimal):Decimal =
     i += 2
 
 proc cos*(x:Decimal):Decimal =
-  let r = rem(x, ((Decimal$.pi) * 2))
+  let r = rem(x, ((Decimal.getParameters()[].pi) * 2))
   return cos_impl(r)
 
 proc tan*(x:Decimal):Decimal = sin(x) / cos(x)
@@ -110,7 +109,7 @@ proc arcsin*(x:Decimal):Decimal =
   result = Decimal(0)
   var
     n = 0
-    p = x
+    p = x.clone()
     t = 1 / Decimal(2)
     x2 = x * x
   while true:
@@ -125,7 +124,7 @@ proc arcsin*(x:Decimal):Decimal =
     p /= n
 
 proc arccos*(x:Decimal):Decimal =
-  (Decimal$.pi) / Decimal(2) - arcsin(x)
+  (Decimal.getParameters()[].pi) / Decimal(2) - arcsin(x)
 
 proc arctan2*(y, x:Decimal):Decimal =
   var

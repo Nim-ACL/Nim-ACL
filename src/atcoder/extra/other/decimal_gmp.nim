@@ -12,27 +12,28 @@ when not declared ATCODER_DECIMAL_GMP_HPP:
   setPrec(DEFAULT_DECIMAL_PREC)
   
   proc finalizeDecimal*(z: Decimal) =
-    # Finalizer - release the memory allocated to the mpf.
-    mpf_clear(z[])
-  
+    if not z.isNil and z.mp_d != nil:
+      mpf_clear(z[])
+      z.mp_d = nil
+
   proc init*(z:var Decimal, prec = -1) =
-    new(z, finalizeDecimal)
+    when defined(gcDestructors):
+      new(z)
+    else:
+      new(z, finalizeDecimal)
     if prec == -1:
       mpf_init(z[])
     else:
       mpf_init2(z[], prec.culong)
+
   proc clone*(x: Decimal):Decimal =
-    result.init
+    if x.isNil or x.mp_d == nil: return
+    result.init(int(mpf_get_prec(x[])))
     mpf_set(result[], x[])
 
   proc newDecimal*(a:float, prec = -1):Decimal =
-    result.init
+    result.init(prec)
     mpf_set_d(result[], a)
-
-  proc `=copy`*(a: var Decimal, b: Decimal) =
-    #if a.mpfr_d == b.mpfr_d or b.is_notinit(): return # do nothing if (a==b or b.not_init)
-    if a.addr == b.unsafeAddr: return # do nothing if (a==b or b.not_init)
-    a = b.clone()
 
   proc `-`*(a: Decimal):Decimal =
     result.init
@@ -85,6 +86,7 @@ when not declared ATCODER_DECIMAL_GMP_HPP:
     return t >= 0
 
   proc `==`*(a, b:Decimal):bool =
+    if a.isNil or b.isNil: return a.isNil and b.isNil
     let t = mpf_cmp(a[], b[])
     return t == 0
 
