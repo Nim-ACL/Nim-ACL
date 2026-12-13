@@ -29,7 +29,7 @@ when not defined(DO_TEST):
 {% if multi_case %}
   {{ prefix_input_part }}
   for {{ case_loop_var }} in 0..<{{ case_count_var }}:
-    {{ case_input_part | replace('\n', '\n' ~ "    ") }}
+    {{ case_input_part | replace('\n', '\n' ~ "  ") }}
     solve({{ actual_arguments }})
 {% else %}
   {{ input_part }}
