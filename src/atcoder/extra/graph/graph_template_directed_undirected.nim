@@ -29,10 +29,10 @@ when not declared ATCODER_EXTRA_GRAPH_GRAPH_TEMPLATE_DIRECTED_UNDIRECTED_HPP:
     when isDirected is UNDIRECTED:
       var e_rev = e
       swap(e_rev.src, e_rev.dst)
-      let (r, s) = (g[e.src].len, g[e.dst].len)
+      let (r, s) = (g[e.src].high, g[e.dst].len)
       g[e.dst].add(e_rev)
-      g[e.src][^1].rev = s
-      g[e.dst][^1].rev = r
+      g[e.src][r].rev = s
+      g[e.dst][s].rev = r
   proc addEdge*[T; isDirected](g:var Graph[T, isDirected],src,dst:int,weight:T = 1):void =
     g.addEdge(initEdge[T, isDirected](src, dst, weight))
   
