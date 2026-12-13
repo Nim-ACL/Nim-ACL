@@ -196,3 +196,17 @@ sequence-wide conversion is added. `countable` remains a compatibility argument;
 the current backend supports rank operations even when it is omitted.
 
 In Nim 2.2.4, passing an inline `mapIt` conversion to a constructor with a static comparator can trigger an existing compiler VM error. Store the converted sequence in a `let` first. This limitation is shared by the old and corrected implementations.
+
+## Using the tree utilities directly
+
+The wrapper re-exports the same utility declarations. Both import paths can be used with the same container and node types.
+
+```nim
+import atcoder/extra/structure/binary_tree_utils as raw
+import atcoder/extra/structure/sorted_set_map as ordered
+
+var values = ordered.initSortedMultiSet[int]()
+discard raw.insert(values, 2)
+discard ordered.insert(values, 5)
+doAssert raw.upper_bound(values, 2).key == 5
+```

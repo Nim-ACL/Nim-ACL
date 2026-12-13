@@ -260,3 +260,17 @@ Mapの値更新は既存APIの契約であり、C++の`map::insert`とは異な�
 seq全体の暗黙変換は追加しません。`countable`は互換用の引数で、現在のbackendは省略時も順位操作を提供します。
 
 Nim 2.2.4では、`mapIt`による型変換をstatic比較関数付きconstructorの引数に直接書くと、既存のcompiler VMエラーになる場合があります。先に`let`で変換結果を受けてから渡してください。この制約は修正前後で共通です。
+
+## 木ユーティリティを併用する
+
+ラッパーは木ユーティリティの宣言を再公開します。両方のimportで同じコンテナ型とノード型を利用できます。
+
+```nim
+import atcoder/extra/structure/binary_tree_utils as raw
+import atcoder/extra/structure/sorted_set_map as ordered
+
+var values = ordered.initSortedMultiSet[int]()
+discard raw.insert(values, 2)
+discard ordered.insert(values, 5)
+doAssert raw.upper_bound(values, 2).key == 5
+```
