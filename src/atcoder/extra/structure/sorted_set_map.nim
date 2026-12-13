@@ -17,7 +17,8 @@ when not declared ATCODER_EXTRA_STRUCTURE_SORTED_SET_MAP_HPP:
 
   {.push discardable inline.}
   import std/strutils
-  include atcoder/extra/structure/binary_tree_utils
+  import atcoder/extra/structure/binary_tree_utils
+  export binary_tree_utils
   type MULTI_TRUE = int32
   type MULTI_FALSE = void
   type SortedTree*[Tree, Node, multi, K, V; p:static[tuple]] = object
