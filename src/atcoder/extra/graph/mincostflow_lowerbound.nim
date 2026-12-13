@@ -9,6 +9,7 @@ when not declared ATCODER_MINCOSTFLOW_LOWERBOUND_HPP:
     #typename F< flow_t >::edge *latte, *malta;
     #latte, malta:int
     X, Y, V:int
+    sourceDemand, sinkDemand: seq[int]
     sum:Cap
   
   proc initMinCostFlowLowerBound*[Cap, Cost, GraphType](V:int):MinCostFlowLowerBound[Cap, Cost] =
@@ -22,13 +23,26 @@ when not declared ATCODER_MINCOSTFLOW_LOWERBOUND_HPP:
     self.up_cap.add(high)
   
   proc build*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost]) =
-    for i in 0..<self.V:
-      if self.in_cap[i] > 0:
-        self.flow.add_edge(self.X, i, self.in_cap[i], Cost(0)) # TODO: cost直す
-        self.sum += self.in_cap[i]
-      elif self.in_cap[i] < 0:
-        self.flow.add_edge(i, self.Y, -self.in_cap[i], Cost(0))
-  
+    if self.sourceDemand.len == 0:
+      self.sourceDemand = newSeq[int](self.V)
+      self.sinkDemand = newSeq[int](self.V)
+      for i in 0..<self.V:
+        self.sourceDemand[i] = -1
+        self.sinkDemand[i] = -1
+    self.sum = Cap(0)
+    for i, balance in self.in_cap:
+      let incoming = if balance > 0: balance else: Cap(0)
+      let outgoing = if balance < 0: -balance else: Cap(0)
+      self.sum += incoming
+      if self.sourceDemand[i] >= 0:
+        self.flow.set_edge(self.sourceDemand[i], incoming, Cost(0))
+      elif incoming > 0:
+        self.sourceDemand[i] = self.flow.add_edge(self.X, i, incoming, Cost(0))
+      if self.sinkDemand[i] >= 0:
+        self.flow.set_edge(self.sinkDemand[i], outgoing, Cost(0))
+      elif outgoing > 0:
+        self.sinkDemand[i] = self.flow.add_edge(i, self.Y, outgoing, Cost(0))
+
   proc can_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost]):bool =
     self.build()
     var ret = self.flow.flow(self.X, self.Y)
