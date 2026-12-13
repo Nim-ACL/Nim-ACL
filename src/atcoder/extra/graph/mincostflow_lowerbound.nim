@@ -1,6 +1,6 @@
 when not declared ATCODER_MINCOSTFLOW_LOWERBOUND_HPP:
   const ATCODER_MINCOSTFLOW_LOWERBOUND_HPP* = 1
-  import lib/graph/mincostflow_generalized
+  import atcoder/extra/graph/mincostflow_generalized
   import std/options
   
   type MinCostFlowLowerBound*[Cap, Cost] = object
