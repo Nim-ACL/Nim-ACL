@@ -43,7 +43,8 @@ converter to{t.repr}*(a:SomeInteger):{t.repr} = initModInt(a, {Mod.repr})
    
   proc fastMod*(a:int,m:uint32):uint32{.inline.} =
     when defined(arm) or defined(arm64):
-      return (a mod int(m)).uint32
+      let residue = a.int64 mod m.int64
+      return uint32(if residue < 0: residue + m.int64 else: residue)
     else:
       var
         minus = false
