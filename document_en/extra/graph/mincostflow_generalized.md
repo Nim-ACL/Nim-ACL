@@ -21,7 +21,7 @@ Create a graph with `initMCFGraph[Cap, Cost, Mode](n)` and add edges with `add_e
 
 - `GRAPHTYPE_POSITIVEEDGE` requires nonnegative original edge costs.
 - `GRAPHTYPE_DAG` permits negative costs on a directed acyclic input graph.
-- `GRAPHTYPE_GENERAL` initializes potentials with Bellman–Ford-style relaxation. Use it on inputs without negative cycles.
+- `GRAPHTYPE_GENERAL` initializes potentials with Bellman–Ford-style relaxation. It skips edges with zero capacity during initialization. Use it on inputs without negative cycles among the edges that can carry flow.
 
 Both `flow` and `slope` modify the residual flow. For a separate query, start from a fresh graph or clear its flow with `reset()`. Distances, potentials and cost products must fit the chosen integer types. Residual storage takes O(V+E) space. Running time depends on the number of shortest augmenting paths. The DAG and GENERAL initialization costs are O(V+E) and O(VE), respectively.
 

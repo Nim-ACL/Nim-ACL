@@ -275,7 +275,7 @@ pre.nim-line-numbers .code-line::before {
 <ul>
 <li><code>GRAPHTYPE_POSITIVEEDGE</code> は元の辺費用が非負のとき。</li>
 <li><code>GRAPHTYPE_DAG</code> は入力が有向非巡回グラフのとき。負費用を許します。</li>
-<li><code>GRAPHTYPE_GENERAL</code> は Bellman–Ford 型の初期化を使います。負閉路のある入力には使わないでください。</li>
+<li><code>GRAPHTYPE_GENERAL</code> は Bellman–Ford 型の初期化を使います。初期緩和では容量 0 の辺を除きます。フローを流せる辺に負閉路がないグラフに使用します。</li>
 </ul>
 <p><code>flow</code> と <code>slope</code> は残余フローを変更します。別の質問を解くときは新しいグラフを作るか <code>reset()</code> で流量を消して始めます。距離・ポテンシャル・費用の積和が整数型に収まる必要があります。残余辺の領域は O(V+E) です。時間は最短増加路の反復回数に依存します。DAG の初期化は O(V+E)、GENERAL の初期化は O(VE) です。</p>
 <h3 id="slope">現行の slope の制限</h3>

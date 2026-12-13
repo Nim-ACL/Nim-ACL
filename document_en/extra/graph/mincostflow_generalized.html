@@ -273,7 +273,7 @@ pre.nim-line-numbers .code-line::before {
 <ul>
 <li><code>GRAPHTYPE_POSITIVEEDGE</code> requires nonnegative original edge costs.</li>
 <li><code>GRAPHTYPE_DAG</code> permits negative costs on a directed acyclic input graph.</li>
-<li><code>GRAPHTYPE_GENERAL</code> initializes potentials with Bellman–Ford-style relaxation. Use it on inputs without negative cycles.</li>
+<li><code>GRAPHTYPE_GENERAL</code> initializes potentials with Bellman–Ford-style relaxation. It skips edges with zero capacity during initialization. Use it on inputs without negative cycles among the edges that can carry flow.</li>
 </ul>
 <p>Both <code>flow</code> and <code>slope</code> modify the residual flow. For a separate query, start from a fresh graph or clear its flow with <code>reset()</code>. Distances, potentials and cost products must fit the chosen integer types. Residual storage takes O(V+E) space. Running time depends on the number of shortest augmenting paths. The DAG and GENERAL initialization costs are O(V+E) and O(VE), respectively.</p>
 <h3 id="current-slope-limitation">Current slope limitation</h3>
