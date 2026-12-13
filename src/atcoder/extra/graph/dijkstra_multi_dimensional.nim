@@ -3,7 +3,7 @@ when not declared ATCODER_DIJKSTRA_MULTI_DIMENSIONAL:
   const ATCODER_DIJKSTRA_MULTI_DIMENSIONAL* = 1
 
   import atcoder/extra/structure/internal_heapqueue
-  import std/[strformat, macros, sequtils]
+  import std/[strformat, macros, sequtils, sets, tables]
 
   macro TupleSeq*(lens: tuple; init): untyped =
     let shape = lens.getTypeImpl
@@ -27,57 +27,54 @@ when not declared ATCODER_DIJKSTRA_MULTI_DIMENSIONAL:
     strBody &= fmt" = {x.repr}"
     parseStmt(strBody)
 
-  type GraphIterativeC = concept g, type G
-    type W = G.Weight
-    type P = G.P
-    var x:P
-    for p in adj(g, 1, x):
+  type GraphIterativeC = concept graph
+    mixin P, Weight, adj
+    type Point = graph.P
+    type Distance = graph.Weight
+    var p: Point
+    for next in adj(graph, Distance(0), p):
       discard
 
-  type HasDim = concept g
-    g.dim
-
-  proc dijkstra*[G:GraphIterativeC](g:G, s:g.P or openArray[g.P], limit = G.Weight.inf):auto =
-    when g is HasDim:
-      const UseArray = true
-    else:
-      const UseArray = false
-    type P = g.P
-    type Weight = g.Weight
+  proc dijkstra*[G: GraphIterativeC; S, W](g: G, s: S, limit: W): auto =
+    mixin P, Weight, adj
+    const UseArray = compiles(g.dim)
+    type Point = P(G)
+    type Distance = Weight(G)
+    let bound: Distance = limit
 
     type DP = object
-      d:int
-      p:P
+      d: Distance
+      p: Point
 
     proc heapCmp(a, b:DP):bool = a.d < b.d
 
     when UseArray:
       var
         vis = TupleSeq(g.dim, false)
-        dist = TupleSeq(g.dim, limit)
+        dist = TupleSeq(g.dim, bound)
     else:
       var
-        vis = initSet[P]()
-        dist = initTable[P, Weight]()
+        vis = initHashSet[Point]()
+        dist = initTable[Point, Distance]()
 
     var Q = initHeapQueue(heapCmp)
 
-    proc set_push(d:int, p:P) =
+    proc set_push(d: Distance, p: Point) =
       when UseArray:
         if vis[p]: return
       else:
         if p in vis: return
-        if p notin dist: dist[p] = limit
+        if p notin dist: dist[p] = bound
       if dist[p] <= d: return
       dist[p] = d
       Q.push(DP(d:d, p:p))
 
-    when s isnot openArray:
+    when s is Point:
       let s = [s]
 
     # initial
     for p in s:
-      set_push(0, p)
+      set_push(Distance(0), p)
 
     # iteration
     while Q.len > 0:
@@ -94,6 +91,10 @@ when not declared ATCODER_DIJKSTRA_MULTI_DIMENSIONAL:
         set_push(d2, p2)
 
     return dist
+
+  proc dijkstra*[G: GraphIterativeC; S](g: G, s: S): auto =
+    mixin Weight, inf
+    dijkstra(g, s, Weight(G).inf)
 # }}}
 
 
