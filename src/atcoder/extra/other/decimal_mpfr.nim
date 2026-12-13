@@ -305,7 +305,7 @@ proc abs*(x: mpfr): mpfr = result = newMpfr(); discard mpfr_abs(result, x, mpfr_
 proc root*(x: mpfr, n: int): mpfr = result = newMpfr(); discard mpfr_rootn_ui(
     result, x, n.culong, mpfr_rand)
 proc arctan2*(y, x: mpfr): mpfr = result = newMpfr(); discard mpfr_atan2(result,
-    x, y, mpfr_rand)
+    y, x, mpfr_rand)
 proc pow*(x, y: mpfr): mpfr = result = newMpfr(); discard mpfr_pow(result, x, y, mpfr_rand)
 proc sin*(x: mpfr): mpfr = result = newMpfr(); discard mpfr_sin(result, x, mpfr_rand)
 proc sinh*(x: mpfr): mpfr = result = newMpfr(); discard mpfr_sinh(result, x, mpfr_rand)
@@ -356,8 +356,7 @@ proc dump*(z: cmpfr) =
   z.re.dump()
   z.im.dump()
 
-#proc arg*(z: cmpfr): mpfr = arctan2(z.im, z.re)
-proc arg*(z: cmpfr): mpfr = arctan2(z.re, z.im)
+proc arg*(z: cmpfr): mpfr = arctan2(z.im, z.re)
 proc sqmag*(z: cmpfr): mpfr = z.re*z.re + z.im*z.im
 proc abs*(z: cmpfr): mpfr = z.sqmag.sqrt
 

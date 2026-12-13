@@ -161,7 +161,7 @@ when not declared ATCODER_GEOMETRY_TEMPLATE_HPP:
   
   # intersect function {{{
   proc intersect*[Real](l, m: Line[Real]):bool =
-    cross(l.b - l.a, m.b - m.a) >~ 0 or cross(l.b - l.a, m.b - l.a) <~ 0
+    cross(l.b - l.a, m.b - m.a) !=~ 0.Real
 
   swappableProc intersect(l: Line[Real], p: Point[Real]):
     cross(l.a-l.b, p-l.b) =~ 0 or cross(l.b-l.a, p-l.a) =~ 0
