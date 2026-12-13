@@ -1,7 +1,6 @@
-import "~/git/nim-decimal/decimal/decimal"
-import "~/git/nim-decimal/decimal/decimal_lowlevel"
+import "decimal/decimal"
+import "decimal/decimal_lowlevel"
 import atcoder/extra/other/floatutils
-import atcoder/extra/other/static_var
 
 converter toDecimal*(a:int):DecimalType = newDecimal(a)
 converter toDecimal*(s:string):DecimalType = newDecimal(s)
@@ -34,11 +33,8 @@ proc initPrec*(Real:typedesc[DecimalType], n:int) =
   setPrec(n)
   var INF_VAL = newDecimal()
   mpd_setspecial(INF_VAL[], MPD_POS, MPD_INF)
-  DecimalType$.pi = calcPi[Real]()
-  DecimalType$.eps = newDecimal(10)^(-(n - 5))
-  DecimalType$.inf = INF_VAL
-
-#  DecimalType.getParameters()[] = (n, calcPi[Real](), newDecimal(10)^(-(n - 5)), INF_VAL)
+  DecimalType.getParameters()[] =
+    (n, calcPi[Real](), newDecimal(10)^(-(n - 5)), INF_VAL)
 
 proc sin_impl*(x:DecimalType):DecimalType =
   result = newDecimal(0)
@@ -54,7 +50,7 @@ proc sin_impl*(x:DecimalType):DecimalType =
     i += 2
 
 proc sin*(x:DecimalType):DecimalType =
-  let r = rem(x, ((DecimalType$.pi) * 2))
+  let r = rem(x, ((DecimalType.getParameters()[].pi) * 2))
   return sin_impl(r)
 
 proc cos_impl(x:DecimalType):DecimalType =
@@ -71,7 +67,7 @@ proc cos_impl(x:DecimalType):DecimalType =
     i += 2
 
 proc cos*(x:DecimalType):DecimalType =
-  let r = rem(x, ((DecimalType$.pi) * 2))
+  let r = rem(x, ((DecimalType.getParameters()[].pi) * 2))
   return cos_impl(r)
 
 proc tan*(x:DecimalType):DecimalTYpe = sin(x) / cos(x)
@@ -105,7 +101,7 @@ proc arcsin*(x:DecimalType):DecimalType =
     p /= n
 
 proc arccos*(x:DecimalType):DecimalType =
-  (DecimalType$.pi) / newDecimal(2) - arcsin(x)
+  (DecimalType.getParameters()[].pi) / newDecimal(2) - arcsin(x)
 
 proc arctan2*(y, x:DecimalType):DecimalType =
   var
