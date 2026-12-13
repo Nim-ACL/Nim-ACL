@@ -1406,7 +1406,7 @@
         "Minimum-cost flow under selectable edge-cost conditions",
         "Mincostflow Generalized"
       ],
-      "source_sha256": "bf8931a02bda35631877f7b6aaa41bbd49993f16fa7af3474d0b5de95ab063f0",
+      "source_sha256": "2f1c26e1e1a6b0d007d3300e1a9868c38b15565ee67774644aa02094c2056bbf",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -3498,7 +3498,7 @@
         "Bindings for MPFR arbitrary-precision arithmetic",
         "Decimal Mpfr"
       ],
-      "source_sha256": "34be76d3b351db898212f1020868e2154465fac7b162a4f02dc5d45525ac5ecb",
+      "source_sha256": "8ee53e5610076151e06c430c73306b8042f7a9a232985e1d093876175a629f44",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "availability": "environment-specific"
     },

@@ -30,3 +30,18 @@ doAssert (amount, cost) == (3, 0)
 最初の増加路の単位費用が −1 のとき、現行版は原点 `(0, 0)` を取り除きます。容量1、費用−1の辺を1本だけ張ったDAGでは、`slope(0, 1, 1)` が `@[(1, -1)]` 相当を返します。先頭を原点と仮定しないでください。流量と最終費用だけが必要なら `flow` を使います。
 
 非負費用だけなら [ACL MinCostFlow](../../mincostflow.html)、各頂点の供給・需要や辺の流量下限が必要なら [最小費用B-flow](bflow.html) を使います。
+
+## 辺の容量と費用の更新
+
+`set_edge(id, cap, cost)` は辺の容量と費用を更新し、端点と保存された流量を維持します。フローを流した後に最初から解き直す場合は `reset()` を使用します。容量と費用は非負とし、流量を保持する場合は新しい容量内に収めます。
+
+```nim
+import atcoder/extra/graph/mincostflow_generalized
+
+var g = initMCFGraph[int, int, GRAPHTYPE_POSITIVEEDGE](2)
+let id = g.add_edge(0, 1, 1, 4)
+g.set_edge(id, 3, 2)
+doAssert g.flow(0, 1) == (3, 6)
+g.reset()
+doAssert g.get_edge(id).flow == 0
+```
