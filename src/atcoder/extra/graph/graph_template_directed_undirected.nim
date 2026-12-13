@@ -37,10 +37,10 @@ when not declared ATCODER_EXTRA_GRAPH_GRAPH_TEMPLATE_DIRECTED_UNDIRECTED_HPP:
     g.addEdge(initEdge[T, isDirected](src, dst, weight))
   
   proc initUndirectedGraph*[T](n:int, a,b,c:seq[T]):Graph[T, void] =
-    result = initUndirectedGraph[T, void](n)
+    result = initUndirectedGraph[T](n)
     for i in 0..<a.len: result.addEdge(a[i], b[i], c[i])
   proc initUndirectedGraph*[T](n:int, a,b:seq[T]):Graph[T, void] =
-    result = initUndirectedGraph[T, void](n)
+    result = initUndirectedGraph[T](n)
     for i in 0..<a.len: result.addEdge(a[i], b[i])
   proc initDirectedGraph*[T](n:int, a,b:seq[int],c:seq[T]):Graph[T, int] =
     result = initDirectedGraph[T](n)
