@@ -30,3 +30,18 @@ Both `flow` and `slope` modify the residual flow. For a separate query, start fr
 If the first marginal cost is −1, the current implementation drops the origin `(0, 0)`. In the DAG consisting of a single edge of capacity 1 and cost −1, `slope(0, 1, 1)` returns only the point `(1, -1)`. If you only need the total flow and cost, use `flow`.
 
 For nonnegative costs, prefer [ACL MinCostFlow](../../mincostflow.html). For per-vertex balances or edge lower bounds, see [minimum-cost B-flow](bflow.html).
+
+## Updating an edge
+
+`set_edge(id, cap, cost)` updates the capacity and cost of an edge and preserves its endpoints and stored flow. Use `reset()` for a fresh solve after earlier flow. Supply a nonnegative capacity and cost and keep any retained flow feasible.
+
+```nim
+import atcoder/extra/graph/mincostflow_generalized
+
+var g = initMCFGraph[int, int, GRAPHTYPE_POSITIVEEDGE](2)
+let id = g.add_edge(0, 1, 1, 4)
+g.set_edge(id, 3, 2)
+doAssert g.flow(0, 1) == (3, 6)
+g.reset()
+doAssert g.get_edge(id).flow == 0
+```

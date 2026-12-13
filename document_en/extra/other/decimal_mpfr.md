@@ -40,3 +40,21 @@ doAssert system.`==`(mpfr_get_d(original.im, mpfr_rand), 4.0)
 for component in [summed.re, summed.im, original.re, original.im]:
   mpfr_clear(component)
 ```
+
+## Complex integer powers and principal square roots
+
+Use `pown(z, n)` for nonnegative integer exponents. Exponent zero returns 1 + 0i and exponent one preserves the input component precisions in a separately owned result. For larger exponents, the multiplication uses the existing precision and rounding settings. `sqrt(z)` returns the principal root. On the negative real axis the sign of the imaginary zero selects the side of the branch cut.
+
+```nim
+import atcoder/extra/other/decimal_mpfr
+
+let z = newCmpfr(itom(3), itom(-4))
+let root = sqrt(z)
+let squared = pown(root, 2)
+doAssert system.`==`(mpfr_get_d(root.re, mpfr_rand), 2.0)
+doAssert system.`==`(mpfr_get_d(root.im, mpfr_rand), -1.0)
+doAssert system.`==`(mpfr_get_d(squared.re, mpfr_rand), 3.0)
+doAssert system.`==`(mpfr_get_d(squared.im, mpfr_rand), -4.0)
+for component in [squared.re, squared.im, root.re, root.im, z.re, z.im]:
+  mpfr_clear(component)
+```
