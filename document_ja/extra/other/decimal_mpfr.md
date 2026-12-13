@@ -74,3 +74,17 @@ mpfr_clear(angle)
 mpfr_clear(y)
 mpfr_clear(x)
 ```
+
+with_valは初期化済みMPFR値とfloatを受け取り、受け手の精度と現在の丸め規則で値を設定します。戻り値は同じ精度の独立した値で、mpfr_clearで個別に解放できます。
+
+## 使用例 — with_val
+
+```nim
+import atcoder/extra/other/decimal_mpfr
+var inputValue = newMpfr(0.0)
+let ownedValue = inputValue.with_val(1.25)
+doAssert ownedValue == 1.25 and inputValue == 1.25
+mpfr_clear(ownedValue)
+doAssert inputValue == 1.25
+mpfr_clear(inputValue)
+```

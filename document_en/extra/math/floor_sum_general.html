@@ -79,7 +79,7 @@
 <span class="legacy-reference-anchor" id="floor_sum_general" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
 <h1 id="power-sums-of-floor-functions-legacy">Power sums of floor functions (legacy)</h1>
-<p>Legacy sums of powers of x times powers of a floor function. Standalone import currently fails.</p>
+<p>Legacy sums of powers of x times powers of a floor function.</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
 <h2 id="compile-failure-reproducer">Compile-failure reproducer</h2>
@@ -99,8 +99,8 @@
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="contract-and-alternatives">Contract and alternatives</h2>
-<p><code>floor_sum_of_linear_polynomial</code> is designed to sum <code>x^i floor((ax+b)/m)^j</code> over a range for each i,j. It assumes positive m and representable intermediate ax+b. The source uses Euclidean-style reduction and monoid exponentiation. The example fails to resolve <code>Int128</code> on all three versions. For the ordinary sum of floor values, use <a href="../../math.html">floor_sum</a>.</p>
-<p>The related reference below may have different prerequisites or a different API. <a href="../../math.html">standard floor sum</a></p>
+<p><code>floor_sum_of_linear_polynomial</code> is designed to sum <code>x^i floor((ax+b)/m)^j</code> over a range for each i,j. It assumes positive m and representable intermediate ax+b. The source uses Euclidean-style reduction and monoid exponentiation. The standalone example above passed with Nim 1.6.20, 2.2.4, and 2.2.10. For the ordinary sum of floor values, use <a href="../../math.html">floor_sum</a>.</p>
+<p>floor_sum_of_linear_polynomial sums x^i floor((ax+b)/m)^j over a closed interval. Use positive m and types that represent the interval length, formula intermediates, and all requested moments. A single-point interval at the signed upper endpoint is supported when those results fit. The Nim 1.6.20 ORC issue in the previously reproduced mixed workload remains. For an ordinary floor sum use <a href="../../math.html">floor_sum</a>.</p>
   </main>
 </body>
 </html>

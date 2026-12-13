@@ -37,3 +37,16 @@ let input = @[Quad.init(2, 3), Quad.init(4, 5)]
 let restored = input.fft().ifft(Quad)
 doAssert restored == @[Quad.init(4, 6), Quad.init(8, 10)]
 ```
+
+fft_doubling and inplace_fft_doubling extend a nonempty length-L transform to the transform of the zero-padded coefficients at length 2L. The base modulus must support length 2L. The inverse is normalized before deriving the additional frequency terms. Time is O(L log L), with O(L) temporary storage. The existing get_pow2_root collision in plain and embed remains.
+
+## Example — FFT doubling
+
+```nim
+import atcoder/modint
+import atcoder/extra/math/[quadratic_field, ntt_quadratic_field]
+type Coeff = QF[modint998244353, 5]
+let inputValues = @[Coeff.init(1, 2), Coeff.init(3, 4)]
+let extended = fft_doubling(fft(inputValues))
+doAssert extended == fft(inputValues & @[Coeff.init(0), Coeff.init(0)])
+```

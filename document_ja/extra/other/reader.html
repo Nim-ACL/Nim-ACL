@@ -99,7 +99,7 @@
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="_2">仕様と前提</h2>
-<p><code>Stream</code> は <code>readChar</code> がEOFでNULを返します。最後の非空トークンは読めますが、トークンがない状態で再度読むと終了しないため、件数が明確な入力に使ってください。対話入力で明示した <code>File</code> の契約が必要な場合は <a href="interactive_reader.html">interactive_reader</a> を参照してください。</p>
+<p>StreamではreadCharがEOFでNULを返します。最後のトークンは読み取れ、トークン前にEOFへ達した場合はEOFErrorを送出します。print0にseqを渡すと、各要素を既存の文字列表現で出力し、空白でつなぎます。対話入力のFileについては <a href="interactive_reader.html">interactive_reader</a> を参照してください。</p>
 <p>トークン読み取りは、読み飛ばす区切りとトークンの長さに比例します。<code>print0</code> は区切りを指定でき、末尾に改行を付けて書き込んだ文字列を返します。</p>
   </main>
 </body>

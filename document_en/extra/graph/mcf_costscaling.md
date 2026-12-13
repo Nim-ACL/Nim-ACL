@@ -25,3 +25,5 @@ doAssert g.getEdge(second).flow == 2
 Use `solveAs(RetCost)` to accumulate the result in a different cost type. The implementation scales costs by V+1 and uses negated costs on reverse edges. In addition to the final total, ensure that intermediate costs, potentials and flow amounts fit their types. Each scaling phase scans residual edges and adjusts flow. The work depends on the cost range and residual network, and residual storage is O(V+E).
 
 Use [minimum-cost B-flow](bflow.html) if you need feasibility checking or lower bounds on edge flows. For source-to-sink flow with nonnegative original costs, use [ACL MinCostFlow](../../mincostflow.html).
+
+Initialization selects the first representable epsilon phase directly, under the existing requirements that capacities, potentials, intermediate arithmetic and costs fit their types. This fix addresses initialization. Remaining boundary overflows in relaxation and relabeling are still outside those requirements.

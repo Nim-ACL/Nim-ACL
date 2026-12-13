@@ -98,7 +98,7 @@
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="contract-and-requirements">Contract and requirements</h2>
-<p>A <code>Stream</code> returns NUL from <code>readChar</code> at EOF. The final nonempty token can be read, but a further read with no token available does not terminate, so use streams only when the token count is known.</p>
+<p>A Stream returns NUL from readChar at EOF. The final token is returned, and a read that reaches EOF before a token raises EOFError. Sequence values passed to print0 format each element with its existing dollar operator and join them with spaces. See <a href="interactive_reader.html">interactive_reader</a> for the explicit File contract.</p>
 <p>Reading takes time proportional to the skipped delimiters and token length. <code>print0</code> writes values separated by the requested separator and returns the written string including its trailing newline.</p>
   </main>
 </body>

@@ -37,3 +37,16 @@ let input = @[Quad.init(2, 3), Quad.init(4, 5)]
 let restored = input.fft().ifft(Quad)
 doAssert restored == @[Quad.init(4, 6), Quad.init(8, 10)]
 ```
+
+fft_doublingとinplace_fft_doublingは、長さLの非空の変換を、係数の後ろにゼロを補った長さ2Lの変換へ拡張します。基礎法には長さ2Lの変換の台が必要です。逆変換を正規化してから追加の周波数成分を求めます。時間はO(L log L)、一時領域はO(L)です。plain・embedのget_pow2_rootの既存衝突は残ります。
+
+## 使用例 — 倍長化
+
+```nim
+import atcoder/modint
+import atcoder/extra/math/[quadratic_field, ntt_quadratic_field]
+type Coeff = QF[modint998244353, 5]
+let inputValues = @[Coeff.init(1, 2), Coeff.init(3, 4)]
+let extended = fft_doubling(fft(inputValues))
+doAssert extended == fft(inputValues & @[Coeff.init(0), Coeff.init(0)])
+```
