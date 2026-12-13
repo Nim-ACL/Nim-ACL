@@ -5480,7 +5480,7 @@
         "順序付き集合・多重集合・写像を操作する",
         "Ordered sets, multisets and maps"
       ],
-      "source_sha256": "58e6db8af34e840e2bae1fe9faa69245e418b2225e64c716b75e12ca785d36f1",
+      "source_sha256": "7827c585d0028cf2457fb50a8e69a98b7d24cafa5ee798ef1bdb9ac341620d32",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
