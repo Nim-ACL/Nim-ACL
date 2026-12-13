@@ -54,7 +54,7 @@ when not declared ATCODER_EXTRA_STRUCTURE_TRIE_HPP:
       self.query(str, f, str_index + 1, self.nodes[node_index].nxt[c])
 
   proc query*(self: Trie, str:string, f:proc(a:int):void) =
-    query(str, f, 0, 0)
+    self.query(str, f, 0, self.root)
 
   proc count*(self: Trie):int =
     return self.nodes[0].exist
