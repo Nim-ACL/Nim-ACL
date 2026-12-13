@@ -14,6 +14,7 @@ doAssert die == original
 die.roll_y()
 doAssert die != original
 doAssert die.equivalent_to(original)
+doAssert original.all_rolls().len == 24
 ```
 
 ## Recommended API
@@ -22,10 +23,10 @@ Construct with `initDice[T]()` and access TOP/BOTTOM/FRONT/BACK/LEFT/RIGHT. Use 
 
 ## Preconditions and limitations
 
-Face values start at default(T), not automatically 1..6. roll(a,b,c,d) cycles a←b←c←d←old a; named rotations follow that existing convention. Reference payloads are not deep-cloned. all_rolls currently fails on all three compilers by trying to store typedesc[dice] in a var; it is separate from the passing minimal example.
+Face values start at default(T), not automatically 1..6. roll(a,b,c,d) cycles a←b←c←d←old a; named rotations follow that existing convention. Reference payloads are not deep-cloned. `all_rolls` returns 24 orientations, starting with the input pose. It leaves the input unchanged and includes poses with identical face values.
 
 ## Cost and alternatives
 
-A rotation/comparison is O(1) for six faces. equivalent_to checks at most 24 orientations. No all_rolls implementation repair is adopted; use equivalent_to when only rotational equivalence is needed.
+A rotation/comparison is O(1) for six faces. equivalent_to checks at most 24 orientations. `all_rolls` returns a 24-element sequence. Use `equivalent_to` when you only need to check rotational equivalence.
 
 [Examples with existing APIs](../../guide/api_examples.html) · [Version scope](../../guide/version_compatibility.html)

@@ -24,7 +24,7 @@ Usually, construct it with `initDualFenwickTree[T](n)`.
 proc initDualFenwickTree[T](n: int): auto
 ~~~
 
-Creates a length-`n` array initialized with zeros.
+Creates a length-`n` array initialized with zeros. Calling `fw.init(n)` again resets all active positions to zero, including after shrinking or growing. Length zero represents an empty tree.
 
 ## Operations
 
@@ -56,3 +56,15 @@ doAssert fw[4] == -3
 
 - range add: `O(log n)`
 - point query: `O(log n)`
+
+## Reinitialize an existing tree
+
+```nim
+import atcoder/extra/structure/dual_fenwicktree
+var tree = initDualFenwickTree[int](3)
+tree.add(0..2, 9)
+tree.init(2)
+doAssert tree.len == 2 and tree[0] == 0 and tree[1] == 0
+tree.init(0)
+doAssert tree.len == 0
+```
