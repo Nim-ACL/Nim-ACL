@@ -28,3 +28,15 @@ doAssert dist[1][2] == 4
 `adj(g,d,p)` takes the current absolute distance d and state p, and yields the next absolute distance and state. The implementation selects tuple-indexed arrays when the graph provides `dim`, otherwise tables. Cost depends on generated transitions and binary heap insertions. This standalone example fails type resolution on all three tested Nim versions. See [Dijkstra](dijkstra.html) for a conventional graph.
 
 The related reference below may have different prerequisites or a different API. [Dijkstra](dijkstra.html)
+
+## TupleSeq
+
+Construct a nested sequence with `TupleSeq(dimensions, initial)`. Supply a tuple of nonnegative lengths. Tuple literals and tuple-valued variables are supported. The first tuple element gives the outer length. The initializer runs for each cell that is constructed. The shortest-path type-resolution limitation described above remains.
+
+```nim
+import atcoder/extra/graph/dijkstra_multi_dimensional
+
+let dimensions = (rows: 2, columns: 3)
+let table = TupleSeq(dimensions, 7)
+doAssert table == @[@[7, 7, 7], @[7, 7, 7]]
+```
