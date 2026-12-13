@@ -3429,7 +3429,7 @@
         "Arbitrary-precision decimal arithmetic and functions",
         "Decimal"
       ],
-      "source_sha256": "add992eb323331a3c96643d5b4d789f74452b31844bba62c519b8d6baab18d7e",
+      "source_sha256": "8a61f586f642d0a1f848bfc0af6669f8ab241430d3576f9ad0b59562ebed889b",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "availability": "environment-specific"
     },
@@ -3452,7 +3452,7 @@
         "Multiple-precision real arithmetic through GMP",
         "Decimal Gmp"
       ],
-      "source_sha256": "5e555408e3802854265474c0fb863f05b4ad777a9b52055bb962bb299225f8f9",
+      "source_sha256": "92e03b7ea92f13f317135ce064c3d4ece93a5f7e029dc4012e53a84a3b6fcc8e",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "availability": "environment-specific"
     },
