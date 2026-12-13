@@ -25,7 +25,7 @@ type SortedMultiMap(K, V, countable = false, comp = nil)
 - `SortedMultiSet`: set with duplicate keys
 - `SortedMap`: key-value map
 - `SortedMultiMap`: map with duplicate keys
-- `countable = true`: enables index access and rank-related operations
+- `countable` is accepted for source compatibility. The current backend provides index access and rank operations even when the argument is omitted.
 - `comp`: comparison function; ascending order is used by default
 
 ## Constructors
