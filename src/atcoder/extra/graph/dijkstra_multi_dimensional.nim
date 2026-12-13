@@ -3,12 +3,19 @@ when not declared ATCODER_DIJKSTRA_MULTI_DIMENSIONAL:
   const ATCODER_DIJKSTRA_MULTI_DIMENSIONAL* = 1
 
   import atcoder/extra/structure/internal_heapqueue
-  import std/strformat, std/macros
+  import std/[strformat, macros, sequtils]
 
-  macro TupleSeq*(lens: tuple; init):untyped =
-    var a = fmt"{init.repr}"
-    for i in countdown(lens.len - 1, 0): a = fmt"newSeqWith({lens.repr}[{i.repr}], {a})"
-    parseStmt(a)
+  macro TupleSeq*(lens: tuple; init): untyped =
+    let shape = lens.getTypeImpl
+    var dimensions = shape.len
+    if shape.kind == nnkTupleTy:
+      dimensions = 0
+      for field in shape:
+        dimensions += field.len - 2
+    result = init
+    for i in countdown(dimensions - 1, 0):
+      let length = newTree(nnkBracketExpr, lens, newLit(i))
+      result = newCall(bindSym"newSeqWith", length, result)
 
   macro `[]`(a: untyped, p: tuple): untyped =
     var strBody = fmt"{a.repr}"
