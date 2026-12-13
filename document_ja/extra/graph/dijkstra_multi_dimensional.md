@@ -31,7 +31,7 @@ doAssert dist[1][2] == 4
 
 ## TupleSeq
 
-非負の長さを並べたタプルを `TupleSeq(dimensions, initial)` に渡すと、入れ子の列を構築できます。タプルのリテラルと変数に対応し、最初の要素が最も外側の長さになります。実際に構築する要素ごとに初期化式を評価します。上記の最短路の型解決に関する制約は残っています。
+非負の長さを並べたタプルを `TupleSeq(dimensions, initial)` に渡すと、入れ子の列を構築できます。タプルのリテラルと変数に対応し、最初の要素が最も外側の長さになります。実際に構築する要素ごとに初期化式を評価します。
 
 ```nim
 import atcoder/extra/graph/dijkstra_multi_dimensional
