@@ -64,7 +64,7 @@ proc sin_impl*(x:Decimal):Decimal =
   let mx2 = - x * x
   var
     i = 1
-    p = x
+    p = x.clone()
   while true:
     var next = result + p
     if next == result: break
@@ -109,7 +109,7 @@ proc arcsin*(x:Decimal):Decimal =
   result = Decimal(0)
   var
     n = 0
-    p = x
+    p = x.clone()
     t = 1 / Decimal(2)
     x2 = x * x
   while true:
