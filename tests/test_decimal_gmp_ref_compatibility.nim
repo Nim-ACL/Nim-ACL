@@ -23,6 +23,7 @@ doAssert mpf_get_d(moved[])==1.25 and isolated==nil
 finalizeDecimal(moved)
 finalizeDecimal(moved)
 var uninitialized: Decimal
+doAssert uninitialized==nil and nil==uninitialized and moved!=nil
 doAssert cast[pointer](uninitialized.clone())==nil
 moved.init(128)
 doAssert mpf_get_d(moved[])==0.0

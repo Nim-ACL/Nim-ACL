@@ -12,7 +12,7 @@ when not declared ATCODER_DECIMAL_GMP_HPP:
   setPrec(DEFAULT_DECIMAL_PREC)
   
   proc finalizeDecimal*(z: Decimal) =
-    if z != nil and z.mp_d != nil:
+    if not z.isNil and z.mp_d != nil:
       mpf_clear(z[])
       z.mp_d = nil
 
@@ -27,7 +27,7 @@ when not declared ATCODER_DECIMAL_GMP_HPP:
       mpf_init2(z[], prec.culong)
 
   proc clone*(x: Decimal):Decimal =
-    if x == nil or x.mp_d == nil: return
+    if x.isNil or x.mp_d == nil: return
     result.init(int(mpf_get_prec(x[])))
     mpf_set(result[], x[])
 
@@ -86,6 +86,7 @@ when not declared ATCODER_DECIMAL_GMP_HPP:
     return t >= 0
 
   proc `==`*(a, b:Decimal):bool =
+    if a.isNil or b.isNil: return a.isNil and b.isNil
     let t = mpf_cmp(a[], b[])
     return t == 0
 
