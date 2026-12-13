@@ -40,3 +40,21 @@ doAssert system.`==`(mpfr_get_d(original.im, mpfr_rand), 4.0)
 for component in [summed.re, summed.im, original.re, original.im]:
   mpfr_clear(component)
 ```
+
+## 複素数の整数乗と平方根の主値
+
+`pown(z, n)` は非負整数指数に使います。0乗は 1 + 0i を返し、1乗は入力の各成分の精度を維持した独立の値を返します。2乗以降の乗算は既存の精度・丸め設定に従います。`sqrt(z)` は平方根の主値を返します。負の実軸上では虚部のゼロの符号が分岐切断の側を選びます。
+
+```nim
+import atcoder/extra/other/decimal_mpfr
+
+let z = newCmpfr(itom(3), itom(-4))
+let root = sqrt(z)
+let squared = pown(root, 2)
+doAssert system.`==`(mpfr_get_d(root.re, mpfr_rand), 2.0)
+doAssert system.`==`(mpfr_get_d(root.im, mpfr_rand), -1.0)
+doAssert system.`==`(mpfr_get_d(squared.re, mpfr_rand), 3.0)
+doAssert system.`==`(mpfr_get_d(squared.im, mpfr_rand), -4.0)
+for component in [squared.re, squared.im, root.re, root.im, z.re, z.im]:
+  mpfr_clear(component)
+```
