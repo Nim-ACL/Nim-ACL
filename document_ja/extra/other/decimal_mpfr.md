@@ -58,3 +58,19 @@ doAssert system.`==`(mpfr_get_d(squared.im, mpfr_rand), -4.0)
 for component in [squared.re, squared.im, root.re, root.im, z.re, z.im]:
   mpfr_clear(component)
 ```
+
+## 実数の2引数逆正接
+
+`arctan2(y, x)` はベクトル `(x, y)` が正の実軸となす角を返します。戻り値は現在のMPFRの精度・丸め設定に従います。返されたMPFR値は `mpfr_clear` で解放します。
+
+```nim
+import atcoder/extra/other/decimal_mpfr
+
+let y = itom(0)
+let x = itom(1)
+let angle = arctan2(y, x)
+doAssert system.`==`(mpfr_get_d(angle, mpfr_rand), 0.0)
+mpfr_clear(angle)
+mpfr_clear(y)
+mpfr_clear(x)
+```

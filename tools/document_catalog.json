@@ -526,7 +526,7 @@
         "Generic planar vector and geometry primitives",
         "Geometry Template"
       ],
-      "source_sha256": "3c28e95042845b2b06382103f374e389714ba475c11514356b7748a429948d2b",
+      "source_sha256": "cfd5e706cc61983fdcfdebbf340566de9071d4d422f9ac520d636f6b2de67725",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -3498,7 +3498,7 @@
         "Bindings for MPFR arbitrary-precision arithmetic",
         "Decimal Mpfr"
       ],
-      "source_sha256": "8ee53e5610076151e06c430c73306b8042f7a9a232985e1d093876175a629f44",
+      "source_sha256": "952d71a5f89ffdf46db8001b2a20480e736609cd6d16844e9d15f8e5f999ebed",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "availability": "environment-specific"
     },
