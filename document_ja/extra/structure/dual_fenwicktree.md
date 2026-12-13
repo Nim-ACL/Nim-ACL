@@ -24,7 +24,7 @@ type DualFenwickTree[T, U]
 proc initDualFenwickTree[T](n: int): auto
 ~~~
 
-長さ `n` の列を `0` で初期化します。
+長さ `n` の列を `0` で初期化します。`fw.init(n)` で再初期化すると、縮小・拡大を含め、使用範囲の値がすべて0に戻ります。長さ0では空です。
 
 ## 操作
 
@@ -56,3 +56,15 @@ doAssert fw[4] == -3
 
 - 区間加算: `O(log n)`
 - 一点取得: `O(log n)`
+
+## 既存の木の再初期化
+
+```nim
+import atcoder/extra/structure/dual_fenwicktree
+var tree = initDualFenwickTree[int](3)
+tree.add(0..2, 9)
+tree.init(2)
+doAssert tree.len == 2 and tree[0] == 0 and tree[1] == 0
+tree.init(0)
+doAssert tree.len == 0
+```

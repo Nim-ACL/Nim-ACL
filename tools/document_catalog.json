@@ -3522,7 +3522,7 @@
         "サイコロの面の配置と回転を管理する",
         "Dice orientations and rotations"
       ],
-      "source_sha256": "6f4e880bf7670967612fe14c292b17c4e03287b6e150ea4c9b6a2a9d8ee088df",
+      "source_sha256": "c2cf36c8980bf7583f532e468a8e97628545d09ef7024e31e4bddd02ccf2f02c",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -4338,7 +4338,7 @@
         "同じ値の連続を圧縮し元の列へ復元する",
         "Run-length compression and decompression"
       ],
-      "source_sha256": "17df8c09210fec6f8139584026ff82718ebde6d2945b21377721fa6a8b1743ee",
+      "source_sha256": "001c5b37cd5db47fb092b40bd2d422df7a2d3087d00a98ca8fc4cb5677e01eae",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -4821,7 +4821,7 @@
         "一次元の区間加算と一点取得を行う",
         "Range additions and point queries"
       ],
-      "source_sha256": "e06023ac42d8ca0ac671d1fde6c48a1d59593f278806066864ddbf6f69312fd5",
+      "source_sha256": "434ba54eefa64eb369b4c1ea33ce26de441f4d5d783232a8ef3291348b7d1017",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
