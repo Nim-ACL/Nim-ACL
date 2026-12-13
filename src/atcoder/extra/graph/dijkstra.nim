@@ -50,7 +50,10 @@ when not declared ATCODER_EXTRA_DIJKSTRA_HPP:
             Q.addLast(initDijkstraObj(e.dst, f.dst, w))
     result = DijkstraResult[G.T, G.U, G.useId](a:a)
 
-  proc dijkstra*[G:Graph](g:var G, s:G.U or seq[G.U]): auto = 
+  type DijkstraGraph = concept g
+    g is Graph
+
+  proc dijkstra*[G: DijkstraGraph](g:var G, s:G.U or seq[G.U]): auto =
     var default_val: tuple[dist:G.T, prev_set:bool, prev:G.U]
     default_val.dist = G.T.inf
     default_val.prev_set = false
