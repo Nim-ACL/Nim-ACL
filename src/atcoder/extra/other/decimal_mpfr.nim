@@ -153,8 +153,10 @@ proc is_init*(x: mpfr): bool = x.mpfr_prec != 0
 proc reset*(x: var mpfr) = x.mpfr_prec = 0
 proc is_notinit*(x: mpfr): bool = x.mpfr_prec == 0
 
-proc with_val*(x: mpfr, value: float = 0.0): mpfr = discard mpfr_set_d(x,
-    value.cdouble, mpfr_rand)
+proc with_val*(x: mpfr, value: float = 0.0): mpfr =
+  discard mpfr_set_d(x, value.cdouble, mpfr_rand)
+  mpfr_init2(result, x.mpfr_prec)
+  discard mpfr_set(result, x, mpfr_rand)
 proc set*(x: var mpfr, y: mpfr) = discard mpfr_set(x, y, mpfr_rand)
 proc zero*(x: var mpfr) = mpfr_set_zero(x) # x=0
 proc swap*(x, y: mpfr) = mpfr_swap(x, y)
