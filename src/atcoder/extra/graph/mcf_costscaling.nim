@@ -64,19 +64,21 @@ when not declared ATCODER_MCF_COSTSCALING_HPP:
     var eps = Cost(1)
     var que: seq[int] = @[]
   
+    # Start at the first epsilon actually used by refinement. Testing
+    # before shifting keeps the largest required power representable.
     for c in self.cost:
-      while eps <= -c:
-        eps = eps shl SCALING
-  
-    # Even zero costs need one phase to route nonzero balances. Clamp the
-    # first phase instead of shifting 1 upward, which could overflow Cost.
+      if c < Cost(0):
+        let bound = (-c) shr SCALING
+        while eps <= bound:
+          eps = eps shl SCALING
+
+    # Even zero costs require one phase to route nonzero balances.
     var firstPhase = true
     while true:
-      eps = eps shr SCALING
-      if eps == Cost(0):
-        if not firstPhase:
+      if not firstPhase:
+        eps = eps shr SCALING
+        if eps == Cost(0):
           break
-        eps = Cost(1)
       firstPhase = false
   
       block refinePhase:
