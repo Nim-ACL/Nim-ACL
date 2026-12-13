@@ -104,6 +104,14 @@
 <h2 id="_3">仕様と使い分け</h2>
 <p><code>adj(g,d,p)</code> は現在の距離dと状態pを受け、次の絶対距離と状態を列挙します。<code>dim</code> を持つ実装ではタプル添字の配列を使い、その他ではテーブルを使う構成です。二分ヒープを使うため、探索費用は生成した遷移とヒープへの追加回数に依存します。掲載の独立した型定義は3版とも型制約の解決で失敗しました。通常のグラフなら <a href="dijkstra.html">Dijkstra</a> を使用できます。</p>
 <p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="dijkstra.html">Dijkstra</a></p>
+<h2 id="tupleseq">TupleSeq</h2>
+<p>非負の長さを並べたタプルを <code>TupleSeq(dimensions, initial)</code> に渡すと、入れ子の列を構築できます。タプルのリテラルと変数に対応し、最初の要素が最も外側の長さになります。実際に構築する要素ごとに初期化式を評価します。上記の最短路の型解決に関する制約は残っています。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">dijkstra_multi_dimensional</span>
+
+<span class="tok-keyword">let</span> <span class="tok-identifier">dimensions</span> <span class="tok-operator">=</span> <span class="tok-punctuation">(</span><span class="tok-identifier">rows</span><span class="tok-punctuation">:</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-identifier">columns</span><span class="tok-punctuation">:</span> <span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">table</span> <span class="tok-operator">=</span> <span class="tok-identifier">TupleSeq</span><span class="tok-punctuation">(</span><span class="tok-identifier">dimensions</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">table</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">7</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">7</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">,</span> <span class="tok-number">7</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span>
+</code></pre>
   </main>
 </body>
 </html>
