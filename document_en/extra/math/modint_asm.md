@@ -19,3 +19,14 @@ doAssert $(a*b) == "2"
 `initModInt` constructs a fixed-modulus value and `setMod` configures a dynamic modulus. Arithmetic uses fixed-width integers. Dynamic reduction has separate ARM and non-ARM paths. The multiplication below fails to compile on all three tested Nim versions because `ModIntC` cannot access the private field `v`. Use [standard Modint](../../modint.html) for general arithmetic.
 
 The related reference below may have different prerequisites or a different API. [standard Modint](../../modint.html)
+
+## ARM dynamic residues
+
+For a positive modulus, `fastMod` returns a residue in `0 ..< m` on ARM, including for negative inputs. Execution was verified on Apple Silicon. x86 and 32-bit ARM remain unverified.
+
+```nim
+import atcoder/extra/math/modint_asm
+
+when defined(arm) or defined(arm64):
+  doAssert fastMod(-36, 17'u32) == 15'u32
+```

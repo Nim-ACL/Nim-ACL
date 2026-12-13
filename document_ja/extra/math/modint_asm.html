@@ -95,6 +95,13 @@
 <h2 id="_3">仕様と使い分け</h2>
 <p><code>initModInt</code> は固定の法、<code>setMod</code> は可変の法に使います。剰余演算は固定幅です。可変法の縮約経路はARM系とその他で異なります。下の固定型の積は <code>ModIntC</code> が非公開の <code>v</code> を見つけられず3版でコンパイルFAILでした。一般用途には <a href="../../modint.html">標準Modint</a> を使えます。</p>
 <p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="../../modint.html">標準Modint</a></p>
+<h2 id="arm">ARMの動的剰余</h2>
+<p><code>fastMod</code> は正の法に対し、ARMで負数を含め <code>0 ..&lt; m</code> の剰余を返します。実行確認はApple Siliconです。x86と32-bit ARMは実行未確認です。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-identifier">modint_asm</span>
+
+<span class="tok-keyword">when</span> <span class="tok-identifier">defined</span><span class="tok-punctuation">(</span><span class="tok-identifier">arm</span><span class="tok-punctuation">)</span> <span class="tok-keyword">or</span> <span class="tok-identifier">defined</span><span class="tok-punctuation">(</span><span class="tok-identifier">arm64</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span>
+  <span class="tok-identifier">doAssert</span> <span class="tok-identifier">fastMod</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">36</span><span class="tok-punctuation">,</span> <span class="tok-number">17&#39;</span><span class="tok-identifier">u32</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">15&#39;</span><span class="tok-identifier">u32</span>
+</code></pre>
   </main>
 </body>
 </html>

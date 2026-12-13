@@ -49,13 +49,13 @@ for component in [summed.re, summed.im, original.re, original.im]:
 import atcoder/extra/other/decimal_mpfr
 
 let z = newCmpfr(itom(3), itom(-4))
-let root = sqrt(z)
-let squared = pown(root, 2)
-doAssert system.`==`(mpfr_get_d(root.re, mpfr_rand), 2.0)
-doAssert system.`==`(mpfr_get_d(root.im, mpfr_rand), -1.0)
+let principalRoot = sqrt(z)
+let squared = pown(principalRoot, 2)
+doAssert system.`==`(mpfr_get_d(principalRoot.re, mpfr_rand), 2.0)
+doAssert system.`==`(mpfr_get_d(principalRoot.im, mpfr_rand), -1.0)
 doAssert system.`==`(mpfr_get_d(squared.re, mpfr_rand), 3.0)
 doAssert system.`==`(mpfr_get_d(squared.im, mpfr_rand), -4.0)
-for component in [squared.re, squared.im, root.re, root.im, z.re, z.im]:
+for component in [squared.re, squared.im, principalRoot.re, principalRoot.im, z.re, z.im]:
   mpfr_clear(component)
 ```
 

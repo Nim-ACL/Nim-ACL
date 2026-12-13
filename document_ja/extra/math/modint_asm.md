@@ -19,3 +19,14 @@ doAssert $(a*b) == "2"
 `initModInt` は固定の法、`setMod` は可変の法に使います。剰余演算は固定幅です。可変法の縮約経路はARM系とその他で異なります。下の固定型の積は `ModIntC` が非公開の `v` を見つけられず3版でコンパイルFAILでした。一般用途には [標準Modint](../../modint.html) を使えます。
 
 以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 [標準Modint](../../modint.html)
+
+## ARMの動的剰余
+
+`fastMod` は正の法に対し、ARMで負数を含め `0 ..< m` の剰余を返します。実行確認はApple Siliconです。x86と32-bit ARMは実行未確認です。
+
+```nim
+import atcoder/extra/math/modint_asm
+
+when defined(arm) or defined(arm64):
+  doAssert fastMod(-36, 17'u32) == 15'u32
+```
