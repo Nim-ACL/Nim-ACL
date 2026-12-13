@@ -24,4 +24,16 @@ for i in 0..<values.len:
 
 非空の短い列には `multiply_naive` を使えます。時間 O(nm)、出力長 n+m−1 です。低水準の `inplace_fft` と `inplace_ifft` は非空かつ長さ L が二の冪の列を対象とします。基礎の剰余型がその長さの単位根を持つ必要があります。逆変換後は L で割って正規化します。時間 O(L log L)、作業領域 O(L) です。
 
-Nim 2.2.4／2.2.10 で掲載例を確認済みです。現在の実装では `ifft` が逆変換に余分な引数を渡すため、`multiply_fft` とそれを参照する `multiply` はインスタンス化に失敗します。Nim 1.6.20 では基礎の [二次拡大の元](quadratic_field.html) の型解決に失敗します。
+Nim 2.2.4／2.2.10 で掲載例を確認済みです。`ifft(spectrum, E)` は正規化前の逆変換を返すため、往復変換の結果は入力のL倍です。`multiply_fft` は内部で正規化します。plain/embedには依存モジュール展開時の既存の `get_pow2_root` 衝突が残ります。通常importとbundleで逆変換の回帰を確認しています。
+
+## 順変換と逆変換
+
+```nim
+import atcoder/modint
+import atcoder/extra/math/[quadratic_field, ntt_quadratic_field]
+
+type Quad = QF[modint998244353, 5]
+let input = @[Quad.init(2, 3), Quad.init(4, 5)]
+let restored = input.fft().ifft(Quad)
+doAssert restored == @[Quad.init(4, 6), Quad.init(8, 10)]
+```

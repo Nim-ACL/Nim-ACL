@@ -2650,7 +2650,7 @@
         "Alternative static and dynamic modular arithmetic",
         "Modint Asm"
       ],
-      "source_sha256": "e098ecaae7062367ad4ece2c6f28448a2c2a1c6af8fcc3707fe8aecacb58cd7a",
+      "source_sha256": "689c7ffff727f355c25a98d10559ea11e1be2f6c65e00d02a85f3c269eb33708",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2791,7 +2791,7 @@
         "二次拡大係数の数論変換",
         "NTT for Quadratic Extensions"
       ],
-      "source_sha256": "606d4b4dfec3abd8b2bb452b77ba34961d4cff8e664b2511283bae4f88f6bf46",
+      "source_sha256": "aad80a24d3c8327cf5d6acecfd0f8c37f905a7b204d7715a64efc20d4c7e2c39",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "NTT",
       "name_style": "inline"
