@@ -69,17 +69,19 @@ when not declared ATCODER_NTT_QUADRATIC_FIELD_HPP:
   proc inplace_fft_doubling*[T:QF](a:var seq[T]) =
     let M = a.len
     var b = a
-    const fftInfo = initFFTInfo[T.T]()
+    type Mint = T.T
+    const fftInfo = initFFTInfo[Mint]()
     inplace_ifft(b)
-    var
-      r:T = 1
-      zeta:T = T(fftInfo.g).pow((T.getMod() - 1) div (M shl 1))
-    for i in 0 ..< M:
-      b[i] *= r
-      r *= zeta
+    let
+      invLength = Mint.init(M).inv()
+      zeta = T.init(fftInfo.g).pow((Mint.mod - 1) div (M shl 1)).a
+    var factor = invLength
+    for value in b.mitems:
+      value.a *= factor
+      value.b *= factor
+      factor *= zeta
     inplace_fft(b)
     a &= b
   proc fft_doubling*[T:QF](a:seq[T]):seq[T] =
     result = a
-    result.fft_doubling()
-
+    result.inplace_fft_doubling()

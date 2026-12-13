@@ -74,3 +74,17 @@ mpfr_clear(angle)
 mpfr_clear(y)
 mpfr_clear(x)
 ```
+
+with_val takes an initialized MPFR value and a float, updates the receiver using its current precision and rounding policy, and returns an independently owned value at the same precision. Each owned value can be cleared independently with mpfr_clear.
+
+## Example — with_val
+
+```nim
+import atcoder/extra/other/decimal_mpfr
+var inputValue = newMpfr(0.0)
+let ownedValue = inputValue.with_val(1.25)
+doAssert ownedValue == 1.25 and inputValue == 1.25
+mpfr_clear(ownedValue)
+doAssert inputValue == 1.25
+mpfr_clear(inputValue)
+```

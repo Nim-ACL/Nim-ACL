@@ -22,6 +22,6 @@ input.close()
 ## Contract and requirements
 
 
-A `Stream` returns NUL from `readChar` at EOF. The final nonempty token can be read, but a further read with no token available does not terminate, so use streams only when the token count is known.
+A Stream returns NUL from readChar at EOF. The final token is returned, and a read that reaches EOF before a token raises EOFError. Sequence values passed to print0 format each element with its existing dollar operator and join them with spaces. See [interactive_reader](interactive_reader.html) for the explicit File contract.
 
 Reading takes time proportional to the skipped delimiters and token length. `print0` writes values separated by the requested separator and returns the written string including its trailing newline.

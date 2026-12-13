@@ -6,23 +6,34 @@ when not declared ATCODER_EXTRA_OTHER_READER_HPP:
 #  proc nextInt*(): int = scanf("%lld",addr result)
 #  proc nextFloat*(): float = scanf("%lf",addr result)
   proc nextString*(f:auto = stdin): string =
+    ## File EOF completes a token; EOF before any token still raises EOFError.
     var get = false
     result = ""
-    while true:
-      let c = f.readChar
-      #doassert c.int != 0
-      if c.int > ' '.int:
-        get = true
-        result.add(c)
-      elif get: return
+    try:
+      while true:
+        let c = f.readChar
+        when compiles(f.atEnd()):
+          if c == '\0' and f.atEnd():
+            if get: return
+            raise newException(EOFError, "end of input before a token")
+        #doassert c.int != 0
+        if c.int > ' '.int:
+          get = true
+          result.add(c)
+        elif get: return
+    except EOFError:
+      if not get: raise
   proc nextInt*(f:auto = stdin): int = parseInt(f.nextString)
   proc nextFloat*(f:auto = stdin): float = parseFloat(f.nextString)
 #  proc nextString*():string = stdin.nextString()
 
   proc toStr*[T](v:T):string =
-    proc `$`[T](v:seq[T]):string =
-      v.mapIt($it).join(" ")
-    return $v
+    when v is seq:
+      for i, item in v:
+        if i != 0: result.add ' '
+        result.add $item
+    else:
+      result = $v
   
   proc print0*(x: varargs[string, toStr]; sep:string):string{.discardable.} =
     result = ""
