@@ -89,14 +89,24 @@
 <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">max_flow</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">get</span> <span class="tok-operator">==</span> <span class="tok-number">5</span>
 </code></pre>
-<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="api">APIと前提</h2>
 <p><code>initMaxFlowLowerBound[Cap](n)</code> で初期化し、<code>add_edge(u, v, low, high)</code> を追加します。頂点は 0 始まりで自己ループを使わず、<code>0 &lt;= low &lt;= high</code> とします。容量差・頂点の収支には符号付き整数型を使い、中間値を範囲内に収めてください。</p>
-<p>新しいグラフに辺を追加してから、<code>max_flow(s, t)</code> を一度呼ぶ使い方を対象とします。内部で可否判定と残余グラフでの最大流を実行します。判定と計算は残余容量を変更するため、<code>build</code> や <code>can_flow</code> を事前に別呼び出ししたり、別クエリを同じ状態で実行したりしないでください。終点から始点に追加する補助辺の容量は <code>Cap.high div 10</code> です。これが必要なフローを制限する入力は対象外です。</p>
+<p>全辺を追加した新しいグラフで <code>max_flow(s, t)</code> を1回呼びます。実行可能性の判定と残余最大流の計算は残余容量を更新します。全辺の追加後、最初に解く前に任意で <code>build</code> を呼べます。この間に <code>build</code> を繰り返しても需要辺は増えません。先に <code>can_flow</code> を呼んだり、解いたグラフを別の問い合わせに再利用したりしないでください。終点から始点への補助辺の容量 <code>Cap.high div 10</code> が必要量を制限しないことが条件です。</p>
 <p>補助頂点2個と O(V) 本の辺を加え、<a href="../../maxflow.html">ACL MaxFlow</a> を最大2回呼びます。下限がなければ直接ACL MaxFlowを使います。指定された需給での可否判定や費用最小化が目的なら <a href="bflow.html">最小費用B-flow</a> を使います。</p>
+<h2 id="_3">任意の事前構築</h2>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">std</span><span class="tok-operator">/</span><span class="tok-identifier">options</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">maxflow_lowerbound</span>
+
+<span class="tok-keyword">var</span> <span class="tok-identifier">capacityGraph</span> <span class="tok-operator">=</span> <span class="tok-identifier">initMaxFlowLowerBound</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">capacityGraph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">capacityGraph</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">capacityGraph</span><span class="tok-operator">.</span><span class="tok-identifier">build</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">capacityGraph</span><span class="tok-operator">.</span><span class="tok-identifier">build</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">capacityGraph</span><span class="tok-operator">.</span><span class="tok-identifier">max_flow</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">get</span> <span class="tok-operator">==</span> <span class="tok-number">4</span>
+</code></pre>
   </main>
 </body>
 </html>

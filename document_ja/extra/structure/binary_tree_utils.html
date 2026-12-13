@@ -80,23 +80,23 @@
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h2 id="_2">制約の再現</h2>
 <blockquote>
-<p><strong>既知の不具合の再現</strong> v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。</p>
+<p><strong>v0.5.3 の履歴</strong> 旧RBSTラッパーと組み合わせた例は Nim 1.6.20／2.2.4／2.2.10 で失敗しました。現行の掲載例は <code>sorted_set_map</code> を使い、この3版で動作を確認しています。</p>
 </blockquote>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">binary_tree_utils</span><span class="tok-punctuation">,</span> <span class="tok-identifier">set_map_by_randomized_binary_search_tree</span><span class="tok-punctuation">]</span>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">structure</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">binary_tree_utils</span><span class="tok-punctuation">,</span> <span class="tok-identifier">sorted_set_map</span><span class="tok-punctuation">]</span>
 
-<span class="tok-keyword">var</span> <span class="tok-identifier">s</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSortedSet</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">incl</span> <span class="tok-number">4</span>
-<span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">incl</span> <span class="tok-number">9</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">contains</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-keyword">not</span> <span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">contains</span><span class="tok-punctuation">(</span><span class="tok-number">7</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">getKey</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-operator">.</span><span class="tok-identifier">lower_bound</span><span class="tok-punctuation">(</span><span class="tok-number">7</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">9</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">orderedValues</span> <span class="tok-operator">=</span> <span class="tok-identifier">initSortedSet</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">discard</span> <span class="tok-identifier">orderedValues</span><span class="tok-operator">.</span><span class="tok-identifier">insert</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">discard</span> <span class="tok-identifier">orderedValues</span><span class="tok-operator">.</span><span class="tok-identifier">insert</span><span class="tok-punctuation">(</span><span class="tok-number">9</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">orderedValues</span><span class="tok-operator">.</span><span class="tok-identifier">contains</span><span class="tok-punctuation">(</span><span class="tok-number">4</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-keyword">not</span> <span class="tok-identifier">orderedValues</span><span class="tok-operator">.</span><span class="tok-identifier">contains</span><span class="tok-punctuation">(</span><span class="tok-number">7</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">orderedValues</span><span class="tok-operator">.</span><span class="tok-identifier">getKey</span><span class="tok-punctuation">(</span><span class="tok-identifier">orderedValues</span><span class="tok-operator">.</span><span class="tok-identifier">lower_bound</span><span class="tok-punctuation">(</span><span class="tok-number">7</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">9</span>
 </code></pre>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="_3">仕様と使い分け</h2>
-<p><code>lower_bound</code>、<code>upper_bound</code>、<code>contains</code>、<code>kth_element</code> などを対応する木に適用します。探索コストは木の高さ、または木が提供するsplay操作に依存します。木の構造や比較規則は利用するバックエンドが提供します。下の旧RBST集合と組み合わせた対照は3版とも型の実体化で失敗しました。単に自作ノードの前後へ移動する場合は <a href="binary_tree_node_utils.html">二分木の走査と順位</a> を参照してください。</p>
+<p><code>lower_bound</code>、<code>upper_bound</code>、<code>contains</code>、<code>kth_element</code> などを対応する木に適用します。探索コストは木の高さ、または木が提供するsplay操作に依存します。木の構造や比較規則は利用するバックエンドが提供します。旧RBSTラッパーには独自のAPIがあり、以前の例で使っていた <code>incl</code> は提供されません。単に自作ノードの前後へ移動する場合は <a href="binary_tree_node_utils.html">二分木の走査と順位</a> を参照してください。</p>
 <p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="sorted_set_map.html">順序付き集合</a></p>
   </main>
 </body>
