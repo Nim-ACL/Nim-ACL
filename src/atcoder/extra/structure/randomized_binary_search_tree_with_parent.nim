@@ -161,20 +161,26 @@ when not declared ATCODER_EXTRA_STRUCTURE_RANDOMIZED_BINARY_SEARCH_TREE_WITH_PAR
       t
   
   proc merge*[RBST:SomeRBST](self: var RBST, l, r:RBST.Node):auto =
-    if l == self.leaf: return r
-    elif r == self.leaf: return l
+    if l == self.leaf:
+      if r != self.leaf: r.p = nil
+      return r
+    elif r == self.leaf:
+      l.p = nil
+      return l
     var (l, r) = (l, r)
     if self.test(l.cnt + r.cnt, l.cnt):
       when RBST.hasLazy:
         l = self.propagate(l)
       l.r = self.merge(l.r, r)
       if l.r != self.leaf: l.r.p = l
+      l.p = nil
       return self.update(l)
     else:
       when RBST.hasLazy:
         r = self.propagate(r)
       r.l = self.merge(l, r.l)
       if r.l != self.leaf: r.l.p = r
+      r.p = nil
       return self.update(r)
   
   proc split*[RBST:SomeRBST](self:var RBST, t:RBST.Node, k:int):(RBST.Node, RBST.Node) =
@@ -197,31 +203,17 @@ when not declared ATCODER_EXTRA_STRUCTURE_RANDOMIZED_BINARY_SEARCH_TREE_WITH_PAR
 
   proc split*[RBST:SomeRBST](self:var RBST, t:RBST.Node, p:RBST.Node):(RBST.Node, RBST.Node) =
     if t == self.leaf: return (t, t)
-    var t = t
-    when RBST.hasLazy:
-      proc propagate_up(self: var RBST, t:RBST.Node, p:RBST.Node) =
-        if p == nil: return
-        self.propagate_up(p.p)
-        p = self.propagate(p)
-    var p = p
-    result[0] = p.l
-    p.l = self.leaf
-    result[1] = p
-    while p != nil:
-      if p == t: break
-      # p is divided into (result[0], result[1])
-      let q = p.p
-      if q.l == p: #          result[0], (result[1], q.r)
-        q.l = result[1]
-        if q.l != self.leaf: q.l.p = q
-        if result[0] != self.leaf: result[0].p = nil
-        result = (result[0], self.update(q))
-      else: # q.r == p,       (q.l, result[0]), result[1]
-        q.r = result[0]
-        if q.r != self.leaf: q.r.p = q
-        if result[1] != self.leaf: result[1].p = nil
-        result = (self.update(q), result[1])
-      p = q
+    if p == nil or p == self.leaf:
+      return (t, self.leaf)
+    var node = p
+    var position = node.l.cnt
+    while node != t:
+      let parent = node.p
+      if parent == nil:
+        raise newException(ValueError, "split node is not in this root")
+      if parent.r == node: position += parent.l.cnt + 1
+      node = parent
+    self.split(t, position)
 
   proc build*[RBST:SomeRBST](self: var RBST, s:Slice[int], v:seq[RBST.D]):auto =
     let (l, r) = (s.a, s.b + 1)
