@@ -1383,7 +1383,7 @@
         "頂点ごとの需給と辺の容量を満たす最小費用流を求める",
         "Find a minimum-cost flow satisfying vertex balances and edge capacities."
       ],
-      "source_sha256": "ba4e026e3360a4f935731f199047a7f0365250aa82f60b4f72fbc6ec3395081c",
+      "source_sha256": "96ae63049dea85abe96a4c31f4ea760422e26c1af664c8fa52e8f4b4c5a3241a",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
