@@ -31,17 +31,13 @@ when not declared ATCODER_DICE:
   proc roll_z*[T](self:var dice[T]) = self.roll(FRONT, RIGHT, BACK, LEFT)
   
   proc all_rolls*[T](self:dice[T]):seq[dice[T]] =
-    var dice = dice
-    var k = 0
-    while k < 6:
-      var i = 0
-      while i < 4:
-        result.add(dice)
-        self.roll_z()
-        i.inc
-      if (k and 1) != 0: self.roll_y()
-      else: self.roll_x()
-      k.inc
+    var orientation = self
+    for k in 0..<6:
+      for _ in 0..<4:
+        result.add(orientation)
+        orientation.roll_z()
+      if (k and 1) != 0: orientation.roll_y()
+      else: orientation.roll_x()
   
   proc equivalent_to*[T](self, di: dice[T]):bool =
     var self = self
