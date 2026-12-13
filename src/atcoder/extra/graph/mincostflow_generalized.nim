@@ -132,9 +132,10 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
       for u in 0 ..< self.n:
         dual_dist[u].dual -= dual_dist[t].dist - dual_dist[u].dist
     elif graphType is GRAPHTYPE_GENERAL:
-      # Bellman-ford
+      # Bellman-ford on edges that can carry flow.
       for _ in 0 ..< self.n - 1:
         for e in self.edges:
+          if e.cap == Cap(0): continue
           dual_dist[e.dst].dist = min(dual_dist[e.src].dist + e.cost, dual_dist[e.dst].dist)
       for u in 0 ..< self.n:
         dual_dist[u].dual -= dual_dist[t].dist - dual_dist[u].dist
