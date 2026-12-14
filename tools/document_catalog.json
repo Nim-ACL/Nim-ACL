@@ -678,7 +678,7 @@
         "Geometry visualizer",
         "NiGui"
       ],
-      "source_sha256": "45de787b598b0c04b5fe92c63a93f5075e23a89ef37426c0c6ddd1f6e48c2190",
+      "source_sha256": "abd95a462402058f42a13242a3977f32451a2b24273823d6d8342fbedea2a4c7",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
