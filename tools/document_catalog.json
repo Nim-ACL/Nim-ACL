@@ -3460,8 +3460,8 @@
       "module": "extra/other/decimal_mp",
       "name_ja": "nim-decimalの多倍長初等関数",
       "name_en": "Elementary functions over nim-decimal",
-      "purpose_ja": "十進の多倍長型に円周率や三角関数を追加する",
-      "purpose_en": "Add π and trigonometric functions to a multiple-precision decimal type.",
+      "purpose_ja": "外部の十進多倍長型で初等関数を計算する。所有権に対応した固定bindingが必要",
+      "purpose_en": "Compute elementary functions with a pinned decimal binding that supports ownership.",
       "category": "other",
       "import_code": "import atcoder/extra/other/decimal_mp",
       "apis": [
@@ -3476,7 +3476,7 @@
         "Decimal arithmetic through an external implementation",
         "Decimal Mp"
       ],
-      "source_sha256": "ad311e4174d70602ce1fc53ce1355cb9dcb765bc6b02ff34dda28eb7fa9d1d4b",
+      "source_sha256": "32a67cd7b8510e1084e3ada68b840f0b21c457820cdf02c0bb3ec27c790f42e5",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "availability": "environment-specific"
     },
