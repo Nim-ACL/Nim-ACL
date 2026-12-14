@@ -35,3 +35,5 @@ proc keep(value: DecimalType): DecimalType = value
 let make: proc(s: string): DecimalType = newDecimal
 proc preserve[T: DecimalType](value: T): T = value
 ```
+
+The pinned binding's ownership path was checked with refc and ORC on Apple Silicon using Nim 1.6.20, 2.2.4 and 2.2.10. Assignment shares a reference, and the shared owner keeps the C payload alive until the last reference is released. Use clone for an independent value. Repeated ORC runs accumulated no allocations. In tagged refc runs, retained allocations from earlier batches were released in later collections.

@@ -35,3 +35,5 @@ proc keep(value: DecimalType): DecimalType = value
 let make: proc(s: string): DecimalType = newDecimal
 proc preserve[T: DecimalType](value: T): T = value
 ```
+
+固定bindingの所有権管理はApple SiliconのNim 1.6.20、2.2.4、2.2.10でrefc・ORCとも確認済みです。通常代入は参照を共有し、共有ownerが最後の参照までCペイロードを保持します。独立値はcloneで作成します。ORCの反復試験で割当累積はなく、refcのタグ付き追跡では保持されていた先行バッチの割当が後続の回収で解放されました。
