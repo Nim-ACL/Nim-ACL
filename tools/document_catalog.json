@@ -1413,8 +1413,8 @@
       "module": "extra/graph/mincostflow_lowerbound",
       "name_ja": "下限制約付き最小費用流",
       "name_en": "Min-cost flow with lower bounds",
-      "purpose_ja": "流量の下限を扱う旧実装。通常の環境では最小費用B-flowを使う",
-      "purpose_en": "Legacy lower-bound flow. Use minimum-cost B-flow on a clean installation.",
+      "purpose_ja": "下限付きフローの実行可能性を判定する。費用計算の既存制約あり",
+      "purpose_en": "Check feasibility of lower-bounded flow. Cost computation retains existing limitations.",
       "category": "graph",
       "import_code": "import atcoder/extra/graph/mincostflow_lowerbound",
       "apis": [
@@ -1430,7 +1430,7 @@
         "Minimum-cost flow with edge lower bounds",
         "Mincostflow Lowerbound"
       ],
-      "source_sha256": "87aebe7218a7e0f62587198d6de6b57d5437be4bee0aaed47e0170bea8b4a576",
+      "source_sha256": "e2773313df8d76047619de1e9fa1cc250e21f7cf03a2993ddb65ecfaf1da0440",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -3460,8 +3460,8 @@
       "module": "extra/other/decimal_mp",
       "name_ja": "nim-decimalの多倍長初等関数",
       "name_en": "Elementary functions over nim-decimal",
-      "purpose_ja": "十進の多倍長型に円周率や三角関数を追加する",
-      "purpose_en": "Add π and trigonometric functions to a multiple-precision decimal type.",
+      "purpose_ja": "外部の十進多倍長型で初等関数を計算する。所有権に対応した固定bindingが必要",
+      "purpose_en": "Compute elementary functions with a pinned decimal binding that supports ownership.",
       "category": "other",
       "import_code": "import atcoder/extra/other/decimal_mp",
       "apis": [
@@ -3476,7 +3476,7 @@
         "Decimal arithmetic through an external implementation",
         "Decimal Mp"
       ],
-      "source_sha256": "ad311e4174d70602ce1fc53ce1355cb9dcb765bc6b02ff34dda28eb7fa9d1d4b",
+      "source_sha256": "32a67cd7b8510e1084e3ada68b840f0b21c457820cdf02c0bb3ec27c790f42e5",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "availability": "environment-specific"
     },

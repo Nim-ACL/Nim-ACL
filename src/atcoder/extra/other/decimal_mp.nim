@@ -1,7 +1,6 @@
-import "~/git/nim-decimal/decimal/decimal"
-import "~/git/nim-decimal/decimal/decimal_lowlevel"
+import "decimal/decimal"
+import "decimal/decimal_lowlevel"
 import atcoder/extra/other/floatutils
-import atcoder/extra/other/static_var
 
 converter toDecimal*(a:int):DecimalType = newDecimal(a)
 converter toDecimal*(s:string):DecimalType = newDecimal(s)
@@ -34,18 +33,15 @@ proc initPrec*(Real:typedesc[DecimalType], n:int) =
   setPrec(n)
   var INF_VAL = newDecimal()
   mpd_setspecial(INF_VAL[], MPD_POS, MPD_INF)
-  DecimalType$.pi = calcPi[Real]()
-  DecimalType$.eps = newDecimal(10)^(-(n - 5))
-  DecimalType$.inf = INF_VAL
-
-#  DecimalType.getParameters()[] = (n, calcPi[Real](), newDecimal(10)^(-(n - 5)), INF_VAL)
+  DecimalType.getParameters()[] =
+    (n, calcPi[Real](), newDecimal(10)^(-(n - 5)), INF_VAL)
 
 proc sin_impl*(x:DecimalType):DecimalType =
   result = newDecimal(0)
   let mx2 = - x * x
   var
     i = 1
-    p = x
+    p = x.clone()
   while true:
     var next = result + p
     if next == result: break
@@ -54,7 +50,7 @@ proc sin_impl*(x:DecimalType):DecimalType =
     i += 2
 
 proc sin*(x:DecimalType):DecimalType =
-  let r = rem(x, ((DecimalType$.pi) * 2))
+  let r = rem(x, ((DecimalType.getParameters()[].pi) * 2))
   return sin_impl(r)
 
 proc cos_impl(x:DecimalType):DecimalType =
@@ -71,7 +67,7 @@ proc cos_impl(x:DecimalType):DecimalType =
     i += 2
 
 proc cos*(x:DecimalType):DecimalType =
-  let r = rem(x, ((DecimalType$.pi) * 2))
+  let r = rem(x, ((DecimalType.getParameters()[].pi) * 2))
   return cos_impl(r)
 
 proc tan*(x:DecimalType):DecimalTYpe = sin(x) / cos(x)
@@ -90,7 +86,7 @@ proc arcsin*(x:DecimalType):DecimalType =
   result = newDecimal(0)
   var
     n = 0
-    p = x
+    p = x.clone()
     t = 1 / newDecimal(2)
     x2 = x * x
   while true:
@@ -105,9 +101,14 @@ proc arcsin*(x:DecimalType):DecimalType =
     p /= n
 
 proc arccos*(x:DecimalType):DecimalType =
-  (DecimalType$.pi) / newDecimal(2) - arcsin(x)
+  (DecimalType.getParameters()[].pi) / newDecimal(2) - arcsin(x)
 
 proc arctan2*(y, x:DecimalType):DecimalType =
+  let zero = newDecimal(0)
+  if x < zero:
+    let pi = calcPi[DecimalType]()
+    let angle = pi - arctan2(abs(y), -x)
+    return if mpd_isnegative(y[]) != 0: -angle else: angle
   var
     a = x / sqrt(x * x + y * y)
     b = newDecimal(1)

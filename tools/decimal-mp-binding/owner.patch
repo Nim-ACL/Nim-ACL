@@ -1,0 +1,230 @@
+diff --git a/decimal/decimal.nim b/decimal/decimal.nim
+index 893689a..e5ad42e 100644
+--- a/decimal/decimal.nim
++++ b/decimal/decimal.nim
+@@ -30,7 +30,12 @@ proc setPrec*(prec: mpd_ssize_t) =
+ 
+ proc `$`*(s: DecimalType): string =
+   ## Convert DecimalType to string
+-  $mpd_to_sci(s[], 0)
++  let text = mpd_to_sci(s[], 0)
++  if text == nil: raise newException(OutOfMemDefect, "mpdecimal string allocation failed")
++  try:
++    result = $text
++  finally:
++    mpd_free(text)
+ 
+ proc newDecimal*(s: string): DecimalType =
+   ## Create a new DecimalType from a string
+diff --git a/decimal/decimal_lowlevel.nim b/decimal/decimal_lowlevel.nim
+index 0fc57b5..d1aaa5a 100644
+--- a/decimal/decimal_lowlevel.nim
++++ b/decimal/decimal_lowlevel.nim
+@@ -5,75 +5,78 @@
+ #   * Apache v2 license (license terms in the root directory or at http://www.apache.org/licenses/LICENSE-2.0).
+ # at your option. This file may not be copied, modified, or distributed except according to those terms.
+ 
+-import strutils, macros, ospaths
+-from os import DirSep, walkFiles
++import std/[strutils, macros, os]
+ 
+ const cSourcesPath = currentSourcePath.rsplit(DirSep, 1)[0] & "/mpdecimal_wrapper/generated"
+-const cHeader = csourcesPath / "mpdecimal.h"
++when defined(decimalSystemMpdec):
++  const cHeader = "<mpdecimal.h>"
++  {.passL: "-lmpdec".}
++else:
++  const cHeader = csourcesPath / "mpdecimal.h"
++  {.passC: "-I" & cSourcesPath .}
++  {.passC: "-DHAVE_CONFIG_H".}
++
++  when sizeof(int) == 8:
++    # Test if 64-bit arch
++    {.passC: "-DCONFIG_64".}
++  elif sizeof(int) == 4:
++    {.passC: "-DCONFIG_32".}
++  else:
++    {.fatal: "CPU is neither 32 or 64 bit".}
++
++  when defined(x86_64) or defined(x86):
++    # Test if it supports x86 ASM
++    {.passC: "-DASM".}
++  else:
++    {.passC: "-DANSI".}
++
++
++  macro compileFilesFromDir(path: static[string], fileNameBody: untyped): untyped =
++    # Generate the list of compile statement like so:
++    # {.compile: "mpdecimal_wrapper/generated/constants.c".}
++    # {.compile: "mpdecimal_wrapper/generated/mpdecimal.c".}
++    # ...
++    #
++    # from
++    # compileFilesFromDir("mpdecimal_wrapper/generated/"):
++    #   "constants.c"
++    #   "mpdecimal.c"
++    #   ...
++
++    result = newStmtList()
++
++    for file in fileNameBody:
++      assert file.kind == nnkStrLit
++      result.add nnkPragma.newTree(
++        nnkExprColonExpr.newTree(
++          newIdentNode("compile"),
++          newLit(path & $file)
++        )
++      )
+ 
+-{.passC: "-I" & cSourcesPath .}
+-{.passC: "-DHAVE_CONFIG_H".}
++  # Order is important
++  compileFilesFromDir("mpdecimal_wrapper/generated/"):
++    "basearith.c"
++    "context.c"
++    "constants.c"
++    "convolute.c"
++    "crt.c"
++    "mpdecimal.c"
++    "mpsignal.c"
++    "difradix2.c"
++    "fnt.c"
++    "fourstep.c"
++    "io.c"
++    "memory.c"
++    "numbertheory.c"
++    "sixstep.c"
++    "transpose.c"
+ 
+-when sizeof(int) == 8:
+-  # Test if 64-bit arch
+-  {.passC: "-DCONFIG_64".}
+-elif sizeof(int) == 4:
+-  {.passC: "-DCONFIG_32".}
+-else:
+-  {.fatal: "CPU is neither 32 or 64 bit".}
+ 
+-when defined(x86_64) or defined(x86):
+-  # Test if it supports x86 ASM
+-  {.passC: "-DASM".}
+-else:
+-  {.passC: "-DANSI".}
+ 
+-{.deadCodeElim: on.}
+ {.pragma: Pdecimal, importc, cdecl,importc.}
+ {.pragma: Tdecimal, importc, header: cHeader.}
+ 
+-macro compileFilesFromDir(path: static[string], fileNameBody: untyped): untyped =
+-  # Generate the list of compile statement like so:
+-  # {.compile: "mpdecimal_wrapper/generated/constants.c".}
+-  # {.compile: "mpdecimal_wrapper/generated/mpdecimal.c".}
+-  # ...
+-  #
+-  # from
+-  # compileFilesFromDir("mpdecimal_wrapper/generated/"):
+-  #   "constants.c"
+-  #   "mpdecimal.c"
+-  #   ...
+-
+-  result = newStmtList()
+-
+-  for file in fileNameBody:
+-    assert file.kind == nnkStrLit
+-    result.add nnkPragma.newTree(
+-      nnkExprColonExpr.newTree(
+-        newIdentNode("compile"),
+-        newLit(path & $file)
+-      )
+-    )
+-
+-# Order is important
+-compileFilesFromDir("mpdecimal_wrapper/generated/"):
+-  "basearith.c"
+-  "context.c"
+-  "constants.c"
+-  "convolute.c"
+-  "crt.c"
+-  "mpdecimal.c"
+-  "mpsignal.c"
+-  "difradix2.c"
+-  "fnt.c"
+-  "fourstep.c"
+-  "io.c"
+-  "memory.c"
+-  "numbertheory.c"
+-  "sixstep.c"
+-  "transpose.c"
+-
+-
+ # ##### C2NIM
+ 
+ ## ****************************************************************************
+@@ -1144,7 +1147,7 @@ var mpd_callocfunc*: proc (nmemb: csize; size: csize): pointer {.cdecl.}
+ 
+ var mpd_reallocfunc*: proc (`ptr`: pointer; size: csize): pointer {.cdecl.}
+ 
+-var mpd_free*: proc (`ptr`: pointer) {.cdecl.}
++var mpd_free* {.importc: "mpd_free", header: cHeader.}: proc(p: pointer) {.cdecl.}
+ 
+ proc mpd_callocfunc_em*(nmemb: csize; size: csize): pointer {.cdecl,
+     importc: "mpd_callocfunc_em", header: cHeader.}
+@@ -1175,15 +1178,49 @@ proc mpd_resize*(result: ptr mpd_t; size: mpd_ssize_t; ctx: ptr mpd_context_t):
+ proc mpd_resize_zero*(result: ptr mpd_t; size: mpd_ssize_t; ctx: ptr mpd_context_t): cint {.
+     cdecl, importc: "mpd_resize_zero", header: cHeader.}
+ 
+-type
+-  DecimalType* = ref[ptr mpd_t]
++when defined(naclOwnerObjectEvaluation):
++  type
++    DecimalPayload = object
++      raw: ptr mpd_t
++    DecimalOwner = object
++      payload: ref DecimalPayload
++    DecimalType* = ref DecimalOwner
++
++  converter ownerPayload*(value: DecimalOwner): ptr mpd_t =
++    value.payload.raw
++
++  proc dispose(raw: var ptr mpd_t) =
++    if raw != nil:
++      mpd_del(raw)
++      raw = nil
++
++  when defined(gcDestructors):
++    proc `=destroy`(value: var DecimalPayload) = dispose(value.raw)
++  else:
++    proc finalizePayload(value: ref DecimalPayload) = dispose(value.raw)
++
++  proc newDecimal*(): DecimalType =
++    new result
++    when defined(gcDestructors):
++      new result.payload
++    else:
++      new result.payload, finalizePayload
++    result.payload.raw = mpd_qnew()
++    if result.payload.raw == nil:
++      raise newException(OutOfMemDefect, "mpdecimal allocation failed")
++else:
++  type
++    DecimalType* = ref[ptr mpd_t]
++
++  proc deleteDecimal(x: DecimalType) =
++    if not x.isNil:          # Managed by Nim
++      assert(not(x[].isNil)) # Managed by MpDecimal
++      if x[] != nil: mpd_del(x[])
+ 
+-proc deleteDecimal(x: DecimalType) =
+-  if not x.isNil:          # Managed by Nim
+-    assert(not(x[].isNil)) # Managed by MpDecimal
+-    mpd_del(x[])
++  proc newDecimal*(): DecimalType =
++    ## Initialize a empty DecimalType
++    new result, deleteDecimal
++    result[] = mpd_qnew()
++    if result[] == nil:
++      raise newException(OutOfMemDefect, "mpdecimal allocation failed")
+ 
+-proc newDecimal*(): DecimalType =
+-  ## Initialize a empty DecimalType
+-  new result, deleteDecimal
+-  result[] = mpd_qnew()
