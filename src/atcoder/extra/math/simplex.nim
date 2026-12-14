@@ -3,6 +3,7 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
   type TwoStageSimplexResult* = enum
     OPTIMAL, UNBOUNDED, NOSOLUTION, UNKNOWN
   import std/sequtils, std/math
+  from std/strutils import join
   
   proc twoStageSimplex*[T](A: seq[seq[T]], b, c:seq[T]):tuple[status:TwoStageSimplexResult, v:T ,x:seq[T]] =
     var EPS = T.getEps()
