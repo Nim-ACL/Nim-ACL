@@ -104,6 +104,11 @@ proc arccos*(x:DecimalType):DecimalType =
   (DecimalType.getParameters()[].pi) / newDecimal(2) - arcsin(x)
 
 proc arctan2*(y, x:DecimalType):DecimalType =
+  let zero = newDecimal(0)
+  if x < zero:
+    let pi = calcPi[DecimalType]()
+    let angle = pi - arctan2(abs(y), -x)
+    return if mpd_isnegative(y[]) != 0: -angle else: angle
   var
     a = x / sqrt(x * x + y * y)
     b = newDecimal(1)
