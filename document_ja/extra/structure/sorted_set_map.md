@@ -274,3 +274,5 @@ discard raw.insert(values, 2)
 discard ordered.insert(values, 5)
 doAssert raw.upper_bound(values, 2).key == 5
 ```
+
+非選択のSplay実装で、現行ノード型の反転・集約フラグをboolで指定するよう修正しました。通常の設定は赤黒木です。Splay分岐は、空状態・再初期化と整列列の独立oracleで確認しました。
