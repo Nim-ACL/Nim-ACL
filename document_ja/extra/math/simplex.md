@@ -4,19 +4,22 @@
 
 ## コンパイル失敗の再現
 
-> **既知の不具合の再現** v0.5.3 の検証で Nim 1.6.20／2.2.4／2.2.10 は失敗しました。
+> **過去版の検証。** v0.5.3の使用例はNim 1.6.20、2.2.4、2.2.10でコンパイルに失敗しました。以下の使用例では既存APIが必要とする係数型のフックを指定します。
 
 ```nim
 import atcoder/extra/math/simplex
 
-let (status, optimum, x) = twoStageSimplex(@[@[1.0]], @[3.0], @[2.0])
-doAssert abs(optimum - 6.0) < 1e-8
-doAssert x.len == 1 and abs(x[0] - 3.0) < 1e-8
-echo status
+proc getEps(T: typedesc[float64]): float64 = 1e-9
+proc clone(x: float64): float64 = x
+
+let answer = twoStageSimplex(@[@[1.0]], @[3.0], @[2.0])
+doAssert answer.status == OPTIMAL
+doAssert abs(answer.v - 6.0) < 1e-8
+doAssert answer.x == @[3.0]
 ```
 
 ## 仕様と使い分け
 
-Aは少なくとも1行の長方形行列とし、bの長さを行数、cの長さを列数に合わせます。補助変数を含む表の構築にO(N(M+N))の空間が必要です。実行時間はピボット回数に依存します。係数型には演算のほか `getEps` と `clone` が必要です。下の通常のfloat64の呼び出しは3版でコンパイルに失敗しました。Nim-ACLで動作確認済みの一般float64向け代替APIは確認していません。
+Aは少なくとも1行の長方形行列とし、bの長さを行数、cの長さを列数に合わせます。補助変数を含む表にO(N(M+N))の空間が必要で、実行時間はピボット回数に依存します。係数型には演算のほか `getEps` と `clone` が必要です。float64でも上記のフックを指定します。
 
-公開版で正常動作する代替の線形計画例は掲載していません。 [公開版の制約](../../guide/development_status.html)
+今回の変更は診断関数に必要なimportを補います。冗長な制約や悪条件の問題では、Phase Iで人工変数が残り、一部の境界入力で誤った `OPTIMAL` が返る既存問題があります。そのような問題で結果を使う場合は、実行可能性と最適性を独立に確認してください。使用例の検証範囲は条件のよい単純な等式です。正式性能は未測定です。 [公開版の制約](../../guide/development_status.html)
