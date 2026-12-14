@@ -43,19 +43,23 @@ when not declared ATCODER_MINCOSTFLOW_LOWERBOUND_HPP:
       elif outgoing > 0:
         self.sinkDemand[i] = self.flow.add_edge(i, self.Y, outgoing, Cost(0))
 
-  proc can_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost]):bool =
-    self.build()
-    var ret = self.flow.flow(self.X, self.Y)
+  proc satisfyDemand[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost]): bool =
+    let ret = self.flow.flow(self.X, self.Y, self.sum)
     echo "base: ", ret
-    return ret.cap >= self.sum
-  
-  proc can_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], s, t:int):bool =
+    ret.cap >= self.sum
+
+  proc can_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost]): bool =
+    self.build()
+    self.satisfyDemand()
+
+  proc can_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], s, t: int): bool =
     assert s != t
-    self.flow.add_edge(t, s, Cap.inf div 10, 0)
-    #self.latte = &flow.graph[t].back()
-    #self.malta = &flow.graph[s].back()
-    return self.can_flow()
-  
+    self.build()
+    # Each unit of demand can cross the return edge at most once in a path
+    # decomposition. Cycles are unnecessary for feasibility.
+    self.flow.add_edge(t, s, self.sum, Cost(0))
+    self.satisfyDemand()
+
   proc max_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], s, t:int):Option[(Cap, Cost)] =
     if self.can_flow(s, t):
 #      self.flow.reset
