@@ -51,3 +51,5 @@ let coefficients = initFormalPowerSeries[Mint](@[2, 0, 5])
 doAssert coefficients.toStr == "2 x^0+0 x^1+5 x^2"
 doAssert initFormalPowerSeries[Mint](0).toStr == ""
 ```
+
+固定配列からの初期化では、入力を一度だけ評価して係数を直接FPSへ格納します。Nim 2.2.4と2.2.10で、空配列、単点、非ゼロ始まりの添字、通常のseq入力を確認しました。Nim 1.6.20のstatic長実体化の既存制約は残ります。
