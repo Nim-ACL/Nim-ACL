@@ -79,17 +79,14 @@
 <span class="legacy-reference-anchor" id="visualizer_1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
 <h1 id="debug-visualization-for-plane-geometry">Debug visualization for plane geometry</h1>
-<p>Add points, lines and segments to a canvas for visual inspection.</p>
+<p>The Visualizer compilation fixes qualify NiGui property setters and use explicit floating-point bounds. This was compiled and linked on Apple Silicon with Nim 1.6.20, 2.2.4 and 2.2.10. The plain, embed and bundle forms were also compiled and linked with Nim 2.2.10. These checks did not open a window or execute drawing.</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="import_1" aria-hidden="true"></span>
 <h2 id="limitation-reproducer">Limitation reproducer</h2>
-<blockquote>
-<p><strong>External dependency or environment requirement</strong> Requires NiGui and a graphical environment. No successful run is recorded for any of the three versions.</p>
-</blockquote>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">geometry_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">visualizer</span><span class="tok-punctuation">]</span>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">visualizer</span><span class="tok-punctuation">,</span> <span class="tok-identifier">geometry_template</span><span class="tok-punctuation">]</span>
 
-<span class="tok-keyword">var</span> <span class="tok-identifier">canvas</span> <span class="tok-operator">=</span> <span class="tok-identifier">initCanvas</span><span class="tok-punctuation">[</span><span class="tok-identifier">float64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">canvas</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">initPoint</span><span class="tok-punctuation">(</span><span class="tok-number">1.0</span><span class="tok-punctuation">,</span> <span class="tok-number">2.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;P&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">canvas</span> <span class="tok-operator">=</span> <span class="tok-identifier">initCanvas</span><span class="tok-punctuation">[</span><span class="tok-identifier">float</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">canvas</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">initPoint</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">,</span><span class="tok-number">1.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;sample&quot;</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">canvas</span><span class="tok-operator">.</span><span class="tok-identifier">show</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
 </code></pre>
 <span class="legacy-reference-anchor" id="main-apis" aria-hidden="true"></span>
@@ -100,8 +97,13 @@
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="contract-and-alternatives">Contract and alternatives</h2>
-<p>Create a canvas with <code>initCanvas</code>, register shapes with <code>add</code> and open a window with <code>show</code>. Storage and drawing costs depend on the recorded figures and the number of line segments drawn. This requires NiGui. Import failed in the tested environment, so the GUI remains unverified. Use <a href="geometry_template.html">geometry utilities</a> for geometry computations.</p>
-<p>The related reference below may have different prerequisites or a different API. <a href="../geometry/geometry.html">coordinate geometry</a></p>
+<p>Use an isolated checkout of NiGui and an existing GTK+ 3 runtime compatible with that checkout. GTK+ 3 was not available in the verification environment. A successful link alone cannot establish drawing support. Formal performance is unmeasured.</p>
+<p>Use an isolated checkout of NiGui and an existing GTK+ 3 runtime compatible with that checkout. GTK+ 3 was not available in the verification environment. A successful link alone cannot establish drawing support. Formal performance is unmeasured.</p>
+<pre><code class="language-sh">git clone https://github.com/simonkrauter/NiGui.git nigui-pinned
+git -C nigui-pinned checkout --detach ea5dd14c9bad94c0922667ae17cc8602a73cc27c
+pkg-config --modversion gtk+-3.0
+nim c --path:src --path:nigui-pinned/src tests/fixtures/visualizer_type_smoke.nim
+</code></pre>
   </main>
 </body>
 </html>

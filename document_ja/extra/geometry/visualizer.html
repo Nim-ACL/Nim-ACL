@@ -76,16 +76,13 @@
   <main id="content">
 <span class="legacy-reference-anchor" id="visualizer" aria-hidden="true"></span>
 <h1 id="_1">平面幾何のデバッグ描画</h1>
-<p>点・直線・線分などをキャンバスに追加してGUIで確認する。</p>
+<p>NiGuiのsetterを明示し、浮動小数点の境界指定を修正しました。Apple SiliconのNim 1.6.20、2.2.4、2.2.10でコンパイルとリンクを確認し、2.2.10ではplain、embed、bundleも確認しました。描画処理とGUI表示は未確認です。</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h2 id="_2">制約の再現</h2>
-<blockquote>
-<p><strong>外部依存・環境制約</strong> NiGuiとGUI環境が必要です。 3版とも実行PASSに含めていません。</p>
-</blockquote>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">geometry_template</span><span class="tok-punctuation">,</span> <span class="tok-identifier">visualizer</span><span class="tok-punctuation">]</span>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">geometry</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">visualizer</span><span class="tok-punctuation">,</span> <span class="tok-identifier">geometry_template</span><span class="tok-punctuation">]</span>
 
-<span class="tok-keyword">var</span> <span class="tok-identifier">canvas</span> <span class="tok-operator">=</span> <span class="tok-identifier">initCanvas</span><span class="tok-punctuation">[</span><span class="tok-identifier">float64</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
-<span class="tok-identifier">canvas</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">initPoint</span><span class="tok-punctuation">(</span><span class="tok-number">1.0</span><span class="tok-punctuation">,</span> <span class="tok-number">2.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;P&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">var</span> <span class="tok-identifier">canvas</span> <span class="tok-operator">=</span> <span class="tok-identifier">initCanvas</span><span class="tok-punctuation">[</span><span class="tok-identifier">float</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">canvas</span><span class="tok-operator">.</span><span class="tok-identifier">add</span><span class="tok-punctuation">(</span><span class="tok-identifier">initPoint</span><span class="tok-punctuation">(</span><span class="tok-number">0.0</span><span class="tok-punctuation">,</span><span class="tok-number">1.0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot;sample&quot;</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">canvas</span><span class="tok-operator">.</span><span class="tok-identifier">show</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
 </code></pre>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
@@ -93,8 +90,13 @@
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h2 id="_3">仕様と使い分け</h2>
-<p><code>initCanvas</code> で作り、<code>add</code> で図形を登録し、<code>show</code> でGUIを開きます。記録と描画の費用は登録した図形と描画する線分数に依存します。GUIのNiGuiが必要で、今回の環境ではimportが失敗し表示は未検証です。幾何演算だけなら <a href="geometry_template.html">平面幾何テンプレート</a> を使用できます。</p>
-<p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="../geometry/geometry.html">幾何の座標計算</a></p>
+<p>隔離checkoutのNiGuiと対応する既存GTK+ 3ランタイムが必要です。検証環境ではGTK+ 3を検出できませんでした。リンク成功だけでは描画可否は確認できません。正式性能は未測定です。</p>
+<p>隔離checkoutのNiGuiと対応する既存GTK+ 3ランタイムが必要です。検証環境ではGTK+ 3を検出できませんでした。リンク成功だけでは描画可否は確認できません。正式性能は未測定です。</p>
+<pre><code class="language-sh">git clone https://github.com/simonkrauter/NiGui.git nigui-pinned
+git -C nigui-pinned checkout --detach ea5dd14c9bad94c0922667ae17cc8602a73cc27c
+pkg-config --modversion gtk+-3.0
+nim c --path:src --path:nigui-pinned/src tests/fixtures/visualizer_type_smoke.nim
+</code></pre>
   </main>
 </body>
 </html>
