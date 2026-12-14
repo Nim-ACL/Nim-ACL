@@ -4,19 +4,22 @@
 
 ## Compile-failure reproducer
 
-> **Known library failure** The v0.5.3 check failed with Nim 1.6.20, 2.2.4, 2.2.10.
+> **Historical check.** The v0.5.3 example failed to compile on Nim 1.6.20, 2.2.4 and 2.2.10. The example below supplies the coefficient hooks required by the existing API.
 
 ```nim
 import atcoder/extra/math/simplex
 
-let (status, optimum, x) = twoStageSimplex(@[@[1.0]], @[3.0], @[2.0])
-doAssert abs(optimum - 6.0) < 1e-8
-doAssert x.len == 1 and abs(x[0] - 3.0) < 1e-8
-echo status
+proc getEps(T: typedesc[float64]): float64 = 1e-9
+proc clone(x: float64): float64 = x
+
+let answer = twoStageSimplex(@[@[1.0]], @[3.0], @[2.0])
+doAssert answer.status == OPTIMAL
+doAssert abs(answer.v - 6.0) < 1e-8
+doAssert answer.x == @[3.0]
 ```
 
 ## Contract and alternatives
 
-Use a rectangular A with at least one row. Match b to its rows and c to its columns. The solver allocates a tableau including auxiliary variables, using O(N(M+N)) space. Runtime depends on pivot count. The coefficient type needs arithmetic, `getEps` and `clone`. The ordinary float64 example below fails to compile on all three tested Nim versions. A general float64 alternative in Nim-ACL has yet to be verified.
+Use a rectangular A with at least one row. Match b to its rows and c to its columns. The tableau uses O(N(M+N)) space and runtime depends on the pivot count. The coefficient type needs arithmetic, `getEps` and `clone`. Calling with plain float64 requires the hooks shown above.
 
-This release guide has no equivalent runnable linear-programming example. [release limitations](../../guide/development_status.html)
+This change resolves the missing import for a diagnostic helper. Existing numerical failures remain: Phase I can retain artificial variables on redundant or ill-conditioned constraints, and some boundary inputs return a false `OPTIMAL`. For those problems, verify feasibility and optimality independently before using the result. The example only verifies a simple, well-conditioned equality. Formal performance is unmeasured. [Release limitations](../../guide/development_status.html)
