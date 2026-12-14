@@ -897,7 +897,7 @@
         "ダイクストラ法",
         "Dijkstra"
       ],
-      "source_sha256": "7dcf80653590456c82765dcfbcf964b806dfde3d3e2a9aa0cda0303a638e23e5",
+      "source_sha256": "92b32e98d7e35e492283ecd6bb8c1fb82ac7059a0f315a81be644ea7aef4b6ae",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Dijkstra",
       "name_style": "secondary"
@@ -922,7 +922,7 @@
         "Shortest paths on indexed states",
         "Dijkstra"
       ],
-      "source_sha256": "73ad59be4d5a1d033b8f91611c64d116e15e3a2b5a7bb6fd7ea6435b6f81ba71",
+      "source_sha256": "6f7e1b900b945ba101908e1c3914a4af1fa46a3f427601079fa08ebdf67062b4",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Dijkstra"
     },

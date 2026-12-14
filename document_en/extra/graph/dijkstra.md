@@ -38,3 +38,5 @@ Heap Dijkstra requires nonnegative edge weights; 0–1 BFS requires exactly zero
 For an explicit graph with V vertices and E adjacency entries, single-source heap Dijkstra costs O(V + E log(E+1)) time and O(V+E) extra space. For a source sequence of length K the general bound is O(V + (E+K) log(E+K+1)) time and O(V+E+K) space, accounting for parallel edges and duplicate sources. The deque implementation costs O(V+E+K). Implicit adjacency generation, hashing and ID conversion have their own costs.
 
 The [Radix Heap variant](dijkstra_radix_heap.html) is a separate module, not an API supplied by this import. See the [selection guide](../../guide/shortest_paths.html).
+
+The standalone multidimensional implementation can be used on Nim 1.6.20. The ordinary heap-Dijkstra instantiation can still trigger the existing compiler FieldDefect on that version. This restriction also affects calling both variants together.

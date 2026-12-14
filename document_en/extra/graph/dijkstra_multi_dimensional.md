@@ -25,13 +25,13 @@ doAssert dist[1][2] == 4
 
 ## Contract and alternatives
 
-`adj(g,d,p)` takes the current absolute distance d and state p, and yields the next absolute distance and state. The implementation selects tuple-indexed arrays when the graph provides `dim`, otherwise tables. Cost depends on generated transitions and binary heap insertions. This standalone example fails type resolution on all three tested Nim versions. See [Dijkstra](dijkstra.html) for a conventional graph.
+`adj(g,d,p)` takes the current absolute distance d and state p, and yields the next absolute distance and state. The implementation selects tuple-indexed arrays when the graph provides `dim`, otherwise tables. Cost depends on generated transitions and binary heap insertions. The current standalone example passed with Nim 1.6.20, 2.2.4, and 2.2.10. Import order was checked with ordinary Dijkstra on Nim 2.2.4 and 2.2.10. The existing Nim 1.6.20 internal FieldDefect in ordinary Dijkstra can still prevent calling both variants. See [Dijkstra](dijkstra.html) for a conventional graph.
 
 The related reference below may have different prerequisites or a different API. [Dijkstra](dijkstra.html)
 
 ## TupleSeq
 
-Construct a nested sequence with `TupleSeq(dimensions, initial)`. Supply a tuple of nonnegative lengths. Tuple literals and tuple-valued variables are supported. The first tuple element gives the outer length. The initializer runs for each cell that is constructed. The shortest-path type-resolution limitation described above remains.
+Construct a nested sequence with `TupleSeq(dimensions, initial)`. Supply a tuple of nonnegative lengths. Tuple literals and tuple-valued variables are supported. The first tuple element gives the outer length. The initializer runs for each cell that is constructed.
 
 ```nim
 import atcoder/extra/graph/dijkstra_multi_dimensional
