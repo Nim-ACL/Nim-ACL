@@ -1,17 +1,37 @@
 # Elementary functions over nim-decimal
 
-Add π and trigonometric functions to a multiple-precision decimal type.
-
 ## Example requiring nim-decimal
 
-> **External dependency or environment requirement** Requires nim-decimal at the path hard-coded by the legacy implementation. No successful run is recorded for any of the three versions.
+Use the existing libmpdec 4.0.1. Check the patched tree against line 2 of tools/decimal-mp-binding/identity.txt.
+
+```sh
+git clone https://github.com/status-im/nim-decimal.git decimal-binding
+git -C decimal-binding checkout --detach d29d8425392167307231f6e0f7834703e0ecaf3b
+git -C decimal-binding apply --index "$PWD/tools/decimal-mp-binding/owner.patch"
+git -C decimal-binding write-tree
+nim c -r --noNimblePath --path:src --path:decimal-binding \
+  -d:decimalSystemMpdec -d:naclOwnerObjectEvaluation \
+  --passC:-I/opt/homebrew/include --passL:-L/opt/homebrew/lib example.nim
+```
 
 ```nim
+import decimal/[decimal, decimal_lowlevel]
 import atcoder/extra/other/decimal_mp
-
-doAssert sin(0.toDecimal) == 0.toDecimal
+DecimalType.initPrec(30)
+let angle = arctan2(newDecimal(0), newDecimal(-1))
+doAssert abs(angle - calcPi[DecimalType]()) <= newDecimal("1e-28")
 ```
 
 ## Contract and alternatives
 
-This legacy module loads nim-decimal from fixed paths under the home directory. Use `toDecimal` for values, `initPrec` for precision, and `sin` or `cos` for trigonometry. Iteration and cost depend on precision and arguments. Those paths were unavailable on all three tested versions. Its coefficient type differs from [Decimal GMP](decimal_gmp.html), which uses a binary format.
+Assignment shares a reference and clone makes an independent copy. The compatibility change covers raw ref identity and assignment, raw proc parameters and results, typed constructor procs, generic constraints, internal pointer slots, and seq[ptr mpd_t]. Use DecimalType in annotations and containers. Arbitrary writes to internal pointer slots have no safe replacement. A raw borrow is valid only while its owner is alive. Iteration count depends on precision and inputs. Tested on Apple Silicon. Intel Mac, Linux and Windows are unverified for this path. Formal performance is unmeasured.
+
+```nim
+let original: DecimalType = newDecimal("2.5")
+let shared: DecimalType = original
+let independent = original.clone()
+let values: seq[DecimalType] = @[shared, independent]
+proc keep(value: DecimalType): DecimalType = value
+let make: proc(s: string): DecimalType = newDecimal
+proc preserve[T: DecimalType](value: T): T = value
+```
