@@ -38,3 +38,5 @@ doAssert multiple[3] == 0
 明示的なグラフでV頂点・E隣接辺とすると、単一始点のheap版はO(V + E log(E+1))時間、距離とheapにO(V+E)領域です。始点seqの長さをKとする一般の場合はO(V + (E+K) log(E+K+1))時間・O(V+E+K)領域です。多重辺や重複始点のqueue要素も数えます。0–1 BFSはO(V+E+K)。暗黙グラフでは隣接生成・hash・ID変換の費用も加わります。
 
 Radix Heap版は別module[dijkstra_radix_heap](dijkstra_radix_heap.html)です。このimportだけで利用できる関数とは説明していません。最短路の選び方は[ガイド](../../guide/shortest_paths.html)へ。
+
+多次元版の単独利用はNim 1.6.20で確認済みです。同版の通常ヒープDijkstraでは既存のコンパイラ内部FieldDefectが残り、双方を呼び出す場合にも影響します。

@@ -106,6 +106,7 @@
 <p>Heap Dijkstra requires nonnegative edge weights; 0–1 BFS requires exactly zero or one. Distance addition must fit and finite answers must remain below <code>T.inf</code>. An empty graph has no valid source. Use <a href="bellman_ford.html">Bellman–Ford</a> for negative edges or <a href="warshall_floyd.html">Warshall–Floyd</a> for all pairs.</p>
 <p>For an explicit graph with V vertices and E adjacency entries, single-source heap Dijkstra costs O(V + E log(E+1)) time and O(V+E) extra space. For a source sequence of length K the general bound is O(V + (E+K) log(E+K+1)) time and O(V+E+K) space, accounting for parallel edges and duplicate sources. The deque implementation costs O(V+E+K). Implicit adjacency generation, hashing and ID conversion have their own costs.</p>
 <p>The <a href="dijkstra_radix_heap.html">Radix Heap variant</a> is a separate module, not an API supplied by this import. See the <a href="../../guide/shortest_paths.html">selection guide</a>.</p>
+<p>The standalone multidimensional implementation can be used on Nim 1.6.20. The ordinary heap-Dijkstra instantiation can still trigger the existing compiler FieldDefect on that version. This restriction also affects calling both variants together.</p>
   </main>
 </body>
 </html>

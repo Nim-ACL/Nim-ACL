@@ -114,6 +114,7 @@
 <p>通常Dijkstraは非負辺、0–1 BFSは重み0または1だけが有効です。距離の加算が型に収まり、有限の答えが<code>T.inf</code>より小さい必要があります。空グラフに有効な始点はありません。負辺は<a href="bellman_ford.html">Bellman–Ford</a>、全点対は<a href="warshall_floyd.html">Warshall–Floyd</a>を選びます。</p>
 <p>明示的なグラフでV頂点・E隣接辺とすると、単一始点のheap版はO(V + E log(E+1))時間、距離とheapにO(V+E)領域です。始点seqの長さをKとする一般の場合はO(V + (E+K) log(E+K+1))時間・O(V+E+K)領域です。多重辺や重複始点のqueue要素も数えます。0–1 BFSはO(V+E+K)。暗黙グラフでは隣接生成・hash・ID変換の費用も加わります。</p>
 <p>Radix Heap版は別module<a href="dijkstra_radix_heap.html">dijkstra_radix_heap</a>です。このimportだけで利用できる関数とは説明していません。最短路の選び方は<a href="../../guide/shortest_paths.html">ガイド</a>へ。</p>
+<p>多次元版の単独利用はNim 1.6.20で確認済みです。同版の通常ヒープDijkstraでは既存のコンパイラ内部FieldDefectが残り、双方を呼び出す場合にも影響します。</p>
   </main>
 </body>
 </html>
