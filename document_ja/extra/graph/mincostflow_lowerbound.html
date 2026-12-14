@@ -63,6 +63,186 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#content">本文へ移動</a>
@@ -77,15 +257,16 @@
 <span class="legacy-reference-anchor" id="mincostflow_lowerbound" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
-<span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
 <h1 id="_1">下限制約付き最小費用流（旧実装）</h1>
-<p>辺ごとの流量下限を持つ最小費用流の旧実装です。現在のソースは追跡されていない旧経路 <code>lib/graph/mincostflow_generalized</code> を参照します。この互換経路がないクリーンな環境では、公開パス <code>atcoder/extra/graph/mincostflow_lowerbound</code> からの import に失敗します。</p>
+<p>下限付きのフローが実行可能かを判定します。追跡済みのGeneralized実装を使い、明示buildを繰り返しても需要辺を重複させません。</p>
 <p>頂点ごとに供給量・需要量を定め、下限と上限を満たす最小費用フローが必要なら、<a href="bflow.html">最小費用B-flow</a> の <code>initBFlow</code>、<code>add_supply</code>、<code>add_demand</code>、<code>add_edge</code>、<code>solve</code> を使います。指定流量 F の始点・終点間フローなら、始点に供給 F、終点に需要 F を置きます。下限がなく、元の辺費用も非負の場合は <a href="../../mincostflow.html">ACL MinCostFlow</a> を利用できます。</p>
-<p>このページは旧URLを維持するための参照です。互換経路を追加しただけで、旧実装の全操作や計算量が検証されたことにはなりません。</p>
 <p>以下は関連機能の参照先です。このページのAPIと前提が異なることがあります。 <a href="../../mincostflow.html">標準最小費用流</a></p>
+<h2 id="_2">実行可能性の使用例</h2>
+<pre class="nim-code nim-acl-highlighted nim-line-numbers"><code class="language-nim nim-acl-highlighted"><span class="code-line"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">mincostflow_lowerbound</span><span class="tok-punctuation">,</span> <span class="tok-identifier">mincostflow_generalized</span><span class="tok-punctuation">]</span></span><span class="code-line"><span class="tok-keyword">var</span> <span class="tok-identifier">f</span> <span class="tok-operator">=</span> <span class="tok-identifier">initMinCostFlowLowerBound</span><span class="tok-punctuation">[</span><span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">int</span><span class="tok-punctuation">,</span> <span class="tok-identifier">GRAPHTYPE_POSITIVEEDGE</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">3</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">add_edge</span><span class="tok-punctuation">(</span><span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">,</span> <span class="tok-number">0</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">build</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">build</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span></span><span class="code-line"><span class="tok-identifier">doAssert</span> <span class="tok-identifier">f</span><span class="tok-operator">.</span><span class="tok-identifier">can_flow</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span></span></code></pre>
+<p>新しいグラフでsolveは一度です。費用の算出、可変辺の距離・ポテンシャルの整数幅は今回未修復です。入力と途中の需要は容量型に収めてください。正式性能は未測定です。</p>
   </main>
 </body>
 </html>

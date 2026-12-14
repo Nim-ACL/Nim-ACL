@@ -256,21 +256,37 @@ pre.nim-line-numbers .code-line::before {
   <main id="content">
 <span class="legacy-reference-anchor" id="decimal_mp" aria-hidden="true"></span>
 <h1 id="nim-decimal">nim-decimalの多倍長初等関数</h1>
-<p>十進の多倍長型に円周率や三角関数を追加する。</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h2 id="nim-decimal_1">nim-decimalを必要とする最小例</h2>
-<blockquote>
-<p><strong>外部依存・環境制約</strong> 旧実装が参照する固定パスのnim-decimalが必要です。 3版とも実行PASSに含めていません。</p>
-</blockquote>
-<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">decimal_mp</span>
-
-<span class="tok-identifier">doAssert</span> <span class="tok-identifier">sin</span><span class="tok-punctuation">(</span><span class="tok-number">0.</span><span class="tok-identifier">toDecimal</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-number">0.</span><span class="tok-identifier">toDecimal</span>
+<p>既存libmpdec 4.0.1を使用します。適用後のtreeを tools/decimal-mp-binding/identity.txt の2行目と照合してください。</p>
+<pre><code class="language-sh">git clone https://github.com/status-im/nim-decimal.git decimal-binding
+git -C decimal-binding checkout --detach d29d8425392167307231f6e0f7834703e0ecaf3b
+git -C decimal-binding apply --index &quot;$PWD/tools/decimal-mp-binding/owner.patch&quot;
+git -C decimal-binding write-tree
+nim c -r --noNimblePath --path:src --path:decimal-binding \
+  -d:decimalSystemMpdec -d:naclOwnerObjectEvaluation \
+  --passC:-I/opt/homebrew/include --passL:-L/opt/homebrew/lib example.nim
+</code></pre>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">decimal</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">decimal</span><span class="tok-punctuation">,</span> <span class="tok-identifier">decimal_lowlevel</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">other</span><span class="tok-operator">/</span><span class="tok-identifier">decimal_mp</span>
+<span class="tok-identifier">DecimalType</span><span class="tok-operator">.</span><span class="tok-identifier">initPrec</span><span class="tok-punctuation">(</span><span class="tok-number">30</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">angle</span> <span class="tok-operator">=</span> <span class="tok-identifier">arctan2</span><span class="tok-punctuation">(</span><span class="tok-identifier">newDecimal</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">newDecimal</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">abs</span><span class="tok-punctuation">(</span><span class="tok-identifier">angle</span> <span class="tok-operator">-</span> <span class="tok-identifier">calcPi</span><span class="tok-punctuation">[</span><span class="tok-identifier">DecimalType</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span><span class="tok-punctuation">)</span> <span class="tok-operator">&lt;=</span> <span class="tok-identifier">newDecimal</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;1e-28&quot;</span><span class="tok-punctuation">)</span>
 </code></pre>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h2 id="_1">仕様と使い分け</h2>
-<p>旧実装は外部のnim-decimalをホームディレクトリ以下の固定パスから読みます。<code>toDecimal</code> で値を作り、<code>initPrec</code> で精度を設定し、<code>sin</code> や <code>cos</code> に渡します。反復回数と計算量は精度と引数に依存します。今回はパスが存在せず3版でimportに失敗しました。バイナリ多倍長の <a href="decimal_gmp.html">Decimal GMP</a> とは係数型が異なります。</p>
+<p>通常代入は参照共有を維持し、cloneは独立コピーです。互換性が変わるのは旧raw refの型同一性・代入、raw引数・戻り値、コンストラクタproc値、generic制約、内部ポインタスロット、seq[ptr mpd_t]です。型注釈やコンテナにはDecimalTypeを使います。任意の内部スロット書換えに安全な代替はありません。raw借用は所有者の生存中に限定します。反復回数は精度と引数に依存します。Apple Siliconで確認済み。Intel Mac・Linux・Windowsは対象経路未確認。正式性能は未測定です。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">let</span> <span class="tok-identifier">original</span><span class="tok-punctuation">:</span> <span class="tok-identifier">DecimalType</span> <span class="tok-operator">=</span> <span class="tok-identifier">newDecimal</span><span class="tok-punctuation">(</span><span class="tok-string">&quot;2.5&quot;</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">shared</span><span class="tok-punctuation">:</span> <span class="tok-identifier">DecimalType</span> <span class="tok-operator">=</span> <span class="tok-identifier">original</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">independent</span> <span class="tok-operator">=</span> <span class="tok-identifier">original</span><span class="tok-operator">.</span><span class="tok-identifier">clone</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">values</span><span class="tok-punctuation">:</span> <span class="tok-identifier">seq</span><span class="tok-punctuation">[</span><span class="tok-identifier">DecimalType</span><span class="tok-punctuation">]</span> <span class="tok-operator">=</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">shared</span><span class="tok-punctuation">,</span> <span class="tok-identifier">independent</span><span class="tok-punctuation">]</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">keep</span><span class="tok-punctuation">(</span><span class="tok-identifier">value</span><span class="tok-punctuation">:</span> <span class="tok-identifier">DecimalType</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">DecimalType</span> <span class="tok-operator">=</span> <span class="tok-identifier">value</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">make</span><span class="tok-punctuation">:</span> <span class="tok-keyword">proc</span><span class="tok-punctuation">(</span><span class="tok-identifier">s</span><span class="tok-punctuation">:</span> <span class="tok-identifier">string</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">DecimalType</span> <span class="tok-operator">=</span> <span class="tok-identifier">newDecimal</span>
+<span class="tok-keyword">proc</span> <span class="tok-identifier">preserve</span><span class="tok-punctuation">[</span><span class="tok-identifier">T</span><span class="tok-punctuation">:</span> <span class="tok-identifier">DecimalType</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-identifier">value</span><span class="tok-punctuation">:</span> <span class="tok-identifier">T</span><span class="tok-punctuation">)</span><span class="tok-punctuation">:</span> <span class="tok-identifier">T</span> <span class="tok-operator">=</span> <span class="tok-identifier">value</span>
+</code></pre>
+<p>固定bindingの所有権管理はApple SiliconのNim 1.6.20、2.2.4、2.2.10でrefc・ORCとも確認済みです。通常代入は参照を共有し、共有ownerが最後の参照までCペイロードを保持します。独立値はcloneで作成します。ORCの反復試験で割当累積はなく、refcのタグ付き追跡では保持されていた先行バッチの割当が後続の回収で解放されました。</p>
   </main>
 </body>
 </html>
