@@ -23,3 +23,17 @@ doAssert answer.x == @[3.0]
 Use a rectangular A with at least one row. Match b to its rows and c to its columns. The tableau uses O(N(M+N)) space and runtime depends on the pivot count. The coefficient type needs arithmetic, `getEps` and `clone`. Calling with plain float64 requires the hooks shown above.
 
 This change resolves the missing import for a diagnostic helper. Existing numerical failures remain: Phase I can retain artificial variables on redundant or ill-conditioned constraints, and some boundary inputs return a false `OPTIMAL`. For those problems, verify feasibility and optimality independently before using the result. The example only verifies a simple, well-conditioned equality. Formal performance is unmeasured. [Release limitations](../../guide/development_status.html)
+
+## Exactly zero rows
+
+For an input equality A x = b, an exactly zero coefficient row with a nonzero right-hand side is infeasible. This check excludes EPS-based near zeros, rows produced by tableau updates and inequalities without their slack variable. Existing Phase I, false OPTIMAL and numerical stability issues remain. Formal performance is unmeasured.
+
+```nim
+import atcoder/extra/math/simplex
+proc getEps(T: typedesc[float64]): float64 = 1e-9
+proc clone(x: float64): float64 = x
+
+for rhs in [1.0 / 35184372088832.0, -1.0 / 35184372088832.0]:
+  let impossible = twoStageSimplex(@[@[0.0], @[1.0]], @[rhs, 2.0], @[3.0])
+  doAssert impossible.status == NOSOLUTION
+```
