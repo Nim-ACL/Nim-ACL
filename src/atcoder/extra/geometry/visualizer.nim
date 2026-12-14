@@ -33,15 +33,15 @@ const MARGIN = 5.0
 
 proc setCanvasSize[Real](self: var CanvasData[Real]) =
   var
-    xmin = float.inf
-    xmax = -float.inf
-    ymin = float.inf
-    ymax = -float.inf
+    xmin = float(Inf)
+    xmax = -float(Inf)
+    ymin = float(Inf)
+    ymax = -float(Inf)
   proc update(p:Point[Real]) =
-    xmin.min=p.re
-    xmax.max=p.re
-    ymin.min=p.im
-    ymax.max=p.im
+    xmin = min(xmin, p.re)
+    xmax = max(xmax, p.re)
+    ymin = min(ymin, p.im)
+    ymax = max(ymax, p.im)
   for p in self.p:
     update(p[0])
   for p in self.s:
@@ -71,15 +71,15 @@ proc initCanvas*[Real]():Canvas[Real] =
   result = Canvas[Real]()
   app.init()
   result = Canvas[Real](Win:newWindow("Canvas"), Ctl:newControl(), canvas_data: CanvasData[Real]())
-  result.Ctl.widthMode = WidthMode_Fill
-  result.Ctl.heightMode = HeightMode_Fill
+  nigui.`widthMode=`(result.Ctl, WidthMode_Fill)
+  nigui.`heightMode=`(result.Ctl, HeightMode_Fill)
   result.Win.add(result.Ctl)
-  result.Win.width = D
-  result.Win.height = D
+  nigui.`width=`(result.Win, D)
+  nigui.`height=`(result.Win, D)
   var s = result.canvas_data.addr
 
-  result.Ctl.onClick = proc(c:ClickEvent)=
-    echo "Canvas"
+  nigui.`onClick=`(result.Ctl, proc(c:ClickEvent) =
+    echo "Canvas")
 
   proc getLineEndpoints(l:Line[Real]):Line[Real] =
     let D2 = D * 5
@@ -113,49 +113,50 @@ proc initCanvas*[Real]():Canvas[Real] =
         return bp -- crossPoint(top, l)
     return l
 
-  result.Ctl.onDraw = proc(e:DrawEvent) =
+  nigui.`onDraw=`(result.Ctl, proc(e:DrawEvent) =
     let Cv=e.control.canvas
   
-    Cv.areaColor=rgb(255,240,180)
+    nigui.`areaColor=`(Cv, rgb(255,240,180))
     Cv.fill()
     s[].setCanvasSize()
 
     for (p, label, col) in s[].p:
       let p = s[].convert p
-      Cv.areaColor = col
+      nigui.`areaColor=`(Cv, col)
       Cv.drawEllipseArea(p.re.int - 3, p.im.int - 3, 6, 6)
-      Cv.textColor = col
+      nigui.`textColor=`(Cv, col)
       Cv.drawText(label, p.re.int + 10, p.im.int - 20)
     for (l, label, col) in s[].l:
       let l = s[].convert l
-      Cv.lineColor = col
+      nigui.`lineColor=`(Cv, col)
       let l2 = getLineEndpoints(l)
       Cv.drawLine(l2.a.re.int, l2.a.im.int, l2.b.re.int, l2.b.im.int)
-      Cv.textColor = col
+      nigui.`textColor=`(Cv, col)
       Cv.drawText(label, l.a.re.int + 10, l.a.im.int - 20)
     for (l, label, col) in s[].s:
       let l = s[].convert l
-      Cv.lineColor = col
+      nigui.`lineColor=`(Cv, col)
       Cv.drawLine(l.a.re.int, l.a.im.int, l.b.re.int, l.b.im.int)
-      Cv.textColor = col
+      nigui.`textColor=`(Cv, col)
       Cv.drawText(label, l.a.re.int + 10, l.a.im.int - 20)
     for (c, label, col) in s[].c:
       let c = s[].convert c
-      Cv.lineColor = col
+      nigui.`lineColor=`(Cv, col)
       Cv.drawArcOutline(c.p.re.int, c.p.im.int, c.r, 0.0, PI * 2.0)
-      Cv.textColor = col
+      nigui.`textColor=`(Cv, col)
       Cv.drawText(label, (c.p.re + c.r/2.0).int, (c.p.im - c.r/2.0).int)
     for (poly, label, col) in s[].poly:
       let poly = s[].convert poly
-      Cv.lineColor = col
+      nigui.`lineColor=`(Cv, col)
       for i in 0..<poly.len:
         let
           p = poly[i]
           q = poly[(i + 1) mod poly.len]
         Cv.drawLine(p.re.int, p.im.int, q.re.int, q.im.int)
       let p = poly[0]
-      Cv.textColor = col
+      nigui.`textColor=`(Cv, col)
       Cv.drawText(label, p.re.int + 10, p.im.int - 20)
+  )
 # }}}
 
 proc add*[Real](self: var Canvas[Real], p:auto, label = "", color = rgb(0, 0, 0)) =
