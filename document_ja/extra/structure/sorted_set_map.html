@@ -480,6 +480,7 @@ seq全体の暗黙変換は追加しません。<code>countable</code>は互換�
 <span class="tok-keyword">discard</span> <span class="tok-identifier">ordered</span><span class="tok-operator">.</span><span class="tok-identifier">insert</span><span class="tok-punctuation">(</span><span class="tok-identifier">values</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">raw</span><span class="tok-operator">.</span><span class="tok-identifier">upper_bound</span><span class="tok-punctuation">(</span><span class="tok-identifier">values</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">key</span> <span class="tok-operator">==</span> <span class="tok-number">5</span>
 </code></pre>
+<p>非選択のSplay実装で、現行ノード型の反転・集約フラグをboolで指定するよう修正しました。通常の設定は赤黒木です。Splay分岐は、空状態・再初期化と整列列の独立oracleで確認しました。</p>
   </main>
 </body>
 </html>

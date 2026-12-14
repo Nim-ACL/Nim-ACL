@@ -274,6 +274,7 @@ pre.nim-line-numbers .code-line::before {
 <h2 id="contract-and-alternatives">Contract and alternatives</h2>
 <p>Initialize with <code>initRandomizedBinarySearchTree</code> and build the sequence with <code>build</code>. <code>split</code> and <code>merge</code> follow randomized tree paths and take expected O(log n) time. The typed variants add aggregates and lazy actions. Treat splits as mutations, rather than assuming retained nodes preserve a snapshot. See the <a href="set_map_by_randomized_binary_search_tree.html">ordered-container reference</a> for key-based lookup.</p>
 <p>Node-based split keeps parent links consistent with the two resulting trees. The subsequent merge leaves the result root without a parent. Pass only nodes owned by the input tree.</p>
+<p>The parent RBST and the sorted-set wrapper share one binary-tree utility module. Importing both modules preserves the existing types and avoids duplicate generic overload declarations. This was checked in both import orders.</p>
   </main>
 </body>
 </html>

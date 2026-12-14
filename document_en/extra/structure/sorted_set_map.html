@@ -389,6 +389,7 @@ the current backend supports rank operations even when it is omitted.</p>
 <span class="tok-keyword">discard</span> <span class="tok-identifier">ordered</span><span class="tok-operator">.</span><span class="tok-identifier">insert</span><span class="tok-punctuation">(</span><span class="tok-identifier">values</span><span class="tok-punctuation">,</span> <span class="tok-number">5</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">raw</span><span class="tok-operator">.</span><span class="tok-identifier">upper_bound</span><span class="tok-punctuation">(</span><span class="tok-identifier">values</span><span class="tok-punctuation">,</span> <span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">key</span> <span class="tok-operator">==</span> <span class="tok-number">5</span>
 </code></pre>
+<p>The opt-in Splay implementation uses the current node type's boolean reverse and aggregate flags. The default sorted-map configuration remains the red-black tree. The Splay profile was exercised with empty and reinitialised sets and a sorted-sequence oracle.</p>
   </main>
 </body>
 </html>

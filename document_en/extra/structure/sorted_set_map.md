@@ -210,3 +210,5 @@ discard raw.insert(values, 2)
 discard ordered.insert(values, 5)
 doAssert raw.upper_bound(values, 2).key == 5
 ```
+
+The opt-in Splay implementation uses the current node type's boolean reverse and aggregate flags. The default sorted-map configuration remains the red-black tree. The Splay profile was exercised with empty and reinitialised sets and a sorted-sequence oracle.
