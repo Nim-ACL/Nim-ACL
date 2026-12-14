@@ -27,8 +27,16 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
           A[i][j] = -A[i][j]
     for j in 0 ..< M: a[N + 1][j] = c[j].clone()
     for i in 0 ..< N:
+      when T is SomeFloat:
+        var zeroRow = true
       for j in 0 ..< M:
         a[i+1][j] = A[i][j].clone()
+        when T is SomeFloat:
+          zeroRow = zeroRow and A[i][j] == T(0)
+      when T is SomeFloat:
+        if zeroRow and b[i] != T(0):
+          result.status = NOSOLUTION
+          return
     for i in 0 ..< N: a[i+1][M+N] = b[i].clone() # add helper table
     for i in 0 ..< N: a[ 0 ][i+M] = T(1)
     for i in 0 ..< N: a[i+1][i+M] = T(1)
