@@ -3,8 +3,8 @@ when not declared ATCODER_EXTRA_STRUCTURE_RANDOMIZED_BINARY_SEARCH_TREE_WITH_PAR
   const ATCODER_EXTRA_STRUCTURE_RANDOMIZED_BINARY_SEARCH_TREE_WITH_PARENT_HPP* = 1
   {.push inline.}
   import std/sugar, std/random, atcoder/rangeutils, std/strutils
-  include atcoder/extra/structure/binary_tree_utils
-  include atcoder/extra/structure/binary_tree_node_utils
+  import atcoder/extra/structure/binary_tree_utils
+  export binary_tree_utils
   type RBST_TRUE = int32
   type RBST_FALSE = void
   type RBSTNode*[D, L, useSum] = ref object

@@ -50,10 +50,10 @@ when not declared ATCODER_EXTRA_STRUCTURE_SORTED_SET_MAP_HPP:
   elif USE_SPLAY_TREE:
     include atcoder/extra/structure/splay_tree
     type
-      SortedSetType*[K, Countable; p:static[tuple]] = SortedTree[SplayTree[K], SplayTreeNode[K, void, void, void], MULTI_FALSE, K, void, p]
-      SortedMultiSetType*[K, Countable; p:static[tuple]] = SortedTree[SplayTree[K], SplayTreeNode[K, void, void, void], MULTI_TRUE, K, void, p]
-      SortedMapType*[K; V:not void; Countable; p:static[tuple]] = SortedTree[SplayTree[(K, V)], SplayTreeNode[(K, V), void, void, void], MULTI_FALSE, K, V, p]
-      SortedMultiMapType*[K; V:not void; Countable; p:static[tuple]] = SortedTree[SplayTree[(K, V)], SplayTreeNode[(K, V), void, void, void], MULTI_TRUE, K, V, p]
+      SortedSetType*[K, Countable; p:static[tuple]] = SortedTree[SplayTree[K], SplayTreeNode[K, void, false, false], MULTI_FALSE, K, void, p]
+      SortedMultiSetType*[K, Countable; p:static[tuple]] = SortedTree[SplayTree[K], SplayTreeNode[K, void, false, false], MULTI_TRUE, K, void, p]
+      SortedMapType*[K; V:not void; Countable; p:static[tuple]] = SortedTree[SplayTree[(K, V)], SplayTreeNode[(K, V), void, false, false], MULTI_FALSE, K, V, p]
+      SortedMultiMapType*[K; V:not void; Countable; p:static[tuple]] = SortedTree[SplayTree[(K, V)], SplayTreeNode[(K, V), void, false, false], MULTI_TRUE, K, V, p]
 
     type SetOrMap = SortedMultiSetType or SortedSetType or SortedMultiMapType or SortedMapType
     proc init*[Tree:SetOrMap](self: var Tree) =
