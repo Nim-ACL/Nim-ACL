@@ -1,9 +1,21 @@
 # Min-cost flow with lower bounds (legacy)
 
-This legacy implementation depends on the old path `lib/graph/mincostflow_generalized`. That compatibility path is outside the tracked source tree. In a clean tree without it, importing `atcoder/extra/graph/mincostflow_lowerbound` fails.
+Check feasibility under flow lower bounds. The tracked Generalized implementation is used, and repeated explicit builds reuse demand edges.
 
 For minimum cost under edge lower and upper bounds and prescribed vertex balances, use [minimum-cost B-flow](bflow.html). Initialize with `initBFlow`, add supplies, demands and bounded edges, then call `solve`. To request exactly F units of source-to-sink flow, add supply F at the source and demand F at the sink. If edges have no lower bounds and original costs are nonnegative, use [ACL MinCostFlow](../../mincostflow.html).
 
-This reference preserves the old URL. Providing a compatibility path alone does not qualify the old operations or their complexity.
-
 The related reference below may have different prerequisites or a different API. [standard min-cost flow](../../mincostflow.html)
+
+## Feasibility example
+
+```nim
+import atcoder/extra/graph/[mincostflow_lowerbound, mincostflow_generalized]
+var f = initMinCostFlowLowerBound[int, int, GRAPHTYPE_POSITIVEEDGE](3)
+f.add_edge(0, 1, 1, 1, 0)
+f.add_edge(1, 2, 0, 1, 0)
+f.build()
+f.build()
+doAssert f.can_flow(0, 2)
+```
+
+Solve once on a fresh graph. Cost computation and the integer width of distances and potentials for variable edges retain existing issues. Keep input capacities and accumulated demand within the capacity type. Formal performance is unmeasured.

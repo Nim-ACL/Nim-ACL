@@ -1413,8 +1413,8 @@
       "module": "extra/graph/mincostflow_lowerbound",
       "name_ja": "下限制約付き最小費用流",
       "name_en": "Min-cost flow with lower bounds",
-      "purpose_ja": "流量の下限を扱う旧実装。通常の環境では最小費用B-flowを使う",
-      "purpose_en": "Legacy lower-bound flow. Use minimum-cost B-flow on a clean installation.",
+      "purpose_ja": "下限付きフローの実行可能性を判定する。費用計算の既存制約あり",
+      "purpose_en": "Check feasibility of lower-bounded flow. Cost computation retains existing limitations.",
       "category": "graph",
       "import_code": "import atcoder/extra/graph/mincostflow_lowerbound",
       "apis": [
@@ -1430,7 +1430,7 @@
         "Minimum-cost flow with edge lower bounds",
         "Mincostflow Lowerbound"
       ],
-      "source_sha256": "87aebe7218a7e0f62587198d6de6b57d5437be4bee0aaed47e0170bea8b4a576",
+      "source_sha256": "e2773313df8d76047619de1e9fa1cc250e21f7cf03a2993ddb65ecfaf1da0440",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
