@@ -33,7 +33,12 @@ when not declared ATCODER_FORMAL_POWER_SERIES:
         result[i] = T(it)
       FormalPowerSeries[T](result)
   template initFormalPowerSeries*[T:FieldElem;n:static[int]](data:array[n, int or float]):FormalPowerSeries[T] =
-    initFormalPowerSeries[T](toSeq(data))
+    block:
+      let coefficients = data
+      var values = newSeq[T](coefficients.len)
+      for i, coefficient in coefficients.pairs:
+        values[i - low(coefficients)] = T(coefficient)
+      FormalPowerSeries[T](values)
 
   template initFormalPowerSeries*[T:FieldElem](data:seq[T]):FormalPowerSeries[T] =
     block:
