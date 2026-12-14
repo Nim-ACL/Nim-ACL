@@ -51,3 +51,5 @@ let coefficients = initFormalPowerSeries[Mint](@[2, 0, 5])
 doAssert coefficients.toStr == "2 x^0+0 x^1+5 x^2"
 doAssert initFormalPowerSeries[Mint](0).toStr == ""
 ```
+
+Fixed-array initialization evaluates the input once and copies the coefficients directly into the FPS. Nim 2.2.4 and 2.2.10 were checked with empty arrays, single coefficients, nonzero lower bounds, and normal seq inputs. The pre-existing Nim 1.6.20 static-length instantiation limitation remains.
