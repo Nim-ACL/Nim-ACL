@@ -2953,8 +2953,8 @@
       "module": "extra/math/simplex",
       "name_ja": "線形計画の二段階単体法",
       "name_en": "Two-phase simplex",
-      "purpose_ja": "等式制約と非負変数のもとで線形費用を最小化する。通常のfloat64ではコンパイル不可",
-      "purpose_en": "Minimize a linear cost under equality constraints and nonnegative variables. Plain float64 usage fails to compile.",
+      "purpose_ja": "等式制約と非負変数のもとで線形費用を最小化する。係数フックが必要で数値上の制約がある",
+      "purpose_en": "Minimize a linear cost under equality constraints and nonnegative variables. Coefficient hooks are required and numerical limits remain.",
       "category": "math",
       "import_code": "import atcoder/extra/math/simplex",
       "apis": [
@@ -2966,7 +2966,7 @@
         "Linear programming by the two-phase simplex method",
         "Simplex"
       ],
-      "source_sha256": "c80f9a4a8975f8b83564d636ff68b095f19bc8b23df1154e615ff638854cbf2a",
+      "source_sha256": "1cad3becb454826ae0d24ee0a3a3c6be5e0ba12a9096064513dd525be2a0a8ff",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
