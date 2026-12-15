@@ -463,6 +463,7 @@
               "en": "Tree distances and DFS order",
               "modules": [
                 "extra/tree/tree_diameter",
+                "extra/graph/unweighted_bfs",
                 "extra/graph/euler_tour"
               ]
             },
