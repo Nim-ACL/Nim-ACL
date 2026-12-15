@@ -5,10 +5,24 @@ when not declared ATCODER_QUADRATIC_FIELD_HPP:
   type QF*[T; d: static[int]] = object # a + b * sqrt(5)
     a*, b*: T
 
+  proc qfDisplayIsZero[T](x: T): bool =
+    mixin val, init, `==`
+    when compiles(x.val() == 0):
+      x.val() == 0
+    elif compiles(x == 0):
+      x == 0
+    elif compiles(x == T.init(0)):
+      x == T.init(0)
+    elif compiles(x == T(0)):
+      x == T(0)
+    else:
+      false
+
   proc `$`*(x: QF): string =
-    if x.a.val() != 0:
+    mixin `$`
+    if not qfDisplayIsZero(x.a):
       result &= $(x.a)
-    if x.b.val() != 0:
+    if not qfDisplayIsZero(x.b):
       result &= " + " & $(x.b) & "√" & $(x.d)
     if result == "": result = "0"
 
