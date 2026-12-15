@@ -11,9 +11,11 @@
 
 掲載例はリポジトリの実装を使います。正式性能は未測定です。
 
+展開時もFPSが畳み込みproviderを解決できるよう、呼出し側でnttをimportする。
+
 ~~~nim
 import atcoder/modint
-import atcoder/extra/math/[fps_quadratic, quadratic_field]
+import atcoder/extra/math/[fps_quadratic, quadratic_field, ntt]
 useStaticModInt(M17, 17)
 type Q = QF[M17, 3]
 let f = @[Q.init(1, 1), Q.init(2, 0)]

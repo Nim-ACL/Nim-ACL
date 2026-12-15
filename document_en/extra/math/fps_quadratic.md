@@ -11,9 +11,11 @@ The split product uses three base convolutions of lengths p and q, O(p+q) extra 
 
 The examples use the repository implementation. Formal performance has not been measured.
 
+Import ntt in the caller so FPS can resolve its convolution providers when expanded.
+
 ~~~nim
 import atcoder/modint
-import atcoder/extra/math/[fps_quadratic, quadratic_field]
+import atcoder/extra/math/[fps_quadratic, quadratic_field, ntt]
 useStaticModInt(M17, 17)
 type Q = QF[M17, 3]
 let f = @[Q.init(1, 1), Q.init(2, 0)]

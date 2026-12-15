@@ -2904,6 +2904,25 @@
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
+      "module": "extra/math/fps_quadratic",
+      "name_ja": "二次拡大の形式的冪級数",
+      "name_en": "Quadratic formal power series",
+      "purpose_ja": "二次拡大係数の級数を乗算・反転する",
+      "purpose_en": "Multiply and invert series with quadratic algebra coefficients.",
+      "category": "math",
+      "import_code": "import atcoder/extra/math/fps_quadratic",
+      "apis": [
+        "inv",
+        "multiplyQuadraticSplit"
+      ],
+      "aliases": [
+        "二次拡大の形式的冪級数",
+        "Quadratic formal power series"
+      ],
+      "source_sha256": "1909b00d589716101b51af19aaa4ce22c02d7df3fdfbfa8e4397382b0a554dca",
+      "review_basis": "Bilingual API contract, source export audit, and executable example."
+    },
+    {
       "module": "extra/math/quadratic_field",
       "name_ja": "二次拡大の元",
       "name_en": "Quadratic Extension Elements",

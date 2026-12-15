@@ -835,6 +835,7 @@
               "ja": "有限体の二次拡大と基底",
               "en": "Quadratic field extensions and their basis",
               "modules": [
+                "extra/math/fps_quadratic",
                 "extra/math/quadratic_field"
               ]
             }
