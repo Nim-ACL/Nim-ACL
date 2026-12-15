@@ -6376,6 +6376,25 @@
       "review_basis": "Read source imports/exports; compatibility path retained without renaming."
     },
     {
+      "module": "extra/heuristic/beam_search",
+      "name_ja": "ビーム候補選択",
+      "name_en": "Beam selection",
+      "purpose_ja": "評価順と重複除去に従って候補を選ぶ",
+      "purpose_en": "Select ranked candidates with optional key deduplication.",
+      "category": "algorithm",
+      "import_code": "import atcoder/extra/heuristic/beam_search",
+      "apis": [
+        "selectBeam",
+        "selectBeamUnique"
+      ],
+      "aliases": [
+        "ビーム候補選択",
+        "Beam selection"
+      ],
+      "source_sha256": "c0a2a7ccbd869cb0ee52cc446b4b2363534274188aa5c1b5ac2d137d0efb3225",
+      "review_basis": "Bilingual API contract, source export audit, and executable example."
+    },
+    {
       "module": "extra/heuristic/budget",
       "name_ja": "探索予算",
       "name_en": "Search budget",
