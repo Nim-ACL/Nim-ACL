@@ -109,6 +109,9 @@
   <span class="tok-keyword">let</span> <span class="tok-identifier">impossible</span> <span class="tok-operator">=</span> <span class="tok-identifier">twoStageSimplex</span><span class="tok-punctuation">(</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">0.0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">1.0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">rhs</span><span class="tok-punctuation">,</span> <span class="tok-number">2.0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">,</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-number">3.0</span><span class="tok-punctuation">]</span><span class="tok-punctuation">)</span>
   <span class="tok-identifier">doAssert</span> <span class="tok-identifier">impossible</span><span class="tok-operator">.</span><span class="tok-identifier">status</span> <span class="tok-operator">==</span> <span class="tok-identifier">NOSOLUTION</span>
 </code></pre>
+<h3 id="_5">離脱行の比率判定</h3>
+<p>比率判定はピボット係数が許容誤差を超える正の制約行を比較します。Phase IではPhase IIの目的関数行を除外し、Phase IIでは最後の制約行も比較します。比率差が許容誤差以内なら基底変数の添字で比較します。たとえば <code>0 ≤ x ≤ 1</code>、<code>0 ≤ y ≤ 5</code>、<code>-4y ≤ 3</code> の下で <code>-x + y</code> を最小化すると、<code>x = 1</code>、<code>y = 0</code>、目的値 <code>-1</code> を得ます。</p>
+<p>許容誤差があるため、退化に近い入力での保証には制約があります。Phase I、人工変数の除去、冗長制約、偽の <code>OPTIMAL</code>、数値安定性の既知問題は残ります。正式性能は未測定です。</p>
   </main>
 </body>
 </html>
