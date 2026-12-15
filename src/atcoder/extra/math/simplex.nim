@@ -51,7 +51,7 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
         echo a[i].join("\t")
 
     proc solve():TwoStageSimplexResult =
-      proc solve_sub():TwoStageSimplexResult =
+      proc solve_sub(lastConstraint: int):TwoStageSimplexResult =
         proc pivot(p, q:int) =
           for j in 0 .. N:
             for k in countdown(M, 0):
@@ -70,23 +70,23 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
           q = 0
           while q < M and a[0][q] >= -EPS: q.inc
           if q >= M: break
-          p = 0
-          while p <= N and a[p][q] <= EPS: p.inc
-          if p > N:
+          p = 1
+          while p <= lastConstraint and a[p][q] <= EPS: p.inc
+          if p > lastConstraint:
             break
-          for i in p + 1 ..< N: # bland's care for cyclation
+          for i in p + 1 .. lastConstraint:
             if a[i][q] > EPS:
               let
                 l = a[i][M] / a[i][q]
                 r = a[p][M] / a[p][q]
-              if l + EPS < r or (l < r + EPS and s[i] < s[q]): p = i
+              if l + EPS < r or (l <= r + EPS and r <= l + EPS and s[i] < s[p]): p = i
           pivot(p, q)
         if q >= M: return OPTIMAL
         else:   return UNBOUNDED
 
       M += N
       N += 1
-      discard solve_sub() # solve stage one
+      discard solve_sub(N - 1) # Exclude the Phase II objective from the ratio test.
       if -a[0][M] > EPS: return NOSOLUTION
       N -= 1; M -= N
       swap a[0], a[^1]
@@ -99,7 +99,7 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
           a[i][^1] = tmp
         a[i].setLen(M + 1)
   
-      return solve_sub() # solve stage two
+      return solve_sub(N) # The final constraint participates in Phase II.
   
     result.status = solve()
     if result.status == OPTIMAL:

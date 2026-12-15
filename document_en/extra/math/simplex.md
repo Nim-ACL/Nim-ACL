@@ -37,3 +37,9 @@ for rhs in [1.0 / 35184372088832.0, -1.0 / 35184372088832.0]:
   let impossible = twoStageSimplex(@[@[0.0], @[1.0]], @[rhs, 2.0], @[3.0])
   doAssert impossible.status == NOSOLUTION
 ```
+
+### Leaving-row ratio test
+
+The ratio test compares constraint rows with a positive pivot coefficient above the tolerance. It excludes the Phase II objective during Phase I and includes the last constraint during Phase II. Ratios within the tolerance are compared by their basic-variable indices. For example, minimizing `-x + y` with `0 ≤ x ≤ 1`, `0 ≤ y ≤ 5` and `-4y ≤ 3` gives `x = 1`, `y = 0` and objective `-1`.
+
+The use of a tolerance still limits guarantees near degeneracy. Existing problems with Phase I, artificial-variable removal, redundant constraints, false `OPTIMAL` and numerical stability remain. Formal performance is unmeasured.
