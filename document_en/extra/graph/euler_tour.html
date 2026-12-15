@@ -263,6 +263,111 @@ pre.nim-line-numbers .code-line::before {
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">graph_template</span>
 <span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">graph</span><span class="tok-operator">/</span><span class="tok-identifier">euler_tour</span>
 </code></pre>
+<h2 id="dfs-order-and-subtree-boundaries">DFS order and subtree boundaries</h2>
+<p>With neighbors in the insertion order used below, the subtree at vertex 1
+occupies preorder indices 1 through 3. Changing neighbor order can produce a different valid DFS order. The exit boundary 4 is excluded.</p>
+<pre><code class="language-text">    0
+   / \
+  1   2          order: 0 1 3 4 2
+ / \             index: 0 1 2 3 4
+3   4                   [1, 4) =&gt; 1 3 4
+</code></pre>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Vertex</th>
+<th role="columnheader" scope="col" style="text-align: right;">tin</th>
+<th role="columnheader" scope="col" style="text-align: right;">tout</th>
+<th role="columnheader" scope="col" style="text-align: right;">first</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Vertex" role="cell">0</td>
+<td data-label="tin" role="cell" style="text-align: right;">0</td>
+<td data-label="tout" role="cell" style="text-align: right;">5</td>
+<td data-label="first" role="cell" style="text-align: right;">0</td>
+</tr>
+<tr role="row">
+<td data-label="Vertex" role="cell">1</td>
+<td data-label="tin" role="cell" style="text-align: right;">1</td>
+<td data-label="tout" role="cell" style="text-align: right;">4</td>
+<td data-label="first" role="cell" style="text-align: right;">1</td>
+</tr>
+<tr role="row">
+<td data-label="Vertex" role="cell">2</td>
+<td data-label="tin" role="cell" style="text-align: right;">4</td>
+<td data-label="tout" role="cell" style="text-align: right;">5</td>
+<td data-label="first" role="cell" style="text-align: right;">7</td>
+</tr>
+<tr role="row">
+<td data-label="Vertex" role="cell">3</td>
+<td data-label="tin" role="cell" style="text-align: right;">2</td>
+<td data-label="tout" role="cell" style="text-align: right;">3</td>
+<td data-label="first" role="cell" style="text-align: right;">2</td>
+</tr>
+<tr role="row">
+<td data-label="Vertex" role="cell">4</td>
+<td data-label="tin" role="cell" style="text-align: right;">3</td>
+<td data-label="tout" role="cell" style="text-align: right;">4</td>
+<td data-label="first" role="cell" style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table>
+<p><code>walk = @[0, 1, 3, 1, 4, 1, 0, 2, 0]</code> includes each return to a parent.
+<code>first[v]</code> indexes that walk. <code>tin[v]</code> and <code>tout[v]</code> are boundaries in
+<code>order</code>.</p>
+<h3 id="types-arguments-and-results">Types, arguments and results</h3>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Call</th>
+<th role="columnheader" scope="col">Input and result</th>
+<th role="columnheader" scope="col">Time / additional space</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Call" role="cell"><code>initEulerTour(graph: G, root: int = 0): EulerTour</code></td>
+<td data-label="Input and result" role="cell">root is a zero-based vertex. G supplies indexed adjacency rows with <code>len</code> and indexing. Entries are integers or have an int-convertible <code>dst</code> / <code>to</code>. The input graph is read during preprocessing and then discarded.</td>
+<td data-label="Time / additional space" role="cell">O(n) / O(n) for a tree with O(1) row access</td>
+</tr>
+<tr role="row">
+<td data-label="Call" role="cell"><code>len(tour: EulerTour): int</code></td>
+<td data-label="Input and result" role="cell">Number of vertices.</td>
+<td data-label="Time / additional space" role="cell">O(1) / O(1)</td>
+</tr>
+<tr role="row">
+<td data-label="Call" role="cell"><code>subtreeRange(tour: EulerTour, vertex: int): tuple[l, r: int]</code></td>
+<td data-label="Input and result" role="cell">The half-open interval corresponding to <code>order[l..&lt;r]</code>.</td>
+<td data-label="Time / additional space" role="cell">O(1) / O(1)</td>
+</tr>
+<tr role="row">
+<td data-label="Call" role="cell"><code>subtreeSize(tour: EulerTour, vertex: int): int</code></td>
+<td data-label="Input and result" role="cell">Number of vertices in the subtree, including vertex.</td>
+<td data-label="Time / additional space" role="cell">O(1) / O(1)</td>
+</tr>
+<tr role="row">
+<td data-label="Call" role="cell"><code>subtreeVertices(tour: EulerTour, vertex: int): seq[int]</code></td>
+<td data-label="Input and result" role="cell">A new sequence in preorder.</td>
+<td data-label="Time / additional space" role="cell">O(k) / O(k) for subtree size k</td>
+</tr>
+<tr role="row">
+<td data-label="Call" role="cell"><code>isAncestor(tour: EulerTour, ancestor, descendant: int): bool</code></td>
+<td data-label="Input and result" role="cell">Whether descendant belongs to the subtree of ancestor. A vertex is its own ancestor.</td>
+<td data-label="Time / additional space" role="cell">O(1) / O(1)</td>
+</tr>
+<tr role="row">
+<td data-label="Call" role="cell"><code>vertexAt(tour: EulerTour, preorderIndex: int): int</code></td>
+<td data-label="Input and result" role="cell">Vertex at a zero-based preorder index.</td>
+<td data-label="Time / additional space" role="cell">O(1) / O(1)</td>
+</tr>
+</tbody>
+</table>
+<p><code>parent[root] = root</code> and <code>depth[root] = 0</code>. Vertex IDs and preorder
+positions are in <code>0 ..&lt; n</code>. Empty, cyclic or disconnected graphs are
+outside the contract. The implementation uses <code>doAssert</code> for precondition
+checks.</p>
 <h2 id="api">API</h2>
 <pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">proc</span> <span class="tok-identifier">initEulerTour</span><span class="tok-operator">*</span><span class="tok-punctuation">[</span><span class="tok-identifier">G</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span>
   <span class="tok-identifier">graph</span><span class="tok-punctuation">:</span> <span class="tok-identifier">G</span><span class="tok-punctuation">,</span>
