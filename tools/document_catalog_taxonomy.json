@@ -866,6 +866,7 @@
               "ja": "浮動小数点の精度と丸め",
               "en": "Floating-point precision and rounding",
               "modules": [
+                "extra/numeric/primitive_identities",
                 "extra/numeric/float128",
                 "extra/numeric/float256",
                 "extra/other/decimal_gmp"
