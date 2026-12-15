@@ -103,7 +103,6 @@
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">diff</span><span class="tok-operator">.</span><span class="tok-identifier">a</span> <span class="tok-operator">==</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span> <span class="tok-keyword">and</span> <span class="tok-identifier">diff</span><span class="tok-operator">.</span><span class="tok-identifier">b</span> <span class="tok-operator">==</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-punctuation">)</span>
 </code></pre>
 <span class="legacy-reference-anchor" id="api" aria-hidden="true"></span>
-<span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>
@@ -114,6 +113,8 @@
 <p>既存の展開上の制約として、Modintとの併用をplain/embedで展開すると <code>get_pow2_root</code> の宣言が衝突する構成があります。その構成では通常のimportまたはモジュール境界を保つbundleを使えます。</p>
 <p>実数係数の近似畳み込みには <a href="fft.html">FFT</a>、通常の剰余係数列には <a href="ntt.html">NTT</a> を参照してください。</p>
 <p>現行の型付きコンストラクタはNim 1.6.20でも利用できます。Nim 1.xの変換バックエンドは <code>get_pow2_root_typed(E)</code> で拡大体の根を解決できます。</p>
+<h3 id="_3">係数型ごとの構築と表示</h3>
+<p><code>QF[float64, 5].init(3.0)</code> は第2係数に零を使います。独自型では係数を2つ明示できます。零の構築・比較に使える演算と、積・逆元に必要な演算は別です。<code>$</code> は利用可能な係数表示を使い、Modintの既存出力形式を維持します。BigIntを使う場合は整数係数の加減乗算を用途とし、一般の除算は仮定しません。</p>
   </main>
 </body>
 </html>
