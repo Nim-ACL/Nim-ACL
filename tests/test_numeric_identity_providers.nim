@@ -1,11 +1,9 @@
 when defined(userProvidersFirst):
   import atcoder/modint
   import atcoder/extra/math/[internal_rationals, bigint, quadratic_field]
-  import atcoder/extra/numeric/[primitive_identities, primitive_pi, modint_identities,
-    rational_identities, bigint_identities, quadratic_identities]
+  import atcoder/extra/numeric/[primitive_identities, primitive_pi, modint_identities, rational_identities, bigint_identities, quadratic_identities]
 else:
-  import atcoder/extra/numeric/[primitive_identities, primitive_pi, modint_identities,
-    rational_identities, bigint_identities, quadratic_identities]
+  import atcoder/extra/numeric/[primitive_identities, primitive_pi, modint_identities, rational_identities, bigint_identities, quadratic_identities]
   import atcoder/modint
   import atcoder/extra/math/[internal_rationals, bigint, quadratic_field]
 
