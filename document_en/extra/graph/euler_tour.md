@@ -15,6 +15,48 @@ import atcoder/extra/graph/graph_template
 import atcoder/extra/graph/euler_tour
 ~~~
 
+## DFS order and subtree boundaries
+
+With neighbors in the insertion order used below, the subtree at vertex 1
+occupies preorder indices 1 through 3. Changing neighbor order can produce a different valid DFS order. The exit boundary 4 is excluded.
+
+```text
+    0
+   / \
+  1   2          order: 0 1 3 4 2
+ / \             index: 0 1 2 3 4
+3   4                   [1, 4) => 1 3 4
+```
+
+| Vertex | tin | tout | first |
+| --- | ---: | ---: | ---: |
+| 0 | 0 | 5 | 0 |
+| 1 | 1 | 4 | 1 |
+| 2 | 4 | 5 | 7 |
+| 3 | 2 | 3 | 2 |
+| 4 | 3 | 4 | 4 |
+
+`walk = @[0, 1, 3, 1, 4, 1, 0, 2, 0]` includes each return to a parent.
+`first[v]` indexes that walk. `tin[v]` and `tout[v]` are boundaries in
+`order`.
+
+### Types, arguments and results
+
+| Call | Input and result | Time / additional space |
+| --- | --- | --- |
+| `initEulerTour(graph: G, root: int = 0): EulerTour` | root is a zero-based vertex. G supplies indexed adjacency rows with `len` and indexing. Entries are integers or have an int-convertible `dst` / `to`. The input graph is read during preprocessing and then discarded. | O(n) / O(n) for a tree with O(1) row access |
+| `len(tour: EulerTour): int` | Number of vertices. | O(1) / O(1) |
+| `subtreeRange(tour: EulerTour, vertex: int): tuple[l, r: int]` | The half-open interval corresponding to `order[l..<r]`. | O(1) / O(1) |
+| `subtreeSize(tour: EulerTour, vertex: int): int` | Number of vertices in the subtree, including vertex. | O(1) / O(1) |
+| `subtreeVertices(tour: EulerTour, vertex: int): seq[int]` | A new sequence in preorder. | O(k) / O(k) for subtree size k |
+| `isAncestor(tour: EulerTour, ancestor, descendant: int): bool` | Whether descendant belongs to the subtree of ancestor. A vertex is its own ancestor. | O(1) / O(1) |
+| `vertexAt(tour: EulerTour, preorderIndex: int): int` | Vertex at a zero-based preorder index. | O(1) / O(1) |
+
+`parent[root] = root` and `depth[root] = 0`. Vertex IDs and preorder
+positions are in `0 ..< n`. Empty, cyclic or disconnected graphs are
+outside the contract. The implementation uses `doAssert` for precondition
+checks.
+
 ## API
 
 ~~~nim
