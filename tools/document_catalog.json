@@ -2924,7 +2924,7 @@
         "二次拡大の元",
         "Quadratic Extension Elements"
       ],
-      "source_sha256": "0dd83ec9c30397cb50f960ee5ec29b091464c7bdbf8e86dc9204293d0ab31115",
+      "source_sha256": "55681bf6185324ca3ded4a071cd38dfb8410251091c1aee15bc9bbc1d0c6d767",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Quadratic Field",
       "name_style": "secondary"

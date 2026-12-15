@@ -5,19 +5,44 @@ when not declared ATCODER_QUADRATIC_FIELD_HPP:
   type QF*[T; d: static[int]] = object # a + b * sqrt(5)
     a*, b*: T
 
+  proc qfDisplayIsZero[T](x: T): bool =
+    mixin val, init, `==`
+    when compiles(x.val() == 0):
+      x.val() == 0
+    elif compiles(x == 0):
+      x == 0
+    elif compiles(x == T.init(0)):
+      x == T.init(0)
+    elif compiles(x == T(0)):
+      x == T(0)
+    else:
+      false
+
   proc `$`*(x: QF): string =
-    if x.a.val() != 0:
+    mixin `$`
+    if not qfDisplayIsZero(x.a):
       result &= $(x.a)
-    if x.b.val() != 0:
+    if not qfDisplayIsZero(x.b):
       result &= " + " & $(x.b) & "√" & $(x.d)
     if result == "": result = "0"
 
   #type mint = modint998244353 # これなしでコンパイルしたい
   
+  template qfLiftInteger(T: typedesc; value: SomeInteger): untyped =
+    mixin init
+    when compiles(T.init(value)):
+      T.init(value)
+    elif compiles(T(value)):
+      T(value)
+    else:
+      block:
+        let coefficient: T = value
+        coefficient
+
   proc init*[Q: QF](self: typedesc[Q]; a: SomeInteger, b = 0):Q =
     type T = Q.T
-    Q(a: T.init(a), b: T.init(b))
-  proc init*[T; d: static[int]](self: typedesc[QF[T, d]]; a: T, b: T = T.init(0)): QF[T, d] =
+    Q(a: qfLiftInteger(T, a), b: qfLiftInteger(T, b))
+  proc init*[T; d: static[int]](self: typedesc[QF[T, d]]; a: T, b: T = qfLiftInteger(T, 0)): QF[T, d] =
     QF[T, d](a: a, b: b)
 
   template `{}`*[M: static[int]](t: typedesc[StaticModInt[M]], d: static[int]): typedesc = QF[StaticModInt[M], d]

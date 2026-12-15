@@ -41,3 +41,7 @@ When used with Modint, plain/embed expansion can encounter a pre-existing `get_p
 See [FFT](fft.html) for approximate real convolution and [NTT](ntt.html) for ordinary modular coefficient sequences.
 
 The current typed constructor works on Nim 1.6.20. Transform backends on Nim 1.x can use `get_pow2_root_typed(E)` to resolve the root for the extension type.
+
+### Coefficient construction and display
+
+`QF[float64, 5].init(3.0)` supplies a zero second coefficient. Supply both coefficients for a type with a separate construction API. Zero construction, zero testing, multiplication and inversion have separate requirements. The formatter uses the coefficient's display and retains the existing Modint output. BigInt coefficients support ring arithmetic without assuming general division.
