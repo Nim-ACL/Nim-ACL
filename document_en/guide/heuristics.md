@@ -4,12 +4,12 @@
 
 | Task | Library | Conditions |
 |---|---|---|
-| Existing hill climbing and annealing | Ordinary Nim loop / AHC candidate | There is no integrated general SA module; the new candidate is independent. |
+| Hill climbing and annealing | A Nim loop with search primitives | Keep the state, scoring and neighborhood in the loop. |
 | Randomness | `std/random` | Fix random-consumption order as well as the seed. |
 
 ## Preconditions and tradeoffs
 
-The unpublished AHC candidate is separate from v0.5.3 and separates temperature, budgets, acceptance, randomness, beam selection and Zobrist parts from optional runners. It is not added to the integrated API index because formal time/RSS certification is pending. Candidate examples/heuristic compares manual loops, components and runners. Compare integer best scores exactly; distinguish raw delta from maximize/minimize orientation. Clone must save an independent best state; undo must restore state and caches.
+The first series provides a cooperative budget, sampling, temperature functions, and acceptance. The caller owns the loop and state. Compare integer best scores in the original type and choose the optimization direction explicitly. Save an independent best state and make every undo restore all changed fields and caches.
 
 ## Examples and detailed contracts
 
