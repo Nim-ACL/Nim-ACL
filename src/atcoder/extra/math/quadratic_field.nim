@@ -14,10 +14,21 @@ when not declared ATCODER_QUADRATIC_FIELD_HPP:
 
   #type mint = modint998244353 # これなしでコンパイルしたい
   
+  template qfLiftInteger(T: typedesc; value: SomeInteger): untyped =
+    mixin init
+    when compiles(T.init(value)):
+      T.init(value)
+    elif compiles(T(value)):
+      T(value)
+    else:
+      block:
+        let coefficient: T = value
+        coefficient
+
   proc init*[Q: QF](self: typedesc[Q]; a: SomeInteger, b = 0):Q =
     type T = Q.T
-    Q(a: T.init(a), b: T.init(b))
-  proc init*[T; d: static[int]](self: typedesc[QF[T, d]]; a: T, b: T = T.init(0)): QF[T, d] =
+    Q(a: qfLiftInteger(T, a), b: qfLiftInteger(T, b))
+  proc init*[T; d: static[int]](self: typedesc[QF[T, d]]; a: T, b: T = qfLiftInteger(T, 0)): QF[T, d] =
     QF[T, d](a: a, b: b)
 
   template `{}`*[M: static[int]](t: typedesc[StaticModInt[M]], d: static[int]): typedesc = QF[StaticModInt[M], d]
