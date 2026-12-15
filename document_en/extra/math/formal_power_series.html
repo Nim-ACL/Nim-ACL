@@ -115,6 +115,7 @@
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">coefficients</span><span class="tok-operator">.</span><span class="tok-identifier">toStr</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;2 x^0+0 x^1+5 x^2&quot;</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">toStr</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;&quot;</span>
 </code></pre>
+<p>Fixed-array initialization evaluates the input once and copies the coefficients directly into the FPS. Nim 2.2.4 and 2.2.10 were checked with empty arrays, single coefficients, nonzero lower bounds, and normal seq inputs. The pre-existing Nim 1.6.20 static-length instantiation limitation remains.</p>
   </main>
 </body>
 </html>
