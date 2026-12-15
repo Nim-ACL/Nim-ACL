@@ -6374,6 +6374,99 @@
       ],
       "source_sha256": "2c8e11b9b62ee00e168e9f0221130a23c6bb6b2e2735405f596e679490242633",
       "review_basis": "Read source imports/exports; compatibility path retained without renaming."
+    },
+    {
+      "module": "extra/heuristic/budget",
+      "name_ja": "探索予算",
+      "name_en": "Search budget",
+      "purpose_ja": "反復数または単調時計による探索予算を管理する",
+      "purpose_en": "Manage an iteration or monotonic-clock budget.",
+      "category": "algorithm",
+      "import_code": "import atcoder/extra/heuristic/budget",
+      "apis": [
+        "SearchBudget",
+        "initIterationBudget",
+        "initTimeBudget",
+        "refreshTime",
+        "nextStep",
+        "progress",
+        "steps",
+        "stop",
+        "stopped"
+      ],
+      "aliases": [
+        "AHC",
+        "Search budget",
+        "探索予算"
+      ],
+      "source_sha256": "c73238fc7efda250ab75db3dbfd4d27e6b7cd39ba9cffefdfd92e8679c6aa194",
+      "review_basis": "Source exports, tested annealing examples and local compiler evidence."
+    },
+    {
+      "module": "extra/heuristic/sampling",
+      "name_ja": "乱択と重み付き選択",
+      "name_en": "Random sampling and weighted choice",
+      "purpose_ja": "呼出し側の乱数状態を使い、重みに従って近傍を選ぶ",
+      "purpose_en": "Select neighborhoods by weight using caller-owned random state.",
+      "category": "algorithm",
+      "import_code": "import atcoder/extra/heuristic/sampling",
+      "apis": [
+        "PreparedWeights",
+        "uniform01",
+        "chooseWeighted",
+        "prepareWeights"
+      ],
+      "aliases": [
+        "AHC",
+        "Random sampling and weighted choice",
+        "乱択と重み付き選択"
+      ],
+      "source_sha256": "588a8a44bf0b0d748f182932ecea61d83f3caa9027f20355118a8b181313c9db",
+      "review_basis": "Source exports, tested annealing examples and local compiler evidence."
+    },
+    {
+      "module": "extra/heuristic/temperature",
+      "name_ja": "温度スケジュール",
+      "name_en": "Temperature schedules",
+      "purpose_ja": "進捗に応じて温度を補間し、受理確率から温度を求める",
+      "purpose_en": "Interpolate a temperature or calibrate it from acceptance probability.",
+      "category": "algorithm",
+      "import_code": "import atcoder/extra/heuristic/temperature",
+      "apis": [
+        "linearTemperature",
+        "geometricTemperature",
+        "temperatureFromLoss"
+      ],
+      "aliases": [
+        "AHC",
+        "Temperature schedules",
+        "温度スケジュール"
+      ],
+      "source_sha256": "a152db480bcb95c0327487b6d98754714e3106d1a83e012ab379649b7c432b2c",
+      "review_basis": "Source exports, tested annealing examples and local compiler evidence."
+    },
+    {
+      "module": "extra/heuristic/acceptance",
+      "name_ja": "受理判定",
+      "name_en": "Move acceptance",
+      "purpose_ja": "最小化・最大化の候補を整数の精度を保って比較する",
+      "purpose_en": "Compare candidate scores for minimization or maximization while preserving integer precision.",
+      "category": "algorithm",
+      "import_code": "import atcoder/extra/heuristic/acceptance",
+      "apis": [
+        "ObjectiveDirection",
+        "objectiveGain",
+        "acceptsGreedy",
+        "acceptsMetropolis",
+        "acceptsTransition"
+      ],
+      "aliases": [
+        "AHC",
+        "Move acceptance",
+        "受理判定"
+      ],
+      "source_sha256": "867dea7b47cd869b1fb43237016123fe5e59b715e613b3c12d4d97553246c8b4",
+      "review_basis": "Source exports, tested annealing examples and local compiler evidence."
     }
   ]
 }

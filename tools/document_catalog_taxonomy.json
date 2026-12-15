@@ -590,6 +590,23 @@
               ]
             }
           }
+        },
+        {
+          "id": "heuristic-search",
+          "ja": "ヒューリスティック探索",
+          "en": "Heuristic search",
+          "levels": {
+            "3": {
+              "ja": "時間予算、乱択と焼きなまし",
+              "en": "Budgets, sampling and simulated annealing",
+              "modules": [
+                "extra/heuristic/budget",
+                "extra/heuristic/sampling",
+                "extra/heuristic/temperature",
+                "extra/heuristic/acceptance"
+              ]
+            }
+          }
         }
       ]
     },
