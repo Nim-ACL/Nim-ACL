@@ -602,6 +602,7 @@
               "modules": [
                 "extra/heuristic/beam_search",
                 "extra/heuristic/budget",
+                "extra/heuristic/zobrist",
                 "extra/heuristic/sampling",
                 "extra/heuristic/temperature",
                 "extra/heuristic/acceptance"

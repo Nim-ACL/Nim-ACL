@@ -6422,6 +6422,27 @@
       "review_basis": "Source exports, tested annealing examples and local compiler evidence."
     },
     {
+      "module": "extra/heuristic/zobrist",
+      "name_ja": "Zobristハッシュ",
+      "name_en": "Zobrist state keys",
+      "purpose_ja": "位置と値のキーで状態ハッシュを差分更新する",
+      "purpose_en": "Maintain state keys with incremental XOR updates.",
+      "category": "algorithm",
+      "import_code": "import atcoder/extra/heuristic/zobrist",
+      "apis": [
+        "ZobristTable",
+        "initZobristTable",
+        "hashState",
+        "updateHash"
+      ],
+      "aliases": [
+        "Zobristハッシュ",
+        "Zobrist state keys"
+      ],
+      "source_sha256": "93389633519e6e788f3c7852ba5d0e8bea5c33e69cf403faf4d0533182fd1a9f",
+      "review_basis": "Bilingual API contract, source export audit, and executable example."
+    },
+    {
       "module": "extra/heuristic/sampling",
       "name_ja": "乱択と重み付き選択",
       "name_en": "Random sampling and weighted choice",
