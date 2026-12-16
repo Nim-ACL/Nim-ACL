@@ -1,22 +1,26 @@
-# 要素順を保つ結合的な集約
+# 結合的な演算の一括集約
 
-演算子を直接渡すAPIと配列用の補助APIは `atcoder/extra/other/fold_operators` から利用できます。従来の `atcoder/extra/other/fold` は型付きprocと `foldStaircaseSum` を提供します。
+隣り合う値を二分木状にまとめて集約します。積の先頭区間をすべて足す処理にも対応します。
 
-`foldAssociative(items, op)` は、`openArray[T]`（`seq[T]` または固定長配列）を入力順のまま結合的な演算で集約し、`T` を返します。演算子または `proc(a, b: T): T` を指定します。既存2引数版に合わせ、空入力は `default(T)` を返します。`foldAssociative(items, op, identity)` では空入力に明示した単位元を返します。単点では演算を呼びません。`fold_associative` は同じ識別子です。
+## 最小例
 
-`allProd(items)` は乗算、`allSum(items)` は加算による平衡集約です。空入力では対応する `one(T)` または `zero(T)` を使用し、providerがなければ `ValueError` になります。`allProd(items, identity)`・`allSum(items, identity)` で、行列の次元などに応じて単位元を明示できます。非空入力で単位元は不要です。Segment Treeの `tree.allProd()` は登録演算の全区間結果をO(1)で取得します。
+```nim
+import atcoder/extra/other/fold
+proc add(a, b: int): int = a + b
+proc mul(a, b: int): int = a * b
+doAssert fold_associative(@[2, 3, 4], mul) == 24
+doAssert fold_staircase_sum(@[2, 3, 4], add, mul) == 32
+# 2 + 2*3 + 2*3*4
+```
 
-隣り合う区間を各段で左から結合し、余った末尾を次に送ります。5要素は `((A op B) op (C op D)) op E` の順序を保ちます。交換法則は不要です。浮動小数点の丸めにより逐次foldと異なる場合があります。演算の副作用の順序は逐次foldと異なり、参照型要素は参照先を共有します。入力の参照先を維持する場合はその状態を変更しない演算を渡してください。
+## API・代数的条件
 
-n要素では演算n−1回、依存の深さO(log n)、入力の作業用コピーと追加領域O(n)です。実時間は中間値サイズによります。次数が近い多項式をNTTで掛ける場合は均衡した段で積の次数が成長します。次数の偏りが大きい場合は隣接区間の合計次数を使う分割も考えられます。中間積を再利用する場合はsubproduct treeを使います。
+`fold_associative(v,f)`は要素の順序を保ち、括弧の付け方を変更します。`f`は結合的である必要があり、交換法則は不要です。通常の左foldと浮動小数点の丸め順序は異なり得ます。
 
-~~~nim
-import atcoder/extra/other/fold_operators
+`fold_staircase_sum(v,sum,prod)`は`v[0] + v[0]*v[1] + ...`を分割統治で計算します。積と和の結合則、および積の和への分配則が必要です。順序は入れ替えません。可変長多項式等を均衡した形で合成するときに利用できます。
 
-let values = @[2, 3, 5]
-doAssert values.allProd() == foldAssociative(values, `*`)
-doAssert allSum(values) == 10
-doAssert @["A", "B", "C"].foldAssociative(`&`) == "ABC"
-doAssert allProd(newSeq[int](), 1) == 1
-doAssert foldAssociative(newSeq[string](), `&`, "") == ""
-~~~
+両方とも空入力は`default(T)`を返します。利用者から単位元・零元を受け取るAPIではないため、それが目的の単位元かを確認してください。callbackで入力の要素を破壊しないでください。参照型の深いcloneは行いません。
+
+要素数nに対するcallback回数はO(n)。`fold_associative`は作業seqにO(n)領域、`fold_staircase_sum`は再帰stackにO(log n)を使います。これはcallbackとTのコピーを単位コストとした計算量です。単純な左foldだけで十分なら標準sequtilsを選べます。
+
+演算子を直接渡す平衡集約と配列用の `allProd`・`allSum` は、[平衡集約の演算子API](fold_operators.html)を参照してください。

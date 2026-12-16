@@ -3667,8 +3667,29 @@
         "結合的な演算の畳込みと接頭辞積の和を求める",
         "Associative folds and sums of prefix products"
       ],
-      "source_sha256": "8f89d6354c90e8f27401971ed53f36a821dacd946f85f80f2f3cfdd32140268a",
+      "source_sha256": "508340c6d9ee2590e685e9870f06336767606c2f19f42b7848e4cebc6d911c27",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
+    },
+    {
+      "module": "extra/other/fold_operators",
+      "name_ja": "平衡集約",
+      "name_en": "Balanced Folds",
+      "purpose_ja": "結合的な演算で順序を保って配列を平衡集約する",
+      "purpose_en": "Combine array elements in order with a balanced associative fold.",
+      "category": "other",
+      "import_code": "import atcoder/extra/other/fold_operators",
+      "apis": [
+        "foldAssociative",
+        "allProd",
+        "allSum"
+      ],
+      "aliases": [
+        "fold",
+        "pairwise summation",
+        "多項式の積"
+      ],
+      "source_sha256": "fadb797ca79ce8064a895241feb33e640cce3572ada9629af88d9d4298481819",
+      "review_basis": "NACL14-20261216-121 and 122 source, examples, and isolated import results."
     },
     {
       "module": "extra/other/format_expression",
