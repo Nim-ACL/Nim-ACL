@@ -51,6 +51,10 @@ let extended = fft_doubling(fft(inputValues))
 doAssert extended == fft(inputValues & @[Coeff.init(0), Coeff.init(0)])
 ```
 
+## FFT 積と入力の所有権
+
+`multiply_fft(a, b)` は係数列を受け取り、積の係数列を返します。入力の内容と長さは、同一のバッファを共有する場合も変化しません。出力長以上の最小の二の冪を L とすると、法は長さ L の NTT をサポートする必要があり、時間 O(L log L)、追加領域 O(L) です。明示的な in-place 変換は渡された列を更新します。正式性能と実ジャッジは未確認です。
+
 ## 空の入力と零多項式
 
 `multiply(a, b)`、`multiply_naive(a, b)`、`multiply_fft(a, b)` は係数列を受け取ります。どちらかが空なら空列を返します。両方が非空なら係数列の長さは常に `a.len + b.len - 1` です。全係数が零でも、この長さを保持します。空入力の時間は O(1) です。

@@ -25,7 +25,7 @@
         "二つの数列の畳み込みを剰余型または整数で求める",
         "Multiply two coefficient sequences over a supported modulus or as exact integers."
       ],
-      "source_sha256": "ed0701e532ba6f15d48e2fa0ac3a0814a49d93efba5752a5a644d39740e2be6b",
+      "source_sha256": "bc1922f043e3173c634640d83046396e7688f7ff7f2f43f3d1f867917c3d7707",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2385,7 +2385,7 @@
         "形式的べき級数ライブラリ",
         "Formal Power Series"
       ],
-      "source_sha256": "94df7afe9eb8178000870e8f8a212850ad7d2b8662714d519371fe81457de68e",
+      "source_sha256": "a043cb671a0f449121e5b72239cad6517febc939ea322cc9a262b69747c27fdd",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "FPS",
       "abbreviations": [
@@ -2813,7 +2813,7 @@
         "二次拡大係数の数論変換",
         "NTT for Quadratic Extensions"
       ],
-      "source_sha256": "2aaa14b34edc7c2ccd83f58c0bfc3ea714f7023ef235384d45a46f6376acbc56",
+      "source_sha256": "e81fdbcdf1956521e84b36515f2196ee8b547b436096247af56fcb55ba5803a6",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "NTT",
       "name_style": "inline"
