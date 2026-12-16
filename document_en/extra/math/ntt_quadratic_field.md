@@ -50,3 +50,22 @@ let inputValues = @[Coeff.init(1, 2), Coeff.init(3, 4)]
 let extended = fft_doubling(fft(inputValues))
 doAssert extended == fft(inputValues & @[Coeff.init(0), Coeff.init(0)])
 ```
+
+## Empty inputs and zero polynomials
+
+`multiply(a, b)`, `multiply_naive(a, b)`, and `multiply_fft(a, b)` take two coefficient sequences. If either sequence is empty, they return an empty sequence in O(1) time. With two nonempty inputs, the result contains `a.len + b.len - 1` coefficients, even when all coefficients are zero.
+
+
+```nim
+import atcoder/modint
+import atcoder/extra/math/[quadratic_field, ntt_quadratic_field]
+
+type Q = QF[modint998244353, 5]
+let empty = newSeq[Q]()
+let zeros = @[Q.init(0), Q.init(0)]
+let a = @[Q.init(2), Q.init(3)]
+doAssert multiply(empty, a).len == 0
+doAssert multiply(zeros, a) == @[Q.init(0), Q.init(0), Q.init(0)]
+```
+
+Formal performance measurements and online judge verification are pending.
