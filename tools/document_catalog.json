@@ -3162,6 +3162,25 @@
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
+      "module": "extra/numeric/primitive_identities",
+      "name_ja": "数値型の零元・単位元",
+      "name_en": "Typed numeric identities",
+      "purpose_ja": "数値型を指定して零元と単位元を構築する",
+      "purpose_en": "Construct zero and one for a specified number type.",
+      "category": "numeric",
+      "import_code": "import atcoder/extra/numeric/primitive_identities",
+      "apis": [
+        "zero",
+        "one"
+      ],
+      "aliases": [
+        "数値型の零元・単位元",
+        "Typed numeric identities"
+      ],
+      "source_sha256": "5505d171358e3b18028274af615b0f52262390bce96244ab9ab317a568dbff2a",
+      "review_basis": "Bilingual API contract, source export audit, and executable example."
+    },
+    {
       "module": "extra/numeric/float128",
       "name_ja": "128ビット浮動小数点数",
       "name_en": "128-bit Floating Point",
