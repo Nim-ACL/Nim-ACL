@@ -1014,6 +1014,28 @@
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
+      "module": "extra/graph/unweighted_bfs",
+      "name_ja": "複数の表現に対応するBFS",
+      "name_en": "Breadth-first distances across representations",
+      "purpose_ja": "隣接頂点の列挙から無重み距離を求める",
+      "purpose_en": "Compute unweighted distances from neighbor iteration.",
+      "category": "graph",
+      "import_code": "import atcoder/extra/graph/unweighted_bfs",
+      "apis": [
+        "GraphLike",
+        "UnweightedGraphLike",
+        "vertexCount",
+        "neighbors",
+        "bfsDistances"
+      ],
+      "aliases": [
+        "複数の表現に対応するBFS",
+        "Breadth-first distances across representations"
+      ],
+      "source_sha256": "2eb4728eb6d248df4b3bb8c95f2d9475d1357783128652f768017f40562787a4",
+      "review_basis": "Bilingual API contract, source export audit, and executable example."
+    },
+    {
       "module": "extra/graph/euler_tour",
       "name_ja": "Euler Tour",
       "name_en": "Euler Tour",
