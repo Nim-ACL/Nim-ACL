@@ -600,6 +600,7 @@
               "ja": "時間予算、乱択と焼きなまし",
               "en": "Budgets, sampling and simulated annealing",
               "modules": [
+                "extra/heuristic/beam_search",
                 "extra/heuristic/budget",
                 "extra/heuristic/sampling",
                 "extra/heuristic/temperature",
