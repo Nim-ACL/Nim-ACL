@@ -42,15 +42,16 @@ when not declared ATCODER_NTT_QUADRATIC_FIELD_HPP:
       a[i] *= b[i]
   proc multiply_fft*[T:QF](a, b:seq[T]):seq[T] =
     if a.len == 0 or b.len == 0: return
-    var (a, b) = (a, b)
     let
       (n, m) = (a.len, b.len)
       z = 1 shl ceil_pow2(n + m - 1)
-    a.setLen(z)
-    b.setLen(z)
+    var paddedA = newSeq[T](z)
+    var paddedB = newSeq[T](z)
+    for i in 0..<n: paddedA[i] = a[i]
+    for i in 0..<m: paddedB[i] = b[i]
     var
-      a0 = fft(a)
-      b0 = fft(b)
+      a0 = fft(paddedA)
+      b0 = fft(paddedB)
     for i in 0 ..< a0.len:
       a0[i] *= b0[i]
     result = a0.ifft(T)
