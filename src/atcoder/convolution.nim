@@ -165,18 +165,20 @@ when not declared ATCODER_CONVOLUTION_HPP:
     let
       (n, m) = (a.len, b.len)
       z = 1 shl ceil_pow2(n + m - 1)
-    var (a, b) = (a, b)
-    a.setLen(z)
-    butterfly(a)
-    b.setLen(z)
-    butterfly(b)
+    # Padding must not mutate an explicitly shared refc sequence.
+    var left = newSeq[mint](z)
+    var right = newSeq[mint](z)
+    for i in 0..<n: left[i] = a[i]
+    for i in 0..<m: right[i] = b[i]
+    butterfly(left)
+    butterfly(right)
     for i in 0..<z:
-      a[i] *= b[i];
-    butterfly_inv(a)
-    a.setLen(n + m - 1)
+      left[i] *= right[i]
+    butterfly_inv(left)
+    left.setLen(n + m - 1)
     let iz = mint.init(z).inv()
-    for i in 0..<n + m - 1: a[i] *= iz
-    return a
+    for i in 0..<n + m - 1: left[i] *= iz
+    return left
 
   proc convolution*[mint:FiniteFieldElem](a, b:seq[mint]):seq[mint] =
     let (n, m) = (a.len, b.len)

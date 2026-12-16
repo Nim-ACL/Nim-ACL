@@ -50,3 +50,7 @@ let inputValues = @[Coeff.init(1, 2), Coeff.init(3, 4)]
 let extended = fft_doubling(fft(inputValues))
 doAssert extended == fft(inputValues & @[Coeff.init(0), Coeff.init(0)])
 ```
+
+## FFT 積と入力の所有権
+
+`multiply_fft(a, b)` は係数列を受け取り、積の係数列を返します。入力の内容と長さは、同一のバッファを共有する場合も変化しません。出力長以上の最小の二の冪を L とすると、法は長さ L の NTT をサポートする必要があり、時間 O(L log L)、追加領域 O(L) です。明示的な in-place 変換は渡された列を更新します。正式性能と実ジャッジは未確認です。

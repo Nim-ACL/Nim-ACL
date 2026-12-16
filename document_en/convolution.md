@@ -63,3 +63,16 @@ Both programs solve the same practice problem. The integer version uses the defa
 ## Nim overloads
 
 For integer sequences, pass an optional static uint modulus as the third argument, for example `convolution(a,b,998244353'u)`. The generic integer overload returns the same element type T, so each canonical residue must fit T; narrow integer outputs need special care. Static Modint sequences infer their modulus from their type. `convolution_ll` uses Nim int, which is 64 bits on the tested target. For arbitrary target moduli see the separate CRT backend; it has different contracts.
+
+## FFT products and input ownership
+
+`convolution_fft(a, b)` takes two coefficient sequences and returns the product coefficients. It preserves input values and lengths, including when the inputs share storage. Let L be the smallest power of two at least as large as the output length. The modulus must support a length-L NTT. Time is O(L log L), and additional space is O(L). Explicit in-place transforms mutate the supplied sequence. Formal performance measurements and online judge verification are pending.
+
+```nim
+import atcoder/[convolution, modint]
+
+type Mint = modint998244353
+let a = @[Mint.init(1), Mint.init(2)]
+doAssert convolution_fft(a, a) == @[Mint.init(1), Mint.init(4), Mint.init(4)]
+doAssert a == @[Mint.init(1), Mint.init(2)]
+```

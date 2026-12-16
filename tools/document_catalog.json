@@ -25,7 +25,7 @@
         "二つの数列の畳み込みを剰余型または整数で求める",
         "Multiply two coefficient sequences over a supported modulus or as exact integers."
       ],
-      "source_sha256": "ed0701e532ba6f15d48e2fa0ac3a0814a49d93efba5752a5a644d39740e2be6b",
+      "source_sha256": "bc1922f043e3173c634640d83046396e7688f7ff7f2f43f3d1f867917c3d7707",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -2813,7 +2813,7 @@
         "二次拡大係数の数論変換",
         "NTT for Quadratic Extensions"
       ],
-      "source_sha256": "1c1b525a00b0aa9abd87d87e2866268195d3f8b770d429d6404edfd017a28046",
+      "source_sha256": "0800352cc9143800151e5dc7a97534e3ea531b63f4246157cd04135594571cba",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "NTT",
       "name_style": "inline"
