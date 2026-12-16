@@ -59,6 +59,7 @@ when not declared ATCODER_NTT_QUADRATIC_FIELD_HPP:
     let iz = T.init(z).inv()
     for i in 0 ..< result.len: result[i] *= iz
   proc multiply_naive*[T:QF](a, b:seq[T]):seq[T] =
+    if a.len == 0 or b.len == 0: return
     result = newSeq[T](a.len + b.len - 1)
     for i in 0 ..< a.len:
       for j in 0 ..< b.len:

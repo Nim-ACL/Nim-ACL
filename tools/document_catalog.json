@@ -2813,7 +2813,7 @@
         "二次拡大係数の数論変換",
         "NTT for Quadratic Extensions"
       ],
-      "source_sha256": "0800352cc9143800151e5dc7a97534e3ea531b63f4246157cd04135594571cba",
+      "source_sha256": "e81fdbcdf1956521e84b36515f2196ee8b547b436096247af56fcb55ba5803a6",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "NTT",
       "name_style": "inline"
