@@ -2862,7 +2862,7 @@
         "多項式の演算・評価・積分を行う",
         "Polynomial arithmetic, evaluation and integration"
       ],
-      "source_sha256": "50cec1257f04425a3c325135609740a625600f71f2f212bd8f6bf604d9237f5f",
+      "source_sha256": "99a84c9a5f0680e753841c244c298d187bd8a785fc9442fe7149b83f6cf4fbeb",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
