@@ -1,6 +1,6 @@
 # Polynomial evaluation at geometric points (Chirp Z)
 
-> A standalone import can fail on v0.5.3. The import is fixed in [the master fix](https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4). The separate incorrect-result case on Nim 1.6.20 with ORC is described below.
+> A standalone import can fail on v0.5.3. The import was fixed in [81e8f9c4](https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4).
 
 Given a polynomial f, first point A, and ratio W, evaluate f(A), f(AW), …, f(AW^(N−1)) in that order.
 
@@ -26,4 +26,4 @@ doAssert f == initFormalPowerSeries[Mint](@[1, 1, 1])
 
 For W≠0, W must be invertible and the coefficient type, modulus and transform length must support the required [convolution](../../convolution.html). For M coefficients, preparation uses O(M+N) work and one convolution of lengths M and M+N. For evaluation points that do not follow a geometric progression, see [multipoint evaluation](multipoint_evaluation.html).
 
-The example was checked under refc and ORC on all three supported Nim versions. A separate, longer input produces an incorrect result under Nim 1.6.20 ORC both before and after the import fix.
+A separate regression with 61 coefficients and one evaluation point covers the Nim 1.6.20 ORC assignment-order fix in FPS multiplication. For a nonzero ratio that is not a unit of the coefficient ring, evaluate the points explicitly with Horner’s method if the inputs allow it. For degree D and M points, this takes O((D+1)M). The fast API requires a unit ratio and sufficient transform capacity.

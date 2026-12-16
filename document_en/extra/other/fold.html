@@ -273,6 +273,7 @@ pre.nim-line-numbers .code-line::before {
 <p><code>fold_staircase_sum(v,sum,prod)</code> computes the sum of all nonempty prefix products by divide and conquer. Associative addition and multiplication and distributivity are required. Operand order is preserved. Balanced grouping can be useful when combining variable-size polynomials.</p>
 <p>Both return <code>default(T)</code> for an empty input. No identity is supplied by the caller, so verify that this default is suitable. Callbacks must not destructively modify their operands; no deep clone of reference elements is performed.</p>
 <p>There are O(n) callback calls. The first routine uses an O(n) working sequence; the staircase routine uses O(log n) recursion space, assuming unit-cost operations and copies of T. Use standard sequtils when an ordinary left fold is sufficient.</p>
+<p>See <a href="fold_operators.html">operator-based balanced folds</a> for direct operators and the array helpers <code>allProd</code> and <code>allSum</code>.</p>
   </main>
 </body>
 </html>

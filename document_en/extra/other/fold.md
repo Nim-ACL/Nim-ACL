@@ -22,3 +22,5 @@ doAssert fold_staircase_sum(@[2, 3, 4], add, mul) == 32
 Both return `default(T)` for an empty input. No identity is supplied by the caller, so verify that this default is suitable. Callbacks must not destructively modify their operands; no deep clone of reference elements is performed.
 
 There are O(n) callback calls. The first routine uses an O(n) working sequence; the staircase routine uses O(log n) recursion space, assuming unit-cost operations and copies of T. Use standard sequtils when an ordinary left fold is sufficient.
+
+See [operator-based balanced folds](fold_operators.html) for direct operators and the array helpers `allProd` and `allSum`.

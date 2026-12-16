@@ -80,7 +80,7 @@
 <span class="legacy-reference-anchor" id="_1" aria-hidden="true"></span>
 <h1 id="polynomial-evaluation-at-geometric-points-chirp-z">Polynomial evaluation at geometric points (Chirp Z)</h1>
 <blockquote>
-<p>A standalone import can fail on v0.5.3. The import is fixed in <a href="https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4" target="_blank" rel="noopener">the master fix</a>. The separate incorrect-result case on Nim 1.6.20 with ORC is described below.</p>
+<p>A standalone import can fail on v0.5.3. The import was fixed in <a href="https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4" target="_blank" rel="noopener">81e8f9c4</a>.</p>
 </blockquote>
 <p>Given a polynomial f, first point A, and ratio W, evaluate f(A), f(AW), …, f(AW^(N−1)) in that order.</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
@@ -97,7 +97,7 @@
 <h2 id="usage-and-requirements">Usage and requirements</h2>
 <p><code>ChirpZ(f, W, N, A)</code> returns N values. Omitting A selects A=1. Omit N or pass −1 to use the length of f. Otherwise N must be nonnegative. N=0 returns an empty sequence, and an empty coefficient sequence gives N zeros. With W=0, the first point is A and the remaining points are zero.</p>
 <p>For W≠0, W must be invertible and the coefficient type, modulus and transform length must support the required <a href="../../convolution.html">convolution</a>. For M coefficients, preparation uses O(M+N) work and one convolution of lengths M and M+N. For evaluation points that do not follow a geometric progression, see <a href="multipoint_evaluation.html">multipoint evaluation</a>.</p>
-<p>The example was checked under refc and ORC on all three supported Nim versions. A separate, longer input produces an incorrect result under Nim 1.6.20 ORC both before and after the import fix.</p>
+<p>A separate regression with 61 coefficients and one evaluation point covers the Nim 1.6.20 ORC assignment-order fix in FPS multiplication. For a nonzero ratio that is not a unit of the coefficient ring, evaluate the points explicitly with Horner’s method if the inputs allow it. For degree D and M points, this takes O((D+1)M). The fast API requires a unit ratio and sufficient transform capacity.</p>
   </main>
 </body>
 </html>

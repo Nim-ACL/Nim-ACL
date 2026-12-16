@@ -114,6 +114,7 @@
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">initFormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">toStr</span> <span class="tok-operator">==</span> <span class="tok-string">&quot;&quot;</span>
 </code></pre>
 <p>固定配列からの初期化では、入力を一度だけ評価して係数を直接FPSへ格納します。Nim 2.2.4と2.2.10で、空配列、単点、非ゼロ始まりの添字、通常のseq入力を確認しました。Nim 1.6.20のstatic長実体化の既存制約は残ります。</p>
+<p>乗算代入 <code>f *= g</code> は、既存の畳み込み方式で両方の入力を読み終えてから <code>f</code> を置き換えます。同じFPSを両方の引数に渡す二乗にも使えます。積の一方が空なら空列を返します。refcの <code>system.shallow</code> で別々のseqに同じバッファを明示的に共有させると、既存の高速畳み込み経路で係数や長さが変わることがあります。独立した値として扱う入力にはこの指定を避けてください。</p>
   </main>
 </body>
 </html>

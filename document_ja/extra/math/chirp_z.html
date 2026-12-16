@@ -77,7 +77,7 @@
 <span class="legacy-reference-anchor" id="chirp_z" aria-hidden="true"></span>
 <h1 id="chirp-z">等比点での多項式評価（Chirp Z）</h1>
 <blockquote>
-<p>v0.5.3では単独importで必要な名前が解決されない場合があります。<a href="https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4" target="_blank" rel="noopener">master の修正コミット</a>ではimportを修復しました。Nim 1.6.20 ORCでの別の既知誤答は下記を参照してください。</p>
+<p>v0.5.3 では単独importに制約がありました。<a href="https://github.com/Nim-ACL/Nim-ACL/commit/81e8f9c477d4f0455ade439fd51d9d7fa9ac3af4" target="_blank" rel="noopener">81e8f9c4</a>で修正済みです。</p>
 </blockquote>
 <p>多項式 f と初項 A、公比 W から、f(A)、f(AW)、…、f(AW^(N−1)) を順に求めます。評価点が等比数列のときに使います。</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
@@ -102,7 +102,8 @@
 <h2 id="_2">使い方と前提</h2>
 <p><code>ChirpZ(f, W, N, A)</code> は長さ N の係数列を返します。A を省略した形では A=1、N を省略または −1 にすると f の長さを使います。N は −1 または非負とします。N=0 なら空列、係数が空なら N 個の零を返します。W=0 の場合、最初の点だけが A、以降は0です。</p>
 <p>W≠0 では W の逆元と、係数型・法・長さに対応する <a href="../../convolution.html">畳み込み</a> が必要です。係数長を M とすると線形に O(M+N) 個の項を準備し、長さ M と M+N の畳み込みを1回使います。小数の近似評価や任意の点集合とは使い分け、等比でない点の評価には <a href="multipoint_evaluation.html">多点評価</a> を参照してください。</p>
-<p>掲載例はNim 3版のrefc・ORCで確認済みです。Nim 1.6.20 ORCでは、長い入力の別の回帰例がimport修正前後の両方で誤答しました。</p>
+<p>Nim 1.6.20 ORCのFPS乗算の破棄順序は、61係数・1評価点の回帰で確認しています。</p>
+<p>高速経路は比が単元であり、畳み込みの変換容量が足りる場合に使えます。非零の非単元比を含む幾何点でも評価自体は定義できます。必要なら呼出し側で各点をHorner法で評価でき、次数D・M点の計算量はO((D+1)M)です。</p>
   </main>
 </body>
 </html>

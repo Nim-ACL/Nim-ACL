@@ -22,3 +22,5 @@ doAssert fold_staircase_sum(@[2, 3, 4], add, mul) == 32
 両方とも空入力は`default(T)`を返します。利用者から単位元・零元を受け取るAPIではないため、それが目的の単位元かを確認してください。callbackで入力の要素を破壊しないでください。参照型の深いcloneは行いません。
 
 要素数nに対するcallback回数はO(n)。`fold_associative`は作業seqにO(n)領域、`fold_staircase_sum`は再帰stackにO(log n)を使います。これはcallbackとTのコピーを単位コストとした計算量です。単純な左foldだけで十分なら標準sequtilsを選べます。
+
+演算子を直接渡す平衡集約と配列用の `allProd`・`allSum` は、[平衡集約の演算子API](fold_operators.html)を参照してください。
