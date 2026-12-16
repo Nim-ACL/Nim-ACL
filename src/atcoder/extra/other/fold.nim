@@ -1,20 +1,10 @@
 when not declared ATCODER_FOLD_HPP:
   const ATCODER_FOLD_HPP* = 1
-  proc fold_associative*[T](v:seq[T], f:proc(a, b:T):T):T =
-    if v.len == 0: return # 何もないものの積問題
-    var v = v
-    while v.len >= 2:
-      var i = 0
-      for j in countup(0, v.len - 1, 2):
-        v[i] =
-          if j + 1 < v.len:
-            f(v[j], v[j + 1])
-          else:
-            v[j]
-        i.inc
-      v.setLen(i)
-    return v[0]
-  
+  import atcoder/extra/other/internal/fold_impl
+
+  proc fold_associative*[T](v: seq[T], f: proc(a, b: T): T): T =
+    foldWithOperation(v, f)
+
   # v[0] + v[0]*v[1] + v[0]*v[1]*v[2] + ...
   proc fold_staircase_sum*[T](v:seq[T], sum:proc(a, b:T):T, prod:proc(a, b:T):T):T =
     proc fold_staircase_sum_sub(l, r:int):tuple[p, s:T] =

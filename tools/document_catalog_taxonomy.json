@@ -1253,6 +1253,7 @@
               "en": "Container types and operation contracts",
               "modules": [
                 "extra/other/fold",
+                "extra/other/fold_operators",
                 "extra/other/listutils",
                 "extra/other/tuple_indexing",
                 "extra/other/reference",
