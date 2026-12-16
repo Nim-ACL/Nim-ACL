@@ -325,13 +325,17 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
     if self.len == 0 or r.len == 0:
       self.setlen(0)
     else:
+      # Compute before replacing self. Nim 1.6 ARC/ORC can destroy self
+      # before a call in a direct self = multiply(self, r) assignment.
+      var product: FormalPowerSeries[T]
       when T.hasFFT:
         mixin multiply
-        self = multiply(self, r)
+        product = multiply(self, r)
       else:
         static:
           echo("Warning: multiply is slow, please write import atcoder/extra/math/ntt")
-        self = mult_naive(self, r)
+        product = mult_naive(self, r)
+      self = move(product)
 
   proc `mod=`*[T](self: var FormalPowerSeries[T], r:FormalPowerSeries[T]) =
     self -= (self div r) * r
