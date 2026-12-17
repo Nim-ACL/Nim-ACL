@@ -33,6 +33,16 @@ when not declared ATCODER_NTT_QUADRATIC_FIELD_HPP:
   proc ifft*[T: QF](a:seq[T], td:typedesc[T]):auto =
     result = a
     result.inplace_ifft()
+  proc inplace_partial_dot*[T: QF](
+      a: var seq[T], b: seq[T], p: Slice[int], _: typedesc[T]) =
+    for i in p:
+      a[i] *= b[i]
+
+  proc dot*[T: QF](a, b: seq[T], _: typedesc[T]): seq[T] =
+    result = newSeqOfCap[T](a.len)
+    for i in 0 ..< a.len:
+      result.add a[i] * b[i]
+
   proc dot*(a, b:auto, T:typedesc[FiniteFieldElem]):auto = # TODO: このdotがorcでばぐる特にaを変数ではなくfft(f)みたいに関数で読んだ場合
     result = newSeqOfCap[T](a.len)
     for i in 0 ..< a.len:
