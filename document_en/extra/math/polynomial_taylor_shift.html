@@ -97,6 +97,7 @@
 <p><code>f.taylor_shift(c)</code> / <code>taylor_shift(f,c)</code> preserves the input length n. Pass c in the coefficient type. The example shifts 1+2x+3x² by 2 to obtain 17+14x+3x².</p>
 <h2 id="preconditions-and-limitations">Preconditions and limitations</h2>
 <p>This reuses FormalPowerSeries, the convolution backend and factorial caches. Prime-modulus Modint is the intended example; factorials through(n-1)! must be invertible, normally n&lt;=mod. This does not imply support for arbitrary integer rings or floating types. Backend length/modulus limits still apply. Input coefficients are preserved.</p>
+<p>Empty input returns an empty sequence. When computing the shift, each intermediate result is available before the previous sequence is released. This preserves the result on Nim 1.6.20 with ORC. The convolution and factorial requirements above still apply.</p>
 <span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>

@@ -90,6 +90,7 @@
 <p><code>f.taylor_shift(c)</code> / <code>taylor_shift(f,c)</code> は長さnを維持し、定数cも係数型で渡します。小例は1+2x+3x²をx+2へずらして17+14x+3x²にします。</p>
 <h2 id="_2">前提条件・注意</h2>
 <p>既存FormalPowerSeries、NTT backend、階乗cacheを再利用します。おすすめは素数modのModintで、0!から(n-1)!が可逆、通常n&lt;=modが必要です。任意の整数環や一般の浮動小数型で使えるという意味ではありません。backendの変換長・対応mod条件にも従います。入力は変更しません。</p>
+<p>空入力には空列を返します。中間結果を得てから直前の係数列を解放することで、Nim 1.6.20のORCでも正しい係数を返します。上記の畳み込みと階乗の前提は引き続き適用されます。</p>
 <span class="legacy-reference-anchor" id="content" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="nim-acl-highlight-style-v1" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="theme-toggle" aria-hidden="true"></span>

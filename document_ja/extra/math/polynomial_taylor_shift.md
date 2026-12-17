@@ -27,6 +27,8 @@ doAssert f == initFormalPowerSeries[Mint](@[1, 2, 3])
 
 既存FormalPowerSeries、NTT backend、階乗cacheを再利用します。おすすめは素数modのModintで、0!から(n-1)!が可逆、通常n<=modが必要です。任意の整数環や一般の浮動小数型で使えるという意味ではありません。backendの変換長・対応mod条件にも従います。入力は変更しません。
 
+空入力には空列を返します。中間結果を得てから直前の係数列を解放することで、Nim 1.6.20のORCでも正しい係数を返します。上記の畳み込みと階乗の前提は引き続き適用されます。
+
 ## 計算量・使い分け
 
 階乗cacheの拡張を除きO(M(n))時間・O(n)作業領域。Mは使用backendの畳み込み計算量です。cacheの領域は別に残ります。
