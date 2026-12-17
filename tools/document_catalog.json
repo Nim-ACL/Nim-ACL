@@ -2902,7 +2902,7 @@
         "多項式の変数を定数だけ平行移動する",
         "Taylor shifts of polynomials"
       ],
-      "source_sha256": "dc6af7d32c9c7a607e946e561a6d2c2473c087439153dccac9ed6d99d48ab8ef",
+      "source_sha256": "4c45d41a4ee7dd1cc4691dbcd4a44ef354cd212f33f24b8990a2b1ed55e8f837",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {

@@ -27,6 +27,8 @@ doAssert f == initFormalPowerSeries[Mint](@[1, 2, 3])
 
 This reuses FormalPowerSeries, the convolution backend and factorial caches. Prime-modulus Modint is the intended example; factorials through(n-1)! must be invertible, normally n<=mod. This does not imply support for arbitrary integer rings or floating types. Backend length/modulus limits still apply. Input coefficients are preserved.
 
+Empty input returns an empty sequence. When computing the shift, each intermediate result is available before the previous sequence is released. This preserves the result on Nim 1.6.20 with ORC. The convolution and factorial requirements above still apply.
+
 ## Complexity and choosing an alternative
 
 O(M(n)) time and O(n) working space, excluding factorial-cache growth. M is the backend multiplication cost. The factorial cache retains its own storage.
