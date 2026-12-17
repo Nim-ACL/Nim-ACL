@@ -33,11 +33,38 @@ when not declared ATCODER_POLYNOMIAL_HPP:
     for a in result.mitems: a *= d
   
   proc eval*[T](p:poly[T], x:T):T =
-    result = T(0)
-    for i in countdown(p.len - 1, 0):
-      result *= x
-      result += p[i]
-  
+    ## Evaluate in decreasing degree order by Horner's method.
+    ## For empty input, provide zero(T) or permit construction from 0.
+    mixin zero, `*`, `+`, `*=`, `+=`
+    when compiles((block:
+      var accumulator: T = T(0)
+      accumulator *= x
+      accumulator += p[0])):
+      result = T(0)
+      for i in countdown(p.high, 0):
+        result *= x
+        result += p[i]
+    else:
+      if p.len == 0:
+        when compiles((block:
+          let identity: T = zero(T)
+          identity)):
+          return zero(T)
+        elif compiles(T(0)):
+          return T(0)
+        else:
+          raise newException(ValueError, "empty polynomial requires zero(T) or T(0)")
+
+      result = p[^1]
+      for i in countdown(p.high - 1, 0):
+        when compiles((block:
+          let next: T = p[0] * x + p[0]
+          next)):
+          result = result * x + p[i]
+        else:
+          result *= x
+          result += p[i]
+
   proc integral*[T](p:poly[T]):poly[T] =
     result = newSeq[T](p.len + 1)
     for i in 0..<p.len:
