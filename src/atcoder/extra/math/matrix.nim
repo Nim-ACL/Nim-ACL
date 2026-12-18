@@ -321,3 +321,22 @@ when not declared ATCODER_MATRIX_HPP:
 
   generatePow(StaticMatrix)
   generatePow(DynamicMatrix)
+
+  proc pow*[M:SomeMatrix](A:M, k:SomeInteger, v:M.Vector):M.Vector =
+    ## Computes A^k * v over a semiring without constructing the result matrix.
+    ## Requires square A, k >= 0, and v.len == A.width. Inputs are unchanged.
+    assert A.height == A.width
+    assert k >= 0
+    assert v.len == A.width
+    result = v
+    var exponent = k.uint64
+    if exponent == 0: return
+    var power = A
+    while exponent > 0:
+      if (exponent and 1'u64) != 0:
+        # Keep the old vector alive until multiplication returns.
+        var nextVector = power * result
+        result = move(nextVector)
+      exponent = exponent shr 1
+      if exponent > 0:
+        power *= power
