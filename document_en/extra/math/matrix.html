@@ -94,7 +94,11 @@
 <span class="legacy-reference-anchor" id="usage" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="walks-of-length-k" aria-hidden="true"></span>
 <h2 id="requirements-and-alternatives">Requirements and alternatives</h2>
-<p>Choose an element type with <code>StaticMatrixType</code> or <code>DynamicMatrixType</code> and construct with <code>init</code>. Products require matching inner dimensions. Powers require a square matrix and a nonnegative exponent, and take O(n³ log k) for a dense square matrix. Use <code>inv</code> on an invertible matrix over a field. v0.5.3 does not provide <code>tryInv</code> or the vector overload of <code>pow</code>; use <code>(a ^ k) * v</code> as shown. <a href="../../guide/polynomials.html">Convolution and FPS guide</a></p>
+<p>Choose an element type with <code>StaticMatrixType</code> or <code>DynamicMatrixType</code> and construct with <code>init</code>. Products require matching inner dimensions. Powers require a square matrix and a nonnegative exponent, and take O(n³ log k) for a dense square matrix. Use <code>inv</code> on an invertible matrix over a field. For v0.5.3, use the equivalent vector product in the example. <a href="../../guide/polynomials.html">Convolution and FPS guide</a></p>
+<h2 id="apply-a-matrix-power-to-a-vector">Apply a matrix power to a vector</h2>
+<p><code>pow(A, k, v)</code> requires a square matrix <code>A</code>, an integer <code>k &gt;= 0</code>, and a compatible vector <code>v</code>. It returns <code>A^k * v</code> in left-to-right coefficient order. For <code>k = 0</code>, it returns the value of <code>v</code>. Neither input is mutated. Dense matrix squaring costs O(n³ log k), and there are at most O(log k) matrix-vector products costing O(n²) apiece. The vector update completes before replacing the previous vector.</p>
+<p>With the matrix and vector from the example, <code>doAssert a.pow(10, v)[1] == 55</code>. Formal performance and online judge behavior remain unmeasured.</p>
+<p>Keeping the product in a scoped temporary also preserves operand lifetime on supported compilers. The mathematical assignment is valid, but Nim 1.6.20 ARC/ORC can release the old buffer before the product reads it. The implementation completes the product and moves its result without an additional vector-sized copy.</p>
   </main>
 </body>
 </html>
