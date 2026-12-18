@@ -271,7 +271,7 @@ pre.nim-line-numbers .code-line::before {
 
 </code></pre>
 <p><code>ArbitraryModConvolution.convolution(a,b)</code>が全積の入口です。<code>fft(type,a)</code>は3本の変換列のtupleを返し、<code>dot</code>、<code>inplace_partial_dot</code>、<code>ifft[T](...,deg)</code>でその表現を操作します。<code>ArbitraryModFFTElem</code>は3剰余の要素型です。低levelでは同じ長さ・形式を使い、raw変換には適切なpaddingを事前に行います。</p>
-<p>convolutionには非空入力を渡してください。現実装は空の積の結果長を正規化するguardを持ちません。共通のNTT長上限は2^24です。係数を非負代表値として持ち上げた整数畳み込みが3素数の積から一意に復元できる範囲であること、uint中間演算が収まることを確認します。対象modが何でも無制限の係数・長さに対応する意味ではありません。</p>
+<p>片方でも空入力なら、畳み込みは空列を返します。共通のNTT長上限は2^24です。係数を非負代表値として持ち上げた整数畳み込みが3素数の積から一意に復元できる範囲であること、uint中間演算が収まることを確認します。対象modが何でも無制限の係数・長さに対応する意味ではありません。</p>
 <p>必要変換長LについてO(L log L)時間・O(L)領域、単一mod方式の定数倍です。直接対応modならParticularModConvolution、通常のFPSには<a href="ntt.html">ntt</a>の選択を利用できます。</p>
   </main>
 </body>

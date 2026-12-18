@@ -394,6 +394,23 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-identifier">echo</span> <span class="tok-identifier">bestScore</span><span class="tok-punctuation">,</span> <span class="tok-string">&quot; &quot;</span><span class="tok-punctuation">,</span> <span class="tok-identifier">best</span>
 </code></pre>
 <p>固定seed・固定反復で正当性を検証しました。時間予算での起動経路は動作確認済みです。時間制約下の探索品質と正式性能は未測定です。runner、近傍統計、Beam、Zobristの実装は別系列です。</p>
+<h2 id="rollback_1">二値列で全評価・差分・rollbackを比較する</h2>
+<p><a href="https://github.com/Nim-ACL/Nim-ACL/blob/master/examples/heuristic/binary_path_annealing.nim" target="_blank" rel="noopener">二値列の完全なプログラム</a>では、各位置で希望ビットと異なる場合、および隣同士のビットが異なる場合にコストがかかります。1ビットか隣接2ビットを反転する近傍を使い、最良解を独立して保存します。</p>
+<p>最初の入力行は長さ、反復数、seed、方式です。続く3行は希望ビット列、各位置の不一致重み、各境界の重みです。標準出力に最良コストとビット列、標準エラーに探索時間のナノ秒値を出力します。</p>
+<pre><code class="language-text">4 600 7 delta
+0101
+6 6 6 6
+1 1 1
+</code></pre>
+<ul>
+<li><code>rescore</code> は反転を適用し、全スコアを O(n) で計算してから、棄却なら元に戻します。</li>
+<li><code>delta</code> は状態を変更する前に差分を求めます。反転位置の項と両端の境界だけが変化します。反転した2ビットの間の境界コストは一定です。</li>
+<li><code>rollback</code> は局所コストを変更の前後で比較します。同じ反転で元に戻せます。逆操作に追加情報が要る近傍では、その情報を忘れず保持してください。</li>
+</ul>
+<p>ローカル対照では、同じseedごとに3方式で最良コストとビット列が一致しました。Apple M2で長さ1,024、18,000反復の場合、seedごとの中央値は全評価が1反復あたり約2.14～2.30 µs、局所評価の2方式は約0.079～0.083 µsでした。同じ近傍・seed・温度・反復数でこの教材を比較した値です。同一時間での探索品質と実ジャッジ性能は未測定です。この二値列には2状態DPの厳密解があり、探索結果との比較にも使えます。</p>
+<p><a href="https://img.atcoder.jp/intro-heuristics/editorial.pdf" target="_blank" rel="noopener">AtCoder公式ヒューリスティック入門解説</a> · <a href="../index.html">ライブラリ索引</a></p>
+<h2 id="beam">Beamの状態管理</h2>
+<p>Beamでは状態が小さいうちは全体コピーで始められます。状態が大きく操作が短い場合は、親IDと操作を残す方式でコピーを減らせますが、状態の復元と祖先の保持が必要です。可逆操作なら探索木をたどりながら一つの可変状態を再利用できます。同点の順序は固定し、ハッシュが一致して候補を捨てる前に実状態も比較します。幅、評価値、重複除去はそれぞれ探索結果に影響します。 <a href="https://atcoder.jp/contests/ahc021/editorial/6681?lang=ja" target="_blank" rel="noopener">RafbillのAHC021解説</a></p>
   </main>
 </body>
 </html>

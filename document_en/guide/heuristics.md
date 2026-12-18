@@ -137,3 +137,28 @@ echo bestScore, " ", best
 ~~~
 
 Correctness was checked with fixed seeds and iteration counts. The timed path received a smoke test. Search quality under a time limit and formal performance remain unmeasured. Runners, statistics, beam search and Zobrist hashing have separate review tracks.
+
+## Comparing local scoring on a binary path
+
+The [complete binary-path program](https://github.com/Nim-ACL/Nim-ACL/blob/master/examples/heuristic/binary_path_annealing.nim) chooses one bit per position. It pays a penalty for disagreeing with a preferred bit and a boundary penalty when neighbors differ. It proposes flips of one bit or two adjacent bits and keeps a separate best solution.
+
+The first input line contains the size, step count, seed and mode. The remaining lines contain the preferred bits, one disagreement weight per bit, and one boundary weight per adjacent pair. It writes the best cost and bit string to stdout and the search duration in nanoseconds to stderr.
+
+```text
+4 600 7 delta
+0101
+6 6 6 6
+1 1 1
+```
+
+- `rescore` applies a move, scores the entire path in O(n), and undoes a rejection.
+- `delta` calculates the new score before mutating. Only the changed positions and the two outer edges matter. An internal edge between two flipped bits retains its cost.
+- `rollback` measures those same local terms before and after a move. Its rollback is the same flip again. If edits stop being self-inverse, record the information needed to undo them.
+
+All three modes matched the best score and bit string for each paired seed in the local trial. For length 1,024 and 18,000 iterations on an Apple M2, full rescoring took about 2.14–2.30 µs/iteration across the three seed medians. The two local modes took about 0.079–0.083 µs/iteration. The neighborhood, seed, temperature schedule and step count were held fixed. This is a local comparison on a teaching problem. Equal-time solution quality and AtCoder judge performance remain unmeasured. For this path, a two-state dynamic program can compute the exact optimum, useful as a check on search quality.
+
+[AtCoder's introductory heuristic editorial](https://img.atcoder.jp/intro-heuristics/editorial.pdf) · [Library index](../index.html)
+
+## Beam state ownership
+
+For Beam, begin with complete state copies while states are small. For large states with short edit descriptions, parent IDs plus recorded edits can reduce copying, at the cost of restoration and keeping ancestors alive. Reversible edits let a traversal reuse a mutable state when undo restores it exactly. Rank ties deterministically and keep hash collisions distinct by verifying the state before dropping a candidate. Width, evaluation quality and duplicate handling all affect the search. [Rafbill's AHC021 editorial](https://atcoder.jp/contests/ahc021/editorial/6681)
