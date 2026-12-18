@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Matrix[FPS]で二進列の1の個数を数える</title>
+  <link rel="stylesheet" href="../../lib/main.css">
+  <link rel="stylesheet" href="../../lib/catalog.css">
+  <script defer src="../../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">本文へ移動</a>
+  <header class="site-header">
+    <a class="site-brand" href="../../index.html">
+      <img class="site-logo" src="../../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="matrixfps1">Matrix[FPS]で二進列の1の個数を数える</h1>
+<p>隣接する1がない二進列を数えます。末尾0と1の個数を列ベクトルに持ち、1を追加する遷移にxを掛けると、次数が1の個数になります。行を遷移先、列を遷移元とすると次の行列です。</p>
+<pre><code class="language-text">           元0   元1
+先0          1    1
+先1          x    0
+</code></pre>
+<p>初期列は空列を表す(1,0)、長さnの答えは行列をn回作用させて2成分を加えます。行を遷移元とする場合は転置した[[1,x],[1,0]]を使い、行ベクトルの右から作用させます。長さ4の全16通りを独立に列挙すると母関数は1 + 4<em>x + 3</em>x²です。</p>
+<p>1の個数12までが必要なら、x^13を法とする打ち切りを各積で行います。高次項は加減乗算で低次項に寄与しません。零は長さ13の零列、単位元は定数項1で残りが零です。単位行列は対角に単位元、非対角に零を置きます。掲載例は既存のNTT対応積を呼び、積ごとに13係数へ切り詰めます。この小さい設定では愚直経路が選ばれ、切り詰め前は最大25係数です。打ち切りなしではnに比例する次数を保持する場合があります。</p>
+<p>補助DPはこの2状態の単純な遷移で次数DまでO(nD)。密なm×m行列の二分累乗はO(log n)回の二乗に各O(m³)個と、O(log n)回の行列ベクトル積に各O(m²)個の係数積を要します。係数積は愚直でO(D²)、適切なNTTが使える大きさではO(D log D)です。nが大きくDが小さいときに行列累乗を検討でき、nが小さい入力ではDPも有力です。完全例examples/math/matrix_fps_walks.nimはDPと長さ4の独立列挙を実行します。安全な行列ベクトル累乗作用を追加するPR #167が前提です。</p>
+<p><code>answer = step.pow(n, initial)</code> とすれば、0～12のkに対応する係数は <code>answer[0][k] + answer[1][k]</code> です。公開済みの <code>pow(A, k, v)</code> だけで計算できます。</p>
+  </main>
+</body>
+</html>
