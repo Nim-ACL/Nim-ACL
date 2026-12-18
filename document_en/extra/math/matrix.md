@@ -24,3 +24,5 @@ Choose an element type with `StaticMatrixType` or `DynamicMatrixType` and constr
 With the matrix and vector from the example, `doAssert a.pow(10, v)[1] == 55`. Formal performance and online judge behavior remain unmeasured.
 
 Keeping the product in a scoped temporary also preserves operand lifetime on supported compilers. The mathematical assignment is valid, but Nim 1.6.20 ARC/ORC can release the old buffer before the product reads it. The implementation completes the product and moves its result without an additional vector-sized copy.
+
+[Complete Matrix[FPS] example](matrix_fps_walks.html)
