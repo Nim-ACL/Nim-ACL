@@ -55,3 +55,9 @@ doAssert initFormalPowerSeries[Mint](0).toStr == ""
 Fixed-array initialization evaluates the input once and copies the coefficients directly into the FPS. Nim 2.2.4 and 2.2.10 were checked with empty arrays, single coefficients, nonzero lower bounds, and normal seq inputs. The pre-existing Nim 1.6.20 static-length instantiation limitation remains.
 
 Multiplication assignment `f *= g` replaces `f` after the existing convolution provider finishes reading both operands. You can pass the same series twice to square it. A product with an empty operand is empty. With refc, explicitly sharing a sequence buffer via `system.shallow` can let the existing fast convolution change input coefficients or lengths. Avoid that flag for inputs that must behave as independent values.
+
+## Exponential coefficient ownership
+
+For a nonempty series with constant coefficient zero, exp computes the requested positive number of coefficients. The fast doubling path computes the integral's zero prepend and the derivative's slice before replacing their work buffers. This preserves the coefficients on affected Nim 1.6.20 ARC/ORC builds and leaves the caller's series and asymptotic cost unchanged.
+
+The public diff and integral routines return separate series. For empty input, diff returns an empty series and integral returns a single zero coefficient. Integration requires the coefficient type to support division by the relevant positive indices. The independent coefficient recurrence and input snapshots cover both sides of the doubling boundaries. Formal performance and online judge behavior are unverified.

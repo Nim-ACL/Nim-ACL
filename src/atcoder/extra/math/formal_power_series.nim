@@ -484,12 +484,15 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
           inv.add((-inv[M mod i]) * (M div i))
         else:
           inv.add(T(1)/T(i))
-      F = @[T(0)] & F
+      # Nim 1.6 ORC may destroy F before evaluating a self-referential assignment.
+      var shifted = @[T(0)] & F
+      F = move(shifted)
       for i in 1..n: F[i] *= inv[i]
 
     proc inplace_diff(F:var FormalPowerSeries[T]):auto =
       if F.len == 0: return
-      F = F[1..<F.len]
+      var tail = F[1..<F.len]
+      F = move(tail)
       var coeff = T(1)
       let one = T(1)
       for i in 0..<F.len:

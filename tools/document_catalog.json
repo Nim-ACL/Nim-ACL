@@ -2385,7 +2385,7 @@
         "形式的べき級数ライブラリ",
         "Formal Power Series"
       ],
-      "source_sha256": "a043cb671a0f449121e5b72239cad6517febc939ea322cc9a262b69747c27fdd",
+      "source_sha256": "c03ccacb8ba511846423d881dcded2db8a1b31e2abb5fe322369ae36e203f69b",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "FPS",
       "abbreviations": [
