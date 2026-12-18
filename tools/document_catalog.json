@@ -1845,7 +1845,7 @@
         "NTTに適さない法でも数列の畳み込みを計算する",
         "Convolution under arbitrary moduli"
       ],
-      "source_sha256": "38359b60604bc519bb074568d49c657b7a326772a6d83abd812f8f36c90409ba",
+      "source_sha256": "e421a9c706e0c8fefb690186476e06883ef5d5cc2564030a1be232739b452a64",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {

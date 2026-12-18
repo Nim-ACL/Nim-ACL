@@ -79,6 +79,7 @@ when not declared ATCODER_ARBITRARY_MOD_CONVOLUTION:
     return calc_garner[T](a0, a1, a2, deg)
   proc convolution*[T:ModInt](t:typedesc[ArbitraryModConvolution], a, b:seq[T]):seq[T] {.inline.} =
     bind convolution
+    if a.len == 0 or b.len == 0: return
     proc f0(x:T):mint0 = mint0.init(x.val())
     proc f1(x:T):mint1 = mint1.init(x.val())
     proc f2(x:T):mint2 = mint2.init(x.val())

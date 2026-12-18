@@ -16,6 +16,6 @@ doAssert ArbitraryModConvolution.convolution(a, b) == @[Mint(3), Mint(10), Mint(
 
 `ArbitraryModConvolution.convolution(a,b)` computes the full product. Low-level fft returns a tuple of three transformed sequences; dot, inplace_partial_dot and `ifft[T](...,deg)` operate on that representation. ArbitraryModFFTElem is the three-residue element type. Match lengths/formats and provide appropriate padding before raw transforms.
 
-Supply nonempty convolution inputs: the current implementation has no guard normalizing the empty-product length. The common transform-length limit is 2^24. Ensure the lifted nonnegative integer coefficients can be uniquely reconstructed from the product of the three primes and that uint intermediates fit. “Arbitrary modulus” does not mean unlimited coefficients or lengths.
+The full product is empty if either input is empty. The common transform-length limit is 2^24. Ensure the lifted nonnegative integer coefficients can be uniquely reconstructed from the product of the three primes and that uint intermediates fit. “Arbitrary modulus” does not mean unlimited coefficients or lengths.
 
 For required transform length L, time is O(L log L) and storage O(L), with a constant factor over one modulus. Use ParticularModConvolution for a directly supported modulus, or [ntt](ntt.html) for automatic FPS backend selection.
