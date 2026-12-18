@@ -61,3 +61,16 @@ Multiplication assignment `f *= g` replaces `f` after the existing convolution p
 For a nonempty series with constant coefficient zero, exp computes the requested positive number of coefficients. The fast doubling path computes the integral's zero prepend and the derivative's slice before replacing their work buffers. This preserves the coefficients on affected Nim 1.6.20 ARC/ORC builds and leaves the caller's series and asymptotic cost unchanged.
 
 The public diff and integral routines return separate series. For empty input, diff returns an empty series and integral returns a single zero coefficient. Integration requires the coefficient type to support division by the relevant positive indices. The independent coefficient recurrence and input snapshots cover both sides of the doubling boundaries. Formal performance and online judge behavior are unverified.
+
+## Division assignment ownership
+
+For a nonempty divisor with invertible constant coefficient, `f /= g` applies the division policy of the imported FPS backend and replaces `f` with the result. The direct fallback keeps the input coefficient count; use `divNaive(f, g, n)` for an explicit supported truncation length. Polynomial quotient `div` is a separate operation. The fallback finishes reading the dividend before moving the result into it, including when both operands designate the same sequence. The arithmetic cost and precision rules of the backend are preserved.
+
+```nim
+var f = @[Mint.init(2), Mint.init(1)]
+let g = @[Mint.init(1), Mint.init(1)]
+f /= g
+doAssert f == @[Mint.init(2), Mint.init(-1)]
+```
+
+The example assumes `type Mint = modint998244353` and imports `atcoder/modint` and `atcoder/extra/math/formal_power_series`. Formal timing and online judge behavior remain unmeasured.
