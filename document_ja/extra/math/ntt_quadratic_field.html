@@ -257,7 +257,6 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="ntt_quadratic_field" aria-hidden="true"></span>
 <h1 id="ntt">二次拡大係数の数論変換（NTT）</h1>
 <p>剰余係数の a+b√d を並べた一次元の列を扱います。変換は a と b を別々に基礎の剰余型で行います。二次元配列を行と列に沿って変換する <a href="fft2d.html">2D NTT</a> とは入力が異なります。</p>
-<span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h2 id="_1">最小例</h2>
 <blockquote>
 <p><strong>Nim版・構成による制約</strong> v0.5.3 の検証で Nim 1.6.20 は失敗しました。 Nim 2.2.4／2.2.10（C++／ORC、チェック有効）では実行できました。</p>
@@ -305,6 +304,8 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">multiply</span><span class="tok-punctuation">(</span><span class="tok-identifier">zeros</span><span class="tok-punctuation">,</span> <span class="tok-identifier">a</span><span class="tok-punctuation">)</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">Q</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Q</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Q</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">0</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>正式性能と実ジャッジは未確認です。</p>
+<h2 id="import">点ごとの積と混合import</h2>
+<p><code>dot</code> と <code>inplace_partial_dot</code> には同じ二次拡大係数型のスペクトル二本と、その係数型を指定します。長さは一致させ、部分更新範囲は有効な添字に収めてください。<code>dot</code> は長さLの結果列を一つ確保し、入力を変更しません。部分積は第1引数の指定範囲だけを更新します。計算量は処理する要素数に比例します。通常NTTと同時にimportできます。</p>
   </main>
 </body>
 </html>
