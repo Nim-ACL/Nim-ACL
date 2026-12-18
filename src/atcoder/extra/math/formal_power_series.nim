@@ -432,7 +432,8 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
     else:
       static:
         echo("Warning: div is slow, please write import atcoder/extra/math/ntt")
-      self = self.divNaive(r)
+      var quotient = self.divNaive(r)
+      self = move(quotient)
 
   proc `div=`*[T](self: var FormalPowerSeries[T], r: FormalPowerSeries[T]) =
     if self.len < r.len:
