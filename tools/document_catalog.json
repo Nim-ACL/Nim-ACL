@@ -2786,7 +2786,7 @@
         "剰余係数の数論変換",
         "Modular Number-Theoretic Transform"
       ],
-      "source_sha256": "4086fb708532bc57dcadb55f874cff23db962c04d03d1fa472eeb38bed6f61b9",
+      "source_sha256": "fd0a5df73f7912e3582c3d0f1d1a659108c87af1c6b1d93f5ec944b6e2056a33",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "NTT",
       "name_style": "inline"
@@ -2813,7 +2813,7 @@
         "二次拡大係数の数論変換",
         "NTT for Quadratic Extensions"
       ],
-      "source_sha256": "e81fdbcdf1956521e84b36515f2196ee8b547b436096247af56fcb55ba5803a6",
+      "source_sha256": "99a6cbba2de168b76fe169e37682b104ad8e913b7907ca7abb770cb7f4313dcf",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "NTT",
       "name_style": "inline"

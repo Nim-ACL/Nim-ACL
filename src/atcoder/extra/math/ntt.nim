@@ -16,6 +16,23 @@ when not declared ATCODER_NTT_HPP:
   proc ifft*(a:auto, T:typedesc[FiniteFieldElem]):auto =
     type fft_type = get_fft_type(T)
     ifft[T](fft_type, a)
+  # The built-in spectrum shapes outrank generic helpers from other providers.
+  type CrtSpectrum = (seq[mint0], seq[mint1], seq[mint2])
+
+  proc dot*[C: FiniteFieldElem](a, b: seq[C], T: typedesc[C]): seq[C] =
+    dot(get_fft_type(T), a, b)
+
+  proc dot*[C: FiniteFieldElem](a, b: CrtSpectrum, T: typedesc[C]): CrtSpectrum =
+    dot(get_fft_type(T), a, b)
+
+  proc inplace_partial_dot*[C: FiniteFieldElem](
+      a: var seq[C], b: seq[C], p: Slice[int], T: typedesc[C]) =
+    inplace_partial_dot(get_fft_type(T), a, b, p)
+
+  proc inplace_partial_dot*[C: FiniteFieldElem](
+      a: var CrtSpectrum, b: CrtSpectrum, p: Slice[int], T: typedesc[C]) =
+    inplace_partial_dot(get_fft_type(T), a, b, p)
+
   proc dot*(a, b:auto, T:typedesc[FiniteFieldElem]):auto = # TODO: このdotがorcでばぐる特にaを変数ではなくfft(f)みたいに関数で読んだ場合
     dot(get_fft_type(T), a, b)
   proc inplace_partial_dot*(a:var auto, b:auto, p:Slice[int], T:typedesc[FiniteFieldElem]) =

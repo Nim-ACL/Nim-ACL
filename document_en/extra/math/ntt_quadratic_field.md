@@ -73,3 +73,7 @@ doAssert multiply(zeros, a) == @[Q.init(0), Q.init(0), Q.init(0)]
 ```
 
 Formal performance measurements and online judge verification are pending.
+
+## Pointwise multiplication and mixed imports
+
+Pass two spectra of the same quadratic coefficient type and that exact type to `dot` or `inplace_partial_dot`. Lengths must agree and the slice must be in bounds. `dot` allocates one result sequence of length L and does not change the inputs. The in-place operation updates only the requested part of its first argument. Both operations are linear in the number of spectrum entries they process. The ordinary NTT backend can be imported alongside this module.
