@@ -21,3 +21,5 @@ doAssert f.can_flow(0, 2)
 Run a cost-returning operation once on a fresh graph. A known counterexample combines a fixed unit of flow at cost 4 with a separate unit path costing 2+3. The current cost operation returns (2, 5) where (2, 9) is expected. Cost computation and the integer width of distances and potentials for variable edges retain existing issues. Keep input capacities and accumulated demand within the capacity type. Formal performance is unmeasured.
 
 The two can_flow overloads test capacities and lower bounds using a temporary maximum-flow graph. They do not use edge costs or retain artificial edges after a query. The source-to-sink form checks for a nonnegative flow; callers must provide distinct valid original vertices. The cost-returning operations keep the existing cost solver and its width requirements.
+
+The capacity-only maximum-flow calls are resolved by the concrete graph type. Normal imports, plain, embed and bundle use the same maximum-flow implementation.
