@@ -74,3 +74,5 @@ doAssert f == @[Mint.init(2), Mint.init(-1)]
 ```
 
 The example assumes `type Mint = modint998244353` and imports `atcoder/modint` and `atcoder/extra/math/formal_power_series`. Formal timing and online judge behavior remain unmeasured.
+
+Dense addition and subtraction use a contiguous coefficient loop for the standard static ModInt modulo 998244353. The result preserves the longer input length. The usual operators continue to support empty inputs, self-assignment, and self-addition or subtraction.

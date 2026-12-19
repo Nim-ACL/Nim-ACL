@@ -2,7 +2,7 @@ when not declared ATCODER_FORMAL_POWER_SERIES:
   const ATCODER_FORMAL_POWER_SERIES* = 1
   
   import std/sequtils, std/strformat, std/options, std/macros, std/tables, std/algorithm
-  import atcoder/element_concepts
+  import atcoder/[element_concepts, modint]
 
   type FormalPowerSeries*[T:FieldElem] = seq[T]
   type Poly*[T:FieldElem] = FormalPowerSeries[T]
@@ -285,16 +285,39 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
     result.c *= T.init(a)
 
   # operators +=, -=, *=, mod=, -, /= {{{
-  proc `+=`*[T](self: var FormalPowerSeries[T], r:FormalPowerSeries[T]) =
+  proc updateDenseMod998(dst, src: ptr UncheckedArray[StaticModInt[998244353]];
+                         n: int; subtract: static bool) {.noinline.} =
+    type Mint = StaticModInt[998244353]
+    const modulus = 998244353'u32
+    for i in 0..<n:
+      let x = dst[i].val.uint32
+      let y = src[i].val.uint32
+      let z = (when subtract: x + modulus - y else: x + y)
+      let correction = modulus and (0'u32 - uint32(z >= modulus))
+      dst[i] = Mint.raw(z - correction)
+
+  template updateDenseFPS(self, r, T, subtract: untyped) =
     if r.len > self.len: self.setlen(r.len)
-    for i in 0..<r.len: self[i] += r[i]
+    when T is StaticModInt[998244353]:
+      # A seq is not a slice. Aliased valid seq operands start at the same
+      # coefficient, and both reads occur before writing that coefficient.
+      if r.len != 0:
+        let dst = cast[ptr UncheckedArray[T]](addr self[0])
+        let src = cast[ptr UncheckedArray[T]](unsafeAddr r[0])
+        updateDenseMod998(dst, src, r.len, subtract)
+    else:
+      for i in 0..<r.len:
+        when subtract: self[i] -= r[i]
+        else: self[i] += r[i]
+
+  proc `+=`*[T](self: var FormalPowerSeries[T], r:FormalPowerSeries[T]) =
+    updateDenseFPS(self, r, T, false)
   proc `+=`*[T](self: var FormalPowerSeries[T], r:T) =
     if self.len == 0: self.setlen(1)
     self[0] += r
   
   proc `-=`*[T](self: var FormalPowerSeries[T], r:FormalPowerSeries[T]) =
-    if r.len > self.len: self.setlen(r.len)
-    for i in 0..<r.len: self[i] -= r[i]
+    updateDenseFPS(self, r, T, true)
 #    self.shrink()
   proc `-=`*[T](self: var FormalPowerSeries[T], r:T) =
     if self.len == 0: self.setlen(1)
