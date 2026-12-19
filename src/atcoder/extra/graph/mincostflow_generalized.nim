@@ -187,7 +187,9 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
         redge_idx[i] = degree[e.dst]
         degree[e.dst].inc
         elist.add((e.src, MCFInternalEdge[Cap, Cost](dst: e.dst, rev: -1, cap:e.cap - e.flow, cost:e.cost)))
-        elist.add((e.dst, MCFInternalEdge[Cap, Cost](dst: e.src, rev: -1, cap:e.flow, cost: -e.cost)))
+        # A zero-capacity edge can never activate either residual direction.
+        let reverseCost = if e.cap == Cap(0): Cost(0) else: -e.cost
+        elist.add((e.dst, MCFInternalEdge[Cap, Cost](dst: e.src, rev: -1, cap:e.flow, cost: reverseCost)))
       var g = initCSR[MCFInternalEdge[Cap, Cost]](self.n, elist)
       for i in 0..<m:
         let e = self.edges[i]
