@@ -51,22 +51,22 @@ when not declared ATCODER_MINCOSTFLOW_LOWERBOUND_HPP:
 
   proc capacityFeasible[Cap, Cost](self: MinCostFlowLowerBound[Cap, Cost],
                                   source, sink: int): bool =
-    var graph = maxflow.initMaxFlow[Cap](self.V + 2)
+    var graph = initMaxFlow[Cap](self.V + 2)
     for edgeId in self.userEdges:
       let edge = self.flow.get_edge(edgeId)
-      maxflow.add_edge(graph, edge.src, edge.dst, edge.cap)
+      graph.add_edge(edge.src, edge.dst, edge.cap)
     var demand = Cap(0)
     for i, balance in self.in_cap:
       if balance > 0:
-        maxflow.add_edge(graph, self.X, i, balance)
+        graph.add_edge(self.X, i, balance)
         demand += balance
       elif balance < 0:
-        maxflow.add_edge(graph, i, self.Y, -balance)
+        graph.add_edge(i, self.Y, -balance)
     if source >= 0:
       # A feasible path decomposition never needs more than the total demand
       # through the artificial return edge.
-      maxflow.add_edge(graph, sink, source, demand)
-    maxflow.flow(graph, self.X, self.Y, demand) == demand
+      graph.add_edge(sink, source, demand)
+    graph.flow(self.X, self.Y, demand) == demand
 
   proc can_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost]): bool =
     ## Test the original circulation using only capacities and lower bounds.
