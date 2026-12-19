@@ -457,6 +457,8 @@ See the repository-root `LICENSE` (CC0) for Nim-ACL. The existing license text i
 
 - [geometry guide](./extra/geometry/geometry_guide.html)
 - [index](./extra/ja/index.html)
+- [batch inverse](./extra/math/batch_inverse.html)
+- [fixed base power](./extra/math/fixed_base_power.html)
 - [atcoder algorithm lectures coverage](./guide/atcoder_algorithm_lectures_coverage.html)
 - [atcoder level guide](./guide/atcoder_level_guide.html)
 - [flows](./guide/flows.html)

@@ -478,6 +478,8 @@ Nim-ACLのライセンスはリポジトリの `LICENSE`（CC0）を参照して
 
 - [geometry guide](./extra/geometry/geometry_guide.html)
 - [index](./extra/ja/index.html)
+- [batch inverse](./extra/math/batch_inverse.html)
+- [fixed base power](./extra/math/fixed_base_power.html)
 - [formal pwoer series](./extra/math/formal_pwoer_series.html)
 - [atcoder algorithm lectures coverage](./guide/atcoder_algorithm_lectures_coverage.html)
 - [atcoder level guide](./guide/atcoder_level_guide.html)
