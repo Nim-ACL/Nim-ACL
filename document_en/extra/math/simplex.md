@@ -22,11 +22,11 @@ doAssert answer.x == @[3.0]
 
 Use a rectangular A with at least one row. Match b to its rows and c to its columns. The tableau uses O(N(M+N)) space and runtime depends on the pivot count. The coefficient type needs arithmetic, `getEps` and `clone`. Calling with plain float64 requires the hooks shown above.
 
-This change resolves the missing import for a diagnostic helper. Existing numerical failures remain: Phase I can retain artificial variables on redundant or ill-conditioned constraints, and some boundary inputs return a false `OPTIMAL`. For those problems, verify feasibility and optimality independently before using the result. The example only verifies a simple, well-conditioned equality. Formal performance is unmeasured. [Release limitations](../../guide/development_status.html)
+The Phase I repair covers cases where a zero artificial basic variable caused a false `OPTIMAL` or incorrect unbounded status. Ill-conditioned cases can still be numerically undecidable; verify feasibility and optimality independently when needed. The example only verifies a simple, well-conditioned equality. Formal performance is unmeasured. [Release limitations](../../guide/development_status.html)
 
 ## Exactly zero rows
 
-For an input equality A x = b, an exactly zero coefficient row with a nonzero right-hand side is infeasible. This check excludes EPS-based near zeros, rows produced by tableau updates and inequalities without their slack variable. Existing Phase I, false OPTIMAL and numerical stability issues remain. Formal performance is unmeasured.
+For an input equality A x = b, an exactly zero coefficient row with a nonzero right-hand side is infeasible. This check excludes EPS-based near zeros, rows produced by tableau updates and inequalities without their slack variable. Other ill-conditioned cases are subject to the numerical limits described below. Formal performance is unmeasured.
 
 ```nim
 import atcoder/extra/math/simplex
@@ -42,4 +42,10 @@ for rhs in [1.0 / 35184372088832.0, -1.0 / 35184372088832.0]:
 
 The ratio test compares constraint rows with a positive pivot coefficient above the tolerance. It excludes the Phase II objective during Phase I and includes the last constraint during Phase II. Ratios within the tolerance are compared by their basic-variable indices. For example, minimizing `-x + y` with `0 ≤ x ≤ 1`, `0 ≤ y ≤ 5` and `-4y ≤ 3` gives `x = 1`, `y = 0` and objective `-1`.
 
-The use of a tolerance still limits guarantees near degeneracy. Existing problems with Phase I, artificial-variable removal, redundant constraints, false `OPTIMAL` and numerical stability remain. Formal performance is unmeasured.
+The use of a tolerance still limits guarantees near degeneracy. The Phase I repair below addresses the tested artificial-variable and redundant-row failures. Formal performance is unmeasured.
+
+### Phase I basis and numerical status
+
+Phase I uses artificial variables to find feasibility. Phase II restores the original objective on the retained constraints. When an artificial variable remains basic at zero, the solver pivots it out on a usable original nonbasic column, or removes an equality whose transformed original coefficients and right-hand side are exactly zero.
+
+For built-in floating-point types, an arithmetic uncertainty in the preliminary solver can trigger a restricted fallback. It may remove original equalities only after exact integer elimination certifies their dependence, including the right-hand side. Power-of-two row scaling preserves the input binary values. If exact conversion or the bounded elimination cannot complete, the fallback leaves UNKNOWN. For a recovered OPTIMAL result it also checks the original primal and objective residuals, reduced-system dual feasibility, and the primal-dual objective gap. These residual checks use scaled floating-point bounds. The proof of row dependence is exact for the input binary values, while the returned numerical optimum has the usual floating-point limitations. The fallback makes at most one retry, on a strictly smaller equality system. UNKNOWN means that the solver did not establish one of its other statuses. General inequality constraints require explicit slack variables. The tested coefficient paths include float32, float64 and exact rational coefficients with the required hooks. No external numerical library is required.

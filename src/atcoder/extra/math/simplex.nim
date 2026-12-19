@@ -5,7 +5,9 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
   import std/sequtils, std/math
   from std/strutils import join
   
-  proc twoStageSimplex*[T](A: seq[seq[T]], b, c:seq[T]):tuple[status:TwoStageSimplexResult, v:T ,x:seq[T]] =
+  proc solveSimplexTableau[T](A: seq[seq[T]], b, c: seq[T], finalBasis: var seq[int],
+      retainBasis: static[bool]): tuple[status: TwoStageSimplexResult, v: T, x: seq[T]] =
+    mixin getEps, clone
     var EPS = T.getEps()
     #if sizeof(T) == 16:
     #  EPS = T(1) / T(10^11)
@@ -51,20 +53,20 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
         echo a[i].join("\t")
 
     proc solve():TwoStageSimplexResult =
-      proc solve_sub(lastConstraint: int):TwoStageSimplexResult =
-        proc pivot(p, q:int) =
-          for j in 0 .. N:
-            for k in countdown(M, 0):
-              if j != p and k != q:
-                a[j][k] -= a[p][k] * a[j][q] / a[p][q]
-          for j in 0 .. N:
-            if j != p: a[j][q] = T(0)
-          for k in 0 .. M:
-            if k != q:
-              a[p][k] = a[p][k] / a[p][q]
-          a[p][q] = T(1)
-          s[p] = q
+      proc pivot(p, q:int) =
+        for j in 0 .. N:
+          for k in countdown(M, 0):
+            if j != p and k != q:
+              a[j][k] -= a[p][k] * a[j][q] / a[p][q]
+        for j in 0 .. N:
+          if j != p: a[j][q] = T(0)
+        for k in 0 .. M:
+          if k != q:
+            a[p][k] = a[p][k] / a[p][q]
+        a[p][q] = T(1)
+        s[p] = q
 
+      proc solve_sub(lastConstraint: int):TwoStageSimplexResult =
         var p, q: int
         while true:
           q = 0
@@ -86,9 +88,40 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
 
       M += N
       N += 1
-      discard solve_sub(N - 1) # Exclude the Phase II objective from the ratio test.
+      let phaseI = solve_sub(N - 1) # Exclude the Phase II objective from the ratio test.
+      if phaseI != OPTIMAL: return UNKNOWN
       if -a[0][M] > EPS: return NOSOLUTION
-      N -= 1; M -= N
+      let realColumns = M - (N - 1)
+      var basic = newSeq[bool](realColumns)
+      for i in 1..<N:
+        if s[i] < realColumns: basic[s[i]] = true
+      var redundant: seq[int]
+      for i in 1..<N:
+        if s[i] < realColumns: continue
+        # A positive artificial variable would make the original point infeasible.
+        # With a zero right-hand side, either pivot sign preserves feasibility.
+        if a[i][M] != T(0): return UNKNOWN
+        var column = -1
+        var exactZero = true
+        for j in 0..<realColumns:
+          let value = a[i][j]
+          exactZero = exactZero and value == T(0)
+          if column < 0 and not basic[j] and (value > EPS or value < -EPS):
+            column = j
+        if column >= 0:
+          pivot(i,column)
+          basic[column] = true
+        elif exactZero:
+          redundant.add(i)
+        else:
+          # A small nonzero floating row is not an exact redundant equality.
+          return UNKNOWN
+      for k in countdown(redundant.high,0):
+        let i = redundant[k]
+        a.delete(i)
+        s.delete(i)
+      N -= redundant.len + 1
+      M = realColumns
       swap a[0], a[^1]
       discard a.pop() # modify table
       for i in 0 .. N:
@@ -114,3 +147,151 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
         return -a[0][M]
       result.v = solution()
       result.x = x
+      when retainBasis:
+        finalBasis = s[1 .. N]
+
+  const simplexRankLimit = 1'i64 shl 30
+
+  proc exactSimplexRow[T: SomeFloat](row: openArray[T], rhs: T,
+                                    integers: var seq[int64]): bool =
+    var scale = abs(rhs)
+    for value in row:
+      if classify(value) in {fcNan, fcInf, fcNegInf}: return false
+      scale = max(scale, abs(value))
+    if classify(rhs) in {fcNan, fcInf, fcNegInf}: return false
+    let largestExponent = frexp(scale).exp
+    integers = newSeq[int64](row.len + 1)
+    for j in 0..row.len:
+      let value = if j == row.len: rhs else: row[j]
+      if value == T(0): continue
+      let (fraction, exponent) = frexp(value)
+      let bits = exponent - largestExponent + 24
+      if bits <= 0: return false
+      let scaled = float64(fraction) * float64(1'u64 shl bits)
+      if floor(scaled) != scaled: return false
+      integers[j] = int64(scaled)
+    true
+
+  proc simplexIndependentRows[T: SomeFloat](A: seq[seq[T]], b: seq[T],
+                                             keep: var seq[int]): bool =
+    var basis: seq[seq[int64]]
+    var pivots: seq[int]
+    for i, coefficients in A:
+      var row: seq[int64]
+      if not exactSimplexRow(coefficients, b[i], row): return false
+      for k, pivot in pivots:
+        let factor = row[pivot]
+        if factor == 0: continue
+        let diagonal = basis[k][pivot]
+        let divisor = gcd(abs(factor), abs(diagonal))
+        let left = diagonal div divisor
+        let right = factor div divisor
+        var common = 0'i64
+        for j in 0..<row.len:
+          # Every multiplicand is bounded by simplexRankLimit.
+          row[j] = row[j] * left - basis[k][j] * right
+          common = gcd(common, abs(row[j]))
+        if common > 1:
+          for entry in row.mitems: entry = entry div common
+        for entry in row:
+          if abs(entry) > simplexRankLimit: return false
+      var pivot = 0
+      while pivot < row.len and row[pivot] == 0: inc pivot
+      if pivot == row.high: return false # inconsistent augmented equality
+      if pivot == row.len: continue     # exactly in the span of retained rows
+      keep.add(i)
+      pivots.add(pivot)
+      basis.add(row)
+    keep.len > 0 and keep.len < A.len
+
+  template simplexUnitRoundoff(T: typedesc): float64 =
+    when T is float32: 1.1920928955078125e-7
+    else: 2.220446049250313e-16
+
+  proc simplexDualResiduals[T: SomeFloat](A: seq[seq[T]], b, c: seq[T],
+                                           basis: seq[int], objective: T): bool =
+    let n = A.len
+    if basis.len != n: return false
+    var table = newSeqWith(n, newSeq[float64](n + 1))
+    for i, column in basis:
+      if column notin 0..<c.len: return false
+      for row in 0..<n:
+        table[i][row] = float64(A[row][column])
+      table[i][n] = float64(c[column])
+    for j in 0..<n:
+      var pivot = j
+      for i in j+1..<n:
+        if abs(table[i][j]) > abs(table[pivot][j]): pivot = i
+      swap(table[j], table[pivot])
+      let divisor = table[j][j]
+      if divisor == 0.0 or classify(divisor) in {fcNan, fcInf, fcNegInf}: return false
+      for k in j..n:
+        table[j][k] /= divisor
+      for i in 0..<n:
+        if i == j: continue
+        let factor = table[i][j]
+        for k in j..n:
+          table[i][k] -= factor * table[j][k]
+
+    let tolerance = 16.0 * simplexUnitRoundoff(T) * float64(n + 1)
+    for j in 0..c.len:
+      let expected = if j == c.len: float64(objective) else: float64(c[j])
+      var actual = 0.0
+      var magnitude = abs(expected)
+      for i in 0..<n:
+        let coefficient = if j == c.len: b[i] else: A[i][j]
+        let term = table[i][n] * float64(coefficient)
+        actual += term
+        magnitude += abs(term)
+      if classify(magnitude) in {fcNan, fcInf, fcNegInf}: return false
+      if j == c.len:
+        if not (abs(actual - expected) <= tolerance * magnitude): return false
+      elif not (actual - expected <= tolerance * magnitude):
+        return false
+    true
+
+  proc simplexOriginalResiduals[T: SomeFloat](A: seq[seq[T]], b, c, x: seq[T],
+                                               objective: T): bool =
+    if x.len != c.len: return false
+    let eps = simplexUnitRoundoff(T)
+    for value in x:
+      if classify(value) in {fcNan, fcInf, fcNegInf} or value < T(0): return false
+    for i in 0..A.len:
+      let coefficients = if i == A.len: c else: A[i]
+      let expected = if i == A.len: objective else: b[i]
+      var
+        actual = 0.0
+        magnitude = abs(float64(expected))
+      for j, coefficient in coefficients:
+        let term = float64(coefficient) * float64(x[j])
+        actual += term
+        magnitude += abs(term)
+      if classify(magnitude) in {fcNan, fcInf, fcNegInf} or
+          not (abs(actual - float64(expected)) <= 16.0 * eps * float64(x.len + 1) * magnitude):
+        return false
+    true
+
+  proc twoStageSimplex*[T](A: seq[seq[T]], b, c: seq[T]):
+      tuple[status: TwoStageSimplexResult, v: T, x: seq[T]] =
+    mixin getEps, clone
+    var basis: seq[int]
+    result = solveSimplexTableau(A, b, c, basis, false)
+    when T is SomeFloat:
+      if result.status != UNKNOWN: return
+      var keep: seq[int]
+      if not simplexIndependentRows(A, b, keep): return
+      var reducedA = newSeqOfCap[seq[T]](keep.len)
+      var reducedB = newSeqOfCap[T](keep.len)
+      for i in keep:
+        reducedA.add(A[i])
+        reducedB.add(b[i])
+      let candidate = solveSimplexTableau(reducedA, reducedB, c, basis, true)
+      case candidate.status
+      of OPTIMAL:
+        if simplexOriginalResiduals(A, b, c, candidate.x, candidate.v) and
+            simplexDualResiduals(reducedA, reducedB, c, basis, candidate.v):
+          result = candidate
+      of NOSOLUTION, UNBOUNDED:
+        result = candidate
+      of UNKNOWN:
+        discard
