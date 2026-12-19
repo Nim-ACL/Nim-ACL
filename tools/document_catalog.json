@@ -1452,7 +1452,7 @@
         "Minimum-cost flow with edge lower bounds",
         "Mincostflow Lowerbound"
       ],
-      "source_sha256": "03951f82865a328f98dd5826850ec2d6458f3577bea9b05e261a0473ee32f50f",
+      "source_sha256": "65a0919c38d511802c5281ffd0cdaf37e6e5dc1b62d66ead95e446ceb81a8f9f",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
@@ -4950,7 +4950,7 @@
         "区分線形な凸関数を分割・結合して管理する",
         "Split and merge piecewise-linear convex functions"
       ],
-      "source_sha256": "7bb4c95b980d0f9f4c592873a163ceed5939d4b86fbd1392865ed81281d7f30c",
+      "source_sha256": "72ef59d29aaee261e8a3e580b562633e23eb9cf8f81edcafe51cd332de628233",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
