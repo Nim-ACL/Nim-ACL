@@ -31,7 +31,12 @@ nim cpp -d:release --opt:speed combined.nim
 This checks a local candidate. `--preview` does not mean that the source was
 publicly released. Bundle/embed compilation also requires Python. The existing
 README and Expander reference describe modes, provenance and content checks.
-The Expander implementation is unchanged in this phase.
+To check the AtCoder submission limit, add `--atcoder-size-check` to the
+Expander command. It reports the final UTF-8 byte count, percentage and
+remaining bytes on standard error. The limit is 524,288 bytes. If the
+generated source exceeds it, the command exits with status 2 before replacing
+the output. Chain a clipboard step with `&&` so it only runs after generation
+succeeds. General-purpose expansion uses its usual behavior without this flag.
 
 See [version scope](version_compatibility.html), [AtCoder practice2](https://atcoder.jp/contests/practice2?lang=en)
 and [Library Checker coverage](library_checker_coverage.html). Local verification
