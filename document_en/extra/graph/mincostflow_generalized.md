@@ -25,6 +25,8 @@ Create a graph with `initMCFGraph[Cap, Cost, Mode](n)` and add edges with `add_e
 
 Both `flow` and `slope` modify the residual flow. For a separate query, start from a fresh graph or clear its flow with `reset()`. Distances, potentials and cost products must fit the chosen integer types. Residual storage takes O(V+E) space. Running time depends on the number of shortest augmenting paths. The DAG and GENERAL initialization costs are O(V+E) and O(VE), respectively.
 
+Edges with zero capacity and zero stored flow create no usable residual edge. Constructing their residual representation does not require the negation of their cost. A nonzero residual capacity still requires representable reverse costs. A later capacity update rebuilds the residual graph from the original edge cost. In the lower-bound wrapper, zero additional capacity can coexist with positive fixed flow. Fixed lower-bound cost accounting is a separate issue.
+
 ### Current slope limitation
 
 If the first marginal cost is −1, the current implementation drops the origin `(0, 0)`. In the DAG consisting of a single edge of capacity 1 and cost −1, `slope(0, 1, 1)` returns only the point `(1, -1)`. If you only need the total flow and cost, use `flow`.
