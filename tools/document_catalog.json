@@ -6234,7 +6234,7 @@
         "剰余を自動で取る整数型で四則演算を行う",
         "Arithmetic with static or dynamic moduli"
       ],
-      "source_sha256": "217e5cf3b90c427fb4ec239a871125d8fc2d8b02a7a547842b4740f4d0dc535a",
+      "source_sha256": "5074d3cf6165c39133be81c231d6e74366e29a12082d4f1be2ae31cbecc31667",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {

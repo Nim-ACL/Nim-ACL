@@ -79,17 +79,7 @@ when not declared ATCODER_MODINT_HPP:
 #    ModInt[M](v.uint32)
   proc raw*[T:ModInt](t:typedesc[T], v:SomeInteger):auto = T(a:v)
 
-  proc inv*[T:ModInt](v:T):T {.inline.} =
-    var
-      a = v.a.int
-      b = T.mod
-      u = 1
-      v = 0
-    while b > 0:
-      let t = a div b
-      a -= t * b;swap(a, b)
-      u -= t * v;swap(u, v)
-    return T.init(u)
+  proc inv*[T:ModInt](v:T):T {.inline.}
 
 
   proc `-`*[T:ModInt](m: T): T {.inline.} =
@@ -154,7 +144,24 @@ when not declared ATCODER_MODINT_HPP:
   proc `--`*(m: var ModInt):ModInt {.inline discardable.} = m.dec
 
   generatePow(ModInt)
-  
+
+  proc inv*[T:ModInt](v:T):T {.inline.} =
+    when defined(linux) and defined(amd64) and defined(gcc) and
+        (T is StaticModInt[998244353] or T is StaticModInt[1000000007]):
+      # The existing inverse maps zero to zero for these two moduli.
+      v.pow(T.mod - 2)
+    else:
+      var
+        a = v.a.int
+        b = T.mod
+        u = 1
+        v = 0
+      while b > 0:
+        let t = a div b
+        a -= t * b;swap(a, b)
+        u -= t * v;swap(u, v)
+      return T.init(u)
+
   # TODO: intのところはSomeIntegerに拡張したいがそうするとSystem.nimのuintのconverterとバッティングする。。。
   template useStaticModint*(name, M) =
     generateConverter(name, int, StaticModInt[M])
