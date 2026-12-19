@@ -1,6 +1,6 @@
 when not declared ATCODER_NTT_QUADRATIC_FIELD_HPP:
   const ATCODER_NTT_QUADRATIC_FIELD_HPP* = 1
-  import atcoder/element_concepts
+  import atcoder/[element_concepts, internal_math, modint]
   import atcoder/convolution
   import atcoder/extra/math/quadratic_field
   import atcoder/internal_bit
@@ -52,9 +52,15 @@ when not declared ATCODER_NTT_QUADRATIC_FIELD_HPP:
       a[i] *= b[i]
   proc multiply_fft*[T:QF](a, b:seq[T]):seq[T] =
     if a.len == 0 or b.len == 0: return
-    let
-      (n, m) = (a.len, b.len)
-      z = 1 shl ceil_pow2(n + m - 1)
+    let (n, m) = (a.len, b.len)
+    if n > high(int) - (m - 1):
+      raise newException(ValueError, "quadratic convolution length is not representable")
+    let needed = n + (m - 1)
+    type Mint = T.T
+    let maxLength = 1 shl bsf(Mint.mod - 1)
+    if needed > maxLength:
+      raise newException(ValueError, "quadratic direct NTT capacity exceeded")
+    let z = 1 shl ceil_pow2(needed)
     var paddedA = newSeq[T](z)
     var paddedB = newSeq[T](z)
     for i in 0..<n: paddedA[i] = a[i]
@@ -65,7 +71,7 @@ when not declared ATCODER_NTT_QUADRATIC_FIELD_HPP:
     for i in 0 ..< a0.len:
       a0[i] *= b0[i]
     result = a0.ifft(T)
-    result.setLen(n + m - 1)
+    result.setLen(needed)
     let iz = T.init(z).inv()
     for i in 0 ..< result.len: result[i] *= iz
   proc multiply_naive*[T:QF](a, b:seq[T]):seq[T] =
@@ -76,7 +82,18 @@ when not declared ATCODER_NTT_QUADRATIC_FIELD_HPP:
         result[i + j] += a[i] * b[j]
   proc multiply*[T:QF](a, b:seq[T]):seq[T] =
     if min(a.len, b.len) <= 60: return multiply_naive(a, b)
-    else: multiply_fft(a, b)
+    type Mint = T.T
+    when Mint is ModInt:
+      when Mint is StaticModInt:
+        const supportsDirect = is_prime_constexpr(Mint.mod) and bsf(Mint.mod - 1) >= 2
+      else:
+        const supportsDirect = false
+      when not supportsDirect:
+        raise newException(ValueError, "quadratic direct NTT requires a supported static prime; select a split provider")
+      else:
+        return multiply_fft(a, b)
+    else:
+      return multiply_fft(a, b)
 
   proc inplace_fft_doubling*[T:QF](a:var seq[T]) =
     let M = a.len
