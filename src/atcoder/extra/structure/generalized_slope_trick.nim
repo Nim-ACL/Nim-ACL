@@ -1,6 +1,7 @@
 when not declared ATCODER_GENERALIZED_SLOPE_TRICK:
   const ATCODER_GENERALIZED_SLOPE_TRICK* = 1
   import atcoder/extra/structure/splay_tree
+  import atcoder/extra/numeric/int128
 
   proc split_lower_bound*[T:SomeSplayTree](self:T, t:T.Node, key:T.D):(T.Node, T.Node) =
     if t == self.leaf: return (self.leaf, self.leaf)
@@ -158,19 +159,36 @@ when not declared ATCODER_GENERALIZED_SLOPE_TRICK:
   # return f(x) L, R を破壊する
   proc get*[ST:GeneralizedSlopeTrick](self: var ST, x:ST.T):ST.T =
     type T = ST.T
-    result = self.min_f
-    block:
-      var (l, r) = self.st.split_lower_bound(self.L, x)
-      if r != self.st.leaf:
-        result += r.sum
-        result -= x * T(self.st.count(r))
-      self.L = self.st.merge(l, r)
-    block:
-      var (l, r) = self.st.split_lower_bound(self.R, x);
-      if l != self.st.leaf:
-        result += x * T(self.st.count(l))
-        result -= l.sum
-      self.R = self.st.merge(l, r)
+    when T is SomeSignedInt:
+      var value = toInt128(self.min_f)
+      let point = toInt128(x)
+      block:
+        let (l, r) = self.st.split_lower_bound(self.L, x)
+        if r != self.st.leaf:
+          value += toInt128(r.sum) - point * toInt128(self.st.count(r))
+        self.L = self.st.merge(l, r)
+      block:
+        let (l, r) = self.st.split_lower_bound(self.R, x)
+        if l != self.st.leaf:
+          value += point * toInt128(self.st.count(l)) - toInt128(l.sum)
+        self.R = self.st.merge(l, r)
+      if value < toInt128(T.low) or value > toInt128(T.high):
+        raise newException(OverflowDefect, "slope value is out of range")
+      result = T(cast[int64](value.low64))
+    else:
+      result = self.min_f
+      block:
+        var (l, r) = self.st.split_lower_bound(self.L, x)
+        if r != self.st.leaf:
+          result += r.sum
+          result -= x * T(self.st.count(r))
+        self.L = self.st.merge(l, r)
+      block:
+        var (l, r) = self.st.split_lower_bound(self.R, x);
+        if l != self.st.leaf:
+          result += x * T(self.st.count(l))
+          result -= l.sum
+        self.R = self.st.merge(l, r)
 
   # f(x) += g(x)
   proc merge*[ST:GeneralizedSlopeTrick](self: var ST, g:var ST) =

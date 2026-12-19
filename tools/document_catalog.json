@@ -4950,7 +4950,7 @@
         "区分線形な凸関数を分割・結合して管理する",
         "Split and merge piecewise-linear convex functions"
       ],
-      "source_sha256": "3b39ab1bd56ae4d8dcab866d50228209d4111bdb0cf2044b539f0298bcb67123",
+      "source_sha256": "72ef59d29aaee261e8a3e580b562633e23eb9cf8f81edcafe51cd332de628233",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
