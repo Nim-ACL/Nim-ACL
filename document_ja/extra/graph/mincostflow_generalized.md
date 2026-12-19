@@ -47,3 +47,5 @@ doAssert g.flow(0, 1) == (3, 6)
 g.reset()
 doAssert g.get_edge(id).flow == 0
 ```
+
+到達可能性は距離とは別に保持するため、Cost.highも有限距離になり得ます。被約距離や総費用の整数幅条件は維持します。距離型を超える経路にしか到達できない場合は、未到達と区別してOverflowDefectを報告します。
