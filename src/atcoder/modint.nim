@@ -77,7 +77,7 @@ when not declared ATCODER_MODINT_HPP:
 
 #  proc initModIntRaw*(v: SomeInteger; M: static[int] = 1_000_000_007): auto {.inline.} =
 #    ModInt[M](v.uint32)
-  proc raw*[T:ModInt](t:typedesc[T], v:SomeInteger):auto = T(a:v)
+  proc raw*[T:ModInt](t:typedesc[T], v:SomeInteger):auto {.inline.} = T(a:v)
 
   proc inv*[T:ModInt](v:T):T {.inline.}
 

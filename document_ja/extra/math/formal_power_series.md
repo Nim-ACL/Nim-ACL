@@ -74,3 +74,5 @@ doAssert f == @[Mint.init(2), Mint.init(-1)]
 ```
 
 例は `atcoder/modint` と `atcoder/extra/math/formal_power_series` をimportし、`type Mint = modint998244353` を定義して使います。正式性能と実ジャッジは未確認です。
+
+法998244353の標準静的Modintでは、密な係数列の加減算を内部で連続ループ処理します。係数列は従来どおり最大の入力長まで保持します。自己加減算、再代入、空の係数列も既存の演算で扱えます。

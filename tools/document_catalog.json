@@ -2385,7 +2385,7 @@
         "形式的べき級数ライブラリ",
         "Formal Power Series"
       ],
-      "source_sha256": "b93e2eb39319d402db0dc3910b181b7f22f12a7541f713e4f25a0098d2a1f31a",
+      "source_sha256": "d54ef74dee899dea04cd4b1fa7db9d8f24afa113dccaa661c151e1c39b90699c",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "FPS",
       "abbreviations": [
@@ -6234,7 +6234,7 @@
         "剰余を自動で取る整数型で四則演算を行う",
         "Arithmetic with static or dynamic moduli"
       ],
-      "source_sha256": "5074d3cf6165c39133be81c231d6e74366e29a12082d4f1be2ae31cbecc31667",
+      "source_sha256": "90fd7683e1b9e99337ec6e4bca6e18fff23be1e625e8688303e86a0d3328a3fb",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {
