@@ -259,7 +259,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="legacy-reference-anchor" id="_2" aria-hidden="true"></span>
 <span class="legacy-reference-anchor" id="_3" aria-hidden="true"></span>
 <h1 id="generalized-slope-trick">凸区分線形関数の管理（Generalized Slope Trick）</h1>
-<p>折れ曲がり点をsplay treeで保持する旧実装です。絶対値や片側の傾きを加え、横方向の移動や区間最小化を行う設計です。現行の <code>SplayTreeNode</code> と型引数が合わず、Nim 1.6.20／2.2.4／2.2.10でこのモジュールのコンパイルに失敗します。</p>
+<p>折れ曲がり点をsplay treeで保持する旧実装です。絶対値や片側の傾きを加え、横方向の移動や区間最小化を行う設計です。Slope Trick側で旧型引数を現行のSplayに合わせました。Nim 1.6.20／2.2.4／2.2.10で対象の照会回帰に通過しています。</p>
 <span class="legacy-reference-anchor" id="import" aria-hidden="true"></span>
 <h2 id="_1">現行の使い方</h2>
 <p>最小値と最小化区間を求めるなら、2つのヒープを使う <a href="slope_trick.html">Slope Trick</a> を利用できます。次の例では |x−2|+|x−6| を表します。</p>
@@ -272,6 +272,8 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">minimum</span><span class="tok-operator">.</span><span class="tok-identifier">lx</span> <span class="tok-operator">==</span> <span class="tok-number">2</span> <span class="tok-keyword">and</span> <span class="tok-identifier">minimum</span><span class="tok-operator">.</span><span class="tok-identifier">rx</span> <span class="tok-operator">==</span> <span class="tok-number">6</span>
 </code></pre>
 <p><code>add_abs</code> は1回 O(log n)、<code>query</code> は O(1) です。n は保持する折れ曲がり点の数で、整数型の範囲内で費用と座標を扱ってください。旧実装の <code>get</code>・<code>merge</code> を置き換える場合は、挙動や計算量を個別に確認してください。</p>
+<h3 id="get">getの演算範囲</h3>
+<p>符号付き整数のgetでは、最小値、選択した部分木和、照会座標と折れ点重みの積を広い型で合成します。返り値は元の符号付き型です。最終値がその範囲外ならOverflowDefectを返します。同じ座標への繰り返しの追加は整数重みを表せます。getは従来どおり内部splayノードを再配置することがあります。更新中および照会の木の再配置中も、部分木和と遅延シフトは従来の型に収まる必要があります。すでにあふれた保持値を照会で復元することはできません。非空木のmerge、とくに共有ノードのある入力は引き続き未検証です。各部分木の照会にかかる演算は定数個で、木の操作は維持しています。</p>
   </main>
 </body>
 </html>
