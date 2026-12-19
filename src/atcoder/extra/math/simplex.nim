@@ -2,7 +2,7 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
   const ATCODER_EXTRA_MATH_SIMPLEX_HPP* = 1
   type TwoStageSimplexResult* = enum
     OPTIMAL, UNBOUNDED, NOSOLUTION, UNKNOWN
-  import std/sequtils, std/math
+  import std/sequtils, std/math, std/tables
   from std/strutils import join
   
   proc solveSimplexTableau[T](A: seq[seq[T]], b, c: seq[T], finalBasis: var seq[int],
@@ -212,6 +212,34 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
       basis.add(row)
     keep.len > 0 and keep.len < A.len
 
+  proc simplexDyadicDuplicates[T: SomeFloat](A: seq[seq[T]],
+      b: seq[T], keep: var seq[int]): bool =
+    # An exact row signature, up to a sign and power-of-two factor.
+    # Keeping exponents separate avoids underflow or rounded rescaling.
+    type Term = tuple[fraction: T, exponent: int]
+    var seen = initTable[seq[Term], bool]()
+    keep.setLen(0)
+    for i, row in A:
+      var terms = newSeq[Term](row.len + 1)
+      var referenceExponent = 0
+      var negate = false
+      var hasNonzero = false
+      for j in 0..row.len:
+        let value = if j == row.len: b[i] else: row[j]
+        if classify(value) in {fcNan, fcInf, fcNegInf}: return false
+        if value == T(0): continue
+        let (fraction, exponent) = frexp(value)
+        if not hasNonzero:
+          referenceExponent = exponent
+          negate = fraction < T(0)
+          hasNonzero = true
+        let orientedFraction = if negate: -fraction else: fraction
+        terms[j] = (orientedFraction, exponent - referenceExponent)
+      if hasNonzero and not seen.hasKey(terms):
+        seen[terms] = true
+        keep.add(i)
+    keep.len > 0 and keep.len < A.len
+
   template simplexUnitRoundoff(T: typedesc): float64 =
     when T is float32: 1.1920928955078125e-7
     else: 2.220446049250313e-16
@@ -287,7 +315,8 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
     when T is SomeFloat:
       if result.status != UNKNOWN: return
       var keep: seq[int]
-      if not simplexIndependentRows(A, b, keep): return
+      if not simplexIndependentRows(A, b, keep) and
+          not simplexDyadicDuplicates(A, b, keep): return
       var reducedA = newSeqOfCap[seq[T]](keep.len)
       var reducedB = newSeqOfCap[T](keep.len)
       for i in keep:
