@@ -126,6 +126,7 @@
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">f</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>例は <code>atcoder/modint</code> と <code>atcoder/extra/math/formal_power_series</code> をimportし、<code>type Mint = modint998244353</code> を定義して使います。正式性能と実ジャッジは未確認です。</p>
+<p>法998244353の標準静的Modintでは、密な係数列の加減算を内部で連続ループ処理します。係数列は従来どおり最大の入力長まで保持します。自己加減算、再代入、空の係数列も既存の演算で扱えます。</p>
   </main>
 </body>
 </html>

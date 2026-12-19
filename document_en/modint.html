@@ -394,6 +394,9 @@ assert mint.mod == 11 and a.mod == 11
 # mint(x) と書くとmodを取る操作が発生します((x % mod + mod) % modをmodintに代入します)
 # mint::raw(x) はxをmodを取らずに代入するので高速です(もちろんxが[0, mod)であることを利用者が保証しないといけません)
 assert mint.raw(3&#x27;u32) == 3</div>
+
+<h3 id="implementation-for-static-prime-moduli">Implementation for static prime moduli</h3>
+<p>Linux x86-64 builds using GCC use a fixed-exponent Fermat power for static ModInt with modulus 998244353 or 1000000007. The type determines the modulus at compile time. The existing contracts for <code>inv</code> and division are preserved, including the legacy result of zero for a zero argument under these two moduli. Other builds, other moduli, and dynamic ModInt use the existing extended Euclidean path.</p>
   </main>
 </body>
 </html>

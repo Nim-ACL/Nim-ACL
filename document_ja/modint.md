@@ -119,3 +119,7 @@ doAssert x.estimateRational(10) == "-2/3"
 ## @{keyword.examples}
 
 @{example.modint_usage}
+
+### 静的素数法の逆元の実装
+
+Linux x86-64のGCC構成では、法998244353と1000000007の静的ModIntに固定指数のFermat法を使います。法は型から確定し、実行時に素数判定を行いません。公開する `inv` と除算の契約は同じです。この2法の零元に対する従来の返り値0も維持します。その他の構成、他の法、動的ModIntは既存の拡張Euclid経路を使用します。

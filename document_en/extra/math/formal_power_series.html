@@ -128,6 +128,7 @@
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">f</span> <span class="tok-operator">==</span> <span class="tok-operator">@</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-number">2</span><span class="tok-punctuation">)</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-operator">.</span><span class="tok-identifier">init</span><span class="tok-punctuation">(</span><span class="tok-operator">-</span><span class="tok-number">1</span><span class="tok-punctuation">)</span><span class="tok-punctuation">]</span>
 </code></pre>
 <p>The example assumes <code>type Mint = modint998244353</code> and imports <code>atcoder/modint</code> and <code>atcoder/extra/math/formal_power_series</code>. Formal timing and online judge behavior remain unmeasured.</p>
+<p>Dense addition and subtraction use a contiguous coefficient loop for the standard static ModInt modulo 998244353. The result preserves the longer input length. The usual operators continue to support empty inputs, self-assignment, and self-addition or subtraction.</p>
   </main>
 </body>
 </html>

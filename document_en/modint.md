@@ -119,3 +119,7 @@ doAssert x.estimateRational(10) == "-2/3"
 ## @{keyword.examples}
 
 @{example.modint_usage}
+
+### Implementation for static prime moduli
+
+Linux x86-64 builds using GCC use a fixed-exponent Fermat power for static ModInt with modulus 998244353 or 1000000007. The type determines the modulus at compile time. The existing contracts for `inv` and division are preserved, including the legacy result of zero for a zero argument under these two moduli. Other builds, other moduli, and dynamic ModInt use the existing extended Euclidean path.
