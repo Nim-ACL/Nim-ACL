@@ -12,6 +12,8 @@ Reference for the released v0.5.3. Unavailable entries link to alternatives in t
 
 Find an algorithm by the problem it solves or the operations it supports. Open its name for examples and requirements.
 
+[Bounded fixed-base powers](./extra/math/fixed_base_power.html)
+
 <details id="catalog-quicklinks" class="catalog-quicklinks" open>
 <summary>Standard APIs and recent improvements</summary>
 <h3 id="start-with-the-standard-apis">Start with the standard APIs</h3>
