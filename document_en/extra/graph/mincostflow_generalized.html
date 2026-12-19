@@ -291,6 +291,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">reset</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">get_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">id</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
 </code></pre>
+<p>Reachability is tracked separately from the stored distance, so Cost.high can be finite. The reduced distances and objective arithmetic must still fit the declared types. At the existing overflow boundary, a reachable residual path beyond the distance type is reported as OverflowDefect instead of being confused with unreachability.</p>
   </main>
 </body>
 </html>

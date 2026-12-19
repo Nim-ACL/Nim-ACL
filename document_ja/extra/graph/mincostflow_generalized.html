@@ -292,6 +292,7 @@ pre.nim-line-numbers .code-line::before {
 <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">reset</span><span class="tok-punctuation">(</span><span class="tok-punctuation">)</span>
 <span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span><span class="tok-operator">.</span><span class="tok-identifier">get_edge</span><span class="tok-punctuation">(</span><span class="tok-identifier">id</span><span class="tok-punctuation">)</span><span class="tok-operator">.</span><span class="tok-identifier">flow</span> <span class="tok-operator">==</span> <span class="tok-number">0</span>
 </code></pre>
+<p>到達可能性は距離とは別に保持するため、Cost.highも有限距離になり得ます。被約距離や総費用の整数幅条件は維持します。距離型を超える経路にしか到達できない場合は、未到達と区別してOverflowDefectを報告します。</p>
   </main>
 </body>
 </html>
