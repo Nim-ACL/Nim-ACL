@@ -1953,7 +1953,7 @@
         "Evaluate polynomials on geometric progressions",
         "Chirp Z"
       ],
-      "source_sha256": "f0e13f043442d9e2a114426de7b8caa2f647ec54f8adc0a4d3fb748a6e81f7cb",
+      "source_sha256": "a3d875465e4433d470f078ff3c1feb9aa57007f5ec0b4779c92250feb763d31a",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "Chirp Z",
       "name_style": "secondary"
@@ -2813,7 +2813,7 @@
         "二次拡大係数の数論変換",
         "NTT for Quadratic Extensions"
       ],
-      "source_sha256": "99a6cbba2de168b76fe169e37682b104ad8e913b7907ca7abb770cb7f4313dcf",
+      "source_sha256": "073ab80c49f9e3039029fb7326eec627af835a246884e53f024e476be8971c31",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately.",
       "algorithm": "NTT",
       "name_style": "inline"
