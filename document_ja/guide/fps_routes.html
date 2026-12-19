@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>形式的冪級数の使い分け</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">本文へ移動</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_en/index.html" lang="en">English</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="_1">形式的冪級数の使い分け</h1>
+<p>係数は次数の昇順で並べます。公開済みのseq形式では [1,2,3] は 1+2x+3x² です。末尾に格納した零も列長に含まれるため、精度を指定するAPIでは意味を確認してください。</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">やりたいこと</th>
+<th role="columnheader" scope="col">importと利用例</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="やりたいこと" role="cell">公開済みの構築と切り詰め</td>
+<td data-label="importと利用例" role="cell">atcoder/modint、atcoder/extra/math/formal_power_series。type F = FormalPowerSeries[Mint] として F.init(@[1,2,3]) で構築し、f.pre(n) で先頭 n 係数を取ります。</td>
+</tr>
+<tr role="row">
+<td data-label="やりたいこと" role="cell">通常の高速積</td>
+<td data-label="importと利用例" role="cell">atcoder/extra/math/ntt もimportして f*g。既定providerは係数型に応じて選ばれます。</td>
+</tr>
+<tr role="row">
+<td data-label="やりたいこと" role="cell">多数の多項式を平衡に掛ける</td>
+<td data-label="importと利用例" role="cell">atcoder/extra/other/fold_operators もimportし、polys.allProd() または乗算を渡した foldAssociative を使います。積の順序を維持して集約します。</td>
+</tr>
+<tr role="row">
+<td data-label="やりたいこと" role="cell">QF係数</td>
+<td data-label="importと利用例" role="cell">atcoder/extra/math/quadratic_field、fps_quadratic。type Q = Mint{5}、Q.init(1,1) などで係数を作り、公開済み分解積には multiplyQuadraticSplit(f,g) を使います。逆数で必要なノルムの単元性は別条件です。</td>
+</tr>
+<tr role="row">
+<td data-label="やりたいこと" role="cell">Matrix[FPS]</td>
+<td data-label="importと利用例" role="cell"><a href="../extra/math/matrix_fps_walks.html">二進列の完全例</a> は通常のFPSを行列係数にし、積ごとに打ち切り、A.pow(k,v) で列ベクトルへ作用させます。</td>
+</tr>
+<tr role="row">
+<td data-label="やりたいこと" role="cell">多項式評価</td>
+<td data-label="importと利用例" role="cell">atcoder/extra/math/polynomial の polynomial.eval(f,x)。次数D、任意のM点では繰り返し評価にO((D+1)M)。A、A·W、A·W²のような点ではchirp_zをimportし、対応providerと非零公比の単元性を高速経路で満たします。</td>
+</tr>
+</tbody>
+</table>
+<p>QF係数の代数と、その多項式を掛ける方式を区別します。<a href="https://atcoder.jp/contests/abc381/tasks/abc381_g" target="_blank" rel="noopener">ABC381 G</a>は、Binetの公式で二次拡大の係数を用い、一次式の積を作り、幾何点で評価する実用例です。環の条件と変換容量を確認して高速経路を選びます。公開APIだけで実行する例はexamples/math/fps_routes.nimです。 <a href="https://atcoder.jp/contests/abc381/editorial/11416" target="_blank" rel="noopener">ABC381 G公式解説</a></p>
+<p>モジュール間のFPS・多項式の別名で型推論が合わない場合は、完全例のように polynomial.eval<a href="seq[Mint](f), x">Mint</a> と明示できます。</p>
+<h2 id="opt-inbackend">opt-in構築と明示backend</h2>
+<p>多項式を構築し、その二乗に直接NTTのproviderを指定する例です。</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">formal_power_series</span><span class="tok-punctuation">,</span> <span class="tok-identifier">fps_literal</span><span class="tok-punctuation">,</span> <span class="tok-identifier">fps_backend_998244353</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">type</span>
+  <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+  <span class="tok-identifier">F</span> <span class="tok-operator">=</span> <span class="tok-identifier">FormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span>
+
+<span class="tok-identifier">enableFpsLiterals</span><span class="tok-punctuation">(</span><span class="tok-identifier">F</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">t</span> <span class="tok-operator">=</span> <span class="tok-identifier">polynomialX</span><span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">f</span> <span class="tok-operator">=</span> <span class="tok-identifier">F</span><span class="tok-punctuation">{</span><span class="tok-identifier">t</span><span class="tok-operator">^</span><span class="tok-number">2</span> <span class="tok-operator">+</span> <span class="tok-number">3</span><span class="tok-operator">*</span><span class="tok-identifier">t</span> <span class="tok-operator">+</span> <span class="tok-number">2</span><span class="tok-punctuation">}</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">product</span><span class="tok-punctuation">(</span><span class="tok-identifier">Direct998</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span> <span class="tok-operator">==</span> <span class="tok-identifier">F</span><span class="tok-punctuation">{</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">12</span><span class="tok-punctuation">,</span> <span class="tok-number">13</span><span class="tok-punctuation">,</span> <span class="tok-number">6</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">}</span>
+</code></pre>
+<p>opt-in構築は atcoder/extra/math/fps_literal をimportします。通常のFPSとModintをimportし、必要なスコープで enableFpsLiterals(F,Mint) を有効にします。F{1,2,3} は係数列、F{@[1,2,3]} はseqからの構築です。let t = polynomialX(Mint) を置けば F{t^2+3*t+2} を使えます。同じ型を同一スコープで有効化するのは1回です。指数32と中間257係数は短い式の構築だけの上限で、大きなFPSには既存のseq構築を使います。</p>
+<p>明示選択には atcoder/extra/math/fps_backend_998244353 または atcoder/extra/math/fps_backend_qf をimportします。998244353なら product(Direct998,f,f)、対応QFなら product(DirectQf,q,q) と明示します。構築UIは不要です。現在の直接経路では、対応する非空入力で min(len(a), len(b)) &lt;= 60 のとき愚直積を使います。法、変換長、型、定数項の条件は演算ごとに確認します。公開済みの既定演算も引き続き利用できます。</p>
+<p>両方とも既存のseq表現を使い、単独でも併用でも利用できます。併用の完全例は examples/math/fps_published_combined.nim です。空でない積は両方式で len(a) + len(b) - 1 &lt;= 2^23 が必要です。Direct998は逆数、指数、対数、非負整数べきに対応します。DirectQfは modint998244353 上の D = 5 のQFで積と逆数に対応します。逆数は定数項が単元であることが条件で、QFではノルムで確認します。容量や代数条件に違反するとValueErrorになります。非対応係数型はコンパイル時にoverload解決で拒否します。別法では従来のCRT経路を利用できます。</p>
+<p>公開済みのChirp Zは、逆元を使う高速経路に限って公比の単元性を要求します。QFの単元判定は基礎環でのノルムを使います。零公比、定数、単点にはそれぞれの評価経路があります。変換長上限はproviderの実装条件です。対応外の入力を評価する場合は Horner 評価を明示して選びます。</p>
+  </main>
+</body>
+</html>

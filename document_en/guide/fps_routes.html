@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Choose a way to work with formal power series</title>
+  <link rel="stylesheet" href="../lib/main.css">
+  <link rel="stylesheet" href="../lib/catalog.css">
+  <script defer src="../lib/catalog.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/ace.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/mode-nim.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (!window.ace) return;
+
+      ace.config.set(
+        "basePath",
+        "https://cdn.jsdelivr.net/npm/ace-builds@1.37.5/src-min-noconflict/"
+      );
+
+      for (const e of document.getElementsByClassName("sample-code")) {
+        const code = e.textContent.replace(/^\n/, "").replace(/\s+$/, "");
+        e.textContent = code;
+
+        const editor = ace.edit(e);
+        editor.setTheme("ace/theme/textmate");
+        editor.getSession().setMode("ace/mode/nim");
+        editor.getSession().setUseWrapMode(false);
+        editor.setReadOnly(true);
+        editor.setShowPrintMargin(false);
+        editor.setHighlightActiveLine(false);
+        editor.setHighlightGutterLine(false);
+        editor.setOptions({
+          maxLines: Infinity,
+          minLines: 1,
+          fontSize: "14px",
+          tabSize: 2,
+          useSoftTabs: true
+        });
+
+        editor.renderer.setShowGutter(true);
+        editor.renderer.setScrollMargin(8, 8, 0, 0);
+
+        const cursor = editor.renderer.$cursorLayer;
+        if (cursor && cursor.element) {
+          cursor.element.style.display = "none";
+        }
+      }
+    });
+  </script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<style id="nim-acl-highlight-style-v1">
+:root {
+  --nim-code-background: #f6f8fa;
+  --nim-code-foreground: #24292f;
+  --nim-code-border: #d0d7de;
+  --nim-code-line-number: #8c959f;
+  --nim-code-line-number-border: #d8dee4;
+
+  --nim-token-keyword: #8250df;
+  --nim-token-string: #0a7f37;
+  --nim-token-escape: #116329;
+  --nim-token-number: #0550ae;
+  --nim-token-comment: #6e7781;
+  --nim-token-operator: #cf222e;
+  --nim-token-punctuation: #57606a;
+  --nim-token-identifier: #24292f;
+  --nim-token-directive: #953800;
+  --nim-token-hyperlink: #0969da;
+  --nim-token-other: #24292f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nim-code-background: #161b22;
+    --nim-code-foreground: #c9d1d9;
+    --nim-code-border: #30363d;
+    --nim-code-line-number: #7d8590;
+    --nim-code-line-number-border: #30363d;
+
+    --nim-token-keyword: #d2a8ff;
+    --nim-token-string: #a5d6ff;
+    --nim-token-escape: #79c0ff;
+    --nim-token-number: #79c0ff;
+    --nim-token-comment: #8b949e;
+    --nim-token-operator: #ff7b72;
+    --nim-token-punctuation: #c9d1d9;
+    --nim-token-identifier: #c9d1d9;
+    --nim-token-directive: #ffa657;
+    --nim-token-hyperlink: #58a6ff;
+    --nim-token-other: #c9d1d9;
+  }
+}
+
+html[data-theme="dark"],
+html.dark,
+body.dark,
+body[data-theme="dark"] {
+  --nim-code-background: #161b22;
+  --nim-code-foreground: #c9d1d9;
+  --nim-code-border: #30363d;
+  --nim-code-line-number: #7d8590;
+  --nim-code-line-number-border: #30363d;
+
+  --nim-token-keyword: #d2a8ff;
+  --nim-token-string: #a5d6ff;
+  --nim-token-escape: #79c0ff;
+  --nim-token-number: #79c0ff;
+  --nim-token-comment: #8b949e;
+  --nim-token-operator: #ff7b72;
+  --nim-token-punctuation: #c9d1d9;
+  --nim-token-identifier: #c9d1d9;
+  --nim-token-directive: #ffa657;
+  --nim-token-hyperlink: #58a6ff;
+  --nim-token-other: #c9d1d9;
+}
+
+pre.nim-code {
+  position: relative;
+  overflow: auto;
+  box-sizing: border-box;
+  tab-size: 2;
+
+  background: var(--nim-code-background);
+  color: var(--nim-code-foreground);
+  border: 1px solid var(--nim-code-border);
+  border-radius: 7px;
+}
+
+pre.nim-code code {
+  display: block;
+  box-sizing: border-box;
+  min-width: max-content;
+
+  color: var(--nim-code-foreground);
+  background: transparent;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    SF Mono,
+    Menlo,
+    Monaco,
+    Consolas,
+    Liberation Mono,
+    monospace;
+  line-height: 1.55;
+}
+
+pre.nim-line-numbers code {
+  counter-reset: nim-code-line;
+}
+
+pre.nim-line-numbers .code-line {
+  display: block;
+  position: relative;
+  min-height: 1.55em;
+  padding-left: 4.25rem;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+pre.nim-line-numbers .code-line::before {
+  counter-increment: nim-code-line;
+  content: counter(nim-code-line);
+
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.25rem;
+  padding-right: 0.75rem;
+
+  color: var(--nim-code-line-number);
+  border-right: 1px solid var(--nim-code-line-number-border);
+  text-align: right;
+
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+.tok-keyword {
+  color: var(--nim-token-keyword);
+  font-weight: 650;
+}
+
+.tok-string {
+  color: var(--nim-token-string);
+}
+
+.tok-escape {
+  color: var(--nim-token-escape);
+  font-weight: 600;
+}
+
+.tok-number {
+  color: var(--nim-token-number);
+}
+
+.tok-comment {
+  color: var(--nim-token-comment);
+  font-style: italic;
+}
+
+.tok-operator {
+  color: var(--nim-token-operator);
+}
+
+.tok-punctuation {
+  color: var(--nim-token-punctuation);
+}
+
+.tok-identifier {
+  color: var(--nim-token-identifier);
+}
+
+.tok-directive {
+  color: var(--nim-token-directive);
+  font-weight: 600;
+}
+
+.tok-hyperlink {
+  color: var(--nim-token-hyperlink);
+  text-decoration: underline;
+}
+
+.tok-other {
+  color: var(--nim-token-other);
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="site-brand" href="../index.html">
+      <img class="site-logo" src="../lib/logo-crown.png" alt="" aria-hidden="true">
+      <span class="site-title">Nim-ACL</span>
+    </a>
+    <nav aria-label="Documentation"><a href="../../document_ja/index.html" lang="ja">日本語</a><button id="theme-toggle" type="button" aria-pressed="false">Theme</button></nav>
+  </header>
+  <main id="content">
+<h1 id="choose-a-way-to-work-with-formal-power-series">Choose a way to work with formal power series</h1>
+<p>Start with coefficients in increasing degree order. With the published sequence API, the list [1,2,3] represents 1+2x+3x². A stored trailing zero contributes to the length and may matter to an API with a requested precision.</p>
+<table class="reference-table" role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col">Task</th>
+<th role="columnheader" scope="col">Imports and example</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Task" role="cell">Construct or truncate a published FPS</td>
+<td data-label="Imports and example" role="cell">atcoder/modint and atcoder/extra/math/formal_power_series. Use type F = FormalPowerSeries[Mint], F.init(@[1,2,3]) and f.pre(n) for the first n coefficients.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Use the normal fast product</td>
+<td data-label="Imports and example" role="cell">Also import atcoder/extra/math/ntt, then use f*g. The default provider depends on the coefficient type.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Balanced multiplication of many series</td>
+<td data-label="Imports and example" role="cell">Also import atcoder/extra/other/fold_operators. Use polys.allProd() or foldAssociative(polys, multiplication operator). For polynomial multiplication the operands stay in their original order.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">QF coefficients</td>
+<td data-label="Imports and example" role="cell">Import atcoder/extra/math/quadratic_field and fps_quadratic. Use type Q = Mint{5}, a coefficient such as Q.init(1,1), and multiplyQuadraticSplit(f,g) when you want the published split product. Invertible norms are a separate requirement for inverse operations.</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Matrix[FPS]</td>
+<td data-label="Imports and example" role="cell">See the <a href="../extra/math/matrix_fps_walks.html">complete binary-word example</a>. Its transition coefficients are ordinary FPS, arithmetic is truncated after each product, and the column state is transformed with A.pow(k,v).</td>
+</tr>
+<tr role="row">
+<td data-label="Task" role="cell">Evaluate a polynomial</td>
+<td data-label="Imports and example" role="cell">Import atcoder/extra/math/polynomial for polynomial.eval(f,x). For a polynomial of degree D and M arbitrary points, repeated evaluation takes O((D+1)M). Import chirp_z for geometric points A, A·W, A·W² and so on, with a supported provider and invertible nonzero W on the fast path.</td>
+</tr>
+</tbody>
+</table>
+<p>QF separates the algebra used for coefficients from the multiplication algorithm. <a href="https://atcoder.jp/contests/abc381/tasks/abc381_g" target="_blank" rel="noopener">ABC381 G</a> is a practical example of this combination: use quadratic coefficients in the Binet representation, form a product of linear factors, then evaluate on geometric points. Use the problem's ring and the transform capacity to decide whether the fast evaluation conditions hold. The complete public-API example is examples/math/fps_routes.nim. See the <a href="https://atcoder.jp/contests/abc381/editorial/11416" target="_blank" rel="noopener">official ABC381 G editorial</a>.</p>
+<p>If type inference cannot align FPS and polynomial aliases across modules, use polynomial.eval<a href="seq[Mint](f), x">Mint</a> as in the complete example.</p>
+<h2 id="opt-in-construction-and-explicit-backends">Opt-in construction and explicit backends</h2>
+<p>This example constructs a polynomial and chooses the direct provider for its square.</p>
+<pre class="nim-code nim-acl-highlighted"><code class="language-nim nim-acl-highlighted"><span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">modint</span>
+<span class="tok-keyword">import</span> <span class="tok-identifier">atcoder</span><span class="tok-operator">/</span><span class="tok-identifier">extra</span><span class="tok-operator">/</span><span class="tok-identifier">math</span><span class="tok-operator">/</span><span class="tok-punctuation">[</span><span class="tok-identifier">formal_power_series</span><span class="tok-punctuation">,</span> <span class="tok-identifier">fps_literal</span><span class="tok-punctuation">,</span> <span class="tok-identifier">fps_backend_998244353</span><span class="tok-punctuation">]</span>
+
+<span class="tok-keyword">type</span>
+  <span class="tok-identifier">Mint</span> <span class="tok-operator">=</span> <span class="tok-identifier">modint998244353</span>
+  <span class="tok-identifier">F</span> <span class="tok-operator">=</span> <span class="tok-identifier">FormalPowerSeries</span><span class="tok-punctuation">[</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">]</span>
+
+<span class="tok-identifier">enableFpsLiterals</span><span class="tok-punctuation">(</span><span class="tok-identifier">F</span><span class="tok-punctuation">,</span> <span class="tok-identifier">Mint</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">t</span> <span class="tok-operator">=</span> <span class="tok-identifier">polynomialX</span><span class="tok-punctuation">(</span><span class="tok-identifier">Mint</span><span class="tok-punctuation">)</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">f</span> <span class="tok-operator">=</span> <span class="tok-identifier">F</span><span class="tok-punctuation">{</span><span class="tok-identifier">t</span><span class="tok-operator">^</span><span class="tok-number">2</span> <span class="tok-operator">+</span> <span class="tok-number">3</span><span class="tok-operator">*</span><span class="tok-identifier">t</span> <span class="tok-operator">+</span> <span class="tok-number">2</span><span class="tok-punctuation">}</span>
+<span class="tok-keyword">let</span> <span class="tok-identifier">g</span> <span class="tok-operator">=</span> <span class="tok-identifier">product</span><span class="tok-punctuation">(</span><span class="tok-identifier">Direct998</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">,</span> <span class="tok-identifier">f</span><span class="tok-punctuation">)</span>
+<span class="tok-identifier">doAssert</span> <span class="tok-identifier">g</span> <span class="tok-operator">==</span> <span class="tok-identifier">F</span><span class="tok-punctuation">{</span><span class="tok-number">4</span><span class="tok-punctuation">,</span> <span class="tok-number">12</span><span class="tok-punctuation">,</span> <span class="tok-number">13</span><span class="tok-punctuation">,</span> <span class="tok-number">6</span><span class="tok-punctuation">,</span> <span class="tok-number">1</span><span class="tok-punctuation">}</span>
+</code></pre>
+<p>Import atcoder/extra/math/fps_literal for opt-in construction. After importing it and the normal FPS type and Modint, enableFpsLiterals(F,Mint) in each scope where it is needed. F{1,2,3} takes coefficients, F{@[1,2,3]} takes a sequence, and let t = polynomialX(Mint) allows F{t^2+3*t+2}. Enable each type once in a lexical scope. The exponent limit 32 and the 257 intermediate coefficients bound only this short-expression construction. Use normal sequence construction at arbitrary supported FPS lengths.</p>
+<p>Import atcoder/extra/math/fps_backend_998244353 or atcoder/extra/math/fps_backend_qf for explicit selection. For modulus 998244353, product(Direct998,f,f) requests the supported backend without enabling the literal syntax. With the matching QF type, product(DirectQf,q,q) selects the QF backend. For nonempty, supported operands, the current direct kernels use the naive product when min(len(a), len(b)) &lt;= 60. The transform length, coefficient type, and invertibility requirements determine whether a request is accepted. The published default operators remain available.</p>
+<p>Both APIs operate on the existing seq representation. Each can be used independently. The complete combined example is examples/math/fps_published_combined.nim. For nonempty products, the two direct providers require len(a) + len(b) - 1 &lt;= 2^23. Direct998 provides inverse, exponential, logarithm and nonnegative power. DirectQf supports the modint998244353 quadratic type with D = 5, product and inverse. Inverse requires a unit constant term, tested on the norm for QF. Capacity and algebraic precondition failures produce ValueError. An unsupported coefficient type fails overload resolution at compile time. Other moduli can still use the normal CRT route.</p>
+<p>The published Chirp Z requires an invertible ratio only on the path that uses its inverse. For QF, this condition applies to the norm in the base ring. A zero ratio, a constant, and a single point have separate evaluation routes. Transform capacity is a provider implementation limit. Choose repeated Horner evaluation explicitly for other inputs.</p>
+  </main>
+</body>
+</html>
