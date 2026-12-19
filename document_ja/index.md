@@ -12,6 +12,8 @@
 
 解きたい問題や必要な操作から探せます。名前を選ぶと使い方と制約を確認できます。
 
+[指数上限付き固定底累乗](./extra/math/fixed_base_power.html)
+
 <details id="catalog-quicklinks" class="catalog-quicklinks" open>
 <summary>標準API・最近の改善へのリンク</summary>
 <h3 id="api">まず使う標準API</h3>
