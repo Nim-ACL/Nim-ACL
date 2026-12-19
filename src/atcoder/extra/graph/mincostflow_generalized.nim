@@ -57,10 +57,14 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
       dual_dist = newSeq[tuple[dual, dist:Cost]](self.n)
       prev_e = newSeq[int](self.n)
       vis = newSeq[bool](self.n)
+      reached = newSeq[bool](self.n)
+      beyond = newSeq[bool](self.n)
       que_min = newSeq[int]()
       que = newSeq[MCFQ[Cost]]()
     proc dual_ref(g:csr[MCFInternalEdge[Cap, Cost]]):bool =
-      for i in 0..<self.n: dual_dist[i].dist = Cost.high
+      reached.fill(false)
+      beyond.fill(false)
+      var outOfRange: seq[int]
       vis.fill(false)
       que_min.setLen(0)
       que.setLen(0)
@@ -69,6 +73,7 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
       var heap_r = 0
 
       dual_dist[s].dist = 0
+      reached[s] = true
       que_min.add(s)
       while que_min.len > 0 or que.len > 0:
         var v:int
@@ -95,8 +100,16 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
           ## |-dual[e.to] + dual[v]| <= (n-1)C
           ## cost <= C - -(n-1)C + 0 = nC
           let cost = e.cost - dual_dist[e.dst].dual + dual_v
-          if dual_dist[e.dst].dist - dist_v > cost:
-            let dist_to = dist_v + cost
+          # Reduced costs are nonnegative when the initial potential is valid.
+          # Values above Cost.high are outside the distance type.
+          if cost > Cost.high - dist_v:
+            if not beyond[e.dst]:
+              beyond[e.dst] = true
+              outOfRange.add(e.dst)
+            continue
+          let dist_to = dist_v + cost
+          if not reached[e.dst] or dist_to < dual_dist[e.dst].dist:
+            reached[e.dst] = true
             dual_dist[e.dst].dist = dist_to
             prev_e[e.dst] = e.rev
             if dist_to == dist_v:
@@ -104,6 +117,20 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
             else:
               que.add(MCFQ[Cost](key:dist_to, dst:e.dst))
       if not vis[t]:
+        # With nonnegative reduced costs a truncated path cannot return to
+        # the representable distance range. Check whether it can reach t
+        # before deciding between range exhaustion and no residual path.
+        var next = 0
+        while next < outOfRange.len:
+          let v = outOfRange[next]
+          inc next
+          if v == t:
+            raise newException(OverflowDefect, "min-cost-flow residual distance exceeds Cost")
+          for i in g.start[v]..<g.start[v + 1]:
+            let e = g.elist[i]
+            if e.cap != Cap(0) and not beyond[e.dst]:
+              beyond[e.dst] = true
+              outOfRange.add(e.dst)
         return false
 
       for v in 0..<self.n:

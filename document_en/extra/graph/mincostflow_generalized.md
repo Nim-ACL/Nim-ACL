@@ -47,3 +47,5 @@ doAssert g.flow(0, 1) == (3, 6)
 g.reset()
 doAssert g.get_edge(id).flow == 0
 ```
+
+Reachability is tracked separately from the stored distance, so Cost.high can be finite. The reduced distances and objective arithmetic must still fit the declared types. At the existing overflow boundary, a reachable residual path beyond the distance type is reported as OverflowDefect instead of being confused with unreachability.
