@@ -188,7 +188,8 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
       block:
         var v = t
         while v != s:
-          c = min(c, g.elist[g.elist[prev_e[v]].rev].cap)
+          let capacity = g.elist[g.elist[prev_e[v]].rev].cap
+          if capacity < c: c = capacity
           v = g.elist[prev_e[v]].dst
       block:
         var v = t
@@ -201,7 +202,10 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
       when collectObjective:
         let d = -dual_dist[s].dual
         when Total is Int256:
-          cost += toInt256(int64(c)) * toInt256(d)
+          when Cap is Int128:
+            cost += toInt256(c) * toInt256(d)
+          else:
+            cost += toInt256(int64(c)) * toInt256(d)
         else:
           cost += c * d
         if prev_cost_per_flow == d:
