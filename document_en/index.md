@@ -414,6 +414,7 @@ Find an algorithm by the problem it solves or the operations it supports. Open i
 - [Tree algorithms](./guide/trees.html)
 - [String algorithms](./guide/strings.html)
 - [Convolution, FPS and recurrences](./guide/polynomials.html)
+- [Choosing formal power series APIs](./guide/fps_routes.html)
 - [Primes, divisors and number theory](./guide/number_theory.html)
 - [Geometry algorithms](./guide/geometry.html)
 - [Heuristic search and independent candidates](./guide/heuristics.html)
