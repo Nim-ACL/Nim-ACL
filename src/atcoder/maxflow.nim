@@ -3,6 +3,7 @@ when not declared ATCODER_MAXFLOW_HPP:
   
   import atcoder/internal_queue
   import std/algorithm
+  import atcoder/extra/numeric/int128
 
   type MFInternalEdge[Cap] = object
     dst, rev:int
@@ -19,14 +20,14 @@ when not declared ATCODER_MAXFLOW_HPP:
   proc add_edge*[Cap](self: var MFGraph[Cap], src, dst:int, cap:Cap):int {.discardable.}=
     assert src in 0..<self.len
     assert dst in 0..<self.len
-    assert 0.Cap <= cap
+    assert default(Cap) <= cap
     let m = self.pos.len
     self.pos.add((src, self.g[src].len))
     var src_id = self.g[src].len
     var dst_id = self.g[dst].len
     if src == dst: dst_id.inc
     self.g[src].add(MFInternalEdge[Cap](dst:dst, rev:dst_id, cap:cap))
-    self.g[dst].add(MFInternalEdge[Cap](dst:src, rev:src_id, cap:0))
+    self.g[dst].add(MFInternalEdge[Cap](dst:src, rev:src_id, cap:default(Cap)))
     return m
   
   type MFEdge*[Cap] = object
@@ -49,7 +50,7 @@ when not declared ATCODER_MAXFLOW_HPP:
   proc change_edge*[Cap](self: var MFGraph[Cap], i:int, new_cap, new_flow:Cap) =
     let m = self.pos.len
     assert i in 0..<m
-    assert new_flow in 0..new_cap
+    assert default(Cap) <= new_flow and new_flow <= new_cap
     var e = self.g[self.pos[i][0]][self.pos[i][1]].addr
     var re = self.g[e[].dst][e[].rev].addr
     e[].cap = new_cap - new_flow
@@ -73,22 +74,27 @@ when not declared ATCODER_MAXFLOW_HPP:
         let v = que.front()
         que.pop()
         for e in self.g[v]:
-          if e.cap == 0 or level[e.dst] >= 0: continue
-          level[e.dst] = level[v] + 1
+          let nextLevel: int = level[e.dst]
+          if e.cap == default(Cap) or nextLevel >= 0: continue
+          let currentLevel: int = level[v]
+          level[e.dst] = currentLevel + 1
           if e.dst == t: return
           que.push(e.dst)
     proc dfs(self: var MFGraph[Cap], v:int, up:Cap):Cap =
       if v == s: return up
-      result = Cap(0)
-      let level_v = level[v]
+      result = default(Cap)
+      let level_v: int = level[v]
       var i = iter[v].addr
       while i[] < self.g[v].len:
         let e = self.g[v][i[]].addr
-        if level_v <= level[e[].dst] or self.g[e[].dst][e[].rev].cap == 0:
+        let nextLevel: int = level[e[].dst]
+        if level_v <= nextLevel or self.g[e[].dst][e[].rev].cap == default(Cap):
           i[].inc
           continue
-        let d = self.dfs(e.dst, min(up - result, self.g[e[].dst][e[].rev].cap))
-        if d <= 0:
+        let remaining = up - result
+        let capacity = self.g[e[].dst][e[].rev].cap
+        let d = self.dfs(e.dst, if capacity < remaining: capacity else: remaining)
+        if d <= default(Cap):
           i[].inc
           continue
         self.g[v][i[]].cap += d
@@ -98,13 +104,14 @@ when not declared ATCODER_MAXFLOW_HPP:
         i[].inc
       level[v] = self.len
 
-    var flow = Cap(0)
+    var flow = default(Cap)
     while flow < flow_limit:
       self.bfs()
-      if level[t] == -1: break
+      let sinkLevel: int = level[t]
+      if sinkLevel == -1: break
       iter.fill(0)
       let f = self.dfs(t, flow_limit - flow)
-      if f == Cap(0): break
+      if f == default(Cap): break
       flow += f
     return flow
 
@@ -119,7 +126,7 @@ when not declared ATCODER_MAXFLOW_HPP:
       que.pop()
       visited[p] = true
       for e in self.g[p]:
-        if e.cap != Cap(0) and not visited[e.dst]:
+        if e.cap != default(Cap) and not visited[e.dst]:
           visited[e.dst] = true
           que.push(e.dst)
     return visited

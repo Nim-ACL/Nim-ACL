@@ -4,6 +4,7 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
   import std/heapqueue, std/algorithm
   import atcoder/internal_csr, atcoder/internal_queue, atcoder/internal_heap
   import atcoder/scc
+  import atcoder/extra/numeric/[int128, int256]
 
   type
     GRAPHTYPE_POSITIVEEDGE* = object
@@ -47,7 +48,12 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
     dst:int
   proc `<`*[Cost](l, r:MCFQ[Cost]):bool = l.key > r.key
 
-  proc slope*[Cap, Cost, graphType](self: MCFGraph[Cap, Cost, graphType], g:var csr[MCFInternalEdge[Cap, Cost]], s, t:int, flow_limit:Cap):seq[tuple[cap:Cap, cost:Cost]] =
+  proc slopeCore[Cap, Cost, graphType, Total](self: MCFGraph[Cap, Cost, graphType], g:var csr[MCFInternalEdge[Cap, Cost]], s, t:int, flow_limit:Cap, potentials: var seq[Cost], savePotentials: static[bool], totalType: typedesc[Total], collectObjective: static[bool] = true): seq[tuple[cap:Cap, cost:Total]] =
+    template ceiling: untyped =
+      when Cost is Int128:
+        fromInt128Bits(high(uint64) shr 1, high(uint64))
+      else:
+        Cost.high
     ## variants (C = maxcost):
     ## -(n-1)C <= dual[s] <= dual[i] <= dual[t] = 0
     ## reduced cost (= e.cost + dual[e.src] - dual[e.to]) >= 0 for all edge
@@ -72,7 +78,7 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
       # que[0..heap_r) was heapified
       var heap_r = 0
 
-      dual_dist[s].dist = 0
+      dual_dist[s].dist = default(Cost)
       reached[s] = true
       que_min.add(s)
       while que_min.len > 0 or que.len > 0:
@@ -102,7 +108,7 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
           let cost = e.cost - dual_dist[e.dst].dual + dual_v
           # Reduced costs are nonnegative when the initial potential is valid.
           # Values above Cost.high are outside the distance type.
-          if cost > Cost.high - dist_v:
+          if cost > ceiling - dist_v:
             if not beyond[e.dst]:
               beyond[e.dst] = true
               outOfRange.add(e.dst)
@@ -169,16 +175,21 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
 
     var
       flow:Cap = 0
-      cost:Cost = 0
-      prev_cost_per_flow:Cost = -1
-    result = @[(Cap(0), Cost(0))]
+      cost:Total
+      prev_cost_per_flow:Cost
+    when Cost is Int128:
+      prev_cost_per_flow = toInt128(-1'i64)
+    else:
+      prev_cost_per_flow = Cost(-1)
+    result = @[(Cap(0), default(Total))]
     while flow < flow_limit:
       if not g.dual_ref(): break
       var c = flow_limit - flow
       block:
         var v = t
         while v != s:
-          c = min(c, g.elist[g.elist[prev_e[v]].rev].cap)
+          let capacity = g.elist[g.elist[prev_e[v]].rev].cap
+          if capacity < c: c = capacity
           v = g.elist[prev_e[v]].dst
       block:
         var v = t
@@ -187,15 +198,32 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
           e[].cap += c
           g.elist[e[].rev].cap -= c
           v = g.elist[prev_e[v]].dst
-      let d = -dual_dist[s].dual
       flow += c
-      cost += c * d
-      if prev_cost_per_flow == d:
-        discard result.pop()
-      result.add((flow, cost))
-      prev_cost_per_flow = d
+      when collectObjective:
+        let d = -dual_dist[s].dual
+        when Total is Int256:
+          when Cap is Int128:
+            cost += toInt256(c) * toInt256(d)
+          else:
+            cost += toInt256(int64(c)) * toInt256(d)
+        else:
+          cost += c * d
+        if prev_cost_per_flow == d:
+          discard result.pop()
+        result.add((flow, cost))
+        prev_cost_per_flow = d
 
-  proc slope*[Cap, Cost, graphType](self:var MCFGraph[Cap, Cost, graphType], s, t:int, flow_limit:Cap):seq[tuple[cap:Cap, cost:Cost]] =
+    when not collectObjective:
+      result[0].cap = flow
+    when savePotentials:
+      potentials.setLen(self.n)
+      for v in 0..<self.n: potentials[v] = dual_dist[v].dual
+
+  proc slope*[Cap, Cost, graphType](self: MCFGraph[Cap, Cost, graphType], g:var csr[MCFInternalEdge[Cap, Cost]], s, t:int, flow_limit:Cap):seq[tuple[cap:Cap, cost:Cost]] =
+    var potentials: seq[Cost]
+    self.slopeCore(g,s,t,flow_limit,potentials,false,Cost)
+
+  proc internalMcfSlopeWithPotentials*[Cap, Cost, graphType, Total](self:var MCFGraph[Cap, Cost, graphType], s, t:int, flow_limit:Cap, potentials: var seq[Cost], savePotentials: static[bool], totalType: typedesc[Total], collectObjective: static[bool] = true): seq[tuple[cap:Cap, cost:Total]] =
     assert s in 0..<self.n
     assert t in 0..<self.n
     assert s != t
@@ -215,7 +243,7 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
         degree[e.dst].inc
         elist.add((e.src, MCFInternalEdge[Cap, Cost](dst: e.dst, rev: -1, cap:e.cap - e.flow, cost:e.cost)))
         # A zero-capacity edge can never activate either residual direction.
-        let reverseCost = if e.cap == Cap(0): Cost(0) else: -e.cost
+        let reverseCost = if e.cap == Cap(0): default(Cost) else: -e.cost
         elist.add((e.dst, MCFInternalEdge[Cap, Cost](dst: e.src, rev: -1, cap:e.flow, cost: reverseCost)))
       var g = initCSR[MCFInternalEdge[Cap, Cost]](self.n, elist)
       for i in 0..<m:
@@ -226,11 +254,15 @@ when not declared ATCODER_EXTRA_GRAPH_MINCOSTFLOW_GENERALIZED_HPP:
         g.elist[redge_idx[i]].rev = edge_idx[i]
       g
 
-    result = self.slope(g, s, t, flow_limit)
+    result = self.slopeCore(g, s, t, flow_limit, potentials, savePotentials,totalType,collectObjective)
 
     for i in 0..<m:
       let e = g.elist[edge_idx[i]]
       self.edges[i].flow = self.edges[i].cap - e.cap
+
+  proc slope*[Cap, Cost, graphType](self:var MCFGraph[Cap, Cost, graphType], s, t:int, flow_limit:Cap):seq[tuple[cap:Cap, cost:Cost]] =
+    var potentials: seq[Cost]
+    self.internalMcfSlopeWithPotentials(s,t,flow_limit,potentials,false,Cost)
 
   proc flow*[Cap, Cost, graphType](self:var MCFGraph[Cap, Cost, graphType], s, t:int, flow_limit:Cap):tuple[cap:Cap, cost:Cost] = self.slope(s, t, flow_limit)[^1]
   proc flow*[Cap, Cost, graphType](self:var MCFGraph[Cap, Cost, graphType], s, t:int):tuple[cap:Cap, cost:Cost] = self.flow(s, t, Cap.high)
