@@ -112,6 +112,14 @@ when not declared ATCODER_EXTRA_MATH_SIMPLEX_HPP:
           pivot(i,column)
           basic[column] = true
         elif exactZero:
+          when T is SomeFloat:
+            # A floating tableau can round an independent row to zero.
+            # Literal zero input equations may be removed immediately;
+            # other rows must use the exact source-equation fallback.
+            let original = s[i] - realColumns
+            if b[original] != T(0): return UNKNOWN
+            for coefficient in A[original]:
+              if coefficient != T(0): return UNKNOWN
           redundant.add(i)
         else:
           # A small nonzero floating row is not an exact redundant equality.
