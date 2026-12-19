@@ -24,6 +24,8 @@ Find an algorithm by the problem it solves or the operations it supports. Open i
 
 <h3 id="additional-libraries-by-category">Libraries by category</h3>
 
+[Fixed-base powers modulo 998244353](./extra/math/fixed_base_power_998244353.html)
+
 <span class="legacy-anchor" id="list" data-category-target="all" aria-hidden="true"></span>
 <span class="legacy-anchor" id="data-structures" data-category-target="structure" data-category-name="Previous category: Data structures" aria-hidden="true"></span>
 <span class="legacy-anchor" id="math" data-category-target="math" data-category-name="Previous category: Number theory and polynomials" aria-hidden="true"></span>

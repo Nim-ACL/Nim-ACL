@@ -22,6 +22,8 @@
 <p><a href="./extra/math/matrix.html">Matrix</a> · <a href="./extra/math/fps.html">FPS</a> · <a href="./extra/graph/graph.html">Graph</a> · <a href="./extra/other/itertools.html">Itertools</a></p>
 </details>
 
+[998244353専用固定底累乗](./extra/math/fixed_base_power_998244353.html)
+
 <h3 id="_2">ライブラリ一覧</h3>
 
 <span class="legacy-anchor" id="extra" data-category-target="structure" data-category-name="旧分類・データ構造" aria-hidden="true"></span>
