@@ -435,6 +435,7 @@
 - [木のアルゴリズム](./guide/trees.html)
 - [文字列アルゴリズム](./guide/strings.html)
 - [畳み込み・FPS・漸化式](./guide/polynomials.html)
+- [形式的冪級数の使い分け](./guide/fps_routes.html)
 - [素数・約数・数論](./guide/number_theory.html)
 - [幾何の使い分け](./guide/geometry.html)
 - [AHC探索と独立候補](./guide/heuristics.html)

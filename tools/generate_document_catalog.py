@@ -63,6 +63,7 @@ GUIDES = [
     ('trees', '木のアルゴリズム', 'Tree algorithms'),
     ('strings', '文字列アルゴリズム', 'String algorithms'),
     ('polynomials', '畳み込み・FPS・漸化式', 'Convolution, FPS and recurrences'),
+    ('fps_routes', '形式的冪級数の使い分け', 'Choosing formal power series APIs'),
     ('number_theory', '素数・約数・数論', 'Primes, divisors and number theory'),
     ('geometry', '幾何の使い分け', 'Geometry algorithms'),
     ('heuristics', 'AHC探索と独立候補', 'Heuristic search and independent candidates'),
