@@ -1,6 +1,8 @@
 # Nim-ACL
 
 <span class="legacy-anchor" id="acatcoder-library-document" aria-hidden="true"></span>
+[Batch inversion](./extra/math/batch_inverse.html)
+
 <!-- NIM_ACL_HOME_NAV_START -->
 <h2 id="library-map">Algorithm encyclopedia</h2>
 
