@@ -1,13 +1,14 @@
 when not declared ATCODER_MINCOSTFLOW_LOWERBOUND_HPP:
   const ATCODER_MINCOSTFLOW_LOWERBOUND_HPP* = 1
+  import atcoder/maxflow
   import atcoder/extra/graph/mincostflow_generalized
   import std/options
   
   type MinCostFlowLowerBound*[Cap, Cost] = object
     flow: MCFGraph[Cap, Cost, GRAPHTYPE_POSITIVEEDGE]
-    in_cap, up_cap: seq[Cap]
-    #typename F< flow_t >::edge *latte, *malta;
-    #latte, malta:int
+    in_cap: seq[Cap]
+    userEdges: seq[int]
+    up_cap: seq[Cap]
     X, Y, V:int
     sourceDemand, sinkDemand: seq[int]
     sum:Cap
@@ -17,7 +18,7 @@ when not declared ATCODER_MINCOSTFLOW_LOWERBOUND_HPP:
   
   proc add_edge*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], src, dst:int, low, high: Cap, cost:Cost) =
     doAssert src != dst
-    self.flow.add_edge(src, dst, high - low, cost)
+    self.userEdges.add(self.flow.add_edge(src, dst, high - low, cost))
     self.in_cap[src] -= low
     self.in_cap[dst] += low
     self.up_cap.add(high)
@@ -48,27 +49,49 @@ when not declared ATCODER_MINCOSTFLOW_LOWERBOUND_HPP:
     echo "base: ", ret
     ret.cap >= self.sum
 
+  proc capacityFeasible[Cap, Cost](self: MinCostFlowLowerBound[Cap, Cost],
+                                  source, sink: int): bool =
+    var graph = maxflow.initMaxFlow[Cap](self.V + 2)
+    for edgeId in self.userEdges:
+      let edge = self.flow.get_edge(edgeId)
+      maxflow.add_edge(graph, edge.src, edge.dst, edge.cap)
+    var demand = Cap(0)
+    for i, balance in self.in_cap:
+      if balance > 0:
+        maxflow.add_edge(graph, self.X, i, balance)
+        demand += balance
+      elif balance < 0:
+        maxflow.add_edge(graph, i, self.Y, -balance)
+    if source >= 0:
+      # A feasible path decomposition never needs more than the total demand
+      # through the artificial return edge.
+      maxflow.add_edge(graph, sink, source, demand)
+    maxflow.flow(graph, self.X, self.Y, demand) == demand
+
   proc can_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost]): bool =
-    self.build()
-    self.satisfyDemand()
+    ## Test the original circulation using only capacities and lower bounds.
+    self.capacityFeasible(-1, -1)
 
   proc can_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], s, t: int): bool =
+    ## Test a nonnegative s-to-t flow without solving a cost problem.
+    assert s in 0..<self.V and t in 0..<self.V and s != t
+    self.capacityFeasible(s, t)
+
+  proc prepareCostFlow[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], s, t: int): bool =
     assert s != t
     self.build()
-    # Each unit of demand can cross the return edge at most once in a path
-    # decomposition. Cycles are unnecessary for feasibility.
     self.flow.add_edge(t, s, self.sum, Cost(0))
     self.satisfyDemand()
 
   proc max_flow*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], s, t:int):Option[(Cap, Cost)] =
-    if self.can_flow(s, t):
+    if self.prepareCostFlow(s, t):
 #      self.flow.reset
       return self.flow.flow(s, t).some
     else:
       return result.T.none
   
   proc slope*[Cap, Cost](self: var MinCostFlowLowerBound[Cap, Cost], s, t:int):Option[seq[(Cap, Cost)]] =
-    if self.can_flow(s, t):
+    if self.prepareCostFlow(s, t):
 #      self.flow.reset
   #    return self.flow.slope(s, t).some
       return self.flow.slope(s, t).some
