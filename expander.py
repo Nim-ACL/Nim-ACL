@@ -3,6 +3,7 @@
 import re
 import argparse
 import subprocess
+import sys
 import tempfile
 import os
 import platform
@@ -25,6 +26,7 @@ SOURCE_BYTES = {}
 BUNDLE_BYTES = {}
 EMBED_TEXTS = {}
 COMPRESSION_LEVEL = 6
+ATCODER_SOURCE_LIMIT = 524_288
 
 ATCODER_INCLUDE = re.compile(r'\s*(include|import)\s*([a-zA-Z0-9_,./\s"\[\]]*)')
 # Plain/embed inlining removes module namespaces. `export module_name` then
@@ -647,6 +649,8 @@ def main():
     parser.add_argument("--mode", choices=["plain", "embed", "bundle"], default="bundle")
     parser.add_argument("--lib")
     parser.add_argument("--mylib")
+    parser.add_argument("--atcoder-size-check", action="store_true",
+                        help="report final UTF-8 bytes and reject output above AtCoder's 512 KiB limit")
     parser.add_argument("--keep-bundle-tmp", action="store_true")
     parser.add_argument("--output", default="combined.nim")
     parser.add_argument("--source-ref", default="origin/master",
@@ -711,17 +715,30 @@ def main():
               for n in SOURCE_BYTES}
     if target in inputs:
         raise ValueError("output must not overwrite an input source")
+    output_bytes = output.encode("utf-8")
+    if opts.atcoder_size_check:
+        size = len(output_bytes)
+        remaining = ATCODER_SOURCE_LIMIT - size
+        percentage = 100 * size / ATCODER_SOURCE_LIMIT
+        print(f"Source size: {size:,} / {ATCODER_SOURCE_LIMIT:,} bytes ({percentage:.5f}%)",
+              file=sys.stderr)
+        print(f"Remaining: {remaining:,} bytes", file=sys.stderr)
+        if remaining < 0:
+            print("AtCoder source size limit exceeded; output was not replaced.", file=sys.stderr)
+            return 2
+
     target.parent.mkdir(parents=True, exist_ok=True)
     # Replace only after successful expansion and provenance checks. On failure,
     # the wrapper won't copy an old combined.nim to the clipboard.
     with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as tmp:
         temp_path = Path(tmp.name)
-        tmp.write(output.encode("utf-8"))
+        tmp.write(output_bytes)
     try:
         os.replace(temp_path, target)
     finally:
         temp_path.unlink(missing_ok=True)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

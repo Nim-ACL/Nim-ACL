@@ -93,6 +93,27 @@ class SubmissionTests(unittest.TestCase):
         self.run_expand(); a=self.out.read_bytes()
         self.run_expand(); self.assertEqual(self.out.read_bytes(),a)
 
+    def test_atcoder_check_uses_final_utf8_bytes_and_preserves_bundle(self):
+        source = "import atcoder/answer\r\nlet 日本語 = answer() # 測定\r\necho 日本語\r\n# "
+        self.src.write_bytes((source + "\r\n").encode("utf-8"))
+        self.run_expand()
+        fixed_size = len(self.out.read_bytes())
+        for size in (524287, 524288, 524289):
+            with self.subTest(size=size):
+                self.src.write_bytes((source + "x" * (size - fixed_size) + "\r\n").encode("utf-8"))
+                self.run_expand()
+                expected = self.out.read_bytes()
+                self.assertEqual(len(expected), size)
+                self.assertIn("日本語".encode("utf-8"), expected)
+                self.assertEqual(list(self.payload()), ["atcoder/answer.nim"])
+                self.out.write_bytes(b"previous output")
+                rejected = size > 524288
+                p = self.run_expand(extra=("--atcoder-size-check",), expected=2 if rejected else 0)
+                self.assertEqual(p.stdout, "")
+                self.assertIn(f"Source size: {size:,} / 524,288 bytes", p.stderr)
+                self.assertIn(f"Remaining: {524288-size:,} bytes", p.stderr)
+                self.assertEqual(self.out.read_bytes(), b"previous output" if rejected else expected)
+
     def test_embed_exact_source_is_visible(self):
         self.run_expand("embed")
         text=self.out.read_text()
