@@ -408,6 +408,19 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
     let n = self.len
     result = initFormalPowerSeries[T](n + 1)
     result[0] = T(0)
+    when T is StaticModInt[998244353]:
+      const modulus = 998244353
+      if n in 128..<(modulus):
+        # Build inverses in unused output slots, then scale the coefficients.
+        result[1] = T(1)
+        const prime = 998244353'u32
+        for i in 2..n:
+          let divisor = uint32(i)
+          let quotient = prime div divisor
+          let remainder = prime - quotient * divisor
+          result[i] = T.raw(prime - quotient) * result[int(remainder)]
+        for i in 0..<n: result[i+1] *= self[i]
+        return
     for i in 0..<n: result[i + 1] = self[i] / T(i + 1)
   # F(0) must not be 0
   proc directDenseTail(
