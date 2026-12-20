@@ -39,6 +39,8 @@ Use ntt with Modint, or explicitly import fft with this core for floating coeffi
 
 Stored-length-n addition, differentiation, integration and evaluation take O(n). With convolution cost M(n), inverse/log/exp use doubling, typically O(M(n)); O(M(n) log n) is a conservative general upper bound. Naive multiplication is O(nm). Include coefficient-operation costs for large types. Square roots are a [separate module](formal_power_series_sqrt.html); [polynomial](polynomial.html) is a lightweight small-degree alternative.
 
+For static Modint 998244353, `inv(n)` completes the last one to eight coefficients directly when at least 256 coefficients are already available. It reuses the inverse's constant coefficient and avoids the final doubled transform, including on the scalar backend.
+
 ## Formatting coefficients
 
 `toStr` prints all stored coefficients in degree order, including stored zeros, as `coefficient x^degree` joined with `+`. An empty sequence produces the empty string. Coefficients use their own `$` representation.
