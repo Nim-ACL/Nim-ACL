@@ -422,6 +422,18 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
         res[0] = T(1) / self[0]
         var d = 1
         while d < n:
+          when T is StaticModInt[998244353] and not defined(nacl011LegacyFpsTail):
+            # For a short final block, the already known coefficients suffice.
+            # Each new coefficient uses only previous coefficients of the inverse.
+            if d >= 256 and n - d <= 8:
+              let invConstant = res[0]
+              res.setLen(n)
+              for k in d..<n:
+                var total = T(0)
+                for i in 1..k:
+                  total += self[i] * res[k-i]
+                res[k] = -total * invConstant
+              return res
           var f, g = initFormalPowerSeries[T](2 * d)
           for j in 0..<min(n, 2 * d): f[j] = self[j]
           for j in 0..<d: g[j] = res[j]
