@@ -4,6 +4,7 @@ when not declared ATCODER_CONVOLUTION_HPP:
   import std/math, std/sugar
   import atcoder/internal_math, atcoder/internal_bit
   import atcoder/element_concepts
+  import atcoder/[modint, extra/math/ntt_avx2_candidate]
 
   type fft_info*[mint:FiniteFieldElem; rank2:static[int]] = object
     g*: int
@@ -46,6 +47,8 @@ when not declared ATCODER_CONVOLUTION_HPP:
     return fft_info[mint, rank2](g: g, root:root, iroot:iroot, rate2:rate2, irate2:irate2, rate3: rate3, irate3:irate3)
   
   proc butterfly*[mint:FiniteFieldElem](a:var seq[mint]) =
+    when mint is StaticModInt[998244353]:
+      if tryMontgomeryTransform(a, false): return
     mixin init
     let n = a.len
     let h = ceil_pow2(n)
@@ -96,6 +99,8 @@ when not declared ATCODER_CONVOLUTION_HPP:
         len += 2
   
   proc butterfly_inv*[mint:FiniteFieldElem](a:var seq[mint]) =
+    when mint is StaticModInt[998244353]:
+      if tryMontgomeryTransform(a, true): return
     let n = a.len
     let h = ceilpow2(n)
     mixin init
