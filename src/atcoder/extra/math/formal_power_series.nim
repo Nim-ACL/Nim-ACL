@@ -421,6 +421,23 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
         var res = initFormalPowerSeries[T](1)
         res[0] = T(1) / self[0]
         var d = 1
+        when T is StaticModInt[998244353]:
+          # Use a short direct recurrence only when it can replace full Newton stages.
+          let seedLength =
+            if n >= 128: 64
+            elif n >= 64: 32
+            elif n >= 32: 16
+            elif n >= 16: 8
+            else: 1
+          if seedLength > 1:
+            let invConstant = res[0]
+            res.setLen(seedLength)
+            for k in 1..<seedLength:
+              var coefficient = T(0)
+              for i in 1..k:
+                coefficient += self[i] * res[k-i]
+              res[k] = -coefficient * invConstant
+            d = seedLength
         while d < n:
           when T is StaticModInt[998244353] and not defined(nacl011LegacyFpsTail):
             # For a short final block, the already known coefficients suffice.
