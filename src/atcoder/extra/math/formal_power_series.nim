@@ -605,6 +605,30 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
       z2f = z2.fft
     var m = 2
     while m < deg:
+      when T is StaticModInt[998244353]:
+        let extra = deg-m
+        if m >= 2048 and extra <= 32 and deg <= 998244353:
+          # g'=f'g. Here each new coefficient index lies strictly below p.
+          var weighted = newSeq[T](deg)
+          for i in 1..<deg: weighted[i] = self[i]*T.init(i)
+          b.setLen(deg)
+          const p = 998244353'u64
+          # The final partial block has at most 15 products plus a residue.
+          static: doAssert p-1 <= (high(uint64) div 16) div (p-1)
+          for k in m..<deg:
+            var sum = 0'u64
+            var i = 1
+            while i+15 <= k:
+              var blockSum = 0'u64
+              for j in 0..<16:
+                blockSum += uint64(weighted[i+j].val)*uint64(b[k-i-j].val)
+              sum += blockSum mod p
+              if sum >= p: sum -= p
+              i += 16
+            for j in i..k:
+              sum += uint64(weighted[j].val)*uint64(b[k-j].val)
+            b[k] = T.raw(uint32(sum mod p)) / T.init(k)
+          return b
       var y = b
       y.resize(2 * m)
       var yf = y.fft
