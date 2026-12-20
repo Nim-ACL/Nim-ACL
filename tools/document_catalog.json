@@ -25,7 +25,7 @@
         "二つの数列の畳み込みを剰余型または整数で求める",
         "Multiply two coefficient sequences over a supported modulus or as exact integers."
       ],
-      "source_sha256": "bc1922f043e3173c634640d83046396e7688f7ff7f2f43f3d1f867917c3d7707",
+      "source_sha256": "4335599bdde738f9629a73d77c03cc6260814eb4cc6eff5e62c0a18810d3d9db",
       "review_basis": "Source exports, existing documentation, retained audit records; import matrix recorded separately."
     },
     {

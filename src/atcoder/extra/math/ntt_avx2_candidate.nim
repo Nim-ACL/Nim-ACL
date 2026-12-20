@@ -1,7 +1,9 @@
 when not declared NACL10_TARGET2_CANDIDATE:
   const NACL10_TARGET2_CANDIDATE = true
   import atcoder/modint
-  when defined(cpp) and not defined(nacl010ForceScalar):
+  const nacl012SimdTarget = defined(cpp) and not defined(nacl010ForceScalar) and
+    ((defined(linux) and defined(amd64)) or (defined(macosx) and defined(arm64)))
+  when nacl012SimdTarget:
     {.emit: """
 #include <cstdint>
 #include <cstddef>
@@ -239,7 +241,7 @@ static int nacl09_convolution(const uint32_t *,size_t,const uint32_t *,size_t,ui
     proc runTransform(a: ptr uint32; n: csize_t; inverse: cint): cint
       {.importc: "nacl09_transform", nodecl.}
   proc tryMontgomeryTransform*(a: var seq[StaticModInt[998244353]]; inverse: static bool): bool =
-    when defined(cpp) and not defined(nacl010ForceScalar) and (defined(amd64) or defined(arm64)):
+    when nacl012SimdTarget:
       if a.len < 128 or a.len > (1 shl 23) or (a.len and (a.len - 1)) != 0:
         return false
       if hasSimd() == 0: return false

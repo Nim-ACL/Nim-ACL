@@ -35,6 +35,8 @@ It calculates the convolution in $\bmod m$. It returns an empty array if at leas
 
 - $O(n\log{n} + \log{\mathrm{mod}})$, where $n = |a| + |b|$.
 
+For static Modint 998244353, the C++ backend can select an AVX2 kernel on Linux AMD64 after checking that the OS enables the required vector state, or a NEON kernel on macOS ARM64. Other targets and unsupported CPUs use the scalar path. No global SIMD compiler flags are required. The kernel accepts power-of-two transform lengths from 128 through $2^{23}$. Transform order, inverse scaling and the short-side cutoff of 60 for convolution are unchanged.
+
 ## convolution_ll
 
 ```nim
