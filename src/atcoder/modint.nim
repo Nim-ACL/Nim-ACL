@@ -145,7 +145,49 @@ when not declared ATCODER_MODINT_HPP:
 
   generatePow(ModInt)
 
+  when defined(fastInv) and defined(linux) and defined(amd64) and defined(gcc):
+    const
+      inverseModulus998 = 998244353'u32
+      inverseLimit998 = 16383'u32
+    var inverseTable998 {.threadvar.}: seq[uint32]
+
+    proc initInverseTable998() =
+      let p = inverseModulus998
+      var table = newSeq[uint32](int(inverseLimit998) + 1)
+      table[1] = 1
+      for i in 2'u32..inverseLimit998:
+        table[i] = p - uint32(uint64(p div i) * table[p mod i] mod p)
+      inverseTable998 = move(table)
+
+    proc inverse998(x: uint32): uint32 {.inline.} =
+      if x == 0: return 0
+      if inverseTable998.len == 0: initInverseTable998()
+      let p = inverseModulus998
+      let negative = x > p div 2
+      var a = p
+      var b = if negative: p - x else: x
+      var u = 0'i64
+      var v = 1'i64
+      # Before each step b is congruent to v * min(x, p-x) modulo p.
+      while b > inverseLimit998:
+        let q = a div b
+        let r = a - q * b
+        let next = u - int64(q) * v
+        a = b
+        b = r
+        u = v
+        v = next
+      let positiveV = if v < 0: v + int64(p) else: v
+      let value = uint32(uint64(positiveV) * inverseTable998[b] mod p)
+      if negative: p - value else: value
+
   proc inv*[T:ModInt](v:T):T {.inline.} =
+    when defined(fastInv) and defined(linux) and defined(amd64) and defined(gcc) and
+        T is StaticModInt[998244353]:
+      when nimvm:
+        discard
+      else:
+        return T(a: inverse998(v.a))
     when defined(linux) and defined(amd64) and defined(gcc) and
         (T is StaticModInt[998244353] or T is StaticModInt[1000000007]):
       # The existing inverse maps zero to zero for these two moduli.
