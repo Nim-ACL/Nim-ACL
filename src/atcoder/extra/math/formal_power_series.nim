@@ -409,6 +409,33 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
     result[0] = T(0)
     for i in 0..<n: result[i + 1] = self[i] / T(i + 1)
   # F(0) must not be 0
+  proc directDenseTail(
+      f: FormalPowerSeries[StaticModInt[998244353]],
+      g: var FormalPowerSeries[StaticModInt[998244353]]) =
+    type Mint = StaticModInt[998244353]
+    const
+      p = 998244353'u64
+      blockSize = 16
+    # At most 16 products of canonical representatives fit in uint64.
+    static: doAssert p-1 <= (high(uint64) div blockSize) div (p-1)
+    let first = g.len
+    let invConstant = g[0]
+    g.setLen(f.len)
+    for k in first..<f.len:
+      var reduced = 0'u64
+      var i = 1
+      while i + blockSize - 1 <= k:
+        var batch = 0'u64
+        for j in 0..<blockSize:
+          batch += uint64(f[i+j].val) * uint64(g[k-i-j].val)
+        reduced += batch mod p
+        if reduced >= p: reduced -= p
+        i += blockSize
+      var batch = reduced
+      for j in i..k:
+        batch += uint64(f[j].val) * uint64(g[k-j].val)
+      g[k] = -Mint.raw(uint32(batch mod p)) * invConstant
+
   proc inv*[T](self: FormalPowerSeries[T], deg = -1):auto =
     assert(not EQUAL(self[0], T(0)))
     deg.revise(self.len)
@@ -440,6 +467,9 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
             d = seedLength
         while d < n:
           when T is StaticModInt[998244353] and not defined(nacl011LegacyFpsTail):
+            if d >= 4096 and n-d in 9..16:
+              directDenseTail(self,res)
+              return res
             # For a short final block, the already known coefficients suffice.
             # Each new coefficient uses only previous coefficients of the inverse.
             if d >= 256 and n - d <= 8:
