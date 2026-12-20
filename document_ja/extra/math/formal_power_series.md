@@ -39,6 +39,8 @@ Modintはntt、float等はfftとcoreを明示importします。適切なfft/ifft
 
 保存長nの加減算/微積分/evalはO(n)。畳み込み費用をM(n)とすると、対応backendを使う逆数・log/expは通常O(M(n))規模のNewton doubling、一般的な安全な上界はO(M(n) log n)です。素朴積ならO(nm)。係数演算自体が重い型ではその費用も掛かります。sqrtは[別module](formal_power_series_sqrt.html)、軽い小次数の素朴多項式は[polynomial](polynomial.html)です。
 
+静的Modint 998244353の `inv(n)` は、256係数以上が確定済みで残りが1～8係数の場合、逆数の定数項を再利用して末尾だけを補完します。スカラー経路でも最後の倍長変換を省きます。
+
 ## 係数の文字列化
 
 `toStr` は保存されているゼロ係数を含め、各係数を次数順に `係数 x^次数` として `+` で結びます。空の係数列は空文字列になります。係数の表記には各型の `$` を使います。
