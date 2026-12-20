@@ -720,6 +720,34 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
       result = initFormalPowerSeries[T](deg)
       result[0] = T(1)
       return
+    when T is StaticModInt[998244353]:
+      if k > 0 and deg in 4097..998244353 and self.len >= deg and self[0] != T(0):
+        let prefix = 1 shl fastLog2(deg - 1)
+        if deg - prefix <= 64:
+          var answer = self.pre(prefix).pow(k, prefix)
+          answer.setLen(deg)
+          var weighted = newSeq[T](deg)
+          let exponentScale = T.init(k) + T(1)
+          for j in 1..<deg:
+            weighted[j] = T.init(j) * exponentScale * self[j]
+          let reciprocal = self[0].inv()
+          for i in prefix..<deg:
+            var total, weightedTotal = T(0)
+            var j = 1
+            while j <= i:
+              let stop = min(j + 15, i)
+              var subtotal, weightedSubtotal = 0'u64
+              while j <= stop:
+                let value = answer[i-j].val.uint64
+                subtotal += self[j].val.uint64 * value
+                weightedSubtotal += weighted[j].val.uint64 * value
+                inc j
+              total += T.raw(uint32(subtotal mod 998244353'u64))
+              weightedTotal += T.raw(uint32(weightedSubtotal mod 998244353'u64))
+            let degree = T.init(i)
+            # f*g' = k*f'*g, with a unit constant term and i < modulus.
+            answer[i] = (weightedTotal / degree - total) * reciprocal
+          return answer
     self.resize(deg)
     for i in 0..<deg:
       if not EQUAL(self[i], T(0)):
