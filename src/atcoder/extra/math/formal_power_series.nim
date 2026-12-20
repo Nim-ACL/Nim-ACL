@@ -488,6 +488,19 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
             fftf = fft(f)
             fftg = fft(g)
           f = ifft(dot(fftf, fftg, T), T)
+          when T is StaticModInt[998244353] and not defined(nacl011LegacyFpsTail):
+            let extra = n-d
+            let limit = if d >= 8192: 512 else: 256
+            if d >= 4096 and extra in 17..limit:
+              # Cyclic wraparound affects only indices below d. Correct the
+              # requested upper coefficients using the old reciprocal prefix.
+              res.setLen(n)
+              for k in 0..<extra:
+                var correction = T(0)
+                for j in 0..k:
+                  correction += f[d+j]*res[k-j]
+                res[d+k] = -correction
+              return res
           for j in 0..<d:
             f[j] = T(0)
             f[j + d] = -f[j + d]
