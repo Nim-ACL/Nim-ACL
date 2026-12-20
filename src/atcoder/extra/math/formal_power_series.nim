@@ -3,6 +3,7 @@ when not declared ATCODER_FORMAL_POWER_SERIES:
   
   import std/sequtils, std/strformat, std/options, std/macros, std/tables, std/algorithm
   import atcoder/[element_concepts, modint]
+  from std/bitops import fastLog2
 
   type FormalPowerSeries*[T:FieldElem] = seq[T]
   type Poly*[T:FieldElem] = FormalPowerSeries[T]
@@ -558,7 +559,32 @@ proc `{op}`*[T](self: not SparseFormalPowerSeries and not Monomial, r:SparseForm
   proc log*[T](self:FormalPowerSeries[T], deg = -1):auto =
     assert EQUAL(self[0], T(1))
     deg.revise(self.len)
-    return (self.diff() * self.inv(deg)).pre(deg - 1).integral()
+    proc logProduct(f: FormalPowerSeries[T]; length: int): FormalPowerSeries[T] =
+      (f.diff() * f.inv(length)).pre(length - 1).integral()
+    when T is StaticModInt[998244353]:
+      if deg in 4097..998244353 and self.len >= deg:
+        let prefix = 1 shl fastLog2(deg - 1)
+        if deg - prefix <= 64:
+          var answer = logProduct(self.pre(prefix), prefix)
+          answer.setLen(deg)
+          var derivative = newSeq[T](deg)
+          for i in 1..<prefix:
+            derivative[i] = answer[i] * T.init(i)
+          for k in prefix..<deg:
+            var total = T(0)
+            var i = 1
+            while i < k:
+              let stop = min(i + 16, k)
+              var subtotal = 0'u64
+              while i < stop:
+                subtotal += derivative[i].val.uint64 * self[k-i].val.uint64
+                inc i
+              total += T.raw(uint32(subtotal mod 998244353'u64))
+            # self[0] is one, and k is below the characteristic.
+            derivative[k] = T.init(k) * self[k] - total
+            answer[k] = derivative[k] / T.init(k)
+          return answer
+    return logProduct(self, deg)
 
   proc expFast[T:FieldElem](self: FormalPowerSeries[T], deg:int):auto =
     deg.revise(self.len)
