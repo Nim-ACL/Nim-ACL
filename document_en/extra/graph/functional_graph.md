@@ -132,7 +132,7 @@ For readability, `fg.jump(start, k)` is also recommended.
 Let `n` be the number of vertices and `B = maxLog + 1`.
 
 - build: `O(nB)`
-- `jump`: `O(B)`
+- `jump`: `O(min(B, 64))`
 - `cycleInfo`: `O(n)`
 - `orbit`: `O(n)`
 - memory: `O(nB)`
@@ -148,3 +148,7 @@ Let `n` be the number of vertices and `B = maxLog + 1`.
 - AtCoder ABC367 E: Permute K times
 - cp-algorithms: Lowest Common Ancestor - Binary Lifting
 - KACTL: Binary Lifting / LCA related snippets
+
+## Full-width step counts
+
+Bit 63 contributes a valid step of size 2^63. At most 64 table rows can contribute to a `uint64` step count. With `maxLog >= 64`, remaining rows stay available through the public table field, and `jump` stops before requesting a shift by 64. For example, `initDoubling([1, 2, 0], 64).jump(0, 1'u64)` returns 1.

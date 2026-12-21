@@ -132,7 +132,7 @@ let ans = fg[(start, k)]
 頂点数を `n`、`B = maxLog + 1` とすると、
 
 - 構築: `O(nB)`
-- `jump`: `O(B)`
+- `jump`: `O(min(B, 64))`
 - `cycleInfo`: `O(n)`
 - `orbit`: `O(n)`
 - memory: `O(nB)`
@@ -150,3 +150,7 @@ let ans = fg[(start, k)]
 - AtCoder ABC367 E: Permute K times
 - cp-algorithms: Lowest Common Ancestor - Binary Lifting
 - KACTL: Binary Lifting / LCA 関連
+
+## 64ビットの歩数
+
+bit 63 は 2^63 回の移動に対応します。`uint64` の歩数で使う表は最大64行です。`maxLog >= 64` でも公開フィールドの表は指定どおりに構築し、`jump` は64ビットシフトの手前で走査を終えます。たとえば `initDoubling([1, 2, 0], 64).jump(0, 1'u64)` は 1 を返します。
