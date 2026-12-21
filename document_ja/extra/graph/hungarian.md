@@ -5,7 +5,6 @@ N人にN個の仕事を一つずつ、重複なく割り当て、費用の総和
 ## 最小実行例
 
 ```nim
-import atcoder/extra/other/inf
 import atcoder/extra/graph/hungarian
 let costs = @[@[4,1,3], @[2,0,5], @[3,2,2]]
 let (minimumCost, job) = hungarian(costs)
@@ -28,7 +27,7 @@ doAssert sum == minimumCost
 
 ## 前提条件と型
 
-このページで保証する入力は、**N>=1の正方行列、intの有限な費用**です。行の長さを統一し、費用・差分・potential・総和をすべてintに収めます。内部は `T.inf` を使うため、headerを使わない最小importでは `atcoder/extra/other/inf` を明示します。負の費用も扱います。
+このページで保証する入力は、**N>=1の正方行列、intの有限な費用**です。行の長さを統一し、費用・差分・potential・総和をすべてintに収めます。有限の費用と未設定の状態を区別するため、`inf` のimportは不要です。負の費用も扱います。
 
 宣言はgeneric[T]ですが、現行実装のpotentialと作業配列にはint固定のものがあります。この宣言だけを根拠に、floatや任意精度型を一般にサポートすると説明しません。
 

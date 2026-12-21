@@ -5,7 +5,6 @@ Assign N different jobs to N people, one per person, minimizing the total cost. 
 ## Minimal example
 
 ```nim
-import atcoder/extra/other/inf
 import atcoder/extra/graph/hungarian
 let costs = @[@[4,1,3], @[2,0,5], @[3,2,2]]
 let (minimumCost, job) = hungarian(costs)
@@ -28,7 +27,7 @@ For maximization, negate the costs, minimize, then negate the returned total. Av
 
 ## Preconditions and coefficient type
 
-The supported input described here is a **nonempty square matrix of finite int costs**. Rows must have equal length. All costs, reduced costs, potentials and sums must fit int. The routine uses `T.inf`; a minimal import outside the header therefore explicitly includes `atcoder/extra/other/inf`. Negative costs are allowed.
+The supported input described here is a **nonempty square matrix of finite int costs**. Rows must have equal length. All costs, reduced costs, potentials and sums must fit int. Negative costs are allowed. The implementation tracks whether a reduced cost has been seen, so a finite cost equal to the old integer sentinel is accepted.
 
 Although the declaration has a generic T parameter, some potential/work arrays are fixed to int. That declaration alone does not establish general float or arbitrary-precision support.
 
