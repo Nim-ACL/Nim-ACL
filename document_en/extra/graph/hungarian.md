@@ -40,3 +40,9 @@ For square input, time is O(N³) and auxiliary space O(N), excluding the O(N²) 
 Use [Hopcroft–Karp](hopcroft_karp.html) for unweighted cardinality matching, or MinCostFlow for flow constraints and incomplete assignment. The existing [Library Checker Assignment Problem](https://judge.yosupo.jp/problem/assignment) adapter is `src/verify/extra/graph/yosupo_assignment_problem_test.nim`.
 
 The example and 145 small square instances, including negative costs and ties, are compared against independent permutation enumeration on Nim 1.6.20/2.2.4/2.2.10. These are local tests, not new online acceptance or rectangular-input support.
+
+## Finite costs near the integer boundary
+
+The search maintains the minimum reduced cost seen for each unvisited column. A cost enters the minimum on the first visit, even when it exceeds `high(int) div 2`. The minimum over these columns determines the next potential update. This preserves the usual tight-edge augmentation and costs O(n³) time and O(n) auxiliary space.
+
+For H = high(int) div 2, the matrix `@[@[0, 0], @[H+1, H+1]]` has minimum cost H+1. All intermediate values in this example fit in `int`. The original initialization could report H because the artificial slack capped an update. The normal residual-cost arithmetic still requires representable intermediate values, including negation of the final potential.

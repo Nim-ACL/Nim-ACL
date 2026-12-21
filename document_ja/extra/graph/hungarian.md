@@ -40,3 +40,9 @@ doAssert sum == minimumCost
 辺数だけを最大化するなら[Hopcroft–Karp](hopcroft_karp.html)、流量制約や不完全な割当ならMinCostFlowを選びます。既存の[Library Checker Assignment Problem](https://judge.yosupo.jp/problem/assignment)用プログラムは `src/verify/extra/graph/yosupo_assignment_problem_test.nim` です。
 
 最小例と、負費用・同点を含む145個の小さい正方入力を独立全順列oracleと比較し、Nim 1.6.20/2.2.4/2.2.10で確認します。これはローカル検証であり、新たなオンラインACや長方形への対応追加を意味しません。
+
+## 整数の上限付近にある有限費用
+
+探索中、未訪問の各列について、到達済みの行からの被約費用の最小値を保持します。初めて見た被約費用は `high(int) div 2` より大きくても登録します。未訪問列の最小値でポテンシャルを更新するため、等号辺での増加路という従来の不変条件を保てます。時間は O(n³)、入力以外の作業領域は O(n) です。
+
+H = high(int) div 2 とすると、`@[@[0, 0], @[H+1, H+1]]` の正しい最小費用は H+1 で、中間値も `int` に収まります。旧実装では未初期化の列に置いた番兵値が更新幅を抑え、H を返す場合がありました。被約費用、ポテンシャル、総費用、返却時の符号反転は引き続き `int` に収まる必要があります。
