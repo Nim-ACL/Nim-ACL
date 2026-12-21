@@ -61,20 +61,22 @@ when not declared ATCODER_EXTRA_STRING_ROLLING_HASH_HPP:
     hashed*: seq[RHBase]
 
   proc getPower(n:int, base: static[uint]):RH_Base =
+    const reducedBase = RH_Base(base mod MOD)
     var a {.global.}: seq[RH_Base]
     once:
       a = newSeqOfCap[RH_Base](32)
       a.add(RH_Base(1'u))
     while a.len < n + 1:
-      a.add(a[^1] * RH_Base(base))
+      a.add(a[^1] * reducedBase)
     return a[n]
   
   proc initRollingHash*(s:string, base: static[uint] = 1000000007'u):auto =
+    const reducedBase = RH_Base(base mod MOD)
     var
       sz = s.len
       hashed = newSeqWith(sz + 1, RH_Base(0))
     for i in 0..<sz:
-      hashed[i + 1] = calcMod(multRaw(hashed[i], RH_Base(base)) + RHBase(uint(s[i])))
+      hashed[i + 1] = calcMod(multRaw(hashed[i], reducedBase) + RHBase(uint(s[i])))
   #    if hashed[i + 1] >= MOD: hashed[i + 1] -= MOD
     return RollingHash[base](hashed: hashed, len: sz)
 
@@ -98,14 +100,18 @@ when not declared ATCODER_EXTRA_STRING_ROLLING_HASH_HPP:
 
   # &演算子はRH_Baseではないところに
   proc `&=`*(a:var PartialRollingHash, c:SomeInteger or char) =
-    const base = PartialRollingHash.base
-    a.h = multRaw(a.h, RH_Base(base))
-    a.h += RHBase(uint(c))
-    a.h = a.h.calcMod()
+    const reducedBase = RH_Base(PartialRollingHash.base mod MOD)
+    when c is char:
+      a.h = multRaw(a.h, reducedBase)
+      a.h += RH_Base(uint(c))
+      a.h = a.h.calcMod()
+    else:
+      let value = calcMod(RH_Base(uint(c)))
+      a.h = calcMod(RH_Base(multRaw(a.h, reducedBase).uint + value.uint))
     a.len.inc
   proc `&`*(a:PartialRollingHash, c:SomeInteger or char):PartialRollingHash = result = a;result &= c
   proc `&`*(c:SomeInteger or char, a:PartialRollingHash):PartialRollingHash =
-    result.h = RHBase(c) * getPower(a.len, a.base) + a.h
+    result.h = calcMod(RH_Base(uint(c))) * getPower(a.len, a.base) + a.h
     result.len = a.len + 1
   proc `&`*(a:PartialRollingHash, c:string):PartialRollingHash = a & initRollingHash(c, a.base)[0 .. ^1]
   proc `&`*(c:string, a:PartialRollingHash):PartialRollingHash = initRollingHash(c, a.base)[0 .. ^1] & a

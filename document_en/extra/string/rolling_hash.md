@@ -2,6 +2,8 @@
 
 Use prefix hashes modulo 2^61-1 for substring comparisons, concatenation and LCP. `initRollingHash(s,base=1000000007'u)` takes a static uint base; compare/combine hashes with the same base. This implementation assumes a 64-bit uint.
 
+The base is reduced modulo the hash modulus for arithmetic, while its original value remains part of the static type. Use the same static base for comparisons. Integer concatenation reduces the value produced by conversion to a machine word; byte input stays on the bounded append path.
+
 `h[l ..< r]` returns a PartialRollingHash containing length as well as hash. Closed Slices and backward indices work with normalized endpoints 0≤l≤r≤s.len. Partial equality compares both fields. `&` concatenates compatible partial hashes and supports char/string prefixes and suffixes. String concatenation preserves the original base, including empty strings.
 
 `LCP(a,b,p1,p2)` binary-searches the common prefix of two ranges. **Hash equality does not prove exact string equality.** The default base is fixed rather than automatically randomized. Use direct comparison, KMP or suffix arrays when collisions are unacceptable. Characters and indices are bytes.
