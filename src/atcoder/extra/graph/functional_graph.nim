@@ -46,7 +46,7 @@ when not declared ATCODER_EXTRA_GRAPH_FUNCTIONAL_GRAPH_HPP:
 
     result = v
 
-    for b in 0 ..< db.table.len:
+    for b in 0 ..< min(db.table.len, 64):
       if ((kk shr b) and 1'u64) != 0'u64:
         result = db.table[b][result]
 

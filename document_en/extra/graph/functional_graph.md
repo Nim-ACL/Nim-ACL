@@ -140,8 +140,7 @@ Let `n` be the number of vertices and `B = maxLog + 1`.
 ## Notes
 
 - Each `to[v]` must satisfy `0 <= to[v] < n`.
-- `jump(v, k)` requires `k < 2^(maxLog + 1)`.
-- Use `uint64` for very large `k`.
+- `jump(v, k)` requires a nonnegative `k` with `k < 2^(maxLog + 1)`. With `maxLog >= 63`, it supports every `uint64` step count.
 
 ## Related resources and libraries
 
