@@ -36,3 +36,7 @@ To query a path u→v in the same tree, call `evert(u)` followed by `expose(v)`,
 Practice with [dynamic tree vertex add and path sum](https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum).
 
 [Choosing how to query changing graphs and past connectivity](../../guide/trees.html)
+
+## Rooted queries
+
+`get_root(x)` finds the current represented root. `get_kth(x,k)` follows k edges towards that root, with x at index zero. Invalid indices return nil. `lca(u,v)` returns the deepest common ancestor, or nil for distinct trees. The rooted query fix was verified with a randomized dynamic-forest oracle on Nim 1.6.20, 2.2.4 and 2.2.10.

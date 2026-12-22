@@ -36,3 +36,7 @@ doAssert forest.get_root(a) != forest.get_root(c)
 検証問題は [頂点加算とパス和](https://judge.yosupo.jp/problem/dynamic_tree_vertex_add_path_sum) です。
 
 [辺が変わるグラフと過去の連結性を扱うライブラリの選び方](../../guide/trees.html)
+
+## 根付き問い合わせ
+
+`get_root(x)` は現在の根付き木の根を返します。`get_kth(x,k)` は x を0番目として根方向に k 辺進んだ祖先を返し、範囲外では nil です。`lca(u,v)` は同じ木の最深共通祖先を、別の木では nil を返します。これらの修正版は Nim 1.6.20・2.2.4・2.2.10 のランダム動的森で確認しています。

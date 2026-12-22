@@ -28,7 +28,8 @@ when not declared ATCODER_LINK_CUT_TREE_HPP:
   
   proc cut*[ST](self:LinkCutTree[ST], child:ST.Node) =
     self.expose(child)
-    var parent = child.l
+    let parent = child.l
+    doAssert parent != self.leaf
     child.l = self.leaf
     parent.p = nil
     self.splay_tree.update(child)
@@ -38,30 +39,43 @@ when not declared ATCODER_LINK_CUT_TREE_HPP:
     self.splay_tree.toggle(t)
     self.splay_tree.push(t)
   
-  proc lca*[ST](self:LinkCutTree[ST], u, v:ST.Node):auto =
-    if self.splay_tree.get_root(u) != self.splay_tree.get_root(v): return nil
+  proc get_kth*[ST](self:LinkCutTree[ST], x:ST.Node, k:int):ST.Node =
+    ## Counts ancestors from x, with x at index zero.
+    self.expose(x)
+    if k < 0 or k >= x.cnt: return nil
+    var cur = x
+    var rank = k
+    while cur != self.leaf:
+      self.splay_tree.push(cur)
+      let rightCount = cur.r.cnt
+      if rank < rightCount:
+        cur = cur.r
+      elif rank == rightCount:
+        self.splay_tree.splay(cur)
+        return cur
+      else:
+        rank -= rightCount + 1
+        cur = cur.l
+    return nil
+
+  proc get_root*[ST](self:LinkCutTree[ST], x:ST.Node):ST.Node =
+    self.expose(x)
+    var cur = x
+    while true:
+      self.splay_tree.push(cur)
+      if cur.l == self.leaf: break
+      cur = cur.l
+    self.splay_tree.splay(cur)
+    return cur
+
+  proc lca*[ST](self:LinkCutTree[ST], u, v:ST.Node):ST.Node =
+    ## Returns nil if u and v belong to different represented trees.
+    let uRoot = self.get_root(u)
+    let vRoot = self.get_root(v)
+    if uRoot != vRoot: return nil
     self.expose(u)
     return self.expose(v)
 
-  proc get_kth*[ST](self:LinkCutTree[ST], x:ST.Node, k:int):auto =
-    self.expose(x)
-    while x != self.leaf:
-      self.push(x)
-      if x.r != self.leaf and x.r.sz > k:
-        x = x.r;
-      else:
-        if x.r != self.leaf: k -= x.r.sz
-        if k == 0: return x
-        k -= 1
-        x = x.l
-    return nil
-
-  proc get_root*[ST](self:LinkCutTree[ST], x:ST.Node):auto =
-    self.expose(x)
-    while x.l != self.leaf:
-      self.splay_tree.push(x)
-      x = x.l
-    return x
   proc initLinkCutTree*[T](f:static[proc(a, b:T):T], s:static[proc(a:T):T], M1:T):auto =
     var st = initReversibleSplayTree(f, s, M1)
     return LinkCutTree[st.type](splay_tree:st)
