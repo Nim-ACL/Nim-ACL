@@ -144,7 +144,7 @@ when not declared ATCODER_OPERATOR_HPP:
       proc divide(a, b:T):T = T(a / b)
       proc isZero(a:T):bool =
         when T is SomeFloat:
-          a < 0.0000001
+          abs(a) < 0.0000001
         else:
           a == T(0)
 
@@ -158,6 +158,6 @@ when not declared ATCODER_OPERATOR_HPP:
       proc divide(a, b:T):T = T(a / b)
       proc isZero(a:T):bool =
         when T is SomeFloat:
-          a < 0.0000001
+          abs(a) < 0.0000001
         else:
           a == z
