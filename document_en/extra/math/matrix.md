@@ -26,3 +26,5 @@ With the matrix and vector from the example, `doAssert a.pow(10, v)[1] == 55`. F
 Keeping the product in a scoped temporary also preserves operand lifetime on supported compilers. The mathematical assignment is valid, but Nim 1.6.20 ARC/ORC can release the old buffer before the product reads it. The implementation completes the product and moves its result without an additional vector-sized copy.
 
 [Complete Matrix[FPS] example](matrix_fps_walks.html)
+
+An empty collection of rows constructs a 0×0 matrix. Use `M.init(rows, cols)` to distinguish 0×N and N×0 shapes.

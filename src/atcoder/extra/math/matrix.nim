@@ -81,7 +81,8 @@ when not declared ATCODER_MATRIX_HPP:
     v
 
   proc init*[T, Vector, p](self:DynamicMatrix[T, Vector, p] or typedesc[DynamicMatrix[T, Vector, p]], a: seq or array):auto =
-    let (h, w) = (a.len, a[0].len)
+    let h = a.len
+    let w = if h == 0: 0 else: a[0].len
     type M = DynamicMatrix[T, Vector, p]
     result = M.init(h, w)
     for i in 0..<result.height:
