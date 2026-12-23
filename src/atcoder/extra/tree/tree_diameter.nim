@@ -14,7 +14,8 @@ when not declared ATCODER_TREE_DIAMETER_HPP:
           next[idx] = i
           result = cost
     let p = dfs(0, -1)
-    next.fill(-1)
+    for edgeIndex in next.mitems:
+      edgeIndex = -1
     let q = dfs(p[1], -1)
     var
       ans = newSeq[int]()
