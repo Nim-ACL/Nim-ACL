@@ -166,7 +166,12 @@ when not declared ATCODER_GEOMETRY_TEMPLATE_HPP:
   swappableProc intersect(l: Line[Real], p: Point[Real]):
     cross(l.a-l.b, p-l.b) =~ 0 or cross(l.b-l.a, p-l.a) =~ 0
 
+  proc isPointSegment[Real](s: Segment[Real]): bool =
+    s.a.re == s.b.re and s.a.im == s.b.im
+
   swappableProc intersect(s: Segment[Real], p: Point[Real]):
+    if s.isPointSegment:
+      return s.a.re =~ p.re and s.a.im =~ p.im
     let dotp = dot(s.a-s.b, p-s.b)
     intersect(Line[Real](s), p) and (0 <=~ dotp) and (dotp <=~ norm(s.a-s.b))
   
@@ -180,6 +185,8 @@ when not declared ATCODER_GEOMETRY_TEMPLATE_HPP:
   
   # http://judge.u-aizu.ac.jp/onlinejudge/description.jsp?id=CGL_2_B
   proc intersect*[Real](s, t: Segment[Real]):bool =
+    if s.isPointSegment: return intersect(t, s.a)
+    if t.isPointSegment: return intersect(s, t.a)
     return ccw(s.a, s.b, t.a).int * ccw(s.a, s.b, t.b).int <= 0 and ccw(t.a, t.b, s.a).int * ccw(t.a, t.b, s.b).int <= 0
   
   swappableProc intersect(c: Circle[Real], l: Segment[Real]):
