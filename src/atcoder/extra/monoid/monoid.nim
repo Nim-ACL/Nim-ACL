@@ -28,13 +28,17 @@ when not declared ATCODER_EXTRA_MONOID_MONOID_HPP:
 
   template MonoidType*(E: typedesc, op0, e0: untyped, inv0: untyped): typedesc[MonoidBase] =
     proc op1(a, b: E): E {.gensym, inline.} = op0(a, b)
-    proc e1(): E {.gensym, inline.} = e0()
+    proc e1(): E {.gensym, inline.} =
+      when compiles(e0()): e0()
+      else: e0
     proc inv1(a: E): E {.gensym, inline.} = inv0(a)
     MonoidBase[E, op1, e1, inv1]
 
   template MonoidType*(E: typedesc, op0, e0: untyped): typedesc[MonoidBase] =
     proc op1(a, b: E): E {.gensym, inline.} = op0(a, b)
-    proc e1(): E {.gensym, inline.} = e0()
+    proc e1(): E {.gensym, inline.} =
+      when compiles(e0()): e0()
+      else: e0
     MonoidBase[E, op1, e1, false]
 
   template MonoidOf*(E: typedesc, op0, e0: untyped): untyped =
@@ -167,15 +171,15 @@ when not declared ATCODER_EXTRA_MONOID_MONOID_HPP:
   ](
       _: typedesc[T],
       a,
-      b: T.M.value_type
-  ): T.M.value_type {.inline.} =
+      b: T.value_type
+  ): T.value_type {.inline.} =
     T.M.op(a, b)
 
   proc e*[
       T: CommutativeMonoidBase
   ](
       _: typedesc[T]
-  ): T.M.value_type {.inline.} =
+  ): T.value_type {.inline.} =
     T.M.e()
 
 
@@ -191,9 +195,9 @@ when not declared ATCODER_EXTRA_MONOID_MONOID_HPP:
       _: typedesc[M]
   ): untyped =
     ## Marks an inverse-capable monoid as commutative.
-    CommutativeMonoidType(
-      M
-    )
+    # Construct the same marker directly; Nim1.6 can treat forwarding the
+    # generic type M into a typedesc argument as a value instead of a type.
+    CommutativeMonoidBase[M]
 
   template CommutativeGroupOf*(
       E: typedesc,

@@ -90,3 +90,5 @@ Monoidではopの結合則とeの両側単位元、Groupではinvによる逆元
 型の生成・選択はコンパイル時、各呼出しの費用は与えた演算次第です。tag自体に要素列や実行時の演算closureを保持しません。最適化・特殊化の費用まで一律0とは保証しません。単純な一点更新/区間積はACL形式のsegtreeでも十分です。作用、可換群、semiring/fieldは必要な演算が異なり、一つの契約へ無理にまとめません。
 
 この最小例と可換tagの例はNim 2.2.4/2.2.10のC++/refc/checkedで通過しました。現行Nim 1.6.20ではmoduleのvalue_type照合が曖昧となり、import段階でcompile FAILします。既存baseline由来で、専用互換候補は部分改善のまま未統合です。1.6では標準segtree/lazysegtreeへ演算を直接渡す方法も検討してください。最小例の結果と全familyの対応は区別します。[バージョンの範囲](../../guide/version_compatibility.html) · [区間クエリの選び方](../../guide/range_queries.html) · [AAL対応表](../../guide/atcoder_algorithm_lectures_coverage.html)
+
+`useMonoid` の単位元には、引数なしの関数か係数型の定数を渡せます。作用を構成する場合は、作用の合成側のMonoidにも同様に単位元を指定できます。
