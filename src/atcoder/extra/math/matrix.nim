@@ -224,16 +224,16 @@ when not declared ATCODER_MATRIX_HPP:
       if idx == -1:
         return M.p.zero()
       if i != idx:
-        result = -result
+        result = M.p.subt(M.p.zero(),result)
         swap(B[i], B[idx])
-      result *= B[i][i]
+      result = M.p.mult(result,B[i][i])
       let vv = B[i][i]
       for j in 0..<self.width:
         B[i][j] = M.p.div(B[i][j], vv)
       for j in i+1..<self.width:
         let a = B[j][i]
         for k in 0..<self.width:
-          B[j][k] -= B[i][k] * a
+          B[j][k] = M.p.subt(B[j][k], M.p.mult(B[i][k],a))
 
   proc gaussianElimination*[M:SomeMatrix](A:M):(seq[seq[M.T]], seq[int]) =
     let
@@ -255,11 +255,11 @@ when not declared ATCODER_MATRIX_HPP:
         j.inc
       if j == m: break
       let d = M.p.div(M.p.unit(), A[i][j])
-      for jj in j..<m: A[i][jj] *= d
+      for jj in j..<m: A[i][jj] = M.p.mult(A[i][jj],d)
       for ii in 0..<n:
         if ii == i: continue
         let d = A[ii][j]
-        for jj in j..<m: A[ii][jj] -= A[i][jj] * d
+        for jj in j..<m: A[ii][jj] = M.p.subt(A[ii][jj], M.p.mult(A[i][jj],d))
       ids.add(j)
       j.inc
     return (A, ids)
@@ -297,7 +297,7 @@ when not declared ATCODER_MATRIX_HPP:
       x[ip] = B[i][^1]
       for j in 0..<m:
         if j in s: continue
-        v[id[j]][ip] -= B[i][j]
+        v[id[j]][ip] = M.p.subt(v[id[j]][ip],B[i][j])
     return (x, v).some
   
   proc inv*[M:SomeMatrix](A:M):M =
