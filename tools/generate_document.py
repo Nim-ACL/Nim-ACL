@@ -238,6 +238,14 @@ def render_markdown(text: str) -> str:
         )
         raise
 
+    # Older releases can consume the rest of a document after code like `p<n`.
+    if markdown.__version_info__[:2] < (3, 9):
+        raise RuntimeError(
+            f"Python-Markdown {markdown.__version__} is too old; install "
+            "Markdown >= 3.9 from tools/requirements.txt to preserve inline code "
+            "and heading anchors"
+        )
+
     # The standard Markdown table tree already knows each column heading.
     # Add labels before HTML serialization so mobile layout needs no JS or
     # fragile parsing of rendered HTML. Raw HTML (including the index) is kept.
