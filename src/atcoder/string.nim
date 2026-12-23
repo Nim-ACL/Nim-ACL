@@ -190,7 +190,7 @@ when not declared ATCODER_STRING_HPP:
   # D. Gusfield,
   # Algorithms on Strings, Trees, and Sequences: Computer Science and
   # Computational Biology
-  proc z_algorithm*[T](s:seq[T]):seq[T] =
+  proc z_algorithm*[T](s:seq[T]):seq[int] =
     let n = s.len
     if n == 0: return @[]
     var z = newSeq[int](n)
