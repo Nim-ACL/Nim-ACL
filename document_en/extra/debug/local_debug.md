@@ -1,0 +1,38 @@
+# Local stress testing and DP traces
+
+`atcoder/extra/debug/stress_test` generates arrays, permutations, byte
+strings, labeled trees, simple graphs, and query sequences from an explicit
+`Rand`. Array modes include constants, monotone sequences, repeats and
+boundary values. Tree modes include uniform Prüfer trees, paths, stars and
+recent-parent trees. A connected graph consists of a spanning tree and added
+edges; the distribution on connected graphs is unspecified. Graph candidate
+enumeration uses quadratic space. Edge count controls density, and the final
+vertices can be isolated. DAG and bipartite modes preserve those constraints.
+
+Use `stressTest(generator, fast, reference, seed=7)`. An optional comparison
+returns the first difference label or an empty string on success. Use it for
+tolerances or predicates for multiple valid answers. Failure JSON records
+human-readable values, seed, the zero-based trial and timings. Replay using
+the same generator, Nim environment and seed with `replayInput`. Run untrusted
+or potentially nonterminating solver processes under an external timeout.
+
+`shrink_case` tries chunk/element deletion and caller-defined value
+simplifications. Strings shrink by byte deletion. Graphs support edge deletion
+and vertex deletion with renumbering. Provide a validity predicate and a
+predicate that reproduces the desired failure. The attempt budget bounds work
+and the result has no global minimality guarantee.
+
+`traceDP(log, dp)` traces statement-form assignments, additions, and ordinary
+chmax/chmin on explicit one- or two-dimensional cells. Each write gets its own
+version. Direct reads record their observed source version and value. Index
+and right-hand side expressions run once. Avoid RHS calls that reallocate the
+DP storage, aliased or shadowed DP names, expression-form chmax/chmin and var
+arguments. Alias, routine and macro internals are outside automatic tracking.
+Use `traceUpdate` for explicit sources and `invalidateDP` for opaque writes.
+Pass a reconstructed list of event IDs to `saveDOT` to highlight a solution
+path. Modint values are displayed as residues without inferring reachability.
+
+Compile with `-d:naclTraceDP` to use the recorder, JSON and DOT. The event
+limit and key-prefix filter bound retained updates. With the define disabled,
+the wrapper expands to its original body. Check the individual contest rules
+when considering use during a contest.

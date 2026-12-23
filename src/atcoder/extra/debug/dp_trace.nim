@@ -1,0 +1,189 @@
+when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
+  const ATCODER_EXTRA_DEBUG_DP_TRACE_HPP* = 1
+
+  when not defined(naclTraceDP):
+    template traceDP*(trace, dp, body: untyped): untyped = body
+  else:
+    import std/[json, macros, strutils, tables]
+
+    type
+      DPRead* = object
+        key*, value*: string
+        version*: int
+      DPUpdate* = object
+        id*: int
+        key*, before*, after*, operation*, source*: string
+        previous*: int
+        reads*: seq[DPRead]
+      DPTrace* = object
+        updates*: seq[DPUpdate]
+        limit*: int
+        prefix*: string
+        omitted*: int
+        latest: Table[string,int]
+        unknownHistory: bool
+
+    proc initDPTrace*(limit = 1000, prefix = ""): DPTrace =
+      doAssert limit >= 0
+      DPTrace(limit:limit,prefix:prefix)
+
+    proc invalidateDP*(trace: var DPTrace) =
+      ## Called after an opaque update, for example by an aliased row or a proc.
+      trace.latest.clear()
+      trace.unknownHistory = true
+
+    proc versionOf(trace: DPTrace, key: string): int =
+      trace.latest.getOrDefault(key, (if trace.unknownHistory: -1 else: 0))
+
+    proc dpRead[T](trace: DPTrace, reads: var seq[DPRead], key: string, value: T): T =
+      let omitted = trace.prefix.len > 0 and not key.startsWith(trace.prefix)
+      reads.add DPRead(key:key,value: $value,
+        version: (if omitted: -1 else: trace.versionOf(key)))
+      value
+
+    proc recording(trace: DPTrace, key: string): bool =
+      trace.updates.len < trace.limit and
+        (trace.prefix.len == 0 or key.startsWith(trace.prefix))
+
+    proc dpUpdate(trace: var DPTrace, key, before, after, operation, source: string,
+                  reads: sink seq[DPRead]) =
+      let id = trace.updates.len + 1
+      let previous = trace.versionOf(key)
+      trace.updates.add DPUpdate(id:id,key:key,before:before,after:after,
+        operation:operation,source:source,reads:reads,previous:previous)
+      trace.latest[key] = id
+
+    proc traceUpdate*(trace: var DPTrace, key, before, after: string,
+                      sources: openArray[tuple[key,value:string]],
+                      source = "explicit") =
+      ## List only reads observed by the caller before performing this write.
+      if trace.recording(key):
+        var reads: seq[DPRead]
+        for read in sources:
+          discard dpRead(trace,reads,read.key,read.value)
+        trace.dpUpdate(key,before,after,"explicit",source,reads)
+      else:
+        inc trace.omitted
+
+    proc saveJSON*(trace: DPTrace, path: string) =
+      writeFile(path, pretty(%*{"omitted":trace.omitted,"updates":trace.updates}) & "\n")
+
+    proc quoted(s: string): string = $(%s)
+
+    proc saveDOT*(trace: DPTrace, path: string, chosen: openArray[int] = []) =
+      ## chosen contains update IDs supplied by the caller's reconstruction.
+      var lines = @["digraph DP {","  rankdir=LR;"]
+      var outside = initTable[(string,int),int]()
+      for event in trace.updates:
+        let label = $event.id & " " & event.key & "\n" & event.before & " → " & event.after
+        let attrs = if event.id in chosen: ",color=blue,penwidth=3" else: ""
+        lines.add "  u" & $event.id & " [label=" & quoted(label) & attrs & "];"
+        for read in event.reads:
+          var fromNode: string
+          if read.version > 0:
+            fromNode = "u" & $read.version
+          else:
+            let key = (read.key,read.version)
+            if not outside.hasKey(key):
+              outside[key] = outside.len + 1
+              let kind = if read.version == 0: "initial" else: "omitted"
+              let label = kind & " " & read.key & " = " & read.value
+              lines.add "  i" & $outside[key] & " [shape=box,label=" & quoted(label) & "];"
+            fromNode = "i" & $outside[key]
+          lines.add "  " & fromNode & " -> u" & $event.id & ";"
+      lines.add "}"
+      writeFile(path, lines.join("\n") & "\n")
+
+    proc indexExpressions(node, dp: NimNode): seq[NimNode] =
+      if node.kind == nnkBracketExpr and node.len == 2:
+        if node[0].eqIdent(dp): return @[node[1]]
+        if node[0].kind == nnkBracketExpr and node[0].len == 2 and
+            node[0][0].eqIdent(dp):
+          return @[node[0][1],node[1]]
+
+    proc bindIndexes(dp: NimNode, indexes: seq[NimNode], statements: var NimNode):
+        tuple[value, key: NimNode] =
+      result.value = dp
+      result.key = newLit("")
+      for index in indexes:
+        let saved = genSym(nskLet,"index")
+        statements.add newLetStmt(saved,index)
+        result.value = newTree(nnkBracketExpr,result.value,saved)
+        result.key = newCall(bindSym"&",result.key,
+          newCall(bindSym"&",newLit("["),newCall(bindSym"&",newCall(bindSym"$",saved),newLit("]"))))
+
+    proc rewriteRead(node, dp, trace, reads: NimNode): NimNode =
+      let indexes = indexExpressions(node,dp)
+      if indexes.len > 0:
+        var statements = newStmtList()
+        let (value,key) = bindIndexes(dp,indexes,statements)
+        statements.add newCall(bindSym"dpRead",trace,reads,key,value)
+        return newTree(nnkBlockExpr,newEmptyNode(),statements)
+      if node.kind in {nnkAddr, nnkHiddenAddr, nnkLambda, nnkDo}:
+        return node
+      result = copyNimNode(node)
+      for child in node: result.add rewriteRead(child,dp,trace,reads)
+
+    proc rewriteBody(node, dp, trace: NimNode): NimNode =
+      var operation = ""
+      var destination, rhs: NimNode
+      if node.kind == nnkAsgn:
+        operation = "="
+        destination = node[0]
+        rhs = node[1]
+      elif node.kind in {nnkCall, nnkCommand, nnkInfix} and node.len == 3 and
+          node[0].kind in {nnkIdent,nnkSym}:
+        operation = $node[0]
+        destination = node[1]
+        rhs = node[2]
+      if operation in ["=", "+=", "chmax", "chmin"]:
+        let indexes = indexExpressions(destination,dp)
+        if indexes.len > 0:
+          var statements = newStmtList()
+          let (value,key) = bindIndexes(dp,indexes,statements)
+          let oldValue = genSym(nskLet,"previousValue")
+          let reads = genSym(nskVar,"reads")
+          let cell = genSym(nskLet,"cell")
+          let source = newLit(node.lineInfo)
+          let op = newLit(operation)
+          let savedKey = genSym(nskLet,"key")
+          let transformed = rewriteRead(rhs,dp,trace,reads)
+          statements.add quote do:
+            let `cell` = addr `value`
+            let `savedKey` = `key`
+          var tracked = newStmtList()
+          tracked.add quote do:
+            let `oldValue` = $`cell`[]
+            var `reads`: seq[DPRead]
+          if operation != "=":
+            tracked.add quote do:
+              discard dpRead(`trace`,`reads`,`savedKey`,`cell`[])
+          var untracked = newStmtList()
+          for (target, expression) in [(tracked,transformed),(untracked,rhs)]:
+            case operation
+            of "=": target.add newTree(nnkAsgn,newTree(nnkBracketExpr,cell),expression)
+            of "+=": target.add newTree(nnkInfix,ident"+=",newTree(nnkBracketExpr,cell),expression)
+            else:
+              let candidate = genSym(nskLet,"candidate")
+              let compare = if operation == "chmax": ident"<" else: ident">"
+              target.add quote do:
+                let `candidate` = `expression`
+                if `compare`(`cell`[],`candidate`): `cell`[] = `candidate`
+          tracked.add quote do:
+            dpUpdate(`trace`,`savedKey`,`oldValue`,$`cell`[],`op`,`source`,`reads`)
+          statements.add quote do:
+            if recording(`trace`,`savedKey`):
+              `tracked`
+            else:
+              inc `trace`.omitted
+              `untracked`
+          return newTree(nnkBlockStmt,newEmptyNode(),statements)
+      if node.kind in {nnkProcDef,nnkFuncDef,nnkTemplateDef,nnkMacroDef,nnkLambda,nnkDo}:
+        return node
+      result = copyNimNode(node)
+      for child in node: result.add rewriteBody(child,dp,trace)
+
+    macro traceDP*(trace, dp, body: untyped): untyped =
+      if dp.kind notin {nnkIdent,nnkSym} or trace.kind notin {nnkIdent,nnkSym}:
+        error("traceDP expects identifiers for the trace and DP variables", dp)
+      rewriteBody(body,dp,trace)
