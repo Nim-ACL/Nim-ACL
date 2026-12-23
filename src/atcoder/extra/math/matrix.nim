@@ -264,7 +264,7 @@ when not declared ATCODER_MATRIX_HPP:
       j.inc
     return (A, ids)
   
-  import std/options
+  import std/[options,sets]
 
   # Ax = b, A: (n, m), x: (m), b: (n)
   proc linearEquations*[M:SomeMatrix](A:M, b:SomeVector):auto =
@@ -291,7 +291,7 @@ when not declared ATCODER_MATRIX_HPP:
         id[j] = ct
         ct.inc
         var v0 = M.initVector(m)
-        v0[j] = M.T(1)
+        v0[j] = M.p.unit()
         v.add(v0)
     for i,ip in ids:
       x[ip] = B[i][^1]
