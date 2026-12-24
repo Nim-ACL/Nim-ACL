@@ -26,12 +26,7 @@ doAssert mx[^3 .. ^1] == @[5, 5, 5]
 
 ## Return value note
 
-`slideMin(a, k)` includes prefix information at the beginning of the returned sequence.  
-If you only need values for complete windows of length `k`, take the last `a.len - k + 1` elements.
-
-~~~nim
-let onlyFullWindows = slideMin(a, k)[^(a.len - k + 1) .. ^1]
-~~~
+The window length must be positive. By default, only complete windows are returned (empty if `k > a.len`). With `cut_first = false`, the output has length `a.len` and each position ends a window of up to `k` elements. Both functions require an ordered element type.
 
 ## Complexity
 
