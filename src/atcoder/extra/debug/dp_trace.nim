@@ -138,6 +138,19 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
       result = copyNimNode(node)
       for child in node: result.add rewriteRead(child,dp,trace,reads)
 
+    proc routineOperator(node: NimNode): bool =
+      case node.kind
+      of nnkSym:
+        node.symKind in {nskProc, nskFunc, nskMethod}
+      of nnkClosedSymChoice, nnkOpenSymChoice:
+        for child in node:
+          if not routineOperator(child): return false
+        node.len > 0
+      else: false
+
+    macro directlyCallableUpdate(op: typed): untyped =
+      newLit(routineOperator(op))
+
     proc rewriteBody(node, dp, trace: NimNode): NimNode =
       var operation = ""
       var destination, rhs: NimNode
@@ -187,7 +200,23 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
             else:
               inc `trace`.omitted
               `untracked`
-          return newTree(nnkBlockStmt,newEmptyNode(),statements)
+          let observed = newTree(nnkBlockStmt,newEmptyNode(),statements)
+          if operation == "=": return observed
+          let operator = node[0]
+          # Templates may evaluate a destination repeatedly or not at all.
+          # Keep their original AST rather than inventing a single access.
+          return quote do:
+            when compiles(directlyCallableUpdate(`operator`)):
+              when directlyCallableUpdate(`operator`):
+                `observed`
+              else:
+                inc `trace`.omitted
+                invalidateDP(`trace`)
+                `node`
+            else:
+              inc `trace`.omitted
+              invalidateDP(`trace`)
+              `node`
       if node.kind in {nnkProcDef,nnkFuncDef,nnkTemplateDef,nnkMacroDef,nnkLambda,nnkDo}:
         return node
       result = copyNimNode(node)

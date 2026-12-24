@@ -36,8 +36,10 @@ and the result has no global minimality guarantee.
 chmax/chmin on explicit one- or two-dimensional cells. Each write gets its own
 version. Direct reads record their observed source version and value. The
 original chmax/chmin operation is invoked, including user-defined updates.
-Instrumentation evaluates each destination index once and does not add RHS
-evaluations; an update template retains its own evaluation behavior. Avoid RHS calls that reallocate the
+Instrumentation evaluates each destination index once for routine updates.
+Templates, macros or ambiguous update operators execute unchanged and invalidate
+tracked history, since they can evaluate their arguments differently. Value and
+index formatting with `$` must have no side effects. Avoid RHS calls that reallocate the
 DP storage, aliased or shadowed DP names, expression-form chmax/chmin and var
 arguments. Alias, routine and macro internals are outside automatic tracking.
 Use `traceUpdate` for explicit sources and `invalidateDP` for opaque writes.
