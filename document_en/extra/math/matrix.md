@@ -30,3 +30,5 @@ Keeping the product in a scoped temporary also preserves operand lifetime on sup
 An empty collection of rows constructs a 0×0 matrix. Use `M.init(rows, cols)` to distinguish 0×N and N×0 shapes.
 
 The default floating-point zero predicate uses absolute magnitude below `1e-7` and is independent of the pivot sign.
+
+Scalar multiplication uses the declared mult operator, and equals uses the declared subt and isZero operators. When the corresponding operation is absent in a custom provider, the existing native-type fallback applies.

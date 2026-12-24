@@ -172,7 +172,10 @@ when not declared ATCODER_MATRIX_HPP:
   proc `*=`*[M:SomeMatrix](self: var M, B: M.T) =
     for i in 0..<self.height:
       for j in 0..<self.width:
-        self[i, j] *= B
+        when M.p[8] == 1:
+          self[i, j] = M.p.mult(self[i, j], B)
+        else:
+          self[i, j] *= B
 
   proc `-`*[M:SomeMatrix](self: M):auto =
     result = self
@@ -198,7 +201,10 @@ when not declared ATCODER_MATRIX_HPP:
     if B.height != h or B.width != w: return false
     for i in 0..<h:
       for j in 0..<w:
-        if not A.p.isZero(A[i, j] - B[i, j]): return false
+        when M.p[6] == 1:
+          if not A.p.isZero(A.p.subt(A[i, j], B[i, j])): return false
+        else:
+          if not A.p.isZero(A[i, j] - B[i, j]): return false
     return true
 
   proc toString*[M:SomeMatrix](self: M):string =
