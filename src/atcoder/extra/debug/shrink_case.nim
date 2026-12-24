@@ -51,7 +51,8 @@ when not declared(ATCODER_EXTRA_DEBUG_SHRINK_CASE_HPP):
         for i in 0..<n:
           for replacement in simpler(result.value[i]):
             if result.attempts >= maxAttempts: break
-            var candidate = result.value
+            var candidate = newSeq[T](n)
+            for j in 0..<n: candidate[j] = result.value[j]
             candidate[i] = replacement
             if offer(candidate):
               changed = true

@@ -29,3 +29,7 @@ doAssert not explicitError.ok and explicitError.exceptionName == "ValueError"
 doAssert firstDifference(explicitError,explicitError) == ""
 doAssert firstDifference(explicitError,broken(@[-1])) == "exception type"
 echo "structured checked exceptions and counterexample shrinking passed"
+
+let rejectedFirst = shrinkSeq(@[-3], proc(xs: seq[int]): bool =
+  xs.len == 1 and xs[0] < 0, simpler=smallerInt)
+doAssert rejectedFirst.value == @[-1]
