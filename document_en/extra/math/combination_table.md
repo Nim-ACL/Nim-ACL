@@ -70,3 +70,5 @@ Tables are extended lazily.
 
 - first construction up to a new `n`: `O(n^2)`
 - query within the already built range: `O(1)`
+
+For DynamicModInt, the next lookup automatically clears both caches when the modulus changes. Static Modint and integer lookup paths remain unchanged.

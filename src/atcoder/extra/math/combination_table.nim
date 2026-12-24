@@ -1,6 +1,7 @@
 when not declared ATCODER_EXTRA_MATH_COMBINATION_TABLE_HPP:
   const ATCODER_EXTRA_MATH_COMBINATION_TABLE_HPP* = 1
   import atcoder/element_concepts
+  import atcoder/modint
 
   type Combination*[T:RingElem] = object
     cmb_a: seq[seq[T]]
@@ -13,6 +14,18 @@ when not declared ATCODER_EXTRA_MATH_COMBINATION_TABLE_HPP:
     var cmb_a{.global.}:Combination[T]
     once:
       cmb_a = Combination[T]()
+    mixin isDynamicModInt, getMod
+    when compiles(isDynamicModInt(T)):
+      const dynamicModulus = isDynamicModInt(T)
+    else:
+      const dynamicModulus = false
+    when dynamicModulus:
+      let modulus = getMod(T)
+      var cachedModulus {.global.}: typeof(modulus)
+      if cachedModulus != modulus:
+        cmb_a.fact_a.setLen(0)
+        cmb_a.cmb_a.setLen(0)
+        cachedModulus = modulus
     return cmb_a.addr
 
   template zero*(T:typedesc[RingElem]):T = T(0)
