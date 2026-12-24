@@ -18,6 +18,22 @@ when not declared(ATCODER_EXTRA_DEBUG_STRESS_TEST_HPP):
       input*: I
       expected*, actual*: O
       fastNs*, referenceNs*: int64
+    TestOutcome*[T] = object
+      ok*: bool
+      value*: T
+      exceptionName*, message*: string
+
+  proc captureTestOutcome*[T](run: proc(): T): TestOutcome[T] =
+    ## For explicit local testing with runtime checks and catchable panics.
+    ## The caller controls isolation; process crashes and hangs cannot be caught.
+    try:
+      result.value = run()
+      result.ok = true
+    except CatchableError, IndexDefect, RangeDefect, OverflowDefect,
+        AssertionDefect, DivByZeroDefect:
+      let error = getCurrentException()
+      result.exceptionName = $error.name
+      result.message = error.msg
 
   proc drawInt(rng: var Rand, values: HSlice[int, int]): int =
     doAssert values.a <= values.b
@@ -149,6 +165,15 @@ when not declared(ATCODER_EXTRA_DEBUG_STRESS_TEST_HPP):
   proc firstDifference*(expected, actual: string): string =
     firstDifference(expected.toOpenArray(0, expected.high),
                     actual.toOpenArray(0, actual.high))
+
+  proc firstDifference*[T](expected, actual: TestOutcome[T]): string =
+    if expected.ok != actual.ok:
+      return if actual.ok: "expected exception " & expected.exceptionName
+             else: "actual exception " & actual.exceptionName
+    if expected.ok:
+      return firstDifference(expected.value, actual.value)
+    if expected.exceptionName != actual.exceptionName: return "exception type"
+    if expected.message != actual.message: return "exception message"
 
   proc replayInput*[I](generate: proc(rng: var Rand): I, seed: int64, trial: int): I =
     doAssert trial >= 0

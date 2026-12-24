@@ -16,6 +16,16 @@ human-readable values, seed, the zero-based trial and timings. Replay using
 the same generator, Nim environment and seed with `replayInput`. Run untrusted
 or potentially nonterminating solver processes under an external timeout.
 
+
+To compare runtime failures as well as values, optionally wrap each solver
+with `captureTestOutcome(proc(): T = solve(input))`. The result has `ok`,
+`value`, `exceptionName` and `message` fields. Two successful outcomes
+compare their values; two failures compare exception type and message.
+A shrink predicate can require the original exception type to remain.
+Use checked builds with catchable panics; the wrapper catches ordinary
+exceptions and selected checked defects. Unchecked memory access, process
+termination and hangs require external isolation and supervision.
+
 `shrink_case` tries chunk/element deletion and caller-defined value
 simplifications. Strings shrink by byte deletion. Graphs support edge deletion
 and vertex deletion with renumbering. Provide a validity predicate and a
