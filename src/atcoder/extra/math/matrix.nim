@@ -173,7 +173,8 @@ when not declared ATCODER_MATRIX_HPP:
     for i in 0..<self.height:
       for j in 0..<self.width:
         when M.p[8] == 1:
-          self[i, j] = M.p.mult(self[i, j], B)
+          let cell = addr self[i, j]
+          cell[] = M.p.mult(cell[], B)
         else:
           self[i, j] *= B
 

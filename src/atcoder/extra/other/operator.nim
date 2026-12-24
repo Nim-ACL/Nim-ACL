@@ -44,6 +44,7 @@ when not declared ATCODER_OPERATOR_HPP:
     for l in body:
       var
         name, body, params:NimNode
+        pragmas = newEmptyNode()
       params = newNimNode(nnkFormalParams).add T
       if l.kind == nnkAsgn:
         name = l[0][0]
@@ -61,6 +62,9 @@ when not declared ATCODER_OPERATOR_HPP:
           else:
             params.add l
         name = l[0]
+        for pragma in l[4]:
+          if pragma.eqIdent("inline"):
+            pragmas = newTree(nnkPragma, pragma)
         body = l[6]
       var nameStr = getnameStr(name)
       if nameStr == "isZero":
@@ -71,7 +75,7 @@ when not declared ATCODER_OPERATOR_HPP:
         newEmptyNode(),
         newEmptyNode(),
         params,
-        newEmptyNode(),
+        pragmas,
         newEmptyNode(),
         body)
       t[nameStr] = p
@@ -139,10 +143,10 @@ when not declared ATCODER_OPERATOR_HPP:
       proc zero() = T(0)
       proc unit() = T(1)
       proc add(a, b:T):T = a + b
-      proc subt(a, b:T):T = a - b
-      proc mult(a, b:T):T = a * b
+      proc subt(a, b:T):T {.inline.} = a - b
+      proc mult(a, b:T):T {.inline.} = a * b
       proc divide(a, b:T):T = T(a / b)
-      proc isZero(a:T):bool =
+      proc isZero(a:T):bool {.inline.} =
         when T is SomeFloat:
           abs(a) < 0.0000001
         else:
@@ -153,10 +157,10 @@ when not declared ATCODER_OPERATOR_HPP:
       proc zero() = z
       proc unit() = u
       proc add(a, b:T):T = a + b
-      proc subt(a, b:T):T = a - b
-      proc mult(a, b:T):T = a * b
+      proc subt(a, b:T):T {.inline.} = a - b
+      proc mult(a, b:T):T {.inline.} = a * b
       proc divide(a, b:T):T = T(a / b)
-      proc isZero(a:T):bool =
+      proc isZero(a:T):bool {.inline.} =
         when T is SomeFloat:
           abs(a) < 0.0000001
         else:
