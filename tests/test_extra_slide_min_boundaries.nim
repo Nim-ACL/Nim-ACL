@@ -31,3 +31,15 @@ check(@[7],high(int))
 check(@[high(uint), 0'u, 42'u], 2)
 check(@["c","a","a","b"], 3)
 echo cases, " exhaustive comparisons"
+
+# A one-element window returns an independent result sequence.
+var original = @[1, 2, 3]
+var copy = slideMax(original, 1)
+copy[0] = 99
+doAssert original == @[1, 2, 3]
+# Equal keys with distinct payloads preserve the most recent comparable value.
+type Keyed = tuple[key, identity: int]
+proc `<=`(a,b:Keyed):bool = a.key <= b.key
+let ties: seq[Keyed] = @[(1,1),(1,2),(1,3)]
+doAssert slideMin(ties,3) == @[(1,3)]
+doAssert slideMax(ties,4,false) == ties

@@ -4,11 +4,25 @@ when not declared ATCODER_SLIDEMIN_HPP:
   proc slideExtremum[T](v: seq[T], k: int,
                        cut_first, maximum: static[bool]): seq[T] =
     assert k > 0
+    if k == 1: return v
     when cut_first:
       if v.len < k: return
       result = newSeqOfCap[T](v.len - k + 1)
     else:
       result = newSeqOfCap[T](v.len)
+
+    if v.len == 0: return
+    if k >= v.len:
+      var best = v[0]
+      when not cut_first: result.add best
+      for i in 1..<v.len:
+        when maximum:
+          if best <= v[i]: best = v[i]
+        else:
+          if best >= v[i]: best = v[i]
+        when not cut_first: result.add best
+      when cut_first: result.add best
+      return
 
     var
       deq = newSeqUninitialized[int](v.len)
