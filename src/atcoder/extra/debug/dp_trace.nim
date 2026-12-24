@@ -151,7 +151,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
     macro directlyCallableUpdate(op: typed): untyped =
       newLit(routineOperator(op))
 
-    proc rewriteBody(node, dp, trace: NimNode): NimNode =
+    proc rewriteBody(node, dp, trace: NimNode, statement = false): NimNode =
       var operation = ""
       var destination, rhs: NimNode
       if node.kind == nnkAsgn:
@@ -163,7 +163,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         operation = $node[0]
         destination = node[1]
         rhs = node[2]
-      if operation in ["=", "+=", "chmax", "chmin"]:
+      if statement and operation in ["=", "+=", "chmax", "chmin"]:
         let indexes = indexExpressions(destination,dp)
         if indexes.len > 0:
           var statements = newStmtList()
@@ -220,7 +220,8 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
       if node.kind in {nnkProcDef,nnkFuncDef,nnkTemplateDef,nnkMacroDef,nnkLambda,nnkDo}:
         return node
       result = copyNimNode(node)
-      for child in node: result.add rewriteBody(child,dp,trace)
+      for child in node:
+        result.add rewriteBody(child,dp,trace,node.kind == nnkStmtList)
 
     macro traceDP*(trace, dp, body: untyped): untyped =
       if dp.kind notin {nnkIdent,nnkSym} or trace.kind notin {nnkIdent,nnkSym}:

@@ -41,7 +41,9 @@ Templates, macros or ambiguous update operators execute unchanged and invalidate
 tracked history, since they can evaluate their arguments differently. Value and
 index formatting with `$` must have no side effects. Avoid RHS calls that reallocate the
 DP storage, aliased or shadowed DP names, expression-form chmax/chmin and var
-arguments. Alias, routine and macro internals are outside automatic tracking.
+arguments. Expression-form updates run unchanged; invalidate the history before
+subsequent traced accesses when they write DP state. Alias, routine and macro
+internals are outside automatic tracking.
 Use `traceUpdate` for explicit sources and `invalidateDP` for opaque writes.
 Pass a reconstructed list of event IDs to `saveDOT` to highlight a solution
 path. Modint values are displayed as residues without inferring reachability.
