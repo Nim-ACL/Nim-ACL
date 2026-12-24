@@ -114,6 +114,20 @@ when not declared(ATCODER_EXTRA_DEBUG_STRESS_TEST_HPP):
       result.add candidates[i]
     rng.shuffle(result)
 
+  proc randomWeightedTree*(rng: var Rand, n: int, weights: HSlice[int,int],
+                           shape = uniformTree): seq[tuple[src,dst,weight:int]] =
+    for edge in rng.randomTree(n,shape):
+      result.add (edge.src,edge.dst,rng.drawInt(weights))
+
+  proc randomMatrix*(rng: var Rand, rows,cols: int, values: HSlice[int,int],
+                     duplicateLastRow = false): seq[seq[int]] =
+    ## Nested sequence representation. An empty row collection has no width.
+    doAssert rows >= 0 and cols >= 0
+    for i in 0..<rows:
+      result.add rng.randomArray(cols,values)
+    if duplicateLastRow and rows >= 2:
+      result[^1] = result[0]
+
   proc randomQueries*[T](rng: var Rand, count: int,
                         generate: proc(rng: var Rand, index: int): T): seq[T] =
     ## The callback can maintain query-specific state, including valid indices.

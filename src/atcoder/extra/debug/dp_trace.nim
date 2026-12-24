@@ -1,10 +1,11 @@
 when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
   const ATCODER_EXTRA_DEBUG_DP_TRACE_HPP* = 1
 
-  when not defined(naclTraceDP):
+  when not (defined(naclTraceDP) or defined(naclTraceAll)):
     template traceDP*(trace, dp, body: untyped): untyped = body
   else:
     import std/[json, macros, strutils, tables]
+    import atcoder/extra/debug/execution_trace
 
     type
       DPRead* = object
@@ -67,6 +68,19 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
 
     proc saveJSON*(trace: DPTrace, path: string) =
       writeFile(path, pretty(%*{"omitted":trace.omitted,"updates":trace.updates}) & "\n")
+
+    proc exportExecution*(trace: DPTrace): ExecutionTrace =
+      ## Each retained DP write is one event. Positive read versions refer
+      ## to observed writes. Unknown or initial reads have no invented edge.
+      result = initExecutionTrace(trace.updates.len)
+      for update in trace.updates:
+        var dependencies: seq[int]
+        for read in update.reads:
+          if read.version > 0 and read.version notin dependencies:
+            dependencies.add read.version
+        discard result.appendEvent("dp/" & update.operation, update.key,
+          update.before, update.after, dependencies=dependencies, source=update.source)
+      result.omitted = trace.omitted
 
     proc quoted(s: string): string = $(%s)
 
