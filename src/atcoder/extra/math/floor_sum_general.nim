@@ -7,6 +7,7 @@ when not declared ATCODER_FLOOR_SUM_GENERAL_HPP:
     T.power(x, 10)
   
   proc monoid_pow*[Monoid, U](x: Monoid, exp: U): Monoid =
+    mixin unit, op
     when Monoid is has_power_method:
       return Monoid.power(x, exp)
     else:
@@ -30,6 +31,7 @@ when not declared ATCODER_FLOOR_SUM_GENERAL_HPP:
   ## k 個目の x までに floor(ak+b,m) 個の y がある
   ## my<=ax+b における lattice path における辺の列と見なせる
   proc floor_monoid_product*[Monoid; X, U](x, y: X, N, a, b, m:U):X =
+    mixin unit, op
     var
       c = (a * N + b) div m
       pre = Monoid.unit()
@@ -72,11 +74,26 @@ when not declared ATCODER_FLOOR_SUM_GENERAL_HPP:
     var
       comb {.global.}: array[n + 1, array[n + 1, T]]
       (a, b) = (a, b)
-    once:
+    template initializePascal() =
       comb[0][0] = T(1)
       for i in 0 ..< n:
         for j in 0 .. i:
           comb[i + 1][j] += comb[i][j]; comb[i + 1][j + 1] += comb[i][j]
+    mixin isDynamicModInt, getMod
+    when compiles(isDynamicModInt(T)):
+      const dynamicModulus = isDynamicModInt(T)
+    else:
+      const dynamicModulus = false
+    when dynamicModulus:
+      let modulus = getMod(T)
+      var cachedModulus {.global.}: typeof(modulus)
+      if cachedModulus != modulus:
+        comb = default(typeof(comb))
+        initializePascal()
+        cachedModulus = modulus
+    else:
+      once:
+        initializePascal()
     var
       pow_x: array[K1 + 1, T]
       pow_y: array[K2 + 1, T]

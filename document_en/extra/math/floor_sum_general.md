@@ -18,3 +18,5 @@ doAssert counts[0][1] == 4
 `floor_sum_of_linear_polynomial` is designed to sum `x^i floor((ax+b)/m)^j` over a range for each i,j. It assumes positive m and representable intermediate ax+b. The source uses Euclidean-style reduction and monoid exponentiation. The standalone example above passed with Nim 1.6.20, 2.2.4, and 2.2.10. For the ordinary sum of floor values, use [floor_sum](../../math.html).
 
 floor_sum_of_linear_polynomial sums x^i floor((ax+b)/m)^j over a closed interval. Use positive m and types that represent the interval length, formula intermediates, and all requested moments. A single-point interval at the signed upper endpoint is supported when those results fit. The Nim 1.6.20 ORC issue in the previously reproduced mixed workload remains. For an ordinary floor sum use [floor_sum](../../math.html).
+
+For dynamic modint from `atcoder/modint`, Pascal coefficients are rebuilt after a modulus change. Values calculated under a previous modulus must be discarded before using the new modulus.
