@@ -32,10 +32,12 @@ and vertex deletion with renumbering. Provide a validity predicate and a
 predicate that reproduces the desired failure. The attempt budget bounds work
 and the result has no global minimality guarantee.
 
-`traceDP(log, dp)` traces statement-form assignments, additions, and ordinary
+`traceDP(log, dp)` traces statement-form assignments, additions, and
 chmax/chmin on explicit one- or two-dimensional cells. Each write gets its own
-version. Direct reads record their observed source version and value. Index
-and right-hand side expressions run once. Avoid RHS calls that reallocate the
+version. Direct reads record their observed source version and value. The
+original chmax/chmin operation is invoked, including user-defined updates.
+Instrumentation evaluates each destination index once and does not add RHS
+evaluations; an update template retains its own evaluation behavior. Avoid RHS calls that reallocate the
 DP storage, aliased or shadowed DP names, expression-form chmax/chmin and var
 arguments. Alias, routine and macro internals are outside automatic tracking.
 Use `traceUpdate` for explicit sources and `invalidateDP` for opaque writes.

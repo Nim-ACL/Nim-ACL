@@ -178,11 +178,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
             of "=": target.add newTree(nnkAsgn,newTree(nnkBracketExpr,cell),expression)
             of "+=": target.add newTree(nnkInfix,ident"+=",newTree(nnkBracketExpr,cell),expression)
             else:
-              let candidate = genSym(nskLet,"candidate")
-              let compare = if operation == "chmax": ident"<" else: ident">"
-              target.add quote do:
-                let `candidate` = `expression`
-                if `compare`(`cell`[],`candidate`): `cell`[] = `candidate`
+              target.add newTree(node.kind,node[0],newTree(nnkBracketExpr,cell),expression)
           tracked.add quote do:
             dpUpdate(`trace`,`savedKey`,`oldValue`,$`cell`[],`op`,`source`,`reads`)
           statements.add quote do:
