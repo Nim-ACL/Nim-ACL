@@ -34,6 +34,23 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
         discard appendEvent(trace,kind,key,before,after,parent,dependencies,instantiationInfo().filename & ":" & $instantiationInfo().line)
       else:
         inc trace.omitted
+    template traceValue*(trace, expression: untyped): untyped =
+      ## Value expressions only. Evaluate once and record their source spelling.
+      block:
+        let value = expression
+        recordExecution(trace,"value",astToStr(expression),"",$value,0,newSeq[int]())
+        value
+
+    template traceInvariant*(trace, condition: untyped) =
+      block:
+        let passed = condition
+        recordExecution(trace,"invariant",astToStr(condition),"",$passed,0,newSeq[int]())
+        doAssert passed
   else:
     template recordExecution*(trace, kind, key, before, after, parent, dependencies: untyped) =
       discard
+
+    template traceValue*(trace, expression: untyped): untyped = expression
+
+    template traceInvariant*(trace, condition: untyped) =
+      doAssert condition
