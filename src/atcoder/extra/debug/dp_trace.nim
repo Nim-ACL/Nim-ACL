@@ -153,17 +153,22 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
 
     proc rewriteBody(node, dp, trace: NimNode, statement = false): NimNode =
       var operation = ""
-      var destination, rhs: NimNode
+      var destination, rhs, property: NimNode
       if node.kind == nnkAsgn:
         operation = "="
         destination = node[0]
         rhs = node[1]
+        if destination.kind == nnkDotExpr and
+            (destination[1].eqIdent("max") or destination[1].eqIdent("min")):
+          property = destination[1]
+          operation = $property & "="
+          destination = destination[0]
       elif node.kind in {nnkCall, nnkCommand, nnkInfix} and node.len == 3 and
           node[0].kind in {nnkIdent,nnkSym}:
         operation = $node[0]
         destination = node[1]
         rhs = node[2]
-      if statement and operation in ["=", "+=", "chmax", "chmin"]:
+      if statement and operation in ["=", "+=", "chmax", "chmin", "max=", "min="]:
         let indexes = indexExpressions(destination,dp)
         if indexes.len > 0:
           var statements = newStmtList()
@@ -191,7 +196,11 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
             of "=": target.add newTree(nnkAsgn,newTree(nnkBracketExpr,cell),expression)
             of "+=": target.add newTree(nnkInfix,ident"+=",newTree(nnkBracketExpr,cell),expression)
             else:
-              target.add newTree(node.kind,node[0],newTree(nnkBracketExpr,cell),expression)
+              if property.isNil:
+                target.add newTree(node.kind,node[0],newTree(nnkBracketExpr,cell),expression)
+              else:
+                let destination = newTree(nnkDotExpr,newTree(nnkBracketExpr,cell),property)
+                target.add newTree(nnkAsgn,destination,expression)
           tracked.add quote do:
             dpUpdate(`trace`,`savedKey`,`oldValue`,$`cell`[],`op`,`source`,`reads`)
           statements.add quote do:
@@ -202,7 +211,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
               `untracked`
           let observed = newTree(nnkBlockStmt,newEmptyNode(),statements)
           if operation == "=": return observed
-          let operator = node[0]
+          let operator = if property.isNil: node[0] else: ident(operation)
           # Templates may evaluate a destination repeatedly or not at all.
           # Keep their original AST rather than inventing a single access.
           return quote do:
