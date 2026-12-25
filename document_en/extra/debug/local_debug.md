@@ -54,3 +54,20 @@ the wrapper expands to its original body. Check the individual contest rules
 when considering use during a contest.
 
 Pass the caller-reconstructed event IDs to `saveExecution(path, chosen)` to display the explicit path in the local viewer. Other dependencies are observations, not automatically selected optimal transitions.
+
+`traceDPFile(dp):` is a convenience for a complete DP block. It creates a
+bounded recorder and writes `dp.trace.json` when the block finishes normally.
+Without a tracing define the wrapper expands to its original body.
+
+For compressed DP, use `checkpointDP(log, step, key, value)` after a logical
+transition or phase. The step is an integer chosen by the caller, and the key
+identifies the logical state across implementations. The viewer compares unique
+shared `(step, key)` pairs in step/key order, reports missing and duplicate
+observations independently, and links a mismatch to the recorded event time.
+Checkpoints store the displayed value, with a separate count limit equal to the
+update limit. Supply side-effect-free expressions and value formatting that
+uniquely represents the values of interest. A checkpoint expression is omitted
+entirely when tracing is disabled. Opaque or aliased writes still require explicit
+history invalidation. The recorder tracks one named DP storage per invocation;
+use independent recorders for other arrays and explicit checkpoints to compare
+logical states.

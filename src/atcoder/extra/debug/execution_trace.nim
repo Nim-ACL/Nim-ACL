@@ -8,9 +8,14 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
         id*, parent*: int
         kind*, key*, before*, after*, source*: string
         dependencies*: seq[int]
+      ExecutionCheckpoint* = object
+        step*, event*: int
+        key*, value*: string
       ExecutionTrace* = object
         events*: seq[ExecutionEvent]
         omitted*, limit*: int
+        checkpoints*: seq[ExecutionCheckpoint]
+        omittedCheckpoints*: int
 
     proc initExecutionTrace*(limit = 1000): ExecutionTrace =
       doAssert limit >= 0
@@ -29,6 +34,9 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
     proc saveExecution*(trace: ExecutionTrace, path: string,
                         chosen: openArray[int] = []) =
       let payload = %*{"events":trace.events,"omitted":trace.omitted}
+      if trace.checkpoints.len > 0 or trace.omittedCheckpoints > 0:
+        payload["checkpoints"] = %trace.checkpoints
+        payload["omittedCheckpoints"] = %trace.omittedCheckpoints
       if chosen.len > 0: payload["chosen"] = %(@chosen)
       writeFile(path, pretty(payload) & "\n")
 

@@ -3,6 +3,8 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
 
   when not (defined(naclTraceDP) or defined(naclTraceAll)):
     template traceDP*(trace, dp, body: untyped): untyped = body
+    template checkpointDP*(trace, step, key, value: untyped) = discard
+    template traceDPFile*(dp, body: untyped): untyped = body
   else:
     import std/[json, macros, strutils, tables]
     import atcoder/extra/debug/execution_trace
@@ -21,6 +23,8 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         limit*: int
         prefix*: string
         omitted*: int
+        checkpoints*: seq[ExecutionCheckpoint]
+        omittedCheckpoints*: int
         latest: Table[string,int]
         unknownHistory: bool
 
@@ -66,6 +70,15 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
       else:
         inc trace.omitted
 
+    proc checkpointDP*[T](trace: var DPTrace, step: int, key: string, value: T) =
+      ## An explicit, side-effect-free observation of a logical DP state.
+      ## Use the same step and key in all implementations being compared.
+      if trace.checkpoints.len < trace.limit:
+        trace.checkpoints.add ExecutionCheckpoint(step:step,
+          event:trace.updates.len,key:key,value: $value)
+      else:
+        inc trace.omittedCheckpoints
+
     proc saveJSON*(trace: DPTrace, path: string) =
       writeFile(path, pretty(%*{"omitted":trace.omitted,"updates":trace.updates}) & "\n")
 
@@ -81,6 +94,8 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         discard result.appendEvent("dp/" & update.operation, update.key,
           update.before, update.after, dependencies=dependencies, source=update.source)
       result.omitted = trace.omitted
+      result.checkpoints = trace.checkpoints
+      result.omittedCheckpoints = trace.omittedCheckpoints
 
     proc quoted(s: string): string = $(%s)
 
@@ -236,3 +251,14 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
       if dp.kind notin {nnkIdent,nnkSym} or trace.kind notin {nnkIdent,nnkSym}:
         error("traceDP expects identifiers for the trace and DP variables", dp)
       rewriteBody(body,dp,trace)
+
+    macro traceDPFile*(dp, body: untyped): untyped =
+      ## Convenience for a complete DP loop. Writes dp.trace.json after it.
+      if dp.kind notin {nnkIdent,nnkSym}:
+        error("traceDPFile expects a DP variable identifier", dp)
+      let trace = genSym(nskVar,"trace")
+      let observed = rewriteBody(body,dp,trace)
+      result = quote do:
+        var `trace` = initDPTrace()
+        `observed`
+        saveExecution(exportExecution(`trace`),"dp.trace.json")
