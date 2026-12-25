@@ -18,6 +18,7 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
       ExecutionTrace* = object
         events*: seq[ExecutionEvent]
         omitted*, limit*: int
+        limitReached*: bool
         checkpoints*: seq[ExecutionCheckpoint]
         omittedCheckpoints*: int
 
@@ -30,6 +31,7 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
                       source = ""): int =
       if trace.events.len >= trace.limit:
         inc trace.omitted
+        trace.limitReached = true
         return -1
       result = trace.events.len + 1
       trace.events.add ExecutionEvent(id:result,parent:parent,kind:kind,key:key,
@@ -38,6 +40,7 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
     proc saveExecution*(trace: ExecutionTrace, path: string,
                         chosen: openArray[int] = []) =
       let payload = %*{"events":trace.events,"omitted":trace.omitted}
+      if trace.limitReached: payload["limitReached"] = %true
       if trace.checkpoints.len > 0 or trace.omittedCheckpoints > 0:
         payload["checkpoints"] = %trace.checkpoints
         payload["omittedCheckpoints"] = %trace.omittedCheckpoints
@@ -49,6 +52,7 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
         discard appendEvent(trace,kind,key,before,after,parent,dependencies,instantiationInfo().filename & ":" & $instantiationInfo().line)
       else:
         inc trace.omitted
+        trace.limitReached = true
     template traceValue*(trace, expression: untyped): untyped =
       ## Value expressions only. Evaluate once and record their source spelling.
       block:

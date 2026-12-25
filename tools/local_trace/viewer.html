@@ -63,7 +63,7 @@ function render(){
  const events=visible(), latest=new Map(), hits=new Map();for(const e of events){latest.set(e.key,e);hits.set(e.key,(hits.get(e.key)||0)+1)}
  const mismatch=differences(), chosen=new Set(data.chosen||[]), chosenKeys=new Set(data.events.filter(e=>chosen.has(e.id)).map(e=>e.key));$('firstDiff').disabled=mismatch.size===0;$('solution').disabled=chosen.size===0;
  $('comparison').textContent=runs.length<2?'単独実行':`最終観測値の不一致 ${mismatch.size} 状態（両実行で観測した状態のみ）`;
- $('count').value=$('timeline').value;$('status').textContent=events.length+' 件 / 記録省略 '+data.omitted;
+ $('count').value=$('timeline').value;$('status').textContent=events.length+' 件 / 記録省略 '+data.omitted+(data.limitReached?' / 記録上限到達':'');
  $('states').replaceChildren();
  const filtered=[...latest].filter(([key])=>matchesState(key,$('filter').value,$('axes').value));
  const selectedEvent=events.find(e=>e.id===selected);

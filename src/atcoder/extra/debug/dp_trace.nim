@@ -32,16 +32,23 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         updates*: seq[DPUpdate]
         limit*: int
         prefix*: string
-        omitted*: int
+        omitted*, attempted*: int
+        limitReached*: bool
+        axes: seq[string]
+        firstUpdate, lastUpdate: int
         checkpoints*: seq[ExecutionCheckpoint]
         omittedCheckpoints*: int
         latest: Table[string,int]
         unknownHistory: bool
         unknownArrays: seq[string]
 
-    proc initDPTrace*(limit = 1000, prefix = ""): DPTrace =
+    proc initDPTrace*(limit = 1000, prefix = "", axes = "",
+                      firstUpdate = 1, lastUpdate = int.high): DPTrace =
       doAssert limit >= 0
-      DPTrace(limit:limit,prefix:prefix)
+      doAssert firstUpdate >= 1 and firstUpdate <= lastUpdate
+      result = DPTrace(limit:limit,prefix:prefix,firstUpdate:firstUpdate,lastUpdate:lastUpdate)
+      if axes.len > 0:
+        for axis in axes.split(','): result.axes.add axis.strip()
 
     proc invalidateDP*(trace: var DPTrace) =
       ## Called after an opaque update, for example by an aliased row or a proc.
@@ -66,15 +73,34 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         if bracket > 0: unknown = key[0..<bracket] in trace.unknownArrays
       trace.latest.getOrDefault(key, (if unknown: -1 else: 0))
 
+    proc matchesFilter(trace: DPTrace, key: string): bool =
+      if trace.prefix.len > 0 and not key.startsWith(trace.prefix): return false
+      if trace.axes.len == 0: return true
+      var pos = key.find('[')
+      for axis in trace.axes:
+        if pos < 0 or pos >= key.len or key[pos] != '[': return false
+        let stop = key.find(']',pos+1)
+        if stop < 0: return false
+        if axis != "" and axis != "*" and key[pos+1..<stop] != axis: return false
+        pos = stop+1
+      true
+
     proc dpRead[T](trace: DPTrace, reads: var seq[DPRead], key: string, value: T): T =
-      let omitted = trace.prefix.len > 0 and not key.startsWith(trace.prefix)
       reads.add DPRead(key:key,value: $value,
-        version: (if omitted: -1 else: trace.versionOf(key)))
+        version: (if trace.matchesFilter(key): trace.versionOf(key) else: -1))
       value
 
-    proc recording(trace: DPTrace, key: string): bool =
-      trace.updates.len < trace.limit and
-        (trace.prefix.len == 0 or key.startsWith(trace.prefix))
+    proc shouldRecordUpdate(trace: var DPTrace, key: string): bool =
+      inc trace.attempted
+      if trace.attempted < trace.firstUpdate:
+        # A skipped earlier write may have changed an initial value.
+        trace.unknownHistory = true
+        return false
+      if (trace.lastUpdate > 0 and trace.attempted > trace.lastUpdate) or not trace.matchesFilter(key): return false
+      if trace.updates.len >= trace.limit:
+        trace.limitReached = true
+        return false
+      true
 
     proc dpUpdate(trace: var DPTrace, key, before, after, operation, source: string,
                   reads: sink seq[DPRead], hasCandidate = false,
@@ -90,7 +116,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
                       sources: openArray[tuple[key,value:string]],
                       source = "explicit") =
       ## List only reads observed by the caller before performing this write.
-      if trace.recording(key):
+      if trace.shouldRecordUpdate(key):
         var reads: seq[DPRead]
         for read in sources:
           discard dpRead(trace,reads,read.key,read.value)
@@ -108,7 +134,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         inc trace.omittedCheckpoints
 
     proc saveJSON*(trace: DPTrace, path: string) =
-      writeFile(path, pretty(%*{"omitted":trace.omitted,"updates":trace.updates}) & "\n")
+      writeFile(path, pretty(%*{"omitted":trace.omitted,"attempted":trace.attempted,"limitReached":trace.limitReached,"updates":trace.updates}) & "\n")
 
     proc exportExecution*(trace: DPTrace): ExecutionTrace =
       ## Each retained DP write is one event. Positive read versions refer
@@ -128,6 +154,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         result.events[id-1].selectionKnown = update.selectionKnown
         result.events[id-1].selectedDependencies = update.selectedDependencies
       result.omitted = trace.omitted
+      result.limitReached = trace.limitReached
       result.checkpoints = trace.checkpoints
       result.omittedCheckpoints = trace.omittedCheckpoints
 
@@ -297,7 +324,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
             dpUpdate(`trace`,`savedKey`,`oldValue`,$`cell`[],`op`,`source`,`reads`,
               `hasCandidate`,`candidate`,`spelling`)
           statements.add quote do:
-            if recording(`trace`,`savedKey`):
+            if shouldRecordUpdate(`trace`,`savedKey`):
               `tracked`
             else:
               inc `trace`.omitted
@@ -313,10 +340,12 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
                 `observed`
               else:
                 inc `trace`.omitted
+                inc `trace`.attempted
                 invalidateDP(`trace`)
                 `node`
             else:
               inc `trace`.omitted
+              inc `trace`.attempted
               invalidateDP(`trace`)
               `node`
       if node.kind in {nnkProcDef,nnkFuncDef,nnkTemplateDef,nnkMacroDef,nnkLambda,nnkDo}:
