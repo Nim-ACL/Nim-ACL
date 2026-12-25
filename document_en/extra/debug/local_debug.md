@@ -71,3 +71,14 @@ entirely when tracing is disabled. Opaque or aliased writes still require explic
 history invalidation. The recorder tracks one named DP storage per invocation;
 use independent recorders for other arrays and explicit checkpoints to compare
 logical states.
+
+To observe a proposed value explicitly, wrap the entire value expression on
+an instrumented update in `candidateDP`, for example
+`chmax(dp[w], candidateDP(dp[w-weight] + value))`. The expression is evaluated
+once and the original update routine is called. Use an ordinary, independently
+typed value expression with a side-effect-free `$`; the marker is unsuitable for
+expressions relying on contextual conversion, var/lent identity or special move
+semantics. Outside a supported update or when tracing is disabled the marker
+expands to its argument. The viewer displays the source statement, proposed
+value when observed, and whether the displayed value changed. A change alone
+does not establish which branch or transition a user-defined routine selected.

@@ -59,12 +59,15 @@ function render(){
  for(const [key,e] of latest){if(!key.includes($('filter').value))continue;const b=button(key+' · '+e.after+' ('+hits.get(key)+')',()=>select(e.id));b.setAttribute('aria-pressed',String(e.id===selected));b.dataset.mismatch=String(mismatch.has(key));b.dataset.solution=String(chosenKeys.has(key));if(isGrid){const m=/^\[(\d+)\]\[(\d+)\]$/.exec(key);b.style.gridRow=+m[1]+1;b.style.gridColumn=+m[2]+1}$('states').append(b)}
  const e=events.find(e=>e.id===selected);$('edges').replaceChildren();$('history').textContent='';$('detail').textContent=e?('#'+e.id+' '+e.kind+'  '+e.key+'\n'+e.before+' → '+e.after+'\n'+e.source):'状態を選択してください。';
  if(!e)return;
+ if(e.statement)$('detail').textContent+='\n文: '+e.statement;
+ if(e.hasCandidate)$('detail').textContent+='\n候補値: '+e.candidate;
+ if(e.kind.startsWith('dp/'))$('detail').textContent+='\n表示値の変化: '+(e.before===e.after?'なし':'あり');
  const alternatives=runs.filter(r=>r!==data).map(r=>{const other=[...r.events].reverse().find(x=>x.key===e.key);return r.name+': '+(other?other.after:'未観測')});
  $('detail').textContent+='\n他の実行の最終観測値（状態ID対応）: '+alternatives.join(' / ');
  const add=(id,label)=>{const p=document.createElement('li');p.append(button(label+' #'+id,()=>select(id)));$('edges').append(p)};
  for(const id of sourceList(e))add(id,'依存元');
  for(const later of events)if(sourceList(later).includes(e.id))add(later.id,'依存先');
- $('history').textContent=events.filter(x=>x.key===e.key).map(x=>'#'+x.id+' '+x.kind+' '+x.before+' → '+x.after).join('\n');
+ $('history').textContent=events.filter(x=>x.key===e.key).map(x=>'#'+x.id+' '+x.kind+' '+x.before+' → '+x.after+(x.hasCandidate?' (候補 '+x.candidate+')':'')).join('\n');
 }
 function reset(){data=runs[+$('run').value];$('timeline').max=data.events.length;$('timeline').value=data.events.length;selected=0;render()}
 $('firstDiff').onclick=()=>{const key=differences().values().next().value;if(key===undefined)return;$('timeline').value=data.events.length;$('filter').value='';select(finalStates(data).get(key).id)};

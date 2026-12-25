@@ -8,6 +8,8 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
         id*, parent*: int
         kind*, key*, before*, after*, source*: string
         dependencies*: seq[int]
+        hasCandidate*: bool
+        candidate*, statement*: string
       ExecutionCheckpoint* = object
         step*, event*: int
         key*, value*: string
