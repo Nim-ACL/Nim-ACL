@@ -61,13 +61,14 @@ function render(){
  if(!e)return;
  if(e.statement)$('detail').textContent+='\n文: '+e.statement;
  if(e.hasCandidate)$('detail').textContent+='\n候補値: '+e.candidate;
+ if(e.decision)$('detail').textContent+='\n明示採否: '+(e.decision==='accepted'?'採用':'不採用');
  if(e.kind.startsWith('dp/'))$('detail').textContent+='\n表示値の変化: '+(e.before===e.after?'なし':'あり');
  const alternatives=runs.filter(r=>r!==data).map(r=>{const other=[...r.events].reverse().find(x=>x.key===e.key);return r.name+': '+(other?other.after:'未観測')});
  $('detail').textContent+='\n他の実行の最終観測値（状態ID対応）: '+alternatives.join(' / ');
  const add=(id,label)=>{const p=document.createElement('li');p.append(button(label+' #'+id,()=>select(id)));$('edges').append(p)};
  for(const id of sourceList(e))add(id,'依存元');
  for(const later of events)if(sourceList(later).includes(e.id))add(later.id,'依存先');
- $('history').textContent=events.filter(x=>x.key===e.key).map(x=>'#'+x.id+' '+x.kind+' '+x.before+' → '+x.after+(x.hasCandidate?' (候補 '+x.candidate+')':'')).join('\n');
+ $('history').textContent=events.filter(x=>x.key===e.key).map(x=>'#'+x.id+' '+x.kind+' '+x.before+' → '+x.after+(x.hasCandidate?' (候補 '+x.candidate+')':'')+(x.decision?' ['+(x.decision==='accepted'?'採用':'不採用')+']':'')).join('\n');
 }
 function reset(){data=runs[+$('run').value];$('timeline').max=data.events.length;$('timeline').value=data.events.length;selected=0;render()}
 $('firstDiff').onclick=()=>{const key=differences().values().next().value;if(key===undefined)return;$('timeline').value=data.events.length;$('filter').value='';select(finalStates(data).get(key).id)};

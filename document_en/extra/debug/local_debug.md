@@ -84,3 +84,5 @@ value when observed, and whether the displayed value changed. A change alone
 does not establish which branch or transition a user-defined routine selected.
 
 Direct nested single-index accesses such as `dp[i][j][k]` are recognized at any depth. For three or more indices, the viewer shows a filterable state list. The existing value, index, alias and storage-lifetime restrictions apply at every depth.
+
+`traceDPChoice(log, dp, accepted):` surrounds one supported update whose actual decision is available to the caller. If exactly one update is recorded without omission, the side-effect-free decision expression is observed immediately afterwards. This distinguishes accepting a tie from rejecting a proposal with an unchanged value. Omitted observations never annotate earlier updates. When disabled, the wrapper expands to the original statement and does not evaluate the decision expression.

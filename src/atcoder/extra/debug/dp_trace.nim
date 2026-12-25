@@ -7,6 +7,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
     template traceDP*(trace, dp, body: untyped): untyped = body
     template checkpointDP*(trace, step, key, value: untyped) = discard
     template traceDPFile*(dp, body: untyped): untyped = body
+    template traceDPChoice*(trace, dp, accepted, body: untyped): untyped = body
   else:
     import std/[json, macros, strutils, tables]
     import atcoder/extra/debug/execution_trace
@@ -20,7 +21,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         key*, before*, after*, operation*, source*: string
         previous*: int
         hasCandidate*: bool
-        candidate*, statement*: string
+        candidate*, statement*, decision*: string
         reads*: seq[DPRead]
       DPTrace* = object
         updates*: seq[DPUpdate]
@@ -102,6 +103,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         result.events[id-1].hasCandidate = update.hasCandidate
         result.events[id-1].candidate = update.candidate
         result.events[id-1].statement = update.statement
+        result.events[id-1].decision = update.decision
       result.omitted = trace.omitted
       result.checkpoints = trace.checkpoints
       result.omittedCheckpoints = trace.omittedCheckpoints
@@ -296,3 +298,20 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         var `trace` = initDPTrace()
         `observed`
         saveExecution(exportExecution(`trace`),"dp.trace.json")
+
+    macro traceDPChoice*(trace, dp, accepted, body: untyped): untyped =
+      ## Observe the caller's actual decision after a single supported update.
+      ## The decision expression must be side-effect-free.
+      if dp.kind notin {nnkIdent,nnkSym} or trace.kind notin {nnkIdent,nnkSym}:
+        error("traceDPChoice expects identifiers for trace and DP variables", dp)
+      if body.kind != nnkStmtList or body.len != 1:
+        error("traceDPChoice expects one update statement", body)
+      let previousCount = genSym(nskLet,"previousCount")
+      let previousOmitted = genSym(nskLet,"previousOmitted")
+      let observed = rewriteBody(body,dp,trace)
+      result = quote do:
+        let `previousCount` = `trace`.updates.len
+        let `previousOmitted` = `trace`.omitted
+        `observed`
+        if `trace`.updates.len == `previousCount` + 1 and `trace`.omitted == `previousOmitted`:
+          `trace`.updates[^1].decision = (if `accepted`: "accepted" else: "rejected")
