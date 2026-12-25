@@ -4,10 +4,14 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
     import std/json
 
     type
+      ExecutionRead* = object
+        key*, value*: string
+        version*: int
       ExecutionEvent* = object
         id*, parent*: int
         kind*, key*, before*, after*, source*: string
         dependencies*: seq[int]
+        reads*: seq[ExecutionRead]
         hasCandidate*: bool
         candidate*, statement*, decision*: string
         selectionKnown*: bool

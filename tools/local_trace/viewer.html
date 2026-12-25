@@ -87,6 +87,7 @@ function render(){
  $('detail').textContent+='\n他の実行の最終観測値（状態ID対応）: '+alternatives.join(' / ');
  const add=(id,label)=>{const p=document.createElement('li');p.append(button(label+' #'+id,()=>select(id)));$('edges').append(p)};
  for(const id of sourceList(e))add(id,'依存元');
+ for(const read of e.reads||[]){if(read.version>0)continue;const li=document.createElement('li');li.textContent=(read.version===0?'初期値':'由来不明')+' '+read.key+' = '+read.value;$('edges').append(li)}
  for(const later of events)if(sourceList(later).includes(e.id))add(later.id,'依存先');
  $('history').textContent=events.filter(x=>x.key===e.key).map(x=>'#'+x.id+' '+x.kind+' '+x.before+' → '+x.after+(x.hasCandidate?' (候補 '+x.candidate+')':'')+(x.decision?' ['+(x.decision==='accepted'?'採用':'不採用')+']':'')).join('\n');
 }

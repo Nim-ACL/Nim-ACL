@@ -147,6 +147,9 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
             dependencies.add read.version
         let id = result.appendEvent("dp/" & update.operation, update.key,
           update.before, update.after, dependencies=dependencies, source=update.source)
+        for read in update.reads:
+          result.events[id-1].reads.add ExecutionRead(key:read.key,
+            value:read.value,version:read.version)
         result.events[id-1].hasCandidate = update.hasCandidate
         result.events[id-1].candidate = update.candidate
         result.events[id-1].statement = update.statement
