@@ -26,8 +26,11 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
       trace.events.add ExecutionEvent(id:result,parent:parent,kind:kind,key:key,
         before:before,after:after,source:source,dependencies:dependencies)
 
-    proc saveExecution*(trace: ExecutionTrace, path: string) =
-      writeFile(path, pretty(%*{"events":trace.events,"omitted":trace.omitted}) & "\n")
+    proc saveExecution*(trace: ExecutionTrace, path: string,
+                        chosen: openArray[int] = []) =
+      let payload = %*{"events":trace.events,"omitted":trace.omitted}
+      if chosen.len > 0: payload["chosen"] = %(@chosen)
+      writeFile(path, pretty(payload) & "\n")
 
     template recordExecution*(trace, kind, key, before, after, parent, dependencies: untyped) =
       if trace.events.len < trace.limit:

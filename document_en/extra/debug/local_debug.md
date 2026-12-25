@@ -33,7 +33,7 @@ predicate that reproduces the desired failure. The attempt budget bounds work
 and the result has no global minimality guarantee.
 
 `traceDP(log, dp)` traces statement-form assignments, additions, and
-chmax/chmin on explicit one- or two-dimensional cells. Each write gets its own
+chmax/chmin and routine-based `.max=`/`.min=` assignments on explicit one- or two-dimensional cells. Each write gets its own
 version. Direct reads record their observed source version and value. The
 original chmax/chmin operation is invoked, including user-defined updates.
 Instrumentation evaluates each destination index once for routine updates.
@@ -52,3 +52,5 @@ Compile with `-d:naclTraceDP` to use the recorder, JSON and DOT. The event
 limit and key-prefix filter bound retained updates. With the define disabled,
 the wrapper expands to its original body. Check the individual contest rules
 when considering use during a contest.
+
+Pass the caller-reconstructed event IDs to `saveExecution(path, chosen)` to display the explicit path in the local viewer. Other dependencies are observations, not automatically selected optimal transitions.
