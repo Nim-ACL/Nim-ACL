@@ -2,16 +2,25 @@
 <title>Nim-ACL Execution Trace</title>
 <style>
 body{margin:0;background:#f4f7f8;color:#19303b;font:15px/1.5 system-ui,sans-serif}header,main{max-width:1200px;margin:auto;padding:1.4rem}header{border-bottom:1px solid #bccdd4}h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem}label{display:inline-flex;gap:.55rem;align-items:center;margin:.5rem}input,select,button{font:inherit;padding:.4rem;border:1px solid #afc1c9;border-radius:4px;background:white;color:inherit}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}section{background:white;padding:1rem;border:1px solid #ccdce2;border-radius:8px;min-width:0}#states{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.4rem}#states[data-grid="true"]{grid-template-columns:repeat(var(--columns),minmax(75px,1fr));overflow:auto}#states button{text-align:left;overflow-wrap:anywhere}button[data-solution=true]{box-shadow:inset 0 0 0 2px #2459ae}button[data-mismatch=true]{border:2px solid #bd3f32;background:#fff0ee}button[aria-pressed=true]{background:#dbede8;border-color:#287c6c}#detail,#history{overflow-wrap:anywhere;white-space:pre-wrap}li{margin:.3rem 0}#timeline{width:min(36vw,420px)}@media(max-width:740px){main{grid-template-columns:1fr}}
-</style><header><h1>実行トレース</h1><label>実行 <select id="run"></select></label><label>時点 <input id="timeline" type="range" min="0" value="0"><output id="count"></output></label><label>状態フィルタ <input id="filter"></label></header>
-<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div id="states"></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
+</style><header><h1>実行トレース</h1><label>実行 <select id="run"></select></label><label>時点 <input id="timeline" type="range" min="0" value="0"><output id="count"></output></label><label>状態フィルタ <input id="filter"></label><label>次元フィルタ <input id="axes" placeholder="例: 1,*,3"></label></header>
+<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
 <script>
 const runs=/*TRACE_DATA*/null;
 const $=id=>document.getElementById(id);
-let selected=0, data=runs[0];
+let selected=0, data=runs[0], page=0, jumpToSelection=false;
+const pageSize=200;
 for(const [i,r] of runs.entries()){const o=document.createElement('option');o.value=i;o.textContent=r.name;$('run').append(o)}
 function button(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
 function visible(){return data.events.filter(e=>e.id<=+$('timeline').value)}
-function select(id){selected=id;render()}
+function select(id){selected=id;jumpToSelection=true;render()}
+function matchesState(key,text,axes){
+ if(!key.includes(text))return false;
+ if(!axes.trim())return true;
+ if(!/^\[[^\[\]]*\](?:\[[^\[\]]*\])*$/.test(key))return false;
+ const indexes=[...key.matchAll(/\[([^\[\]]*)\]/g)].map(m=>m[1]);
+ const requested=axes.split(',').map(x=>x.trim());
+ return requested.length<=indexes.length&&requested.every((x,i)=>x==='*'||x===''||x===indexes[i]);
+}
 function sourceList(e){return [...new Set([...(e.dependencies||[]),...(e.parent>0?[e.parent]:[])])].filter(id=>id>0)}
 function finalStates(run){return new Map(run.events.map(e=>[e.key,e]))}
 function differences(){
@@ -53,10 +62,19 @@ function render(){
  const mismatch=differences(), chosen=new Set(data.chosen||[]), chosenKeys=new Set(data.events.filter(e=>chosen.has(e.id)).map(e=>e.key));$('firstDiff').disabled=mismatch.size===0;$('solution').disabled=chosen.size===0;
  $('comparison').textContent=runs.length<2?'単独実行':`最終観測値の不一致 ${mismatch.size} 状態（両実行で観測した状態のみ）`;
  $('count').value=$('timeline').value;$('status').textContent=events.length+' 件 / 記録省略 '+data.omitted;
- $('states').replaceChildren();let twoD=[...latest.keys()].map(k=>/^\[(\d+)\]\[(\d+)\]$/.exec(k));
- const isGrid=twoD.length>0&&twoD.every(Boolean)&&Math.max(...twoD.map(m=>+m[2]))<80;
+ $('states').replaceChildren();
+ const filtered=[...latest].filter(([key])=>matchesState(key,$('filter').value,$('axes').value));
+ const selectedEvent=events.find(e=>e.id===selected);
+ if(jumpToSelection&&selectedEvent){const index=filtered.findIndex(([key])=>key===selectedEvent.key);if(index>=0)page=Math.floor(index/pageSize)}
+ jumpToSelection=false;
+ const lastPage=Math.max(0,Math.ceil(filtered.length/pageSize)-1);page=Math.min(Math.max(0,page),lastPage);
+ const start=page*pageSize, shown=filtered.slice(start,start+pageSize);
+ $('pageInfo').value=filtered.length?`${start+1}–${start+shown.length} / ${filtered.length} 状態`:'0 状態';
+ $('pagePrev').disabled=page===0;$('pageNext').disabled=page===lastPage;
+ const twoD=shown.map(([key])=>/^\[(\d+)\]\[(\d+)\]$/.exec(key));
+ const isGrid=filtered.length<=pageSize&&twoD.length>0&&twoD.every(m=>m&&+m[1]<100&&+m[2]<80);
  $('states').dataset.grid=String(isGrid);if(isGrid)$('states').style.setProperty('--columns',1+Math.max(...twoD.map(m=>+m[2])));
- for(const [key,e] of latest){if(!key.includes($('filter').value))continue;const b=button(key+' · '+e.after+' ('+hits.get(key)+')',()=>select(e.id));b.setAttribute('aria-pressed',String(e.id===selected));b.dataset.mismatch=String(mismatch.has(key));b.dataset.solution=String(chosenKeys.has(key));if(isGrid){const m=/^\[(\d+)\]\[(\d+)\]$/.exec(key);b.style.gridRow=+m[1]+1;b.style.gridColumn=+m[2]+1}$('states').append(b)}
+ for(const [key,e] of shown){const b=button(key+' · '+e.after+' ('+hits.get(key)+')',()=>select(e.id));b.setAttribute('aria-pressed',String(selectedEvent?.key===key));b.dataset.mismatch=String(mismatch.has(key));b.dataset.solution=String(chosenKeys.has(key));if(isGrid){const m=/^\[(\d+)\]\[(\d+)\]$/.exec(key);b.style.gridRow=+m[1]+1;b.style.gridColumn=+m[2]+1}$('states').append(b)}
  const e=events.find(e=>e.id===selected);$('edges').replaceChildren();$('history').textContent='';$('detail').textContent=e?('#'+e.id+' '+e.kind+'  '+e.key+'\n'+e.before+' → '+e.after+'\n'+e.source):'状態を選択してください。';
  if(!e)return;
  if(e.statement)$('detail').textContent+='\n文: '+e.statement;
@@ -70,9 +88,12 @@ function render(){
  for(const later of events)if(sourceList(later).includes(e.id))add(later.id,'依存先');
  $('history').textContent=events.filter(x=>x.key===e.key).map(x=>'#'+x.id+' '+x.kind+' '+x.before+' → '+x.after+(x.hasCandidate?' (候補 '+x.candidate+')':'')+(x.decision?' ['+(x.decision==='accepted'?'採用':'不採用')+']':'')).join('\n');
 }
-function reset(){data=runs[+$('run').value];$('timeline').max=data.events.length;$('timeline').value=data.events.length;selected=0;render()}
-$('firstDiff').onclick=()=>{const key=differences().values().next().value;if(key===undefined)return;$('timeline').value=data.events.length;$('filter').value='';select(finalStates(data).get(key).id)};
-$('run').onchange=reset;$('timeline').oninput=render;$('filter').oninput=render;
+function reset(){data=runs[+$('run').value];$('timeline').max=data.events.length;$('timeline').value=data.events.length;selected=0;page=0;render()}
+$('firstDiff').onclick=()=>{const key=differences().values().next().value;if(key===undefined)return;$('timeline').value=data.events.length;$('filter').value='';$('axes').value='';select(finalStates(data).get(key).id)};
+$('run').onchange=reset;$('timeline').oninput=render;
+function filterChanged(){page=0;render()}
+$('filter').oninput=filterChanged;$('axes').oninput=filterChanged;
+$('pagePrev').onclick=()=>{page--;render()};$('pageNext').onclick=()=>{page++;render()};
 $('solution').onclick=()=>{$('timeline').value=data.events.length;render();$('edges').replaceChildren();for(const id of data.chosen||[]){const e=data.events.find(x=>x.id===id);if(!e)continue;const p=document.createElement('li');p.append(button('復元 #'+id+' '+e.key,()=>select(id)));$('edges').append(p)}};
 $('ancestors').onclick=()=>{const seen=new Set(), stack=[selected], byid=new Map(visible().map(e=>[e.id,e]));$('edges').replaceChildren();while(stack.length){const id=stack.pop();if(seen.has(id)||!byid.has(id))continue;seen.add(id);const e=byid.get(id),p=document.createElement('li');p.append(button('#'+id+' '+e.key+' '+e.kind,()=>select(id)));$('edges').append(p);stack.push(...sourceList(e))}};
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,button'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){$('timeline').value=+$('timeline').value+(e.key==='ArrowRight'?1:-1);render()}});
