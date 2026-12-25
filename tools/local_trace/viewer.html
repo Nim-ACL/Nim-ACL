@@ -3,7 +3,7 @@
 <style>
 body{margin:0;background:#f4f7f8;color:#19303b;font:15px/1.5 system-ui,sans-serif}header,main{max-width:1200px;margin:auto;padding:1.4rem}header{border-bottom:1px solid #bccdd4}h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem}label{display:inline-flex;gap:.55rem;align-items:center;margin:.5rem}input,select,button{font:inherit;padding:.4rem;border:1px solid #afc1c9;border-radius:4px;background:white;color:inherit}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}section{background:white;padding:1rem;border:1px solid #ccdce2;border-radius:8px;min-width:0}#states{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.4rem}#states[data-grid="true"]{grid-template-columns:repeat(var(--columns),minmax(75px,1fr));overflow:auto}#states button{text-align:left;overflow-wrap:anywhere}button[data-solution=true]{box-shadow:inset 0 0 0 2px #2459ae}button[data-mismatch=true]{border:2px solid #bd3f32;background:#fff0ee}button[aria-pressed=true]{background:#dbede8;border-color:#287c6c}#detail,#history{overflow-wrap:anywhere;white-space:pre-wrap}li{margin:.3rem 0}#timeline{width:min(36vw,420px)}@media(max-width:740px){main{grid-template-columns:1fr}}
 </style><header><h1>実行トレース</h1><label>実行 <select id="run"></select></label><label>時点 <input id="timeline" type="range" min="0" value="0"><output id="count"></output></label><label>状態フィルタ <input id="filter"></label><label>次元フィルタ <input id="axes" placeholder="例: 1,*,3"></label></header>
-<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
+<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="selectedPath" disabled>選択値の依存を追跡</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
 <script>
 const runs=/*TRACE_DATA*/null;
 const $=id=>document.getElementById(id);
@@ -75,7 +75,7 @@ function render(){
  const isGrid=filtered.length<=pageSize&&twoD.length>0&&twoD.every(m=>m&&+m[1]<100&&+m[2]<80);
  $('states').dataset.grid=String(isGrid);if(isGrid)$('states').style.setProperty('--columns',1+Math.max(...twoD.map(m=>+m[2])));
  for(const [key,e] of shown){const b=button(key+' · '+e.after+' ('+hits.get(key)+')',()=>select(e.id));b.setAttribute('aria-pressed',String(selectedEvent?.key===key));b.dataset.mismatch=String(mismatch.has(key));b.dataset.solution=String(chosenKeys.has(key));if(isGrid){const m=/^\[(\d+)\]\[(\d+)\]$/.exec(key);b.style.gridRow=+m[1]+1;b.style.gridColumn=+m[2]+1}$('states').append(b)}
- const e=events.find(e=>e.id===selected);$('edges').replaceChildren();$('history').textContent='';$('detail').textContent=e?('#'+e.id+' '+e.kind+'  '+e.key+'\n'+e.before+' → '+e.after+'\n'+e.source):'状態を選択してください。';
+ const e=events.find(e=>e.id===selected);$('selectedPath').disabled=!e?.selectionKnown;$('edges').replaceChildren();$('history').textContent='';$('detail').textContent=e?('#'+e.id+' '+e.kind+'  '+e.key+'\n'+e.before+' → '+e.after+'\n'+e.source):'状態を選択してください。';
  if(!e)return;
  if(e.statement)$('detail').textContent+='\n文: '+e.statement;
  if(e.hasCandidate)$('detail').textContent+='\n候補値: '+e.candidate;
@@ -96,6 +96,17 @@ $('filter').oninput=filterChanged;$('axes').oninput=filterChanged;
 $('pagePrev').onclick=()=>{page--;render()};$('pageNext').onclick=()=>{page++;render()};
 $('solution').onclick=()=>{$('timeline').value=data.events.length;render();$('edges').replaceChildren();for(const id of data.chosen||[]){const e=data.events.find(x=>x.id===id);if(!e)continue;const p=document.createElement('li');p.append(button('復元 #'+id+' '+e.key,()=>select(id)));$('edges').append(p)}};
 $('ancestors').onclick=()=>{const seen=new Set(), stack=[selected], byid=new Map(visible().map(e=>[e.id,e]));$('edges').replaceChildren();while(stack.length){const id=stack.pop();if(seen.has(id)||!byid.has(id))continue;seen.add(id);const e=byid.get(id),p=document.createElement('li');p.append(button('#'+id+' '+e.key+' '+e.kind,()=>select(id)));$('edges').append(p);stack.push(...sourceList(e))}};
+$('selectedPath').onclick=()=>{
+ const byid=new Map(visible().map(e=>[e.id,e])), seen=new Set(), stack=[selected];
+ $('edges').replaceChildren();
+ const append=(id,label)=>{const li=document.createElement('li');if(id>0&&byid.has(id))li.append(button(label,()=>select(id)));else li.textContent=label;$('edges').append(li)};
+ while(stack.length){const id=stack.pop();if(seen.has(id))continue;seen.add(id);
+  if(id<=0){append(id,id===0?'初期値':'由来不明');continue}
+  const e=byid.get(id);if(!e){append(id,'未観測 #'+id);continue}
+  append(id,'選択値 #'+id+' '+e.key+(e.selectionKnown?' '+(e.decision==='accepted'?'採用':'不採用'):' (選択由来未記録)'));
+  if(e.selectionKnown)stack.push(...(e.selectedDependencies||[]));
+ }
+};
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,button'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){$('timeline').value=+$('timeline').value+(e.key==='ArrowRight'?1:-1);render()}});
 reset();
 </script></html>

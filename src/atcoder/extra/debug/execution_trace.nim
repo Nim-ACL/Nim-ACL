@@ -10,6 +10,8 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
         dependencies*: seq[int]
         hasCandidate*: bool
         candidate*, statement*, decision*: string
+        selectionKnown*: bool
+        selectedDependencies*: seq[int]
       ExecutionCheckpoint* = object
         step*, event*: int
         key*, value*: string

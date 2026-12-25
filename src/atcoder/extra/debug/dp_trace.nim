@@ -8,6 +8,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
     template checkpointDP*(trace, step, key, value: untyped) = discard
     template traceDPFile*(dp, body: untyped): untyped = body
     template traceDPChoice*(trace, dp, accepted, body: untyped): untyped = body
+    template traceDPSelect*(trace, dp, accepted, body: untyped): untyped = body
   else:
     import std/[json, macros, strutils, tables]
     import atcoder/extra/debug/execution_trace
@@ -22,6 +23,8 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         previous*: int
         hasCandidate*: bool
         candidate*, statement*, decision*: string
+        selectionKnown*: bool
+        selectedDependencies*: seq[int]
         reads*: seq[DPRead]
       DPTrace* = object
         updates*: seq[DPUpdate]
@@ -104,6 +107,8 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         result.events[id-1].candidate = update.candidate
         result.events[id-1].statement = update.statement
         result.events[id-1].decision = update.decision
+        result.events[id-1].selectionKnown = update.selectionKnown
+        result.events[id-1].selectedDependencies = update.selectedDependencies
       result.omitted = trace.omitted
       result.checkpoints = trace.checkpoints
       result.omittedCheckpoints = trace.omittedCheckpoints
@@ -299,19 +304,47 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         `observed`
         saveExecution(exportExecution(`trace`),"dp.trace.json")
 
-    macro traceDPChoice*(trace, dp, accepted, body: untyped): untyped =
-      ## Observe the caller's actual decision after a single supported update.
-      ## The decision expression must be side-effect-free.
+    proc recordChoice(update: var DPUpdate, accepted, selectValue: bool) =
+      update.decision = if accepted: "accepted" else: "rejected"
+      if not selectValue or not update.hasCandidate: return
+      # The caller asserts that the decision selects exactly the candidate
+      # or the previous value. Display comparison can reject an inconsistent
+      # observation, but does not establish that contract by itself.
+      if accepted:
+        if update.after != update.candidate: return
+        update.selectionKnown = true
+        let start = if update.operation == "=": 0 else: 1
+        for i in start..<update.reads.len:
+          let version = update.reads[i].version
+          if version notin update.selectedDependencies:
+            update.selectedDependencies.add version
+      else:
+        if update.after != update.before: return
+        update.selectionKnown = true
+        update.selectedDependencies = @[update.previous]
+
+    proc rewriteChoice(trace, dp, accepted, body: NimNode, selectValue: bool): NimNode =
       if dp.kind notin {nnkIdent,nnkSym} or trace.kind notin {nnkIdent,nnkSym}:
-        error("traceDPChoice expects identifiers for trace and DP variables", dp)
+        error("DP choice expects identifiers for trace and DP variables", dp)
       if body.kind != nnkStmtList or body.len != 1:
-        error("traceDPChoice expects one update statement", body)
+        error("DP choice expects one update statement", body)
       let previousCount = genSym(nskLet,"previousCount")
       let previousOmitted = genSym(nskLet,"previousOmitted")
       let observed = rewriteBody(body,dp,trace)
+      let selects = newLit(selectValue)
       result = quote do:
         let `previousCount` = `trace`.updates.len
         let `previousOmitted` = `trace`.omitted
         `observed`
         if `trace`.updates.len == `previousCount` + 1 and `trace`.omitted == `previousOmitted`:
-          `trace`.updates[^1].decision = (if `accepted`: "accepted" else: "rejected")
+          recordChoice(`trace`.updates[^1],`accepted`,`selects`)
+
+    macro traceDPChoice*(trace, dp, accepted, body: untyped): untyped =
+      ## Observe the caller's actual decision after a single supported update.
+      rewriteChoice(trace,dp,accepted,body,false)
+
+    macro traceDPSelect*(trace, dp, accepted, body: untyped): untyped =
+      ## For a selection update with candidateDP: accepted installs the exact
+      ## candidate value; rejected retains the previous value. The caller
+      ## supplies the actual decision and guarantees this contract.
+      rewriteChoice(trace,dp,accepted,body,true)
