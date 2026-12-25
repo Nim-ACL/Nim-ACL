@@ -168,7 +168,8 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
     proc saveDOT*(trace: DPTrace, path: string, chosen: openArray[int] = []) =
       ## chosen contains update IDs supplied by the caller's reconstruction.
       var lines = @["digraph DP {","  rankdir=LR;"]
-      var outside = initTable[(string,int),int]()
+      var initial = initTable[string,int]()
+      var outsideCount = 0
       for event in trace.updates:
         let label = $event.id & " " & event.key & "\n" & event.before & " → " & event.after
         let attrs = if event.id in chosen: ",color=blue,penwidth=3" else: ""
@@ -178,13 +179,16 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
           if read.version > 0:
             fromNode = "u" & $read.version
           else:
-            let key = (read.key,read.version)
-            if not outside.hasKey(key):
-              outside[key] = outside.len + 1
+            if read.version == 0 and initial.hasKey(read.key):
+              fromNode = "i" & $initial[read.key]
+            else:
+              inc outsideCount
+              fromNode = "i" & $outsideCount
+              if read.version == 0:
+                initial[read.key] = outsideCount
               let kind = if read.version == 0: "initial" else: "omitted"
               let label = kind & " " & read.key & " = " & read.value
-              lines.add "  i" & $outside[key] & " [shape=box,label=" & quoted(label) & "];"
-            fromNode = "i" & $outside[key]
+              lines.add "  " & fromNode & " [shape=box,label=" & quoted(label) & "];"
           lines.add "  " & fromNode & " -> u" & $event.id & ";"
       lines.add "}"
       writeFile(path, lines.join("\n") & "\n")
