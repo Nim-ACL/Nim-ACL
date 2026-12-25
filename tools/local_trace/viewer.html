@@ -38,21 +38,27 @@ function checkpoints(run){
 }
 function compareCheckpoints(){
  const own=checkpoints(data), others=runs.filter(r=>r!==data).map(r=>({name:r.name,...checkpoints(r)}));
- const union=new Set([...own.map.keys(),...others.flatMap(r=>[...r.map.keys()])]);
- let missing=0, ambiguous=0, shared=0;const mismatches=[];
- for(const id of union){
-  if(own.ambiguous.has(id)||others.some(r=>r.ambiguous.has(id))){ambiguous++;continue}
-  const c=own.map.get(id);if(!c||others.some(r=>!r.map.has(id))){missing++;continue}
-  shared++;
-  if(others.some(r=>r.map.get(id).value!==c.value))mismatches.push({c,others:others.map(r=>({name:r.name,value:r.map.get(id).value}))});
+ let missing=0, ambiguous=0, shared=0;const byState=new Map();
+ for(const other of others){
+  const union=new Set([...own.map.keys(),...other.map.keys()]);
+  for(const id of union){
+   if(own.ambiguous.has(id)||other.ambiguous.has(id)){ambiguous++;continue}
+   const c=own.map.get(id), comparison=other.map.get(id);
+   if(!c||!comparison){missing++;continue}
+   shared++;
+   if(c.value===comparison.value)continue;
+   if(!byState.has(id))byState.set(id,{c,others:[]});
+   byState.get(id).others.push({name:other.name,value:comparison.value});
+  }
  }
+ const mismatches=[...byState.values()];
  mismatches.sort((a,b)=>a.c.step-b.c.step||(a.c.key<b.c.key?-1:a.c.key>b.c.key?1:0));
  return {shared,missing,ambiguous,mismatches};
 }
 function renderCheckpoints(){
  const result=compareCheckpoints(), omitted=runs.reduce((sum,r)=>sum+(r.omittedCheckpoints||0),0);
  const active=runs.length>1&&runs.some(r=>(r.checkpoints||[]).length>0);
- $('checkpointStatus').textContent=active?`共通 ${result.shared} / 不一致 ${result.mismatches.length} / 未観測 ${result.missing} / 重複 ${result.ambiguous} / 省略 ${omitted}`:`比較用チェックポイント ${data.checkpoints?.length||0} 件`;
+ $('checkpointStatus').textContent=active?`共通 ${result.shared} / 未観測 ${result.missing} / 重複 ${result.ambiguous}（実行ペア×状態） / 不一致 ${result.mismatches.length} 状態 / 省略 ${omitted}`:`比較用チェックポイント ${data.checkpoints?.length||0} 件`;
  const first=active?result.mismatches[0]:null;
  $('checkpointDetail').textContent=first?`最初の論理的不一致: ${first.c.step} ${first.c.key} = ${first.c.value} / ${first.others.map(r=>r.name+': '+r.value).join(' / ')}`:'';
  $('checkpointJump').disabled=!first;
@@ -62,7 +68,7 @@ function render(){
  renderCheckpoints();
  const events=visible(), latest=new Map(), hits=new Map();for(const e of events){latest.set(e.key,e);hits.set(e.key,(hits.get(e.key)||0)+1)}
  const mismatch=differences(), chosen=new Set(data.chosen||[]), chosenKeys=new Set(data.events.filter(e=>chosen.has(e.id)).map(e=>e.key));$('firstDiff').disabled=mismatch.size===0;$('solution').disabled=chosen.size===0;
- $('comparison').textContent=runs.length<2?'単独実行':`最終観測値の不一致 ${mismatch.size} 状態（両実行で観測した状態のみ）`;
+ $('comparison').textContent=runs.length<2?'単独実行':`物理キーの最終観測値の不一致 ${mismatch.size} 状態（論理比較は上のチェックポイント）`;
  $('count').value=$('timeline').value;$('status').textContent=events.length+' 件 / 記録省略 '+data.omitted+(data.limitReached?' / 記録上限到達':'');
  $('states').replaceChildren();
  const filtered=[...latest].filter(([key])=>matchesState(key,$('filter').value,$('axes').value));

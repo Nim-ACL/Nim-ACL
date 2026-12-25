@@ -6,6 +6,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
   when not (defined(naclTraceDP) or defined(naclTraceAll)):
     template traceDP*(trace, dp, body: untyped): untyped = body
     template checkpointDP*(trace, step, key, value: untyped) = discard
+    template checkpointDPRow*(trace, step, values: untyped, prefix: untyped = "") = discard
     template invalidateDP*(trace: untyped) = discard
     template invalidateDP*(trace, arrayName: untyped) = discard
     template traceDPFile*(dp, body: untyped): untyped = body
@@ -132,6 +133,16 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
           event:trace.updates.len,key:key,value: $value)
       else:
         inc trace.omittedCheckpoints
+
+    proc checkpointDPRow*[T](trace: var DPTrace, step: int,
+                             values: openArray[T], prefix = "") =
+      ## Record logical states in a row using zero-based positions as keys.
+      ## The same step, prefix and position must describe the same state
+      ## in all implementations being compared.
+      let count = min(values.len, max(0, trace.limit - trace.checkpoints.len))
+      for i in 0..<count:
+        trace.checkpointDP(step, prefix & $i, values[i])
+      trace.omittedCheckpoints += values.len - count
 
     proc saveJSON*(trace: DPTrace, path: string) =
       writeFile(path, pretty(%*{"omitted":trace.omitted,"attempted":trace.attempted,"limitReached":trace.limitReached,"updates":trace.updates}) & "\n")

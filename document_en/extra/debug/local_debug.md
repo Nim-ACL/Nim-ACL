@@ -70,6 +70,15 @@ uniquely represents the values of interest. A checkpoint expression is omitted
 entirely when tracing is disabled. Opaque or aliased writes still require explicit
 history invalidation. Explicit checkpoints compare logical states across implementations.
 
+For a row of compressed DP, `checkpointDPRow(log, step, dp)` records all
+zero-based positions with keys `"0"`, `"1"`, and so on. Use an identical
+step and optional string prefix in each implementation (including a full DP
+row in a reference implementation). The call is removed when tracing is off.
+The viewer compares the selected execution against each other execution; a
+missing or duplicated checkpoint in a third execution does not hide a valid
+mismatch. Comparison counts refer to execution pairs and logical states.
+Physical-key comparisons remain separate.
+
 To observe a proposed value explicitly, wrap the entire value expression on
 an instrumented update in `candidateDP`, for example
 `chmax(dp[w], candidateDP(dp[w-weight] + value))`. The expression is evaluated
