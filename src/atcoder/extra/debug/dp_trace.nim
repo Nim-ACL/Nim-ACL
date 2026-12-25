@@ -6,6 +6,8 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
   when not (defined(naclTraceDP) or defined(naclTraceAll)):
     template traceDP*(trace, dp, body: untyped): untyped = body
     template checkpointDP*(trace, step, key, value: untyped) = discard
+    template invalidateDP*(trace: untyped) = discard
+    template invalidateDP*(trace, arrayName: untyped) = discard
     template traceDPFile*(dp, body: untyped): untyped = body
     template traceDPChoice*(trace, dp, accepted, body: untyped): untyped = body
     template traceDPSelect*(trace, dp, accepted, body: untyped): untyped = body
@@ -35,6 +37,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         omittedCheckpoints*: int
         latest: Table[string,int]
         unknownHistory: bool
+        unknownArrays: seq[string]
 
     proc initDPTrace*(limit = 1000, prefix = ""): DPTrace =
       doAssert limit >= 0
@@ -45,8 +48,23 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
       trace.latest.clear()
       trace.unknownHistory = true
 
+    proc invalidateDP*(trace: var DPTrace, arrayName: string) =
+      ## Invalidate a named array in a multi-array trace after an opaque write.
+      ## Invalidate all potentially affected namespaces if storage aliases.
+      doAssert arrayName.len > 0
+      let prefix = arrayName & "["
+      var affected: seq[string]
+      for key in trace.latest.keys:
+        if key.startsWith(prefix): affected.add key
+      for key in affected: trace.latest.del(key)
+      if arrayName notin trace.unknownArrays: trace.unknownArrays.add arrayName
+
     proc versionOf(trace: DPTrace, key: string): int =
-      trace.latest.getOrDefault(key, (if trace.unknownHistory: -1 else: 0))
+      var unknown = trace.unknownHistory
+      if not unknown and trace.unknownArrays.len > 0:
+        let bracket = key.find('[')
+        if bracket > 0: unknown = key[0..<bracket] in trace.unknownArrays
+      trace.latest.getOrDefault(key, (if unknown: -1 else: 0))
 
     proc dpRead[T](trace: DPTrace, reads: var seq[DPRead], key: string, value: T): T =
       let omitted = trace.prefix.len > 0 and not key.startsWith(trace.prefix)
