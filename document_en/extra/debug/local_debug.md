@@ -82,3 +82,5 @@ semantics. Outside a supported update or when tracing is disabled the marker
 expands to its argument. The viewer displays the source statement, proposed
 value when observed, and whether the displayed value changed. A change alone
 does not establish which branch or transition a user-defined routine selected.
+
+Direct nested single-index accesses such as `dp[i][j][k]` are recognized at any depth. For three or more indices, the viewer shows a filterable state list. The existing value, index, alias and storage-lifetime restrictions apply at every depth.

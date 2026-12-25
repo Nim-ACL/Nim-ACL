@@ -140,9 +140,9 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
     proc indexExpressions(node, dp: NimNode): seq[NimNode] =
       if node.kind == nnkBracketExpr and node.len == 2:
         if node[0].eqIdent(dp): return @[node[1]]
-        if node[0].kind == nnkBracketExpr and node[0].len == 2 and
-            node[0][0].eqIdent(dp):
-          return @[node[0][1],node[1]]
+        result = indexExpressions(node[0],dp)
+        if result.len > 0:
+          result.add node[1]
 
     proc bindIndexes(dp: NimNode, indexes: seq[NimNode], statements: var NimNode):
         tuple[value, key: NimNode] =
