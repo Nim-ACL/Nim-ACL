@@ -16,8 +16,10 @@ function select(id){selected=id;jumpToSelection=true;render()}
 function matchesState(key,text,axes){
  if(!key.includes(text))return false;
  if(!axes.trim())return true;
- if(!/^\[[^\[\]]*\](?:\[[^\[\]]*\])*$/.test(key))return false;
- const indexes=[...key.matchAll(/\[([^\[\]]*)\]/g)].map(m=>m[1]);
+ const first=key.indexOf('[');if(first<0)return false;
+ const suffix=key.slice(first);
+ if(!/^\[[^\[\]]*\](?:\[[^\[\]]*\])*$/.test(suffix))return false;
+ const indexes=[...suffix.matchAll(/\[([^\[\]]*)\]/g)].map(m=>m[1]);
  const requested=axes.split(',').map(x=>x.trim());
  return requested.length<=indexes.length&&requested.every((x,i)=>x==='*'||x===''||x===indexes[i]);
 }

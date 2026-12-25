@@ -151,10 +151,29 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         if result.len > 0:
           result.add node[1]
 
-    proc bindIndexes(dp: NimNode, indexes: seq[NimNode], statements: var NimNode):
+    proc dpIdentifiers(node: NimNode): seq[NimNode] =
+      if node.kind in {nnkIdent,nnkSym}:
+        return @[node]
+      if node.kind notin {nnkTupleConstr,nnkPar} or node.len < 2:
+        error("expected a DP variable or tuple of distinct DP variable identifiers", node)
+      for name in node:
+        if name.kind notin {nnkIdent,nnkSym}:
+          error("expected a DP variable identifier", name)
+        for existing in result:
+          if existing.eqIdent(name): error("duplicate DP variable", name)
+        result.add name
+
+    proc matchDP(node: NimNode, arrays: seq[NimNode]):
+        tuple[dp: NimNode, indexes: seq[NimNode], prefix: string] =
+      for dp in arrays:
+        let indexes = indexExpressions(node,dp)
+        if indexes.len > 0:
+          return (dp, indexes, (if arrays.len == 1: "" else: $dp))
+
+    proc bindIndexes(dp: NimNode, indexes: seq[NimNode], prefix: string, statements: var NimNode):
         tuple[value, key: NimNode] =
       result.value = dp
-      result.key = newLit("")
+      result.key = newLit(prefix)
       for index in indexes:
         let saved = genSym(nskLet,"index")
         statements.add newLetStmt(saved,index)
@@ -162,17 +181,17 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         result.key = newCall(bindSym"&",result.key,
           newCall(bindSym"&",newLit("["),newCall(bindSym"&",newCall(bindSym"$",saved),newLit("]"))))
 
-    proc rewriteRead(node, dp, trace, reads: NimNode): NimNode =
-      let indexes = indexExpressions(node,dp)
+    proc rewriteRead(node: NimNode, arrays: seq[NimNode], trace, reads: NimNode): NimNode =
+      let (dp,indexes,prefix) = matchDP(node,arrays)
       if indexes.len > 0:
         var statements = newStmtList()
-        let (value,key) = bindIndexes(dp,indexes,statements)
+        let (value,key) = bindIndexes(dp,indexes,prefix,statements)
         statements.add newCall(bindSym"dpRead",trace,reads,key,value)
         return newTree(nnkBlockExpr,newEmptyNode(),statements)
       if node.kind in {nnkAddr, nnkHiddenAddr, nnkLambda, nnkDo}:
         return node
       result = copyNimNode(node)
-      for child in node: result.add rewriteRead(child,dp,trace,reads)
+      for child in node: result.add rewriteRead(child,arrays,trace,reads)
 
     proc routineOperator(node: NimNode): bool =
       case node.kind
@@ -190,7 +209,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
     macro isCandidateMarker(op: typed): untyped =
       newLit(op.kind == nnkSym and op == bindSym"candidateDP")
 
-    proc rewriteBody(node, dp, trace: NimNode, statement = false): NimNode =
+    proc rewriteBody(node: NimNode, arrays: seq[NimNode], trace: NimNode, statement = false): NimNode =
       var operation = ""
       var destination, rhs, property: NimNode
       if node.kind == nnkAsgn:
@@ -208,10 +227,10 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         destination = node[1]
         rhs = node[2]
       if statement and operation in ["=", "+=", "chmax", "chmin", "max=", "min="]:
-        let indexes = indexExpressions(destination,dp)
+        let (dp,indexes,prefix) = matchDP(destination,arrays)
         if indexes.len > 0:
           var statements = newStmtList()
-          let (value,key) = bindIndexes(dp,indexes,statements)
+          let (value,key) = bindIndexes(dp,indexes,prefix,statements)
           let oldValue = genSym(nskLet,"previousValue")
           let reads = genSym(nskVar,"reads")
           let cell = genSym(nskLet,"cell")
@@ -222,11 +241,11 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
           let candidate = genSym(nskVar,"candidate")
           let hasCandidate = genSym(nskVar,"hasCandidate")
           let spelling = newLit(node.repr)
-          let fallback = rewriteRead(rhs,dp,trace,reads)
+          let fallback = rewriteRead(rhs,arrays,trace,reads)
           var transformed = fallback
           if marked:
             let marker = rhs[0]
-            let rewritten = rewriteRead(rhs[1],dp,trace,reads)
+            let rewritten = rewriteRead(rhs[1],arrays,trace,reads)
             transformed = quote do:
               when compiles(isCandidateMarker(`marker`)):
                 when isCandidateMarker(`marker`):
@@ -286,19 +305,17 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         return node
       result = copyNimNode(node)
       for child in node:
-        result.add rewriteBody(child,dp,trace,node.kind == nnkStmtList)
+        result.add rewriteBody(child,arrays,trace,node.kind == nnkStmtList)
 
     macro traceDP*(trace, dp, body: untyped): untyped =
-      if dp.kind notin {nnkIdent,nnkSym} or trace.kind notin {nnkIdent,nnkSym}:
-        error("traceDP expects identifiers for the trace and DP variables", dp)
-      rewriteBody(body,dp,trace)
+      if trace.kind notin {nnkIdent,nnkSym}:
+        error("traceDP expects a trace variable identifier", trace)
+      rewriteBody(body,dpIdentifiers(dp),trace)
 
     macro traceDPFile*(dp, body: untyped): untyped =
       ## Convenience for a complete DP loop. Writes dp.trace.json after it.
-      if dp.kind notin {nnkIdent,nnkSym}:
-        error("traceDPFile expects a DP variable identifier", dp)
       let trace = genSym(nskVar,"trace")
-      let observed = rewriteBody(body,dp,trace)
+      let observed = rewriteBody(body,dpIdentifiers(dp),trace)
       result = quote do:
         var `trace` = initDPTrace()
         `observed`
@@ -324,13 +341,13 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         update.selectedDependencies = @[update.previous]
 
     proc rewriteChoice(trace, dp, accepted, body: NimNode, selectValue: bool): NimNode =
-      if dp.kind notin {nnkIdent,nnkSym} or trace.kind notin {nnkIdent,nnkSym}:
-        error("DP choice expects identifiers for trace and DP variables", dp)
+      if trace.kind notin {nnkIdent,nnkSym}:
+        error("DP choice expects a trace variable identifier", trace)
       if body.kind != nnkStmtList or body.len != 1:
         error("DP choice expects one update statement", body)
       let previousCount = genSym(nskLet,"previousCount")
       let previousOmitted = genSym(nskLet,"previousOmitted")
-      let observed = rewriteBody(body,dp,trace)
+      let observed = rewriteBody(body,dpIdentifiers(dp),trace)
       let selects = newLit(selectValue)
       result = quote do:
         let `previousCount` = `trace`.updates.len

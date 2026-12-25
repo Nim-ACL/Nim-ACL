@@ -68,9 +68,7 @@ Checkpoints store the displayed value, with a separate count limit equal to the
 update limit. Supply side-effect-free expressions and value formatting that
 uniquely represents the values of interest. A checkpoint expression is omitted
 entirely when tracing is disabled. Opaque or aliased writes still require explicit
-history invalidation. The recorder tracks one named DP storage per invocation;
-use independent recorders for other arrays and explicit checkpoints to compare
-logical states.
+history invalidation. Explicit checkpoints compare logical states across implementations.
 
 To observe a proposed value explicitly, wrap the entire value expression on
 an instrumented update in `candidateDP`, for example
@@ -90,3 +88,5 @@ Direct nested single-index accesses such as `dp[i][j][k]` are recognized at any 
 The viewer supports dimension filtering using an index pattern such as `1,*,3`, where `*` and empty fields are wildcards. The state list displays at most 200 matching states per page, with navigation and a total count. All retained events remain available for selecting a state. Set a recording limit separately when collecting large traces.
 
 `traceDPSelect(log, dp, accepted):` applies to a selection update that installs the exact candidate on acceptance or retains the prior value on rejection. Mark the whole candidate with `candidateDP` and provide the actual decision. The recorder retains candidate read versions on acceptance and the prior value's version on rejection, separately from the full observed dependency list. Inconsistent displayed values leave selection provenance unknown. The viewer can follow these selected-value dependencies backwards until initial, unknown or unrecorded provenance. The caller guarantees the selection contract and the usual restrictions on aliasing, values and formatting still apply.
+
+For multiple independent DP storage variables, pass a tuple of identifiers such as `traceDP(log, (even, odd)):`. Their keys are name-prefixed (`even[2]`, `odd[2]`), and observed reads can link writes across arrays. The same argument form works with `traceDPFile`, `traceDPChoice` and `traceDPSelect`. Use consistent array names and spelling within one recorder. Aliased storage, storage swaps or reallocation, and shadowing retain the existing explicit-invalidation restrictions. Dimension and text filters also work with array-prefixed keys.
