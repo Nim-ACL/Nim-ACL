@@ -29,4 +29,10 @@ when defined(naclTraceDS):
   var after:seq[int]
   for _,v in a.dsuTraceEntries: after.add v
   doAssert before==after
+traceDSUOperation(log,a,"leader 3"):
+  doAssert a.leader(3)==a.leader(0)
+when defined(naclTraceDS):
+  var compressed:seq[int]
+  for _,v in a.dsuTraceEntries: compressed.add v
+  doAssert compressed[3]==0
 echo "DSU review PASS"

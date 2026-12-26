@@ -6,8 +6,11 @@ when not declared(ATCODER_EXTRA_DEBUG_DSU_TRACE_HPP):
     export execution_trace
 
     proc observeDSU*(trace: var ExecutionTrace, dsu: DSU, phase: string) =
+      var count = 0
       for i, value in dsu.dsuTraceEntries:
         recordExecution(trace,"dsu/" & phase,"parentOrSize[" & $i & "]","",$value,0,@[])
+        inc count
+      recordExecution(trace,"dsu/snapshot-end","snapshot",phase,$count,0,@[])
 
     proc checkpointDSU*(trace: var ExecutionTrace, dsu: DSU, step: int) =
       ## Canonical component labels, independent of representative and tree shape.
