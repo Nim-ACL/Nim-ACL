@@ -1,9 +1,9 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nim-ACL Execution Trace</title>
 <style>
-body{margin:0;background:#f4f7f8;color:#19303b;font:15px/1.5 system-ui,sans-serif}header,main{max-width:1200px;margin:auto;padding:1.4rem}header{border-bottom:1px solid #bccdd4}h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem}label{display:inline-flex;gap:.55rem;align-items:center;margin:.5rem}input,select,button{font:inherit;padding:.4rem;border:1px solid #afc1c9;border-radius:4px;background:white;color:inherit}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}section{background:white;padding:1rem;border:1px solid #ccdce2;border-radius:8px;min-width:0}#states{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.4rem}#states[data-grid="true"]{grid-template-columns:repeat(var(--columns),minmax(75px,1fr));overflow:auto}#states button{text-align:left;overflow-wrap:anywhere}button[data-solution=true]{box-shadow:inset 0 0 0 2px #2459ae}button[data-mismatch=true]{border:2px solid #bd3f32;background:#fff0ee}button[aria-pressed=true]{background:#dbede8;border-color:#287c6c}#treeLevels{overflow:auto}#treeLevels>div{display:flex;justify-content:center;gap:.3rem;margin:.3rem 0}#treeLevels button[data-range=true]{background:#fff0b7;border-color:#af7815}#treeLevels button{font-size:.8rem;white-space:pre-wrap;min-width:0}#detail,#history{overflow-wrap:anywhere;white-space:pre-wrap}li{margin:.3rem 0}#timeline{width:min(36vw,420px)}@media(max-width:740px){main{grid-template-columns:1fr}}
+body{margin:0;background:#f4f7f8;color:#19303b;font:15px/1.5 system-ui,sans-serif}header,main{max-width:1200px;margin:auto;padding:1.4rem}header{border-bottom:1px solid #bccdd4}h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem}label{display:inline-flex;gap:.55rem;align-items:center;margin:.5rem}input,select,button{font:inherit;padding:.4rem;border:1px solid #afc1c9;border-radius:4px;background:white;color:inherit}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}section{background:white;padding:1rem;border:1px solid #ccdce2;border-radius:8px;min-width:0}#states{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.4rem}#states[data-grid="true"]{grid-template-columns:repeat(var(--columns),minmax(75px,1fr));overflow:auto}#states button{text-align:left;overflow-wrap:anywhere}button[data-solution=true]{box-shadow:inset 0 0 0 2px #2459ae}button[data-mismatch=true]{border:2px solid #bd3f32;background:#fff0ee}button[aria-pressed=true]{background:#dbede8;border-color:#287c6c}#graphSvg{width:100%;min-height:250px;background:#f8fafb;border:1px solid #ccdce2}#graphHistory{max-height:14rem;overflow:auto}#graphQueue{overflow-wrap:anywhere}#treeLevels{overflow:auto}#treeLevels>div{display:flex;justify-content:center;gap:.3rem;margin:.3rem 0}#treeLevels button[data-range=true]{background:#fff0b7;border-color:#af7815}#treeLevels button{font-size:.8rem;white-space:pre-wrap;min-width:0}#detail,#history{overflow-wrap:anywhere;white-space:pre-wrap}li{margin:.3rem 0}#timeline{width:min(36vw,420px)}@media(max-width:740px){main{grid-template-columns:1fr}}
 </style><header><h1>実行トレース</h1><label>実行 <select id="run"></select></label><label>時点 <input id="timeline" type="range" min="0" value="0"><output id="count"></output></label><label>状態フィルタ <input id="filter"></label><label>次元フィルタ <input id="axes" placeholder="例: 1,*,3"></label></header>
-<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button><ul id="checkpointSources"></ul></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div><div id="treeView" hidden><h3>木の物理ノード（観測値）</h3><p>観測された演算・ノード更新と操作前後の記録。黄色は対象区間との重なり。</p><div id="treeLevels"></div><p id="dsDifference"></p><div id="dsDifferenceLinks"></div></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="selectedPath" disabled>選択値の依存を追跡</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
+<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button><ul id="checkpointSources"></ul></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div><div id="graphView" hidden><h3>グラフ探索</h3><p id="graphNote"></p><svg id="graphSvg" viewBox="0 0 640 420" role="img" aria-label="グラフ探索状態"></svg><p id="graphQueue"></p><p id="graphPath"></p><div id="graphHistory"></div></div><div id="treeView" hidden><h3>木の物理ノード（観測値）</h3><p>観測された演算・ノード更新と操作前後の記録。黄色は対象区間との重なり。</p><div id="treeLevels"></div><p id="dsDifference"></p><div id="dsDifferenceLinks"></div></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="selectedPath" disabled>選択値の依存を追跡</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
 <script>
 const runs=/*TRACE_DATA*/null;
 const $=id=>document.getElementById(id);
@@ -24,11 +24,11 @@ function matchesState(key,text,axes){
  return requested.length<=indexes.length&&requested.every((x,i)=>x==='*'||x===''||x===indexes[i]);
 }
 function sourceList(e){return [...new Set([...(e.dependencies||[]),...(e.parent>0?[e.parent]:[])])].filter(id=>id>0)}
-function finalStates(run){return new Map(run.events.map(e=>[e.key,e]))}
+function finalStates(run){const graph=run.events.some(e=>e.kind.startsWith("graph/"));return new Map(run.events.filter(e=>!graph||e.kind==="graph/final").map(e=>[e.key,e]))}
 function differences(){
  const own=finalStates(data), others=runs.filter(r=>r!==data).map(finalStates);
  const result=new Set();
- for(const e of data.events){if(others.some(other=>other.has(e.key)&&other.get(e.key).after!==own.get(e.key).after))result.add(e.key)}
+ for(const [key,e] of own){if(others.some(other=>other.has(key)&&other.get(key).after!==e.after))result.add(key)}
  return result;
 }
 function checkpoints(run){
@@ -158,12 +158,72 @@ function renderTree(latest){
  }
  if(nodes.length>31){const note=document.createElement('p');note.textContent='先頭31ノードのみ表示。残りは状態フィルタを使用してください。';levels.append(note);}
 }
+function renderGraph(events){
+ const view=$('graphView'), svg=$('graphSvg'), history=$('graphHistory');
+ view.hidden=!data.events.some(e=>e.kind.startsWith('graph/'));
+ if(view.hidden)return;
+ const idx=key=>[...key.matchAll(/\[(\d+)\]/g)].map(m=>Number(m[1]));
+ const metadata=data.events.filter(e=>e.kind==='graph/edge');
+ const vertices=new Set(), edgeList=[];
+ for(const e of data.events){
+  if(e.kind==='graph/vertex')vertices.add(idx(e.key)[0]);
+  if(e.kind==='graph/edge'){const [u,v]=idx(e.key);vertices.add(u);vertices.add(v);edgeList.push({u,v,w:e.after,id:e.id});}
+  if(e.kind==='graph/start'||e.kind==='graph/pop'||e.kind==='graph/final')vertices.add(idx(e.key)[0]);
+  if(e.kind==='graph/relax')for(const r of e.reads||[]){const [u,v]=idx(r.key);vertices.add(u);vertices.add(v);
+   if(!metadata.length&&!edgeList.some(x=>x.u===u&&x.v===v&&x.w===r.value))edgeList.push({u,v,w:r.value,id:e.id});}
+ }
+ const all=[...vertices].filter(Number.isFinite).sort((a,b)=>a-b), shown=all.slice(0,60);
+ const distances=new Map(), settled=new Set(), sources=new Set(), targets=new Set(), parents=new Map(), queue=[], path=[];
+ let current=null, activeEdge=null;
+ for(const e of events){
+  const [v]=idx(e.key);
+  if(['graph/start','graph/relax','graph/final','graph/negative'].includes(e.kind))distances.set(v,e.after);
+  if(e.kind==='graph/start')sources.add(v);
+  if(e.kind==='graph/target')targets.add(v);
+  if(e.kind==='graph/path')path.push(e.after);
+  if(e.kind==='graph/pop'){current=v;activeEdge=null;const i=queue.findIndex(x=>x.v===v&&x.w===e.after);if(i>=0)queue.splice(i,1);}
+  if(e.kind==='graph/settle'){settled.add(v);current=v;}
+  if(e.kind==='graph/parent')parents.set(v,Number(e.after));
+  if(e.kind==='graph/relax'&&e.reads?.length){const [u,d]=idx(e.reads[0].key);activeEdge={u,v:d,w:e.reads[0].value};if(e.decision==='accepted')parents.set(d,u);}
+  if(e.kind.startsWith('graph/push')){const item={v,w:e.after};if(e.kind==='graph/push-first')queue.unshift(item);else queue.push(item);}
+ }
+ svg.replaceChildren();history.replaceChildren();
+ const ns='http://www.w3.org/2000/svg', make=(tag,attrs,text)=>{const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);if(text!==undefined)x.textContent=text;return x;};
+ const defs=make('defs',{}), arrow=make('marker',{id:'graphArrow',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:6,markerHeight:6,orient:'auto-start-reverse'});
+ arrow.append(make('path',{d:'M0 0L10 5L0 10Z',fill:'#56717d'}));defs.append(arrow);svg.append(defs);
+ const positions=new Map(shown.map((v,i)=>[v,[320+235*Math.cos(2*Math.PI*i/Math.max(1,shown.length)-Math.PI/2),210+155*Math.sin(2*Math.PI*i/Math.max(1,shown.length)-Math.PI/2)]]));
+ function showHistory(list){history.replaceChildren();for(const e of list.slice(-100).reverse())history.append(button('#'+e.id+' '+e.kind+' '+e.key+' '+e.before+' → '+e.after+(e.hasCandidate?' 候補 '+e.candidate:''),()=>select(e.id))); }
+ const parallel=new Map();
+ for(const edge of edgeList.slice(0,200)){
+  if(!positions.has(edge.u)||!positions.has(edge.v))continue;
+  const [x,y]=positions.get(edge.u),[a,b]=positions.get(edge.v), d=Math.hypot(a-x,b-y)||1;
+  const k=edge.u+':'+edge.v, slot=parallel.get(k)||0;parallel.set(k,slot+1);
+  const curve=slot*18+((edge.u<edge.v)?10:-10);
+  const mx=(x+a)/2-(b-y)/d*curve, my=(y+b)/2+(a-x)/d*curve;
+  const shape=edge.u===edge.v?'M'+(x-12)+' '+(y-12)+' C'+(x-45)+' '+(y-55-slot*10)+' '+(x+45)+' '+(y-55-slot*10)+' '+(x+12)+' '+(y-12):'M'+(x+(a-x)*19/d)+' '+(y+(b-y)*19/d)+' Q'+mx+' '+my+' '+(a-(a-x)*20/d)+' '+(b-(b-y)*20/d);
+  const active=activeEdge&&edge.u===activeEdge.u&&edge.v===activeEdge.v&&edge.w===activeEdge.w;
+  const line=make('path',{d:shape,fill:'none',stroke:active?'#c55122':parents.get(edge.v)===edge.u?'#27836d':'#8da4ad','stroke-width':active?4:2,'marker-end':'url(#graphArrow)',tabindex:0,role:'button'});
+  const click=()=>showHistory(events.filter(e=>e.id===edge.id||(e.kind==='graph/skip'&&idx(e.key).join(',')===edge.u+','+edge.v)||(e.reads||[]).some(r=>idx(r.key).join(',')===edge.u+','+edge.v&&r.value===edge.w)));
+  line.onclick=click;line.onkeydown=e=>{if(e.key==='Enter')click();};svg.append(line);
+  const label=make('text',{x:edge.u===edge.v?x:mx,y:edge.u===edge.v?y-40-slot*10:my-5,'text-anchor':'middle','font-size':12,fill:'#28414a'},edge.w);label.onclick=click;svg.append(label);
+ }
+ for(const [v,[x,y]] of positions){
+  const group=make('g',{tabindex:0,role:'button','aria-label':'頂点 '+v});
+  group.append(make('circle',{cx:x,cy:y,r:19,fill:current===v?'#ffd69a':settled.has(v)?'#b9e5d4':sources.has(v)?'#bcd7ff':'#fff',stroke:targets.has(v)?'#bd3f32':'#496675','stroke-width':targets.has(v)?3:1.5}));
+  group.append(make('text',{x,y:y+4,'text-anchor':'middle','font-size':13},String(v)));
+  group.append(make('text',{x,y:y+33,'text-anchor':'middle','font-size':12},distances.get(v)??'未観測'));
+  const click=()=>showHistory(events.filter(e=>['dist','vertex','parent'].some(k=>e.key===k+'['+v+']')||(e.reads||[]).some(r=>idx(r.key).includes(v))));group.onclick=click;group.onkeydown=e=>{if(e.key==='Enter')click();};svg.append(group);
+ }
+ $('graphNote').textContent='緑: 処理済み・観測親辺 / 橙: 現在の処理 / 赤枠: 終点。頂点・辺を選択すると未省略の履歴を表示。'+(data.omitted?' 記録省略あり。':'')+(all.length>60||edgeList.length>200?' 描画は先頭60頂点・200辺。':'')+(!metadata.length?' 辺は観測分のみ。':'');
+ $('graphQueue').textContent='未取り出しの観測キュー要素（ヒープ内部順序は未観測）: '+queue.map(x=>x.v+' @ '+x.w).join(', ');
+ $('graphPath').textContent='明示経路: '+(path.join(' → ')||'未記録');
+}
 function render(){
  renderCheckpoints();
- const events=visible(), latest=new Map(), hits=new Map();for(const e of events){latest.set(e.key,e);hits.set(e.key,(hits.get(e.key)||0)+1)}
+ const events=visible();renderGraph(events); const latest=new Map(), hits=new Map();for(const e of events){latest.set(e.key,e);hits.set(e.key,(hits.get(e.key)||0)+1)}
  renderTree(latest);
  const mismatch=differences(), chosen=new Set(data.chosen||[]), chosenKeys=new Set(data.events.filter(e=>chosen.has(e.id)).map(e=>e.key));$('firstDiff').disabled=mismatch.size===0;$('solution').disabled=chosen.size===0;
- $('comparison').textContent=runs.length<2?'単独実行':`物理キーの最終観測値の不一致 ${mismatch.size} 状態（論理比較は上のチェックポイント）`;
+ $('comparison').textContent=runs.length<2?'単独実行':`${data.events.some(e=>e.kind.startsWith("graph/"))?"最終距離":"物理キーの最終観測値"}の不一致 ${mismatch.size} 状態（論理比較は上のチェックポイント）`;
  $('count').value=$('timeline').value;$('status').textContent=events.length+' 件 / 記録省略 '+data.omitted+(data.limitReached?' / 記録上限到達':'');
  $('states').replaceChildren();
  const filtered=[...latest].filter(([key])=>matchesState(key,$('filter').value,$('axes').value));

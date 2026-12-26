@@ -121,3 +121,36 @@ tree、logは変数名、各stepは一意な論理操作番号、8は観測す�
 `shrinkLazyActionFailure` は有限の値・作用サンプル集合を、最初の失敗法則を
 維持して縮小します。値縮小は利用者が型の制約を保つcallbackを指定できます。
 有限サンプルの検査は数学的証明ではなく、縮小は大域最小性を保証しません。
+
+### グラフ探索（試作）
+
+`atcoder/extra/debug/graph_trace` を import し、探索を
+`traceGraphFile(g):` で囲みます。ローカルでは `-d:naclTraceGraph` を
+付けます。無効時にはこのブロックが元の本体になり、記録処理は生成されません。
+
+```nim
+import atcoder/extra/graph/[graph_template, dijkstra]
+import atcoder/extra/debug/graph_trace
+
+var g = initGraph(3)
+g.addEdge(0, 1, 2)
+g.addEdge(1, 2, 3)
+traceGraphFile(g):
+  var d = g.dijkstra(0)
+  graphTarget(log, 2)
+  for v in 0..<3: graphFinal(log, v, graphDistance(d[v]))
+  graphPath(log, d.path(2))
+  echo d[2]
+```
+
+`python3 tools/local_trace/viewer.py dp.trace.json -o graph.html` で表示します。
+BFS、Dijkstra、0-1 BFS、Bellman-Fordの既存処理を観測します。
+BFSの距離は `graphDistance(d[v], true)` で到達不能値を正規化します。
+最終距離の比較は `graphFinal` の明示チェックポイントを使用し、同距離の経路やキューの順序差を誤答と扱いません。
+経路復元は到達可能で負閉路の影響がない頂点について既存APIの結果を渡してください。
+
+整数頂点番号・通常の数値を対象とし、`$` は純粋な表示関数であることが前提です。
+実体のある隣接リストだけを自動記録し、暗黙グラフの隣接コールバックは再実行しません。
+暗黙グラフや自作DFSは `graphVertex`、`graphEdge`、`graphObserve` による明示観測が可能です。
+同じ端点と重みの多重辺を個別には識別しません。ヒープ内部の配列順序は観測しません。
+記録上限に達した場合は省略を表示します。画面は先頭60頂点と200辺まで描画します。

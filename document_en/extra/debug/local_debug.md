@@ -160,3 +160,23 @@ and shrinker. Diagnostics distinguish value and action monoid failures.
 The shrinker preserves the first failed law; optional simplifiers must
 preserve the valid domain. Neither finite-sample checking nor shrinking
 establishes a mathematical proof or global minimality.
+
+### Graph search (prototype)
+
+Import `atcoder/extra/debug/graph_trace`, wrap the search in
+`traceGraphFile(g):`, and compile locally with `-d:naclTraceGraph`.
+Without that flag, the body is retained and trace statements are erased.
+BFS, Dijkstra, 0-1 BFS, and Bellman-Ford already expose observed search events.
+Use `graphFinal(log, v, graphDistance(d[v]))` for explicit logical distance
+checkpoints, with `true` as the second argument to `graphDistance` for BFS.
+Use `graphTarget` and `graphPath` to record a target and a path already
+recovered by the algorithm, for finite reachable vertices only.
+
+Run `python3 tools/local_trace/viewer.py dp.trace.json -o graph.html`
+for an offline graph, timeline, queue observations, and history.
+Comparison uses distance checkpoints; distinct equal-cost paths are valid.
+Integer vertex IDs and pure string formatting are assumed. Only materialized
+adjacency is inspected automatically; implicit neighbor callbacks are never
+replayed. Use explicit observations for custom algorithms such as DFS.
+Identical parallel edges and heap-internal order are not individually tracked.
+Truncation is reported, and drawing is capped at 60 vertices and 200 edges.

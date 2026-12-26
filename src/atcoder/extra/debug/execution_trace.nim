@@ -1,6 +1,6 @@
 when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
   const ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP* = 1
-  when defined(naclTraceDP) or defined(naclTraceAll) or defined(naclTraceRecursion) or defined(naclTraceMemo) or defined(naclTraceDS):
+  when defined(naclTraceDP) or defined(naclTraceAll) or defined(naclTraceRecursion) or defined(naclTraceMemo) or defined(naclTraceDS) or defined(naclTraceGraph):
     import std/json
 
     type

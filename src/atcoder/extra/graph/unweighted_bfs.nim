@@ -2,6 +2,7 @@ when not declared ATCODER_UNWEIGHTED_BFS_HPP:
   const ATCODER_UNWEIGHTED_BFS_HPP* = 1
 
   import std/deques
+  import atcoder/extra/debug/graph_trace
   import atcoder/extra/graph/[graph_template, static_graph]
 
   type
@@ -41,10 +42,19 @@ when not declared ATCODER_UNWEIGHTED_BFS_HPP:
       d = -1
     var queue = initDeque[int]()
     result[source] = 0
+    graphObserve("graph/start","dist[" & $source & "]","","0")
     queue.addLast(source)
+    graphObserve("graph/push","vertex[" & $source & "]","","0")
     while queue.len > 0:
       let u = queue.popFirst()
+      graphObserve("graph/pop","vertex[" & $u & "]","",$result[u])
+      graphObserve("graph/settle","vertex[" & $u & "]","",$result[u])
       for v in neighbors(graph, u):
         if result[v] == -1:
           result[v] = result[u] + 1
+          graphRelax(u,v,1,-1,result[v],true)
           queue.addLast(v)
+          graphObserve("graph/push","vertex[" & $v & "]","",$result[v])
+        else:
+          # BFS has no distance candidate evaluation for an already discovered vertex.
+          graphObserve("graph/skip","edge[" & $u & "][" & $v & "]","1","already discovered")

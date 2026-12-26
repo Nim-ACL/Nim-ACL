@@ -1,6 +1,7 @@
 when not declared ATCODER_BELLMAN_FORD_HPP:
   const ATCODER_BELLMAN_FORD_HPP* = 1
   import std/sequtils, std/algorithm
+  import atcoder/extra/debug/graph_trace
   import atcoder/extra/other/inf
   import atcoder/extra/graph/graph_template
 
@@ -33,27 +34,37 @@ when not declared ATCODER_BELLMAN_FORD_HPP:
     when s is G.U:
       dist[g.id(s)] = G.T(0)
       prev[g.id(s)] = s
+      graphObserve("graph/start","dist[" & $s & "]","","0")
     else:
       for s in s:
         dist[g.id(s)] = G.T(0)
         prev[g.id(s)] = s
+        graphObserve("graph/start","dist[" & $s & "]","","0")
     for k in 0..<n:
+      graphObserve("graph/pass","pass","",$k)
       for u in 0..<n:
         if dist[u] == G.T.inf: continue
         for e in g.adj_by_id(u):
           let idst = g.id(e.dst)
           let t = dist[u] + e.weight
           if dist[idst] > t:
+            graphRelax(u,idst,e.weight,dist[idst],t,true)
             dist[idst] = t
             prev[idst] = e.src
+            graphObserve("graph/parent","parent[" & $idst & "]","",$e.src)
             if k == n-1:
               dist[idst] = -G.T.inf
+              graphObserve("graph/negative","dist[" & $idst & "]","", "-INF")
               negative_cycle = true
+          else:
+            graphRelax(u,idst,e.weight,dist[idst],t,false)
     if negative_cycle:
       for k in 0..<n:
         for u in 0..<n:
           if dist[u] != -G.T.inf: continue
           for e in g.adj[u]:
-            dist[g.id(e.dst)] = -G.T.inf
+            let v = g.id(e.dst)
+            dist[v] = -G.T.inf
+            graphObserve("graph/negative","dist[" & $v & "]","","-INF")
     result = BellmanFordResult[G.T, G.U](negative_cycle:negative_cycle, dist:dist, prev:prev)
     when G.U isnot int: result.id = g.id

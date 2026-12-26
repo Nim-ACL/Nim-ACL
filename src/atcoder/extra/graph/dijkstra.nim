@@ -1,6 +1,7 @@
 when not declared ATCODER_EXTRA_DIJKSTRA_HPP:
   const ATCODER_EXTRA_DIJKSTRA_HPP* = 1
   import std/heapqueue, std/sequtils
+  import atcoder/extra/debug/graph_trace
   import std/deques, std/options, std/sets, std/tables
   import atcoder/extra/graph/graph_template
   import atcoder/extra/other/inf
@@ -26,28 +27,42 @@ when not declared ATCODER_EXTRA_DIJKSTRA_HPP:
       var p = a[s]
       p[].dist = G.T(0)
       p[].prev = s
+      graphObserve("graph/start","dist[" & $s & "]","","0")
       Q.addFirst(DijkstraObj[G.T, G.U](src:s, dst:s, weight:G.T(0)))
+      graphObserve("graph/push-first","vertex[" & $s & "]","","0")
     else:
       for s in s:
         var p = a[s]
         p[].dist = G.T(0)
         p[].prev = s
+        graphObserve("graph/start","dist[" & $s & "]","","0")
         Q.addFirst(DijkstraObj[G.T, G.U](src: s, dst:s, weight:G.T(0)))
+        graphObserve("graph/push-first","vertex[" & $s & "]","","0")
     while Q.len > 0:
       var e = Q.popFirst()
+      graphObserve("graph/pop","vertex[" & $e.dst & "]","",$e.weight)
       var p = a[e.dst]
-      if p[].prev_set: continue
+      if p[].prev_set:
+        graphObserve("graph/stale","vertex[" & $e.dst & "]","",$e.weight)
+        continue
       p[].prev_set = true
       p[].prev = e.src
+      graphObserve("graph/settle","vertex[" & $e.dst & "]","",$e.weight)
+      graphObserve("graph/parent","parent[" & $e.dst & "]","",$e.src)
       for f in g[e.dst]:
         var w = e.weight + f.weight
         var p = a[f.dst]
         if p[].dist > w:
+          graphRelax(e.dst,f.dst,f.weight,p[].dist,w,true)
           p[].dist = w;
           if f.weight == 0:
             Q.addFirst(initDijkstraObj(e.dst, f.dst, w))
+            graphObserve("graph/push-first","vertex[" & $f.dst & "]","",$w)
           else:
             Q.addLast(initDijkstraObj(e.dst, f.dst, w))
+            graphObserve("graph/push-last","vertex[" & $f.dst & "]","",$w)
+        else:
+          graphRelax(e.dst,f.dst,f.weight,p[].dist,w,false)
     result = DijkstraResult[G.T, G.U, G.useId](a:a)
 
   type DijkstraGraph = concept g
@@ -63,22 +78,35 @@ when not declared ATCODER_EXTRA_DIJKSTRA_HPP:
     when s is G.U:
       var p = a[s]
       p[].dist = g.T(0)
+      graphObserve("graph/start","dist[" & $s & "]","","0")
       Q.push(initDijkstraObj(s,s,g.T(0)))
+      graphObserve("graph/push","vertex[" & $s & "]","","0")
     else:
       for s in s:
         var p = a[s]
         p[].dist = g.T(0)
+        graphObserve("graph/start","dist[" & $s & "]","","0")
         Q.push(initDijkstraObj(s,s,g.T(0)))
+        graphObserve("graph/push","vertex[" & $s & "]","","0")
     while Q.len > 0:
       var e = Q.pop()
+      graphObserve("graph/pop","vertex[" & $e.dst & "]","",$e.weight)
       var p = a[e.dst]
-      if p.prev_set: continue
+      if p.prev_set:
+        graphObserve("graph/stale","vertex[" & $e.dst & "]","",$e.weight)
+        continue
       p[].prev_set = true
       p[].prev = e.src
+      graphObserve("graph/settle","vertex[" & $e.dst & "]","",$e.weight)
+      graphObserve("graph/parent","parent[" & $e.dst & "]","",$e.src)
       for f in g[e.dst]:
         var w = e.weight + f.weight
         var p = a[f.dst]
         if p[].dist > w:
+          graphRelax(e.dst,f.dst,f.weight,p[].dist,w,true)
           p[].dist = w;
           Q.push(initDijkstraObj(e.dst, f.dst, w))
+          graphObserve("graph/push","vertex[" & $f.dst & "]","",$w)
+        else:
+          graphRelax(e.dst,f.dst,f.weight,p[].dist,w,false)
     result = DijkstraResult[G.T, G.U, G.useId](a:a)
