@@ -168,3 +168,7 @@ With `-d:naclTraceDS`, wrap an operation with
 before and after without additional path compression. Negative entries
 represent roots and negative component sizes. Full-array observation is
 intended for small debugging inputs.
+
+Use `checkpointDSU(log, dsu, step)` to compare partitions regardless of
+representative choice or tree shape. Each component is labeled by its minimum
+vertex without path compression. Physical parent entries remain observable.

@@ -24,11 +24,14 @@ function matchesState(key,text,axes){
  return requested.length<=indexes.length&&requested.every((x,i)=>x==='*'||x===''||x===indexes[i]);
 }
 function sourceList(e){return [...new Set([...(e.dependencies||[]),...(e.parent>0?[e.parent]:[])])].filter(id=>id>0)}
-function finalStates(run){return new Map(run.events.map(e=>[e.key,e]))}
+function finalStates(run){
+ const dsu=run.events.some(e=>e.kind.startsWith('dsu/'));
+ return new Map(run.events.filter(e=>!dsu||e.kind==='dsu/query').map(e=>[e.key,e]));
+}
 function differences(){
  const own=finalStates(data), others=runs.filter(r=>r!==data).map(finalStates);
  const result=new Set();
- for(const e of data.events){if(others.some(other=>other.has(e.key)&&other.get(e.key).after!==own.get(e.key).after))result.add(e.key)}
+ for(const [key,e] of own){if(others.some(other=>other.has(key)&&other.get(key).after!==e.after))result.add(key)}
  return result;
 }
 function checkpoints(run){
