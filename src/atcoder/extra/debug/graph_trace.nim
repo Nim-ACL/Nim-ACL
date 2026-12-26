@@ -51,17 +51,28 @@ when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
         inc trace.omitted
         trace.limitReached = true
 
+    template observeAdjacency(trace, count, adjacency, addEdge: untyped) =
+      # Reserve most of the event budget for actual search operations.
+      let stop = trace.events.len + min(1000, (trace.limit-trace.events.len) div 4)
+      block metadata:
+        for u {.inject.} in 0..<count:
+          if trace.events.len >= stop:
+            discard trace.appendEvent("graph/partial","metadata","","prefix only")
+            break metadata
+          trace.graphVertex(u)
+          for e {.inject.} in adjacency:
+            if trace.events.len >= stop:
+              discard trace.appendEvent("graph/partial","metadata","","prefix only")
+              break metadata
+            addEdge
+
     proc observeGraph(trace: var ExecutionTrace, g: seq[seq[int]]) =
-      for u in 0..<g.len:
-        trace.graphVertex(u)
-        for v in g[u]: trace.graphEdge(u,v,1)
+      observeAdjacency(trace,g.len,g[u],trace.graphEdge(u,e,1))
 
     proc observeGraph[G: Graph](trace: var ExecutionTrace, g:G) =
       # Read actual materialized adjacency only. Never invoke a neighbor callback.
       when G.U is int and G.T is SomeNumber and G.useId is USEID_FALSE and G.adjType is ADJTYPE_SEQ:
-        for u in 0..<g.len:
-          trace.graphVertex(u)
-          for e in g.adj[u]: trace.graphEdge(u,e.dst,e.weight)
+        observeAdjacency(trace,g.len,g.adj[u],trace.graphEdge(u,e.dst,e.weight))
 
     template traceGraph*(trace, graph, body: untyped) =
       block:
