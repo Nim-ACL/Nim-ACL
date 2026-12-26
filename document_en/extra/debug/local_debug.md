@@ -79,6 +79,23 @@ missing or duplicated checkpoint in a third execution does not hide a valid
 mismatch. Comparison counts refer to execution pairs and logical states.
 Physical-key comparisons remain separate.
 
+For one-dimensional storage, combine an existing traced body and the row
+observation using `traceDPRow(log, step, dp): ...`. The step is evaluated
+once after normal completion of the body, and is not evaluated with tracing
+off. For a 2D reference or separate rolling arrays, add a row checkpoint
+with an explicit physical prefix such as `physicalPrefix="[2]["` or
+`physicalPrefix="even["`. Logical keys are independent of physical keys.
+
+A checkpoint can optionally associate with a traced cell through the
+`physicalKey` or `physicalPrefix` argument. The viewer links to the last
+observed write of that cell at the checkpoint's time, not to the last
+unrelated update of the row. Initial, unrecorded and unmapped values are
+labelled separately. The link is an observation, not proof of causation.
+Opaque mutations or aliasing require explicit invalidation; skipped writes
+invalidate the affected retained cell. Side-effectful observation arguments
+and string conversion remain outside the trace contract.
+
+
 To observe a proposed value explicitly, wrap the entire value expression on
 an instrumented update in `candidateDP`, for example
 `chmax(dp[w], candidateDP(dp[w-weight] + value))`. The expression is evaluated

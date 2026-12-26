@@ -3,7 +3,7 @@
 <style>
 body{margin:0;background:#f4f7f8;color:#19303b;font:15px/1.5 system-ui,sans-serif}header,main{max-width:1200px;margin:auto;padding:1.4rem}header{border-bottom:1px solid #bccdd4}h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem}label{display:inline-flex;gap:.55rem;align-items:center;margin:.5rem}input,select,button{font:inherit;padding:.4rem;border:1px solid #afc1c9;border-radius:4px;background:white;color:inherit}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}section{background:white;padding:1rem;border:1px solid #ccdce2;border-radius:8px;min-width:0}#states{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.4rem}#states[data-grid="true"]{grid-template-columns:repeat(var(--columns),minmax(75px,1fr));overflow:auto}#states button{text-align:left;overflow-wrap:anywhere}button[data-solution=true]{box-shadow:inset 0 0 0 2px #2459ae}button[data-mismatch=true]{border:2px solid #bd3f32;background:#fff0ee}button[aria-pressed=true]{background:#dbede8;border-color:#287c6c}#detail,#history{overflow-wrap:anywhere;white-space:pre-wrap}li{margin:.3rem 0}#timeline{width:min(36vw,420px)}@media(max-width:740px){main{grid-template-columns:1fr}}
 </style><header><h1>実行トレース</h1><label>実行 <select id="run"></select></label><label>時点 <input id="timeline" type="range" min="0" value="0"><output id="count"></output></label><label>状態フィルタ <input id="filter"></label><label>次元フィルタ <input id="axes" placeholder="例: 1,*,3"></label></header>
-<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="selectedPath" disabled>選択値の依存を追跡</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
+<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button><ul id="checkpointSources"></ul></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="selectedPath" disabled>選択値の依存を追跡</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
 <script>
 const runs=/*TRACE_DATA*/null;
 const $=id=>document.getElementById(id);
@@ -37,7 +37,7 @@ function checkpoints(run){
  return {map,ambiguous};
 }
 function compareCheckpoints(){
- const own=checkpoints(data), others=runs.filter(r=>r!==data).map(r=>({name:r.name,...checkpoints(r)}));
+ const own=checkpoints(data), others=runs.filter(r=>r!==data).map(r=>({name:r.name,run:r,...checkpoints(r)}));
  let missing=0, ambiguous=0, shared=0;const byState=new Map();
  for(const other of others){
   const union=new Set([...own.map.keys(),...other.map.keys()]);
@@ -48,12 +48,25 @@ function compareCheckpoints(){
    shared++;
    if(c.value===comparison.value)continue;
    if(!byState.has(id))byState.set(id,{c,others:[]});
-   byState.get(id).others.push({name:other.name,value:comparison.value});
+   byState.get(id).others.push({name:other.name,value:comparison.value,c:comparison,run:other.run});
   }
  }
  const mismatches=[...byState.values()];
  mismatches.sort((a,b)=>a.c.step-b.c.step||(a.c.key<b.c.key?-1:a.c.key>b.c.key?1:0));
  return {shared,missing,ambiguous,mismatches};
+}
+function checkpointSource(run,c){
+ if(!c.physicalKey)return {label:'格納位置未指定',id:0};
+ if(c.sourceVersion===0)return {label:'初期値 '+c.physicalKey,id:0};
+ const e=run.events.find(e=>e.id===c.sourceVersion&&e.id<=c.event&&e.key===c.physicalKey&&e.after===c.value);
+ return e?{label:'観測された更新 #'+e.id+' '+e.key,id:e.id}:{label:'由来不明 '+c.physicalKey,id:0};
+}
+function jumpCheckpoint(run,c){
+ $('run').value=runs.indexOf(run);
+ if(data!==run){data=run;$('timeline').max=run.events.length;page=0;}
+ $('timeline').value=c.event;
+ $('filter').value='';$('axes').value='';
+ select(checkpointSource(run,c).id);
 }
 function renderCheckpoints(){
  const result=compareCheckpoints(), omitted=runs.reduce((sum,r)=>sum+(r.omittedCheckpoints||0),0);
@@ -62,7 +75,15 @@ function renderCheckpoints(){
  const first=active?result.mismatches[0]:null;
  $('checkpointDetail').textContent=first?`最初の論理的不一致: ${first.c.step} ${first.c.key} = ${first.c.value} / ${first.others.map(r=>r.name+': '+r.value).join(' / ')}`:'';
  $('checkpointJump').disabled=!first;
- $('checkpointJump').onclick=()=>{if(first){$('timeline').value=first.c.event;select(first.c.event)}};
+ $('checkpointJump').onclick=()=>{if(first)jumpCheckpoint(data,first.c)};
+ $('checkpointSources').replaceChildren();
+ if(first){
+  for(const {run,c} of [{run:data,c:first.c},...first.others]){
+   const observation=checkpointSource(run,c), li=document.createElement('li');
+   li.append(button(run.name+' · '+observation.label,()=>jumpCheckpoint(run,c)));
+   $('checkpointSources').append(li);
+  }
+ }
 }
 function render(){
  renderCheckpoints();

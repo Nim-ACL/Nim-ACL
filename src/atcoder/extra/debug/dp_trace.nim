@@ -5,8 +5,9 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
 
   when not (defined(naclTraceDP) or defined(naclTraceAll)):
     template traceDP*(trace, dp, body: untyped): untyped = body
-    template checkpointDP*(trace, step, key, value: untyped) = discard
-    template checkpointDPRow*(trace, step, values: untyped, prefix: untyped = "") = discard
+    template checkpointDP*(trace, step, key, value: untyped, physicalKey: untyped = "") = discard
+    template checkpointDPRow*(trace, step, values: untyped, prefix: untyped = "", physicalPrefix: untyped = "") = discard
+    template traceDPRow*(trace, step, dp, body: untyped): untyped = body
     template invalidateDP*(trace: untyped) = discard
     template invalidateDP*(trace, arrayName: untyped) = discard
     template traceDPFile*(dp, body: untyped): untyped = body
@@ -103,6 +104,12 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         return false
       true
 
+    proc markUnrecordedWrite(trace: var DPTrace, key: string) =
+      # Keep the bookkeeping bounded by the retained writes. An unseen key
+      # may have changed, but a previously recorded unrelated key is intact.
+      trace.unknownHistory = true
+      if trace.latest.hasKey(key): trace.latest[key] = -1
+
     proc dpUpdate(trace: var DPTrace, key, before, after, operation, source: string,
                   reads: sink seq[DPRead], hasCandidate = false,
                   candidate = "", statement = "") =
@@ -124,24 +131,35 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
         trace.dpUpdate(key,before,after,"explicit",source,reads)
       else:
         inc trace.omitted
+        trace.markUnrecordedWrite(key)
 
-    proc checkpointDP*[T](trace: var DPTrace, step: int, key: string, value: T) =
-      ## An explicit, side-effect-free observation of a logical DP state.
-      ## Use the same step and key in all implementations being compared.
+    proc checkpointDP*[T](trace: var DPTrace, step: int, key: string, value: T,
+                          physicalKey = "") =
+      ## Observe a logical state. physicalKey is an optional explicit mapping
+      ## to traced storage. It must refer to the cell being observed.
       if trace.checkpoints.len < trace.limit:
+        let display = $value
+        var version = -1
+        if physicalKey.len > 0 and trace.matchesFilter(physicalKey):
+          version = trace.versionOf(physicalKey)
+          if version > 0 and trace.updates[version-1].after != display:
+            version = -1
         trace.checkpoints.add ExecutionCheckpoint(step:step,
-          event:trace.updates.len,key:key,value: $value)
+          event:trace.updates.len,key:key,value:display,
+          physicalKey:physicalKey,sourceVersion:version)
       else:
         inc trace.omittedCheckpoints
 
     proc checkpointDPRow*[T](trace: var DPTrace, step: int,
-                             values: openArray[T], prefix = "") =
-      ## Record logical states in a row using zero-based positions as keys.
-      ## The same step, prefix and position must describe the same state
-      ## in all implementations being compared.
+                             values: openArray[T], prefix = "",
+                             physicalPrefix = "") =
+      ## Optional physicalPrefix ends with the opening bracket of the final
+      ## index, e.g. "[", "[2][" or "even[". Empty means no mapping.
       let count = min(values.len, max(0, trace.limit - trace.checkpoints.len))
       for i in 0..<count:
-        trace.checkpointDP(step, prefix & $i, values[i])
+        let physicalKey = if physicalPrefix.len == 0: ""
+                          else: physicalPrefix & $i & "]"
+        trace.checkpointDP(step, prefix & $i, values[i], physicalKey)
       trace.omittedCheckpoints += values.len - count
 
     proc saveJSON*(trace: DPTrace, path: string) =
@@ -346,6 +364,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
               `tracked`
             else:
               inc `trace`.omitted
+              markUnrecordedWrite(`trace`,`savedKey`)
               `untracked`
           let observed = newTree(nnkBlockStmt,newEmptyNode(),statements)
           if operation == "=": return observed
@@ -376,6 +395,12 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
       if trace.kind notin {nnkIdent,nnkSym}:
         error("traceDP expects a trace variable identifier", trace)
       rewriteBody(body,dpIdentifiers(dp),trace)
+
+    template traceDPRow*(trace, step, dp, body: untyped): untyped =
+      ## Convenience for one complete logical step on a single 1D DP array.
+      traceDP(trace, dp):
+        body
+      checkpointDPRow(trace, step, dp, physicalPrefix = "[")
 
     macro traceDPFile*(dp, body: untyped): untyped =
       ## Convenience for a complete DP loop. Writes dp.trace.json after it.

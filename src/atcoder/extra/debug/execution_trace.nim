@@ -19,6 +19,8 @@ when not declared(ATCODER_EXTRA_DEBUG_EXECUTION_TRACE_HPP):
       ExecutionCheckpoint* = object
         step*, event*: int
         key*, value*: string
+        physicalKey*: string
+        sourceVersion*: int
       ExecutionTrace* = object
         events*: seq[ExecutionEvent]
         omitted*, limit*: int
