@@ -44,3 +44,21 @@ let observed = run(true)
 doAssert normal == observed
 doAssert observed[0].sum == 6
 echo observed
+
+# Observation arguments must be omitted when tracing is disabled or the log
+# has reached its event cap. The operation must still run once in both cases.
+var operations, metadata = 0
+proc meta(value:int):int = (inc metadata; value)
+var boundedTree = initLazySegTree[S,F](@[(1,1)],op,e,mapping,composition,id)
+when defined(naclTraceDS):
+  var boundedLog = initExecutionTrace(1)
+traceLazyOperation(boundedLog,boundedTree,meta(0),meta(1)):
+  inc operations
+traceLazyOperation(boundedLog,boundedTree,meta(1),meta(1)):
+  inc operations
+doAssert operations == 2
+when defined(naclTraceDS):
+  doAssert metadata == 2
+  doAssert boundedLog.limitReached and boundedLog.events.len == 1
+else:
+  doAssert metadata == 0
