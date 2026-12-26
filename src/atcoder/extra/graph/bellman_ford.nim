@@ -34,30 +34,30 @@ when not declared ATCODER_BELLMAN_FORD_HPP:
     when s is G.U:
       dist[g.id(s)] = G.T(0)
       prev[g.id(s)] = s
-      graphObserve("graph/start","dist[" & $s & "]","","0")
+      graphAuto(G): graphObserve("graph/start","dist[" & $s & "]","","0")
     else:
       for s in s:
         dist[g.id(s)] = G.T(0)
         prev[g.id(s)] = s
-        graphObserve("graph/start","dist[" & $s & "]","","0")
+        graphAuto(G): graphObserve("graph/start","dist[" & $s & "]","","0")
     for k in 0..<n:
-      graphObserve("graph/pass","pass","",$k)
+      graphAuto(G): graphObserve("graph/pass","pass","",$k)
       for u in 0..<n:
         if dist[u] == G.T.inf: continue
         for e in g.adj_by_id(u):
           let idst = g.id(e.dst)
           let t = dist[u] + e.weight
           if dist[idst] > t:
-            graphRelax(u,idst,e.weight,dist[idst],t,true)
+            graphAuto(G): graphRelax(u,idst,e.weight,dist[idst],t,true)
             dist[idst] = t
             prev[idst] = e.src
-            graphObserve("graph/parent","parent[" & $idst & "]","",$e.src)
+            graphAuto(G): graphObserve("graph/parent","parent[" & $idst & "]","",$e.src)
             if k == n-1:
               dist[idst] = -G.T.inf
-              graphObserve("graph/negative","dist[" & $idst & "]","", "-INF")
+              graphAuto(G): graphObserve("graph/negative","dist[" & $idst & "]","", "-INF")
               negative_cycle = true
           else:
-            graphRelax(u,idst,e.weight,dist[idst],t,false)
+            graphAuto(G): graphRelax(u,idst,e.weight,dist[idst],t,false)
     if negative_cycle:
       for k in 0..<n:
         for u in 0..<n:
@@ -65,6 +65,6 @@ when not declared ATCODER_BELLMAN_FORD_HPP:
           for e in g.adj[u]:
             let v = g.id(e.dst)
             dist[v] = -G.T.inf
-            graphObserve("graph/negative","dist[" & $v & "]","","-INF")
+            graphAuto(G): graphObserve("graph/negative","dist[" & $v & "]","","-INF")
     result = BellmanFordResult[G.T, G.U](negative_cycle:negative_cycle, dist:dist, prev:prev)
     when G.U isnot int: result.id = g.id

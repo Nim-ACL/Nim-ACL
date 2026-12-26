@@ -1,6 +1,12 @@
 when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
   const ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP* = 1
 
+  template graphAuto*(G, body: untyped) =
+    # Avoid calling user-defined formatting for generic vertex and weight types.
+    when defined(naclTraceGraph) or defined(naclTraceAll):
+      when G.U is int and G.T is SomeNumber:
+        body
+
   when defined(naclTraceGraph) or defined(naclTraceAll):
     import atcoder/extra/debug/execution_trace
     import atcoder/extra/graph/graph_template
@@ -53,7 +59,7 @@ when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
 
     proc observeGraph[G: Graph](trace: var ExecutionTrace, g:G) =
       # Read actual materialized adjacency only. Never invoke a neighbor callback.
-      when G.U is int and G.adjType is ADJTYPE_SEQ:
+      when G.U is int and G.T is SomeNumber and G.adjType is ADJTYPE_SEQ:
         for u in 0..<g.len:
           trace.graphVertex(u)
           for e in g.adj[u]: trace.graphEdge(u,e.dst,e.weight)
