@@ -20,15 +20,19 @@ when not declared(ATCODER_EXTRA_DEBUG_FENWICK_TRACE_HPP):
       fenwickObserve("fenwick/read","cell[" & $index & "]","",fenwickText(cell))
 
     template fenwickStep*(kind,key,cell,body: untyped) =
-      if activeFenwickTrace != nil and activeFenwickTrace[].events.len < activeFenwickTrace[].limit:
-        let previous = fenwickText(cell)
+      block:
+        let trace = activeFenwickTrace
+        let recording = trace != nil and trace[].events.len < trace[].limit
+        var previous: string
+        if recording:
+          previous = fenwickText(cell)
         body
-        fenwickObserve(kind,key,previous,fenwickText(cell))
-      else:
-        body
-        if activeFenwickTrace != nil:
-          inc activeFenwickTrace[].omitted
-          activeFenwickTrace[].limitReached = true
+        if trace != nil:
+          if recording:
+            recordExecution(trace[],kind,key,previous,fenwickText(cell),0,@[])
+          else:
+            inc trace[].omitted
+            trace[].limitReached = true
 
     template traceFenwickOperation*(trace,label,body: untyped) =
       block:
