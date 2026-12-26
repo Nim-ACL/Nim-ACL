@@ -180,3 +180,7 @@ adjacency is inspected automatically; implicit neighbor callbacks are never
 replayed. Use explicit observations for custom algorithms such as DFS.
 Identical parallel edges and heap-internal order are not individually tracked.
 Truncation is reported, and drawing is capped at 60 vertices and 200 edges.
+
+For large graphs, automatic topology observations use at most one quarter
+of the event budget (up to 1000 entries). The remaining budget is available
+for search events. The viewer supports a lower vertex-ID filter.
