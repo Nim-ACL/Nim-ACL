@@ -175,7 +175,7 @@ recovered by the algorithm, for finite reachable vertices only.
 Run `python3 tools/local_trace/viewer.py dp.trace.json -o graph.html`
 for an offline graph, timeline, queue observations, and history.
 Comparison uses distance checkpoints; distinct equal-cost paths are valid.
-Integer vertex IDs and pure string formatting are assumed. Only materialized
+Contiguous integer vertex IDs and pure string formatting are assumed. Weighted graphs with custom ID mappings require explicit observations. Only materialized
 adjacency is inspected automatically; implicit neighbor callbacks are never
 replayed. Use explicit observations for custom algorithms such as DFS.
 Identical parallel edges and heap-internal order are not individually tracked.
