@@ -17,6 +17,14 @@ traceGraph(log,g):
   doAssert d[4]==int.inf-1 and d[5]==int.inf
   let path=d.path(3)
   doAssert path[0] in [0,1] and path[^1]==3
+  var total=0
+  for i in 1..<path.len:
+    var w=int.inf
+    for e in g[path[i-1]]:
+      if e.dst==path[i]: w=min(w,e.weight)
+    doAssert w!=int.inf
+    total+=w
+  doAssert total==d[3]
   for v in 0..<6: graphFinal(log,v,graphDistance(d[v]))
   graphPath(log,path)
 when defined(naclTraceGraph):
@@ -36,4 +44,13 @@ when defined(naclTraceGraph):
     if e.kind=="graph/partial": partial=true
     if e.kind=="graph/vertex": vertex=true
   doAssert found and partial and vertex
+var zeroOne=initGraph(5)
+zeroOne.addEdge(0,2,1)
+zeroOne.addEdge(1,2,0)
+zeroOne.addEdge(2,3,1)
+traceGraph(log,zeroOne):
+  var d=zeroOne.dijkstra01(@[0,1])
+  doAssert d[2]==0 and d[3]==1 and d[4]==int.inf
+  let b=zeroOne.bellman_ford(@[0,1])
+  doAssert b.dist== @[0,0,0,1,int.inf]
 echo "graph review PASS"
