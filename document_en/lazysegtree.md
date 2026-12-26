@@ -209,3 +209,15 @@ Pass a Slice to prod/apply, not two C++ endpoint arguments. `l ..< r` is half-op
 Composition is **newer after older**: `composition(f,g)` represents f(g(x)). Queries such as get/prod push pending actions and require a mutable tree. Length construction initializes every leaf with e(); when S contains a segment length, construct explicit `(sum:0,len:1)` leaves if actual zero-valued elements are intended. The algebraic mapping/distribution conditions above are essential.
 
 The existing ActionMonoid facade is available from `atcoder/extra/structure/monoid_segtree`: `Action.initLazySegTree(values)`. `useActionMonoid(Name,F,S,mapping)` lists the action monoid first; legacy `useActedMonoid(Name,S,F,mapping)` and native callback factories remain available. See the [selection guide](guide/range_queries.html).
+
+## Debug node observation limit
+
+<!-- NIM_ACL_TUNING_PARAMETER: maxNodes -->
+
+- **Meaning**: `maxNodes` bounds the observed physical node index in the opt-in Lazy Segment Tree tracer. The same value is passed to its low-level observation scope.
+- **Correctness**: this does not alter tree capacity or the operation range. Value formatting and copying must be free of side effects when observation is enabled.
+- **Too small**: internal updates outside the observed range are omitted.
+- **Too large**: observation time and memory increase. The actual tree size and the trace event limit also apply.
+- **Default**: it is supplied explicitly when tracing. Normal LazySegTree usage does not require it.
+
+See [local operation tracing](./extra/debug/lazy_trace.html).
