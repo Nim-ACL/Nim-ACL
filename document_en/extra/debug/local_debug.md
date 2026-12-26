@@ -210,6 +210,5 @@ values are not inferred; record known values with
 `checkpointFenwick(log, step, key, value)`. Non-numeric internal values
 are opaque; explicit logical checkpoints support numbers and strings.
 
-budget (up to 1000 entries); remaining events are available for search.
 Prefix accumulators have distinct keys from physical cells, and actual range
 results are recorded. Unobserved updates are not reconstructed after truncation.
