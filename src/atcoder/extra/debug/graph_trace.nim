@@ -126,8 +126,10 @@ when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
     template graphRelax*(u,v,weight,previous,candidateValue,accepted:untyped) = discard
     template graphVertex*(trace,v:untyped) = discard
     template graphEdge*(trace,u,v,weight:untyped) = discard
-    template traceGraph*(trace,graph,body:untyped) = body
-    template traceGraphFile*(graph,body:untyped) = body
+    template traceGraph*(trace,graph,body:untyped) = block:
+      body
+    template traceGraphFile*(graph,body:untyped) = block:
+      body
     template graphFinal*(trace,v,value:untyped) = discard
     template graphTarget*(trace,v:untyped) = discard
     template graphPath*(trace,path:untyped) = discard
