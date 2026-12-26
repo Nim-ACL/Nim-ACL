@@ -4,6 +4,7 @@ when not declared ATCODER_FENWICKTREE_HPP:
   import std/sequtils
   import atcoder/internal_type_traits
   import atcoder/rangeutils
+  import atcoder/extra/debug/fenwick_trace
 
   # Reference: https://en.wikipedia.org/wiki/Fenwick_tree
   type FenwickTree*[T, U] = object
@@ -33,16 +34,21 @@ when not declared ATCODER_FENWICKTREE_HPP:
     assert p in 0..<self.len
     p.inc
     while p <= self.len:
-      self.data[p - 1] += FT.U(x)
+      fenwickStep("fenwick/add","cell[" & $p & "]",self.data[p - 1]):
+        self.data[p - 1] += FT.U(x)
       p += p and -p
   proc sum[FT:FenwickTree](self: FT, r:int):auto =
     result = FT.U(0)
+    fenwickObserve("fenwick/prefix","prefix[" & $r & "]","","")
     var r = r
     while r > 0:
-      result += self.data[r - 1]
+      fenwickRead(r,self.data[r - 1])
+      fenwickStep("fenwick/visit","prefixAccumulator[" & $r & "]",result):
+        result += self.data[r - 1]
       r -= r and -r
   proc sum*[FT:FenwickTree](self: FT, p:RangeType):FT.T =
     let (l, r) = self.halfOpenEndpoints(p)
     assert 0 <= l and l <= r and r <= self.len
-    return cast[FT.T](self.sum(r) - self.sum(l))
+    result = cast[FT.T](self.sum(r) - self.sum(l))
+    fenwickRangeResult(l,r,result)
   proc `[]`*[FT:FenwickTree](self: FT, p:RangeType):FT.T = self.sum(p)

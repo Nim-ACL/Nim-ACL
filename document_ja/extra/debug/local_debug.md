@@ -168,3 +168,18 @@ BFSの距離は `graphDistance(d[v], true)` で到達不能値を正規化しま
 異なる代表元や親配列を持つ実装同士の比較には
 `checkpointDSU(log, dsu, step)` を使います。集合内の最小番号を論理ラベルとして
 記録し、経路圧縮を行いません。親配列は観測履歴として表示されます。
+
+### Fenwick Tree（試作）
+
+`atcoder/extra/debug/fenwick_trace` を読み込み、
+`-d:naclTraceDS` で `traceFenwickOperation(log, "add"):` のように
+通常の操作を囲みます。`observeFenwick(log, tree)` は実体の内部セルを
+初期状態として読みます。追加更新、prefixの読取、累積値、区間を記録します。
+セル i（1始まり）は半開区間 [i-lowbit(i), i) を担当します。
+内部値は実際の格納型の表現（符号なし整数など）です。
+元配列の値を推定せず、利用者が保持する論理値を
+`checkpointFenwick(log, step, key, value)` で明示記録できます。
+数値型以外は内部値を opaque と表示し、論理比較には数値・文字列を明示します。
+
+prefix累積値は内部セルと異なるキーで表示し、区間和の実際の結果も記録します。
+トレース上限に達した場合、未観測の更新は復元しません。

@@ -3,7 +3,7 @@
 <style>
 body{margin:0;background:#f4f7f8;color:#19303b;font:15px/1.5 system-ui,sans-serif}header,main{max-width:1200px;margin:auto;padding:1.4rem}header{border-bottom:1px solid #bccdd4}h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem}label{display:inline-flex;gap:.55rem;align-items:center;margin:.5rem}input,select,button{font:inherit;padding:.4rem;border:1px solid #afc1c9;border-radius:4px;background:white;color:inherit}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}section{background:white;padding:1rem;border:1px solid #ccdce2;border-radius:8px;min-width:0}#states{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.4rem}#states[data-grid="true"]{grid-template-columns:repeat(var(--columns),minmax(75px,1fr));overflow:auto}#states button{text-align:left;overflow-wrap:anywhere}button[data-solution=true]{box-shadow:inset 0 0 0 2px #2459ae}button[data-mismatch=true]{border:2px solid #bd3f32;background:#fff0ee}button[aria-pressed=true]{background:#dbede8;border-color:#287c6c}#graphSvg{width:100%;min-height:250px;background:#f8fafb;border:1px solid #ccdce2}#graphHistory{max-height:14rem;overflow:auto}#graphQueue{overflow-wrap:anywhere}#treeLevels{overflow:auto}#treeLevels>div{display:flex;justify-content:center;gap:.3rem;margin:.3rem 0}#treeLevels button[data-range=true]{background:#fff0b7;border-color:#af7815}#treeLevels button{font-size:.8rem;white-space:pre-wrap;min-width:0}#detail,#history{overflow-wrap:anywhere;white-space:pre-wrap}li{margin:.3rem 0}#timeline{width:min(36vw,420px)}@media(max-width:740px){main{grid-template-columns:1fr}}
 </style><header><h1>実行トレース</h1><label>実行 <select id="run"></select></label><label>時点 <input id="timeline" type="range" min="0" value="0"><output id="count"></output></label><label>状態フィルタ <input id="filter"></label><label>次元フィルタ <input id="axes" placeholder="例: 1,*,3"></label></header>
-<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button><ul id="checkpointSources"></ul></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div><div id="graphView" hidden><h3>グラフ探索</h3><p id="graphNote"></p><label>頂点番号の下限 <input id="graphStart" type="number" min="0" value="0"></label><svg id="graphSvg" viewBox="0 0 640 420" role="img" aria-label="グラフ探索状態"></svg><p id="graphQueue"></p><p id="graphPath"></p><div id="graphHistory"></div></div><div id="dsuView" hidden><h3>Union Find の観測集合</h3><p id="dsuSnapshot"></p><div id="dsuGroups"></div></div><div id="treeView" hidden><h3>木の物理ノード（観測値）</h3><p>観測された演算・ノード更新と操作前後の記録。黄色は対象区間との重なり。</p><div id="treeLevels"></div><p id="dsDifference"></p><div id="dsDifferenceLinks"></div></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="selectedPath" disabled>選択値の依存を追跡</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
+<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button><ul id="checkpointSources"></ul></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div><div id="graphView" hidden><h3>グラフ探索</h3><p id="graphNote"></p><label>頂点番号の下限 <input id="graphStart" type="number" min="0" value="0"></label><svg id="graphSvg" viewBox="0 0 640 420" role="img" aria-label="グラフ探索状態"></svg><p id="graphQueue"></p><p id="graphPath"></p><div id="graphHistory"></div></div><div id="fenwickView" hidden><h3>Fenwick Tree 内部セル</h3><p>セル番号は1始まり、区間は0始まりの半開区間。値は内部表現。</p><div id="fenwickCells"></div><p id="fenwickSteps"></p><h4>明示された論理値</h4><div id="fenwickLogical"></div></div><div id="dsuView" hidden><h3>Union Find の観測集合</h3><p id="dsuSnapshot"></p><div id="dsuGroups"></div></div><div id="treeView" hidden><h3>木の物理ノード（観測値）</h3><p>観測された演算・ノード更新と操作前後の記録。黄色は対象区間との重なり。</p><div id="treeLevels"></div><p id="dsDifference"></p><div id="dsDifferenceLinks"></div></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="selectedPath" disabled>選択値の依存を追跡</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
 <script>
 const runs=/*TRACE_DATA*/null;
 const $=id=>document.getElementById(id);
@@ -24,7 +24,7 @@ function matchesState(key,text,axes){
  return requested.length<=indexes.length&&requested.every((x,i)=>x==='*'||x===''||x===indexes[i]);
 }
 function sourceList(e){return [...new Set([...(e.dependencies||[]),...(e.parent>0?[e.parent]:[])])].filter(id=>id>0)}
-function finalStates(run){const graph=run.events.some(e=>e.kind.startsWith("graph/"));const dsu=run.events.some(e=>e.kind.startsWith("dsu/"));return new Map(run.events.filter(e=>graph?e.kind==="graph/final":dsu?e.kind==="dsu/query":true).map(e=>[e.key,e]))}
+function finalStates(run){const graph=run.events.some(e=>e.kind.startsWith("graph/"));const dsu=run.events.some(e=>e.kind.startsWith("dsu/"));const fenwick=run.events.some(e=>e.kind.startsWith("fenwick/"));return new Map(run.events.filter(e=>graph?e.kind==="graph/final":dsu?e.kind==="dsu/query":fenwick?e.kind==="fenwick/result":true).map(e=>[e.key,e]))}
 function differences(){
  const own=finalStates(data), others=runs.filter(r=>r!==data).map(finalStates);
  const result=new Set();
@@ -220,6 +220,25 @@ function renderGraph(events){
  $('graphPath').textContent='明示経路: '+(path.join(' → ')||'未記録');
 }
 $('graphStart').onchange=()=>render();
+function renderFenwick(events){
+ const view=$('fenwickView'), cells=$('fenwickCells'), logical=$('fenwickLogical');
+ view.hidden=!data.events.some(e=>e.kind.startsWith('fenwick/'));cells.replaceChildren();logical.replaceChildren();
+ if(view.hidden)return;
+ const values=new Map(), observed=new Map();let operation=0;
+ for(const e of events){if(e.kind==='fenwick/operation')operation=e.id;
+   if(e.kind==='fenwick/add'||e.kind==='fenwick/snapshot'||e.kind==='fenwick/read')values.set(e.key,e);
+   if(e.kind==='fenwick/result')observed.set(e.key,e);}
+ const touched=new Set(events.filter(x=>x.id>=operation&&(x.kind==='fenwick/add'||x.kind==='fenwick/read')).map(x=>x.key));
+ for(const [key,e] of [...values].slice(0,200)){
+   const match=key.match(/^cell\[(\d+)\]$/);if(!match)continue;
+   const i=BigInt(match[1]);if(i===0n)continue;const low=i&-i;const b=button(i+' ['+(i-low)+','+i+') = '+e.after,()=>select(e.id));
+   if(touched.has(key))b.dataset.solution='true';cells.append(b);
+ }
+ for(const [key,e] of [...observed].slice(0,200))logical.append(button(key+' = '+e.after,()=>select(e.id)));
+ if(!observed.size)logical.textContent='未記録（元配列は推定しない）';
+ const steps=events.filter(e=>e.id>=operation&&['fenwick/add','fenwick/read','fenwick/visit','fenwick/prefix','fenwick/range-result'].includes(e.kind));
+ $('fenwickSteps').textContent=steps.map(e=>e.kind+' '+e.key+' '+e.before+' → '+e.after).join(' / ');
+}
 function renderDsu(events){
  const view=$('dsuView'), groups=$('dsuGroups');groups.replaceChildren();
  view.hidden=!data.events.some(e=>e.kind.startsWith('dsu/'));if(view.hidden)return;
@@ -245,7 +264,7 @@ function renderDsu(events){
 }
 function render(){
  renderCheckpoints();
- const events=visible();renderGraph(events);renderDsu(events); const latest=new Map(), hits=new Map();for(const e of events){latest.set(e.key,e);hits.set(e.key,(hits.get(e.key)||0)+1)}
+ const events=visible();renderGraph(events);renderFenwick(events);renderDsu(events); const latest=new Map(), hits=new Map();for(const e of events){latest.set(e.key,e);hits.set(e.key,(hits.get(e.key)||0)+1)}
  renderTree(latest);
  const mismatch=differences(), chosen=new Set(data.chosen||[]), chosenKeys=new Set(data.events.filter(e=>chosen.has(e.id)).map(e=>e.key));$('firstDiff').disabled=mismatch.size===0;$('solution').disabled=chosen.size===0;
  $('comparison').textContent=runs.length<2?'単独実行':`${data.events.some(e=>e.kind.startsWith("graph/"))?"最終距離":"物理キーの最終観測値"}の不一致 ${mismatch.size} 状態（論理比較は上のチェックポイント）`;

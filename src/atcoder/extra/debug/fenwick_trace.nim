@@ -1,0 +1,67 @@
+when not declared(ATCODER_EXTRA_DEBUG_FENWICK_TRACE_HPP):
+  const ATCODER_EXTRA_DEBUG_FENWICK_TRACE_HPP* = 1
+  when defined(naclTraceDS) or defined(naclTraceAll):
+    import atcoder/extra/debug/execution_trace
+    export execution_trace
+    var activeFenwickTrace {.threadvar.}: ptr ExecutionTrace
+
+    template fenwickText(value: untyped): string =
+      when typeof(value) is SomeNumber: $value
+      else: "<opaque>"
+
+    template fenwickObserve*(kind,key,before,after: untyped) =
+      if activeFenwickTrace != nil:
+        recordExecution(activeFenwickTrace[],kind,key,before,after,0,@[])
+
+    template fenwickRangeResult*(l,r,value:untyped) =
+      fenwickObserve("fenwick/range-result","range[" & $l & "][" & $r & "]","",fenwickText(value))
+
+    template fenwickRead*(index,cell:untyped) =
+      fenwickObserve("fenwick/read","cell[" & $index & "]","",fenwickText(cell))
+
+    template fenwickStep*(kind,key,cell,body: untyped) =
+      if activeFenwickTrace != nil and activeFenwickTrace[].events.len < activeFenwickTrace[].limit:
+        let previous = fenwickText(cell)
+        body
+        fenwickObserve(kind,key,previous,fenwickText(cell))
+      else:
+        body
+        if activeFenwickTrace != nil:
+          inc activeFenwickTrace[].omitted
+          activeFenwickTrace[].limitReached = true
+
+    template traceFenwickOperation*(trace,label,body: untyped) =
+      block:
+        let previous = activeFenwickTrace
+        activeFenwickTrace = addr trace
+        try:
+          fenwickObserve("fenwick/operation","operation","",label)
+          body
+        finally:
+          activeFenwickTrace = previous
+
+    template observeFenwick*(trace, tree: untyped) =
+      for i in 0..<tree.len:
+        recordExecution(trace,"fenwick/snapshot","cell[" & $(i+1) & "]","",fenwickText(tree.data[i]),0,@[])
+
+    proc checkpointFenwick*[T](trace:var ExecutionTrace, step:int, key:string, value:T) =
+      when T isnot SomeNumber and T isnot string:
+        inc trace.omittedCheckpoints
+      else:
+        if trace.checkpoints.len >= trace.limit:
+          inc trace.omittedCheckpoints
+        else:
+          let text = $value
+          let id = trace.appendEvent("fenwick/result",key,"",text)
+          trace.checkpoints.add ExecutionCheckpoint(step:step,event:trace.events.len,key:key,
+            value:text,physicalKey:key,sourceVersion:id)
+  else:
+    template fenwickRangeResult*(l,r,value:untyped) = discard
+    template fenwickRead*(index,cell:untyped) = discard
+    template fenwickObserve*(kind,key,before,after:untyped) = discard
+    template fenwickStep*(kind,key,cell,body:untyped) = body
+    template traceFenwickOperation*(trace,label,body:untyped) =
+      block:
+        body
+    template observeFenwick*(trace,tree:untyped) = discard
+    template checkpointFenwick*(trace,step,key,value:untyped) = discard

@@ -197,3 +197,19 @@ intended for small debugging inputs.
 Use `checkpointDSU(log, dsu, step)` to compare partitions regardless of
 representative choice or tree shape. Each component is labeled by its minimum
 vertex without path compression. Physical parent entries remain observable.
+
+### Fenwick Tree (prototype)
+
+Import `atcoder/extra/debug/fenwick_trace` and use `-d:naclTraceDS`.
+Wrap ordinary operations with `traceFenwickOperation(log, "add"):`.
+Use `observeFenwick(log, tree)` for a direct initial storage snapshot.
+Updates, prefix reads and accumulator changes are recorded; cell i (one-based)
+covers the zero-based half-open interval [i-lowbit(i), i). Internal values
+are shown in their actual storage representation. Logical original-array
+values are not inferred; record known values with
+`checkpointFenwick(log, step, key, value)`. Non-numeric internal values
+are opaque; explicit logical checkpoints support numbers and strings.
+
+budget (up to 1000 entries); remaining events are available for search.
+Prefix accumulators have distinct keys from physical cells, and actual range
+results are recorded. Unobserved updates are not reconstructed after truncation.
