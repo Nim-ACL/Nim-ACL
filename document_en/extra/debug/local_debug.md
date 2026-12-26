@@ -184,3 +184,16 @@ Truncation is reported, and drawing is capped at 60 vertices and 200 edges.
 For large graphs, automatic topology observations use at most one quarter
 of the event budget (up to 1000 entries). The remaining budget is available
 for search events. The viewer supports a lower vertex-ID filter.
+
+### Union Find (prototype)
+
+With `-d:naclTraceDS`, wrap an operation with
+`traceDSUOperation(log, dsu, "operation"):` from
+`atcoder/extra/debug/dsu_trace`. The raw parent/size entries are observed
+before and after without additional path compression. Negative entries
+represent roots and negative component sizes. Full-array observation is
+intended for small debugging inputs.
+
+Use `checkpointDSU(log, dsu, step)` to compare partitions regardless of
+representative choice or tree shape. Each component is labeled by its minimum
+vertex without path compression. Physical parent entries remain observable.
