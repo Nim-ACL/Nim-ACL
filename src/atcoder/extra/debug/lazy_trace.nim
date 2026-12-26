@@ -16,10 +16,8 @@ when not declared(ATCODER_EXTRA_DEBUG_LAZY_TRACE_HPP):
         result.add ("lazy[" & $i & "]", $tree.lz[i])
 
     proc recordLazyOperation[ST: LazySegTree](trace: var ExecutionTrace,
-        tree: ST, step: int, before: seq[LazyObservation], maxNodes: int,
-        statement, source: string) =
-      let operation = trace.appendEvent("ds/operation", "operation[" & $step & "]",
-        "", statement, source = source)
+        tree: ST, operation: int, before: seq[LazyObservation], maxNodes: int,
+        source: string) =
       if operation < 0: return
       let after = snapshot(tree, maxNodes)
       # A reinitialized tree may have a different shape. No inferred node
@@ -54,13 +52,25 @@ when not declared(ATCODER_EXTRA_DEBUG_LAZY_TRACE_HPP):
             observedNodes = `maxNodes`
             doAssert observedNodes >= 0 and observedNodes < int.high
             before = snapshot(`tree`, observedNodes)
-          `body`
+          var operation = -1
           if observing:
-            recordLazyOperation(`trace`, `tree`, observedStep, before,
-              observedNodes, `statement`, `source`)
+            operation = `trace`.appendEvent("ds/operation", "operation[" & $observedStep & "]",
+              $`tree`.size & ":" & $`tree`.len, `statement`, source = `source`)
+            if operation == 1:
+              for observation in before:
+                discard `trace`.appendEvent("ds/snapshot", observation.key,
+                  "", observation.value, parent = operation, source = `source`)
           else:
             inc `trace`.omitted
             `trace`.limitReached = true
+          let previous = enterLazyTrace(`trace`, `tree`, operation, observedNodes)
+          try:
+            `body`
+          finally:
+            leaveLazyTrace(previous)
+          if observing:
+            recordLazyOperation(`trace`, `tree`, operation, before,
+              observedNodes, `source`)
 
     proc checkpointOperation*[T](trace: var ExecutionTrace, step: int,
                                  key: string, value: T,

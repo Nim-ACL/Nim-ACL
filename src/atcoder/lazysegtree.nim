@@ -9,6 +9,56 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
     d*:seq[S]
     lz*:seq[F]
 
+  when defined(naclTraceDS) or defined(naclTraceAll):
+    import atcoder/extra/debug/execution_trace
+
+    type LazyTraceScope* = object
+      trace: ptr ExecutionTrace
+      treeAddress: pointer
+      parent, maxNodes: int
+    var activeLazyTrace {.threadvar.}: LazyTraceScope
+
+    proc enterLazyTrace*[ST: LazySegTree](trace: var ExecutionTrace,
+        tree: var ST, parent, maxNodes: int): LazyTraceScope =
+      result = activeLazyTrace
+      activeLazyTrace = LazyTraceScope(trace: (if parent > 0: addr trace else: nil),
+        treeAddress: cast[pointer](addr tree), parent: parent, maxNodes: maxNodes)
+
+    proc leaveLazyTrace*(previous: LazyTraceScope) =
+      activeLazyTrace = previous
+
+    template lazyTraceActive(tree, k: untyped): bool =
+      activeLazyTrace.trace != nil and
+        activeLazyTrace.treeAddress == cast[pointer](addr tree) and
+        (k == 0 or k <= activeLazyTrace.maxNodes)
+
+    template lazyTraceRoom(): bool =
+      activeLazyTrace.trace[].events.len < activeLazyTrace.trace[].limit
+
+    template lazyTraceMark(tree, k, kind, key, before, after: untyped) =
+      if lazyTraceActive(tree,k):
+        if lazyTraceRoom():
+          discard activeLazyTrace.trace[].appendEvent(kind,key,before,after,
+            parent=activeLazyTrace.parent)
+        else:
+          inc activeLazyTrace.trace[].omitted
+          activeLazyTrace.trace[].limitReached = true
+
+    template lazyTraceWrite(tree, k, kind, key, before, after, body: untyped) =
+      block:
+        let observing = lazyTraceActive(tree,k) and lazyTraceRoom()
+        var previous: string
+        if observing: previous = before
+        body
+        if observing:
+          lazyTraceMark(tree,k,kind,key,previous,after)
+        elif lazyTraceActive(tree,k):
+          inc activeLazyTrace.trace[].omitted
+          activeLazyTrace.trace[].limitReached = true
+  else:
+    template lazyTraceMark(tree, k, kind, key, before, after: untyped) = discard
+    template lazyTraceWrite(tree, k, kind, key, before, after, body: untyped) = body
+
   template calc_op*[ST:LazySegTree](self:ST or typedesc[ST], a, b:ST.S):auto =
     block:
       let u = ST.p.op(a, b)
@@ -32,17 +82,22 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
       u
 
   proc update[ST:LazySegTree](self:var ST, k:int) =
-    self.d[k] = ST.calc_op(self.d[2 * k], self.d[2 * k + 1])
+    lazyTraceWrite(self,k,"ds/pull","node[" & $k & "]",$self.d[k],$self.d[k]):
+      self.d[k] = ST.calc_op(self.d[2 * k], self.d[2 * k + 1])
   proc all_apply*[ST:LazySegTree](self:var ST, k:int, f:ST.F) =
-    self.d[k] = ST.calc_mapping(f, self.d[k])
+    lazyTraceWrite(self,k,"ds/mapping","node[" & $k & "]",$self.d[k] & " | action " & $f,$self.d[k]):
+      self.d[k] = ST.calc_mapping(f, self.d[k])
     if k < self.size:
-      self.lz[k] = ST.calc_composition(f, self.lz[k])
+      lazyTraceWrite(self,k,"ds/composition","lazy[" & $k & "]",$self.lz[k] & " | new " & $f,$self.lz[k]):
+        self.lz[k] = ST.calc_composition(f, self.lz[k])
   proc all_apply*[ST:LazySegTree](self:var ST, f:ST.F) =
     self.all_apply(1, f)
   proc push*[ST:LazySegTree](self: var ST, k:int) =
+    lazyTraceMark(self,k,"ds/push","push[" & $k & "]",$self.lz[k],"children " & $(2*k) & "," & $(2*k+1))
     self.all_apply(2 * k, self.lz[k])
     self.all_apply(2 * k + 1, self.lz[k])
-    self.lz[k] = ST.calc_id()
+    lazyTraceWrite(self,k,"ds/reset","lazy[" & $k & "]",$self.lz[k],$self.lz[k]):
+      self.lz[k] = ST.calc_id()
 
   proc init[ST:LazySegTree](self:var ST, v:seq[ST.S]) =
     let
@@ -81,6 +136,7 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
   proc set*[ST:LazySegTree](self: var ST, p:IndexType, x:ST.S) =
     var p = self^^p
     assert p in 0..<self.len
+    lazyTraceMark(self,0,"ds/target","target", "", $p & ":" & $(p+1))
     p += self.size
     for i in countdown(self.log, 1): self.push(p shr i)
     self.d[p] = x
@@ -89,6 +145,7 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
   proc get*[ST:LazySegTree](self: var ST, p:IndexType):ST.S =
     var p = self^^p
     assert p in 0..<self.len
+    lazyTraceMark(self,0,"ds/target","target", "", $p & ":" & $(p+1))
     p += self.size
     for i in countdown(self.log, 1): self.push(p shr i)
     return self.d[p]
@@ -99,6 +156,7 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
   proc prod*[ST:LazySegTree](self:var ST, p:RangeType):ST.S =
     var (l, r) = self.halfOpenEndpoints(p)
     assert 0 <= l and l <= r and r <= self.len
+    lazyTraceMark(self,0,"ds/target","target", "", $l & ":" & $r)
     if l == r: return ST.calc_e()
 
     l += self.size
@@ -123,6 +181,7 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
   proc apply*[ST:LazySegTree](self: var ST, p:IndexType, f:ST.F) =
     var p = self^^p
     assert p in 0..<self.len
+    lazyTraceMark(self,0,"ds/target","target", "", $p & ":" & $(p+1))
     p += self.size
     for i in countdown(self.log, 1): self.push(p shr i)
     self.d[p] = ST.calc_mapping(f, self.d[p])
@@ -130,6 +189,7 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
   proc apply*[ST:LazySegTree](self: var ST, p:RangeType, f:ST.F) =
     var (l, r) = self.halfOpenEndpoints(p)
     assert 0 <= l and l <= r and r <= self.len
+    lazyTraceMark(self,0,"ds/target","target", "", $l & ":" & $r)
     if l == r: return
 
     l += self.size

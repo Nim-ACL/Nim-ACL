@@ -62,3 +62,23 @@ when defined(naclTraceDS):
   doAssert boundedLog.limitReached and boundedLog.events.len == 1
 else:
   doAssert metadata == 0
+
+when defined(naclTraceDS):
+  # A different tree's operations must not enter the active observation.
+  var anotherTree = initLazySegTree[S,F](@[(2,1)],op,e,mapping,composition,id)
+  var isolatedLog = initExecutionTrace(100)
+  traceLazyOperation(isolatedLog,boundedTree,0,8):
+    anotherTree.apply(0..<1,(1,3))
+  doAssert anotherTree.all_prod().sum == 5
+  for event in isolatedLog.events:
+    doAssert event.kind in ["ds/operation","ds/snapshot"]
+  # A throwing wrapped operation restores the previous observation scope.
+  var exceptionLog = initExecutionTrace(100)
+  try:
+    traceLazyOperation(exceptionLog,boundedTree,0,8):
+      raise newException(ValueError,"test")
+  except ValueError:
+    discard
+  let recorded = exceptionLog.events.len
+  boundedTree.apply(0..<1,(1,1))
+  doAssert exceptionLog.events.len == recorded

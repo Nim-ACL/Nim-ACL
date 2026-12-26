@@ -140,3 +140,23 @@ Escaping declarations, return and break are outside the supported scope.
 The before/after node observations do not record the internal ordering of
 pushes or prove causal dependencies. The disabled adapter expands to the
 original operation and does not evaluate the observation arguments.
+
+### Internal operation observations (extended prototype)
+
+Within the same `traceLazyOperation` scope, the adapter records actual
+push, mapping, composition, pull and tag reset operations and normalized
+half-open ranges. It does not call extra tree queries or user operations.
+The scope targets the same tree variable and is restored on exceptions.
+
+The viewer shows physical node intervals and highlights overlap with the
+operation range. Executions with the same operation key, statement and
+internal event sequence can be compared at their first observed internal
+difference. Missing or different event sequences are not matched by guess.
+The observation is not a proof of mathematical causality.
+
+`atcoder/extra/debug/lazy_laws` adds `diagnoseLazyAction` and
+`shrinkLazyActionFailure`, using the existing finite-sample algebra check
+and shrinker. Diagnostics distinguish value and action monoid failures.
+The shrinker preserves the first failed law; optional simplifiers must
+preserve the valid domain. Neither finite-sample checking nor shrinking
+establishes a mathematical proof or global minimality.
