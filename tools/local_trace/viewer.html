@@ -1,9 +1,9 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nim-ACL Execution Trace</title>
 <style>
-body{margin:0;background:#f4f7f8;color:#19303b;font:15px/1.5 system-ui,sans-serif}header,main{max-width:1200px;margin:auto;padding:1.4rem}header{border-bottom:1px solid #bccdd4}h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem}label{display:inline-flex;gap:.55rem;align-items:center;margin:.5rem}input,select,button{font:inherit;padding:.4rem;border:1px solid #afc1c9;border-radius:4px;background:white;color:inherit}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}section{background:white;padding:1rem;border:1px solid #ccdce2;border-radius:8px;min-width:0}#states{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.4rem}#states[data-grid="true"]{grid-template-columns:repeat(var(--columns),minmax(75px,1fr));overflow:auto}#states button{text-align:left;overflow-wrap:anywhere}button[data-solution=true]{box-shadow:inset 0 0 0 2px #2459ae}button[data-mismatch=true]{border:2px solid #bd3f32;background:#fff0ee}button[aria-pressed=true]{background:#dbede8;border-color:#287c6c}#detail,#history{overflow-wrap:anywhere;white-space:pre-wrap}li{margin:.3rem 0}#timeline{width:min(36vw,420px)}@media(max-width:740px){main{grid-template-columns:1fr}}
+body{margin:0;background:#f4f7f8;color:#19303b;font:15px/1.5 system-ui,sans-serif}header,main{max-width:1200px;margin:auto;padding:1.4rem}header{border-bottom:1px solid #bccdd4}h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem}label{display:inline-flex;gap:.55rem;align-items:center;margin:.5rem}input,select,button{font:inherit;padding:.4rem;border:1px solid #afc1c9;border-radius:4px;background:white;color:inherit}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}section{background:white;padding:1rem;border:1px solid #ccdce2;border-radius:8px;min-width:0}#states{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.4rem}#states[data-grid="true"]{grid-template-columns:repeat(var(--columns),minmax(75px,1fr));overflow:auto}#states button{text-align:left;overflow-wrap:anywhere}button[data-solution=true]{box-shadow:inset 0 0 0 2px #2459ae}button[data-mismatch=true]{border:2px solid #bd3f32;background:#fff0ee}button[aria-pressed=true]{background:#dbede8;border-color:#287c6c}#treeLevels{overflow:auto}#treeLevels>div{display:flex;justify-content:center;gap:.3rem;margin:.3rem 0}#treeLevels button{font-size:.8rem;white-space:pre-wrap;min-width:0}#detail,#history{overflow-wrap:anywhere;white-space:pre-wrap}li{margin:.3rem 0}#timeline{width:min(36vw,420px)}@media(max-width:740px){main{grid-template-columns:1fr}}
 </style><header><h1>実行トレース</h1><label>実行 <select id="run"></select></label><label>時点 <input id="timeline" type="range" min="0" value="0"><output id="count"></output></label><label>状態フィルタ <input id="filter"></label><label>次元フィルタ <input id="axes" placeholder="例: 1,*,3"></label></header>
-<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button><ul id="checkpointSources"></ul></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="selectedPath" disabled>選択値の依存を追跡</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
+<main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button><ul id="checkpointSources"></ul></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div><div id="treeView" hidden><h3>木の物理ノード（観測値）</h3><p>操作前後の記録。タイムライン途中では一部の観測だけが反映されます。</p><div id="treeLevels"></div></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="selectedPath" disabled>選択値の依存を追跡</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
 <script>
 const runs=/*TRACE_DATA*/null;
 const $=id=>document.getElementById(id);
@@ -85,9 +85,28 @@ function renderCheckpoints(){
   }
  }
 }
+function renderTree(latest){
+ const view=$('treeView'), levels=$('treeLevels');levels.replaceChildren();
+ const nodes=[...latest].filter(([key,event])=>event.kind==='ds/snapshot'&&/^node\[\d+\]$/.test(key));
+ view.hidden=nodes.length===0;
+ if(view.hidden)return;
+ const byIndex=new Map(nodes.map(([key,event])=>[Number(key.slice(5,-1)),event]));
+ const max=Math.min(31,nodes.reduce((max,[key])=>Math.max(max,Number(key.slice(5,-1))),0));
+ for(let start=1;start<=max;start*=2){
+  const row=document.createElement('div');
+  for(let i=start;i<2*start&&i<=max;i++){
+   const event=byIndex.get(i);if(!event)continue;
+   const tag=latest.get('lazy['+i+']');
+   row.append(button('node '+i+' · '+event.after+(tag?'\nlazy '+tag.after:'')+(i>1?'\nparent '+Math.floor(i/2):''),()=>select(event.id)));
+  }
+  if(row.childNodes.length)levels.append(row);
+ }
+ if(nodes.length>31){const note=document.createElement('p');note.textContent='先頭31ノードのみ表示。残りは状態フィルタを使用してください。';levels.append(note);}
+}
 function render(){
  renderCheckpoints();
  const events=visible(), latest=new Map(), hits=new Map();for(const e of events){latest.set(e.key,e);hits.set(e.key,(hits.get(e.key)||0)+1)}
+ renderTree(latest);
  const mismatch=differences(), chosen=new Set(data.chosen||[]), chosenKeys=new Set(data.events.filter(e=>chosen.has(e.id)).map(e=>e.key));$('firstDiff').disabled=mismatch.size===0;$('solution').disabled=chosen.size===0;
  $('comparison').textContent=runs.length<2?'単独実行':`物理キーの最終観測値の不一致 ${mismatch.size} 状態（論理比較は上のチェックポイント）`;
  $('count').value=$('timeline').value;$('status').textContent=events.length+' 件 / 記録省略 '+data.omitted+(data.limitReached?' / 記録上限到達':'');

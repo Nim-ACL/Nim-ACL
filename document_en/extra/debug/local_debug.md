@@ -120,3 +120,23 @@ For multiple independent DP storage variables, pass a tuple of identifiers such 
 For an opaque write whose affected namespace is known, `invalidateDP(log, "even")` invalidates earlier versions of that named array while retaining other arrays' histories. If storage aliases other tracked names, invalidate every affected namespace or use `invalidateDP(log)` for all histories. These calls are erased when tracing is disabled.
 
 For large DP traces, `initDPTrace(limit=1000, prefix="even[", axes="*,3", firstUpdate=10, lastUpdate=200)` narrows recording. The axis pattern matches leading indices, with `*` and empty fields as wildcards. Update numbers are one-based attempts recognized by the recorder. Earlier omitted writes make provenance unknown. The viewer reports when the recording limit has been reached. Checkpoints retain their independent count limit and are not restricted by the update window.
+
+## Lazy Segment Tree operation observations (prototype)
+
+`atcoder/extra/debug/lazy_trace` is an independent adapter enabled by
+`-d:naclTraceDS`. It observes the existing physical `d` and `lz` arrays
+before and after one operation, without changing the tree implementation.
+
+Use `traceLazyOperation(log, tree, step, maxNodes):` around the original
+operation statement. For an already computed query result, use
+`checkpointOperation(log, step, "sum", answer.sum)`. Save the existing
+execution trace and open it with the same viewer. The step is a unique
+logical operation number. The node bound is a physical index cutoff.
+
+The tree and log arguments must be variable names. Observation requires
+side-effect-free value formatting and copying. The tree and log must not
+be unexpectedly changed through aliases during the wrapped operation.
+Escaping declarations, return and break are outside the supported scope.
+The before/after node observations do not record the internal ordering of
+pushes or prove causal dependencies. The disabled adapter expands to the
+original operation and does not evaluate the observation arguments.

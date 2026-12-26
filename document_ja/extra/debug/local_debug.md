@@ -77,3 +77,28 @@ when defined(naclTraceDP):
 複数配列のうち、別名経由の更新などで影響範囲を利用者が特定できる場合は `invalidateDP(log, "even")` で該当配列の過去の版だけを未知にできます。他の名前の配列の履歴は保持します。格納領域を共有する配列は影響するすべての名前を無効化するか、引数なしの配列名指定を使わない `invalidateDP(log)` で全履歴を無効化してください。トレース無効時にこれらの呼び出しは除去されます。
 
 大規模なDPでは `initDPTrace(limit=1000, prefix="even[", axes="*,3", firstUpdate=10, lastUpdate=200)` のように記録対象を制限できます。`axes` は添字の先頭からの照合で、`*` と空欄は任意です。更新番号は記録器が認識した更新試行の1始まりの番号です。前の更新を省略した値は未知の履歴として扱います。記録上限による省略があれば、ビューアに上限到達を明示します。チェックポイントには別の保持上限が適用され、更新範囲の指定を共有しません。
+
+## Lazy Segment Tree の操作観測（試作）
+
+`atcoder/extra/debug/lazy_trace` は `-d:naclTraceDS` で有効になる
+独立の操作観測アダプタです。木本体の演算を変更せず、公開されている
+`d` と `lz` の物理添字を操作前後で記録します。
+
+```nim
+when defined(naclTraceDS):
+  var log = initExecutionTrace(100)
+traceLazyOperation(log, tree, 0, 8):
+  tree.apply(0..<2, (0,1))
+traceLazyOperation(log, tree, 1, 8):
+  answer = tree.prod(0..<1)
+checkpointOperation(log, 1, "sum", answer.sum)
+when defined(naclTraceDS):
+  log.saveExecution("trace.json")
+```
+
+tree、logは変数名、各stepは一意な論理操作番号、8は観測する物理添字の上限です。
+論理結果を観測するために追加のget/prodを呼びません。値の表示・コピーに副作用がない
+ことと、観測対象の木・ログが操作中に予期せず別名経由で変更されないことが前提です。
+囲む本体には一つの操作文を渡し、return/breakや外へ宣言を持ち出す記法は対象外です。
+木の観測値は操作の前後であり、内部pushの時系列や厳密な因果関係の証明ではありません。
+無効時は元の本体に展開され、観測式も評価しません。
