@@ -38,4 +38,5 @@ when not declared(ATCODER_EXTRA_DEBUG_DSU_TRACE_HPP):
           observeDSU(trace,dsu,"after")
   else:
     template checkpointDSU*(trace,dsu,step:untyped) = discard
-    template traceDSUOperation*(trace,dsu,label,body:untyped) = body
+    template traceDSUOperation*(trace,dsu,label,body:untyped) = block:
+      body
