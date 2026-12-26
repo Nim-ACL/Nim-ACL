@@ -46,3 +46,9 @@ when not declared ATCODER_DSU_HPP:
     for i, ldr in leaderBuf:
       result[ldr].add i
     result.keepItIf(it.len > 0)
+
+  when defined(naclTraceDS) or defined(naclTraceAll):
+    iterator dsuTraceEntries*(self: DSU): tuple[index,value:int] =
+      ## Read the physical parent/size entries without path compression.
+      for i, value in self.par_or_siz:
+        yield (i,value)

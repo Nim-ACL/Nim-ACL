@@ -160,3 +160,11 @@ and shrinker. Diagnostics distinguish value and action monoid failures.
 The shrinker preserves the first failed law; optional simplifiers must
 preserve the valid domain. Neither finite-sample checking nor shrinking
 establishes a mathematical proof or global minimality.
+### Union Find (prototype)
+
+With `-d:naclTraceDS`, wrap an operation with
+`traceDSUOperation(log, dsu, "operation"):` from
+`atcoder/extra/debug/dsu_trace`. The raw parent/size entries are observed
+before and after without additional path compression. Negative entries
+represent roots and negative component sizes. Full-array observation is
+intended for small debugging inputs.
