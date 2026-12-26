@@ -76,3 +76,22 @@ proc calc(traced:bool):tuple[value,plus,minus,formatted:int] =
 doAssert calc(true)==calc(false)
 doAssert calc(true).formatted==0
 echo "custom operations preserved"
+
+# A user macro must not be expanded twice merely because tracing is enabled.
+import std/macros
+type MacroCoeff = distinct int
+var expansions {.compileTime.}: int
+macro `+=`(a,b:MacroCoeff):untyped =
+  inc expansions
+  result=quote do:
+    `a`=MacroCoeff(int(`a`)+int(`b`))
+proc `-`(a,b:MacroCoeff):MacroCoeff = MacroCoeff(int(a)-int(b))
+var macroTree=initFenwickTree[MacroCoeff](2)
+when defined(naclTraceDS):
+  var macroLog=initExecutionTrace(100)
+traceFenwickOperation(macroLog,"macro add"):
+  macroTree.add(0,MacroCoeff(4))
+traceFenwickOperation(macroLog,"macro sum"):
+  doAssert int(macroTree.sum(0..<2))==4
+static:
+  doAssert expansions==2
