@@ -20,7 +20,7 @@ traceAnnealingFile(log,"annealing-test.trace.json",8,4):
     doAssert proposed==other
     doAssert reference.consider(other,temp,refRng)==decision
     sampleAnnealing(log,elapsed(),score.current,score.best,temp,"swap",decision!=rejected,
-      proposed>before,proposed<before,decision==newBest)
+      proposed>before,proposed<before,decision==newBest,gain=float(proposed-before))
     if decision==newBest: annealingSnapshot(log,"best",$score.best)
 doAssert score.current==reference.current and score.best==reference.best and rng.next==refRng.next
 when defined(naclTraceGraph) or defined(naclTraceAll):
@@ -29,7 +29,7 @@ when defined(naclTraceGraph) or defined(naclTraceAll):
   doAssert payload["events"].len==8 and payload["omitted"].getInt>0
   doAssert sampleCalls>0 and sampleCalls<=8
   let first=parseJson(payload["events"][0]["after"].getStr)
-  doAssert first["step"].getInt==1 and first["counts"]["proposals"].getInt==1
+  doAssert first["step"].getInt==1 and first["counts"]["proposals"].getInt==1 and first["counts"]["gainSamples"].getInt==1
 else:
   doAssert sampleCalls==0 and not fileExists("annealing-test.trace.json")
 echo "sampling, cap, zero disabled observation, RNG and score parity PASS"

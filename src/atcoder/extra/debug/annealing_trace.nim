@@ -1,13 +1,16 @@
 when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP):
   const ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP* = 1
   when defined(naclTraceGraph) or defined(naclTraceAll):
-    import std/[json, tables]
+    import std/[json, tables, math]
     import atcoder/extra/debug/execution_trace
     export execution_trace
 
     type
       AnnealingCounts = object
         proposals, accepted, improved, worsened, acceptedWorse, bestUpdates: int
+        gainSamples: int
+        acceptedGain: float
+        gainOverflow: bool
       AnnealingTrace* = object
         execution: ExecutionTrace
         every: int
@@ -20,7 +23,7 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP):
       result.execution = initExecutionTrace(limit)
       result.every = every
 
-    proc countMove(counts: var AnnealingCounts; accepted, improved, worsened, newBest: bool) =
+    proc countMove(counts: var AnnealingCounts; accepted, improved, worsened, newBest: bool; gain: float) =
       inc counts.proposals
       if accepted: inc counts.accepted
       if improved: inc counts.improved
@@ -28,13 +31,25 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP):
         inc counts.worsened
         if accepted: inc counts.acceptedWorse
       if newBest: inc counts.bestUpdates
+      if classify(gain) notin {fcNaN, fcInf, fcNegInf}:
+        inc counts.gainSamples
+        if accepted and not counts.gainOverflow:
+          var sum: float
+          when compileOption("infChecks"):
+            try: sum = counts.acceptedGain + gain
+            except FloatOverflowDefect, FloatUnderflowDefect:
+              counts.gainOverflow = true
+              return
+          else: sum = counts.acceptedGain + gain
+          if classify(sum) in {fcNaN, fcInf, fcNegInf}: counts.gainOverflow = true
+          else: counts.acceptedGain = sum
 
     proc observeProposal(log: var AnnealingTrace; neighborhood: string;
-        accepted, improved, worsened, newBest: bool): bool =
-      log.total.countMove(accepted, improved, worsened, newBest)
+        accepted, improved, worsened, newBest: bool; gain: float): bool =
+      log.total.countMove(accepted, improved, worsened, newBest, gain)
       if log.execution.events.len < log.execution.limit:
         log.neighborhoods.mgetOrPut(neighborhood, AnnealingCounts()).countMove(
-          accepted, improved, worsened, newBest)
+          accepted, improved, worsened, newBest, gain)
       if log.total.proposals != 1 and log.total.proposals mod log.every != 0: return false
       if log.execution.events.len >= log.execution.limit:
         inc log.execution.omitted
@@ -55,7 +70,7 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP):
       discard log.execution.appendEvent("anneal/sample", "annealing/sample", "", $payload, source=source, valueHint="text")
 
     template sampleAnnealing*(log, elapsedMs, current, best, temperature, neighborhood,
-        accepted, improved, worsened, newBest: untyped) =
+        accepted, improved, worsened, newBest: untyped; gain: untyped = NaN) =
       ## The classification is observed once per proposal. Clock and score
       ## expressions are observed only when a sample can be recorded.
       block:
@@ -66,7 +81,7 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP):
         let observedWorsened = worsened
         let observedBest = newBest
         if observeProposal(traceLog[], observedNeighborhood, observedAccepted,
-            observedImproved, observedWorsened, observedBest):
+            observedImproved, observedWorsened, observedBest, float(gain)):
           recordSample(traceLog[], elapsedMs, current, best, temperature,
             observedNeighborhood, observedAccepted, observedBest,
             instantiationInfo().filename & ":" & $instantiationInfo().line)
@@ -104,7 +119,7 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP):
       traceAnnealingFile(log, "annealing.trace.json", 1000, 64, body)
   else:
     template sampleAnnealing*(log, elapsedMs, current, best, temperature, neighborhood,
-        accepted, improved, worsened, newBest: untyped) = discard
+        accepted, improved, worsened, newBest: untyped; gain: untyped = NaN) = discard
     template annealingSnapshot*(log, label, state: untyped) = discard
     template traceAnnealingFile*(log, path, limit, every, body: untyped) =
       block: body

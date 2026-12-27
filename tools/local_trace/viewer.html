@@ -478,7 +478,7 @@ function renderAnnealing(events){
   }
   charts.append(svg);const bounds=document.createElement("p");bounds.textContent=`描画範囲 ${lo} ～ ${hi}（近似座標。元値は観測記録）`;charts.append(bounds);
  }
- if(last)for(const [name,c] of Object.entries(last.neighborhoods||{})){const p=document.createElement("p");p.textContent=`${name}: ${c.proposals} 回、採択 ${rate(c.accepted,c.proposals)}、改善提案 ${c.improved}、悪化採択 ${rate(c.acceptedWorse,c.worsened)}、最良更新 ${c.bestUpdates}`;groups.append(p);}
+ if(last)for(const [name,c] of Object.entries(last.neighborhoods||{})){const p=document.createElement("p");p.textContent=`${name}: ${c.proposals} 回、採択 ${rate(c.accepted,c.proposals)}、改善提案 ${c.improved}、悪化採択 ${rate(c.acceptedWorse,c.worsened)}、最良更新 ${c.bestUpdates}、採択純改善量 ${c.gainOverflow?"範囲外":c.gainSamples?c.acceptedGain:"未観測"} (${c.gainSamples||0}/${c.proposals} 提案)`;groups.append(p);}
  for(const e of events.filter(e=>e.kind==="anneal/snapshot").slice(-100))snapshots.append(button(e.key+" · "+e.after,()=>select(e.id)));
  if(runs.length>1){const h=document.createElement("h4");h.textContent="実行ごとの最後に観測した値（探索設定比較）";groups.append(h);for(const run of runs){const row=annealingSamples(run.events).at(-1);if(!row)continue;const p=document.createElement("p");p.textContent=`${run.name}: best ${row.best}, ${row.step} steps, ${row.elapsedMs} ms`;groups.append(p);}}
 }

@@ -6650,7 +6650,7 @@
         "Annealing search history",
         "焼きなまし探索履歴"
       ],
-      "source_sha256": "af08e0ab978475138c195f02d4dab89732d95ee3030b51f860cb42a016e79271",
+      "source_sha256": "dc9fb643c23cdfc9f1dcbaf5e6daa7df6f90d185cd4e23a940e3de473ffd832f",
       "review_basis": "Independent score, rollback, trace and compiler regression evidence."
     }
   ]

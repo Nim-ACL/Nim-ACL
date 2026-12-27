@@ -165,7 +165,7 @@ else:
             annealingSnapshot(log,"best state",$s.values)
         sampleAnnealing(log,(getMonoTime()-started).inNanoseconds.float/1e6,current,best,t,
           (if problemKind==0:"swap" elif problemKind==1:"flip" else:"move"),
-          decision!=rejected,proposed<before,proposed>before,decision==newBest)
+          decision!=rejected,proposed<before,proposed>before,decision==newBest,gain=float(-d))
     doAssert score(s)==current and score(bestState)==best and valid(s)
     (best,current,bestState.values,rng.next)
   let steps=if paramCount()>0:parseInt(paramStr(1)) else:4096
