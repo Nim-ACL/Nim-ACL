@@ -12,10 +12,12 @@ when not declared(ATCODER_EXTRA_DEBUG_TREE_TRACE_HPP):
         (if tree.par.len>0: cast[pointer](unsafeAddr tree.par[0]) else: nil)
       else:
         (if tree.dep.len>0: cast[pointer](unsafeAddr tree.dep[0]) else: nil)
+    proc treeTraceLog():ptr ExecutionTrace = currentTreeTrace.trace
+    proc treeRecording(storage:pointer):bool =
+      currentTreeTrace.trace!=nil and currentTreeTrace.storage!=nil and storage==currentTreeTrace.storage
     template treeObserve*(tree,kind,key,before,after:untyped) =
-      if currentTreeTrace.trace != nil and currentTreeTrace.storage != nil and
-          treeTraceStorage(tree)==currentTreeTrace.storage:
-        recordExecution(currentTreeTrace.trace[],kind,key,before,after,0,@[])
+      if treeRecording(treeTraceStorage(tree)):
+        recordExecution(treeTraceLog()[],kind,key,before,after,0,@[])
     proc enterTreeTrace(trace:var ExecutionTrace,storage:pointer):TreeTraceScope =
       result=currentTreeTrace
       currentTreeTrace=TreeTraceScope(trace:addr trace,storage:storage)
@@ -31,14 +33,14 @@ when not declared(ATCODER_EXTRA_DEBUG_TREE_TRACE_HPP):
         finally:
           leaveTreeTrace(previous)
     template traceTreeCheckpoint*(logicalStep,logicalKey,observed:untyped) =
-      if currentTreeTrace.trace!=nil:
+      if treeTraceLog()!=nil:
         let keyText=logicalKey
         let valueText = $observed
-        let event=currentTreeTrace.trace[].appendEvent("tree/checkpoint",keyText,"",valueText)
+        let event=treeTraceLog()[].appendEvent("tree/checkpoint",keyText,"",valueText)
         if event>0:
-          currentTreeTrace.trace[].checkpoints.add ExecutionCheckpoint(step:logicalStep,key:keyText,value:valueText,event:event)
+          treeTraceLog()[].checkpoints.add ExecutionCheckpoint(step:logicalStep,key:keyText,value:valueText,event:event)
         else:
-          inc currentTreeTrace.trace[].omittedCheckpoints
+          inc treeTraceLog()[].omittedCheckpoints
     template traceTreeFile*(tree,path,body:untyped) =
       block:
         var fileLog=initExecutionTrace(4000)

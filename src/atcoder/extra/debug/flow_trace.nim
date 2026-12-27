@@ -14,9 +14,10 @@ when not declared(ATCODER_EXTRA_DEBUG_FLOW_TRACE_HPP):
       else:
         "<opaque>"
     proc flowRecording*():bool = currentFlowTrace.active
+    proc flowTraceLog():ptr ExecutionTrace = currentFlowTrace.trace
     template flowObserve*(kind,key,before,after:untyped) =
       if flowRecording():
-        recordExecution(currentFlowTrace.trace[],kind,key,before,after,0,@[])
+        recordExecution(flowTraceLog()[],kind,key,before,after,0,@[])
     proc beginFlow(target:pointer,s,t:int):bool =
       result=currentFlowTrace.active
       currentFlowTrace.active=currentFlowTrace.trace!=nil and currentFlowTrace.target==target
@@ -28,14 +29,18 @@ when not declared(ATCODER_EXTRA_DEBUG_FLOW_TRACE_HPP):
       let previousFlowActive=beginFlow(cast[pointer](addr g),s,t)
       defer:
         endFlow(previousFlowActive)
+    proc enterFlowTrace(log:var ExecutionTrace,target:pointer):FlowTraceScope =
+      result=currentFlowTrace
+      currentFlowTrace=FlowTraceScope(trace:addr log,target:target)
+    proc leaveFlowTrace(previous:FlowTraceScope) =
+      currentFlowTrace=previous
     template traceFlow*(log,g,body:untyped) =
       block:
-        let previous=currentFlowTrace
-        currentFlowTrace=FlowTraceScope(trace:addr log,target:cast[pointer](addr g))
+        let previous=enterFlowTrace(log,cast[pointer](addr g))
         try:
           body
         finally:
-          currentFlowTrace=previous
+          leaveFlowTrace(previous)
     template traceFlowFile*(g,path,body:untyped) =
       block:
         var fileLog=initExecutionTrace(4000)
@@ -47,10 +52,11 @@ when not declared(ATCODER_EXTRA_DEBUG_FLOW_TRACE_HPP):
     template traceFlowFile*(g,body:untyped) =
       traceFlowFile(g,"flow.trace.json",body)
     template traceFlowCut*(cut:untyped) =
-      if currentFlowTrace.trace!=nil:
-        recordExecution(currentFlowTrace.trace[],"flow/cut","cut","",flowText(cut),0,@[])
+      if flowTraceLog()!=nil:
+        recordExecution(flowTraceLog()[],"flow/cut","cut","",flowText(cut),0,@[])
   else:
     template flowOperation*(g,s,t:untyped) = discard
+    proc flowTraceLog():ptr ExecutionTrace = currentFlowTrace.trace
     template flowObserve*(kind,key,before,after:untyped) = discard
     template traceFlow*(log,g,body:untyped) =
       block: body
