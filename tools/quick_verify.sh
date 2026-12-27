@@ -249,6 +249,9 @@ trap nacl_finish EXIT
   NACL_EXPANDER_NIM="$(command -v nim)" \
     python3 -m unittest discover -s tests -p 'test_expander*.py' -v
 
+  STEP="AHC offline tool regressions"
+  python3 -m unittest discover -s tests -p 'test_ahc_tools.py' -v
+
   STEP="cleanup generated test artifacts"
   for t in "${tests[@]}"; do
     rm -f "${t%.nim}"
