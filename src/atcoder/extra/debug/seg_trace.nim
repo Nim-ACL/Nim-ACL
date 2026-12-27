@@ -51,12 +51,23 @@ when not declared(ATCODER_EXTRA_DEBUG_SEG_TRACE_HPP):
       defer:
         endSegOperation(previousSegOperation)
 
-    template segObserve*(tree, kind, key, beforeValue, afterValue: untyped) =
+    proc segBoundaryResult(): bool =
+      segLog()[].events[segParent()-1].after in ["max_right","min_left"]
+
+    template segObserve*(tree, kind, key, before, after: untyped) =
       if segActive(segTraceStorage(tree)):
-        let hint = if kind == "ds/target": "text"
-                   elif kind == "ds/result" and segLog()[].events[segParent()-1].after in ["max_right","min_left"]: "text"
-                   else: traceNumberHint(typeof(tree.d[0]))
-        recordExecution(segLog()[], kind, key, beforeValue, afterValue, segParent(), @[], hint)
+        if segLog()[].events.len < segLog()[].limit:
+          let observedKind = kind
+          let hint = if observedKind == "ds/target": "text"
+                     elif observedKind == "ds/result" and segBoundaryResult(): "text"
+                     else:
+                       when compiles(traceNumberHint(typeof(tree).S)):
+                         traceNumberHint(typeof(tree).S)
+                       else: ""
+          recordExecution(segLog()[], observedKind, key, before, after, segParent(), @[], hint)
+        else:
+          inc segLog()[].omitted
+          segLog()[].limitReached = true
 
     template segWrite*(tree, index, kind, body: untyped) =
       block:
@@ -100,7 +111,7 @@ when not declared(ATCODER_EXTRA_DEBUG_SEG_TRACE_HPP):
       traceSegFile(tree, "seg.trace.json", body)
   else:
     template segOperation*(tree, name: untyped) = discard
-    template segObserve*(tree, kind, key, beforeValue, afterValue: untyped) = discard
+    template segObserve*(tree, kind, key, before, after: untyped) = discard
     template segWrite*(tree, index, kind, body: untyped) = body
     template traceSeg*(log, tree, body: untyped) =
       block: body

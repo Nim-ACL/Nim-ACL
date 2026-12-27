@@ -18,9 +18,10 @@ when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
     template graphObserve*(kind, key, before, after: untyped) =
       if activeGraphTrace != nil:
         if activeGraphTrace[].events.len < activeGraphTrace[].limit:
-          discard activeGraphTrace[].appendEvent(kind,key,before,after,
+          let observedKind = kind
+          discard activeGraphTrace[].appendEvent(observedKind,key,before,after,
             source=instantiationInfo().filename & ":" & $instantiationInfo().line,
-            valueHint=(if kind in ["graph/start","graph/negative","graph/pop","graph/push","graph/push-first","graph/push-last","graph/settle","graph/stale"]: activeGraphHint else: "text"))
+            valueHint=(if observedKind in ["graph/start","graph/negative","graph/pop","graph/push","graph/push-first","graph/push-last","graph/settle","graph/stale"]: activeGraphHint else: "text"))
         else:
           inc activeGraphTrace[].omitted
           activeGraphTrace[].limitReached = true
@@ -110,7 +111,9 @@ when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
         return
       let key = "dist[" & $v & "]"
       let valueText = $value
-      let hint = when T is string: activeGraphHint else: traceNumberHint(T)
+      let hint = when T is string:
+        (if activeGraphTrace == addr trace: activeGraphHint else: "")
+      else: traceNumberHint(T)
       var source = -1
       for i in countdown(trace.events.high,0):
         let e = trace.events[i]
