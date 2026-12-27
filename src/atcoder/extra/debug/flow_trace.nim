@@ -18,6 +18,10 @@ when not declared(ATCODER_EXTRA_DEBUG_FLOW_TRACE_HPP):
     template flowObserve*(kind,key,before,after:untyped) =
       if flowRecording():
         recordExecution(flowTraceLog()[],kind,key,before,after,0,@[])
+    proc flowPathText*(reverseEdges:openArray[string]):string =
+      for i in countdown(reverseEdges.high,0):
+        if result.len>0: result.add " "
+        result.add reverseEdges[i]
     proc beginFlow(target:pointer,s,t:int):bool =
       result=currentFlowTrace.active
       currentFlowTrace.active=currentFlowTrace.trace!=nil and currentFlowTrace.target==target

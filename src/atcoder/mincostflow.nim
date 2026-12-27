@@ -126,14 +126,20 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
       prev_cost_per_flow:Cost = -1
     result = @[(Cap(0), Cost(0))]
     while flow < flow_limit:
+      when defined(naclTraceGraph) or defined(naclTraceAll):
+        var reversePath:seq[string]
       flowObserve("flow/phase","shortest path","","reset")
       if not g.dual_ref(): break
       var c = flow_limit - flow
       block:
         var v = t
         while v != s:
+          when defined(naclTraceGraph) or defined(naclTraceAll):
+            if flowRecording():
+              reversePath.add "res[" & $g.elist[prev_e[v]].rev & "]"
           c = min(c, g.elist[g.elist[prev_e[v]].rev].cap)
           v = g.elist[prev_e[v]].dst
+      flowObserve("flow/path","augment",flowText(c),flowPathText(reversePath))
       block:
         var v = t
         while v != s:
@@ -144,7 +150,7 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
           g.elist[e[].rev].cap -= c
           flowObserve("flow/residual","res[" & $prev_e[v] & "]","",flowText(e[].cap))
           flowObserve("flow/residual","res[" & $e[].rev & "]","",flowText(g.elist[e[].rev].cap))
-          flowObserve("flow/push","arc[" & $e[].dst & "][" & $v & "]","",flowText(c))
+          flowObserve("flow/push","res[" & $e[].rev & "]",$e[].dst & ":" & $v,flowText(c))
           v = g.elist[prev_e[v]].dst
       let d = -dual_dist[s].dual
       flow += c
@@ -152,6 +158,7 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
       if prev_cost_per_flow == d:
         discard result.pop()
       result.add((flow, cost))
+      flowObserve("flow/marginal","unit cost","",flowText(d))
       flowObserve("flow/slope","slope",flowText(c),flowText(flow) & ":" & flowText(cost))
       prev_cost_per_flow = d
 
@@ -186,6 +193,10 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
         when defined(naclTraceGraph) or defined(naclTraceAll):
           if flowRecording() and i<250:
             flowObserve("graph/edge","edge[" & $e.src & "][" & $e.dst & "]","","#" & $i)
+            flowObserve("flow/arc","res[" & $edge_idx[i] & "]",$e.src & ":" & $e.dst,
+              "forward cost=" & flowText(g.elist[edge_idx[i]].cost))
+            flowObserve("flow/arc","res[" & $redge_idx[i] & "]",$e.dst & ":" & $e.src,
+              "reverse cost=" & flowText(g.elist[redge_idx[i]].cost))
             flowObserve("flow/edge","edge[" & $i & "]",$edge_idx[i] & ":" & $redge_idx[i],
               "forward=" & flowText(g.elist[edge_idx[i]].cap) & " reverse=" & flowText(e.flow) & " cost=" & flowText(e.cost))
       g

@@ -72,6 +72,8 @@ when not declared ATCODER_MAXFLOW_HPP:
           flowObserve("flow/edge","edge[" & $i & "]",$u & ":" & $j & " -> " & $e.dst & ":" & $e.rev,
             "forward=" & flowText(e.cap) & " reverse=" & flowText(self.g[e.dst][e.rev].cap))
         if self.pos.len>250: flowObserve("flow/partial","edges","",$self.pos.len)
+    when defined(naclTraceGraph) or defined(naclTraceAll):
+      var reversePath:seq[string]
     var level, iter = newSeq[int](self.len)
     var que = init_simple_queue[int]()
 #    internal::simple_queue<int> que;
@@ -85,6 +87,7 @@ when not declared ATCODER_MAXFLOW_HPP:
       while not que.empty():
         let v = que.front()
         que.pop()
+        flowObserve("flow/visit","vertex[" & $v & "]","",$level[v])
         for e in self.g[v]:
           let nextLevel: int = level[e.dst]
           if e.cap == default(Cap) or nextLevel >= 0: continue
@@ -94,20 +97,30 @@ when not declared ATCODER_MAXFLOW_HPP:
           if e.dst == t: return
           que.push(e.dst)
     proc dfs(self: var MFGraph[Cap], v:int, up:Cap):Cap =
-      if v == s: return up
+      if v == s:
+        flowObserve("flow/path","augment",flowText(up),flowPathText(reversePath))
+        return up
       result = default(Cap)
       let level_v: int = level[v]
       var i = iter[v].addr
       while i[] < self.g[v].len:
         let e = self.g[v][i[]].addr
         let nextLevel: int = level[e[].dst]
+        flowObserve("flow/examine","res[" & $e[].dst & "][" & $e[].rev & "]",$e[].dst & ":" & $v,flowText(self.g[e[].dst][e[].rev].cap))
         if level_v <= nextLevel or self.g[e[].dst][e[].rev].cap == default(Cap):
+          flowObserve("flow/reject","res[" & $e[].dst & "][" & $e[].rev & "]","","level/capacity")
           i[].inc
           continue
         let remaining = up - result
         let capacity = self.g[e[].dst][e[].rev].cap
+        when defined(naclTraceGraph) or defined(naclTraceAll):
+          if flowRecording():
+            reversePath.add "res[" & $e[].dst & "][" & $e[].rev & "]"
         let d = self.dfs(e.dst, if capacity < remaining: capacity else: remaining)
+        when defined(naclTraceGraph) or defined(naclTraceAll):
+          if flowRecording(): discard reversePath.pop()
         if d <= default(Cap):
+          flowObserve("flow/reject","res[" & $e[].dst & "][" & $e[].rev & "]","","no push")
           i[].inc
           continue
         when defined(naclTraceGraph) or defined(naclTraceAll):
@@ -118,7 +131,7 @@ when not declared ATCODER_MAXFLOW_HPP:
         self.g[e[].dst][e[].rev].cap -= d
         flowObserve("flow/residual","res[" & $v & "][" & $i[] & "]","",flowText(self.g[v][i[]].cap))
         flowObserve("flow/residual","res[" & $e[].dst & "][" & $e[].rev & "]","",flowText(self.g[e[].dst][e[].rev].cap))
-        flowObserve("flow/push","arc[" & $e[].dst & "][" & $v & "]","",flowText(d))
+        flowObserve("flow/push","res[" & $e[].dst & "][" & $e[].rev & "]",$e[].dst & ":" & $v,flowText(d))
         result += d
         if result == up: return
         i[].inc
