@@ -1,5 +1,6 @@
 when not declared ATCODER_HEAVY_LIGHT_DECOMPOSITION_HPP:
   import std/sugar
+  import atcoder/extra/debug/tree_trace
   import atcoder/extra/graph/graph_template
   type HeavyLightDecomposition[T] = object
     sz*, in_a*, out_a*, head*, rev*, par*, dep, heavy_child*:seq[int]
@@ -47,42 +48,78 @@ when not declared ATCODER_HEAVY_LIGHT_DECOMPOSITION_HPP:
     result = HeavyLightDecomposition[T](sz:sz.move, in_a:in_a.move, out_a:out_a.move, head:head.move, rev:rev.move, par:par.move, dep:dep.move,
       heavy_child:heavy_child.move, heavy_path:heavy_path.move, light_child:light_child.move)
   
+  when defined(naclTraceGraph) or defined(naclTraceAll):
+    proc snapshotTreeTrace*[T](self:HeavyLightDecomposition[T], log:var ExecutionTrace) =
+      # Record existing decomposition; reserve room for queries.
+      let count=min(self.par.len,min(250,max(0,(log.limit-log.events.len) div 16)))
+      for i in 0..<count:
+        discard log.appendEvent("graph/vertex","vertex[" & $i & "]","",$i)
+        if self.par[i]>=0:
+          discard log.appendEvent("graph/edge","edge[" & $self.par[i] & "][" & $i & "]","",
+            (if self.heavy_child[self.par[i]]==i:"heavy" else:"light"))
+        discard log.appendEvent("tree/parent","parent[" & $i & "]","",$self.par[i])
+        discard log.appendEvent("tree/node","vertex[" & $i & "]","",
+          "depth=" & $self.dep[i] & " size=" & $self.sz[i] & " head=" & $self.head[i] &
+          " heavy=" & $self.heavy_child[i] & " interval=[" & $self.in_a[i] & "," & $self.out_a[i] & ")")
+        discard log.appendEvent("tree/order","index[" & $self.in_a[i] & "]","",$i)
+      if count<self.par.len:
+        discard log.appendEvent("tree/partial","metadata","",$count & "/" & $self.par.len)
+
   proc la*[T](self:HeavyLightDecomposition[T]; v, k:int):int =
     var (v, k) = (v, k)
     while true:
       let u = self.head[v]
-      if self.in_a[v] - k >= self.in_a[u]: return self.rev[self.in_a[v] - k]
+      if self.in_a[v] - k >= self.in_a[u]:
+        result=self.rev[self.in_a[v] - k]
+        treeObserve(self,"tree/result","ancestor","",$result)
+        return
       k -= self.in_a[v] - self.in_a[u] + 1
+      treeObserve(self,"tree/jump","ancestor",$v,$self.par[u])
       v = self.par[u]
 
   proc lca*[T](self:HeavyLightDecomposition[T]; u, v:int):int =
     var (u,v) = (u,v)
+    treeObserve(self,"tree/query","lca","",$u & ":" & $v)
     while true:
       if self.in_a[u] > self.in_a[v]: swap(u, v)
-      if self.head[u] == self.head[v]: return u
+      if self.head[u] == self.head[v]:
+        treeObserve(self,"tree/result","lca","",$u)
+        return u
+      treeObserve(self,"tree/jump","v",$v,$self.par[self.head[v]])
       v = self.par[self.head[v]]
   proc dist*[T](self: HeavyLightDecomposition[T], u, v:int):int =
-    return self.dep[u] + self.dep[v] - 2 * self.dep[self.lca(u, v)]
+    result = self.dep[u] + self.dep[v] - 2 * self.dep[self.lca(u, v)]
+    treeObserve(self,"tree/result","distance","",$result)
 
   proc query*[T,U](self: HeavyLightDecomposition[T]; u, v:int, ti:U, q:(int, int)->U, f, s:(U,U)->U, edge = false):U =
     var
       (l,r) = (ti,ti)
       (u,v) = (u,v)
+    treeObserve(self,"tree/query","path","",$u & ":" & $v & " edge=" & $edge)
     while true:
-      if self.in_a[u] > self.in_a[v]: swap(u, v); swap(l, r)
+      if self.in_a[u] > self.in_a[v]:
+        treeObserve(self,"tree/swap","endpoints",$u & ":" & $v,$v & ":" & $u)
+        swap(u, v); swap(l, r)
       if self.head[u] == self.head[v]: break
+      treeObserve(self,"tree/segment","path","head to v (callback ascending)",$self.in_a[self.head[v]] & ":" & $(self.in_a[v]+1))
       l = f(q(self.in_a[self.head[v]], self.in_a[v] + 1), l)
       v = self.par[self.head[v]]
+    treeObserve(self,"tree/segment","path","final (callback ascending)",$(self.in_a[u]+edge.int) & ":" & $(self.in_a[v]+1))
     return s(f(q(self.in_a[u] + edge.int, self.in_a[v] + 1), l), r)
   proc query*[T,U](self: HeavyLightDecomposition[T]; u, v:int, ti:U, q:(int, int)->U, f:(U,U)->U, edge = false):U = self.query(u, v, ti, q, f, f, edge)
 
   proc add*[T](self: HeavyLightDecomposition[T]; u, v:int, q:(int,int)->void, edge = false) =
     var (u,v) = (u,v)
+    treeObserve(self,"tree/query","path-update","",$u & ":" & $v & " edge=" & $edge)
     while true:
-      if self.in_a[u] > self.in_a[v]: swap(u, v)
+      if self.in_a[u] > self.in_a[v]:
+        treeObserve(self,"tree/swap","endpoints",$u & ":" & $v,$v & ":" & $u)
+        swap(u, v)
       if self.head[u] == self.head[v]: break
+      treeObserve(self,"tree/segment","path","head to v (callback ascending)",$self.in_a[self.head[v]] & ":" & $(self.in_a[v]+1))
       q(self.in_a[self.head[v]], self.in_a[v] + 1)
       v = self.par[self.head[v]]
+    treeObserve(self,"tree/segment","path","final (callback ascending)",$(self.in_a[u]+edge.int) & ":" & $(self.in_a[v]+1))
     q(self.in_a[u] + edge.int, self.in_a[v] + 1)
 
   proc get_heavy_path*[T](self:HeavyLightDecomposition[T], g:Graph, u:int):tuple[heavy:seq[int], light:seq[seq[int]]] =
