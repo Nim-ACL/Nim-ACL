@@ -1,6 +1,4 @@
----
-title: 焼きなましの探索履歴
----
+# 焼きなましの探索履歴
 
 `traceAnnealingFile(log)` で探索ループを囲み、各操作の結果を `sampleAnnealing(log, elapsedMs, current, best, temperature, neighborhood, accepted, improved, worsened, newBest)` に渡します。`improved`/`worsened` は採否にかかわらず提案前後を比較した結果です。
 

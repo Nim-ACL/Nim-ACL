@@ -1,6 +1,4 @@
----
-title: Annealing search history
----
+# Annealing search history
 
 Wrap a search loop with `traceAnnealingFile(log)` and call `sampleAnnealing(log, elapsedMs, current, best, temperature, neighborhood, accepted, improved, worsened, newBest)` once per proposal. Improved and worsened describe the proposal compared with the previous score, independently of acceptance.
 

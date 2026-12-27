@@ -606,7 +606,8 @@
                 "extra/heuristic/zobrist",
                 "extra/heuristic/sampling",
                 "extra/heuristic/temperature",
-                "extra/heuristic/acceptance"
+                "extra/heuristic/acceptance",
+                "extra/heuristic/annealing"
               ]
             }
           }
@@ -1134,7 +1135,9 @@
                 "extra/graph/graphviz",
                 "extra/graph/visualizer",
                 "extra/geometry/visualizer",
-                "extra/other/uncompress"
+                "extra/other/uncompress",
+                "extra/debug/annealing_check",
+                "extra/debug/annealing_trace"
               ]
             }
           }

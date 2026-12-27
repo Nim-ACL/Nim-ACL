@@ -1,6 +1,4 @@
----
-title: Annealing score bookkeeping
----
+# Annealing score bookkeeping
 
 `annealing` reuses the acceptance, budget, temperature and sampling primitives. The search loop owns the state and the neighborhood.
 

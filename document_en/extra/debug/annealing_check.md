@@ -1,6 +1,4 @@
----
-title: Annealing delta and rollback validation
----
+# Annealing delta and rollback validation
 
 `checkAnnealingMove` validates one proposal using an independent total score, a delta, apply and undo callbacks. A kept proposal remains applied; a rejected proposal is undone and checked. Repeated calls validate a sequence. Discard a state after a reported failure.
 

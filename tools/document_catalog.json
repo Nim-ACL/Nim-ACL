@@ -6588,6 +6588,70 @@
       ],
       "source_sha256": "867dea7b47cd869b1fb43237016123fe5e59b715e613b3c12d4d97553246c8b4",
       "review_basis": "Source exports, tested annealing examples and local compiler evidence."
+    },
+    {
+      "module": "extra/heuristic/annealing",
+      "name_ja": "焼きなましのスコア管理",
+      "name_en": "Annealing score bookkeeping",
+      "purpose_ja": "既存の採択判定と温度管理を利用するスコア更新",
+      "purpose_en": "Track scores using existing acceptance and temperatures.",
+      "category": "algorithm",
+      "import_code": "import atcoder/extra/heuristic/annealing",
+      "apis": [
+        "AnnealingScore",
+        "initAnnealingScore",
+        "initAnnealingSchedule",
+        "temperatureAt",
+        "consider"
+      ],
+      "aliases": [
+        "AHC",
+        "Annealing score bookkeeping",
+        "焼きなましのスコア管理"
+      ],
+      "source_sha256": "61355d26eac03c8c8fcd04544a4ee595fb11d93678e5d3783fa996a08c3ef9ca",
+      "review_basis": "Independent score, rollback, trace and compiler regression evidence."
+    },
+    {
+      "module": "extra/debug/annealing_check",
+      "name_ja": "差分スコア・復元検証",
+      "name_en": "Annealing delta and rollback validation",
+      "purpose_ja": "差分スコアと操作後・復元後の状態を検証する",
+      "purpose_en": "Check score deltas and state restoration using callbacks.",
+      "category": "other",
+      "import_code": "import atcoder/extra/debug/annealing_check",
+      "apis": [
+        "MoveCheck",
+        "checkAnnealingMove"
+      ],
+      "aliases": [
+        "AHC",
+        "Annealing delta and rollback validation",
+        "差分スコア・復元検証"
+      ],
+      "source_sha256": "55be2a2ba36eee3e45a235fb3bc4312e2e0870d895789e0bdda367581fc6e08b",
+      "review_basis": "Independent score, rollback, trace and compiler regression evidence."
+    },
+    {
+      "module": "extra/debug/annealing_trace",
+      "name_ja": "焼きなまし探索履歴",
+      "name_en": "Annealing search history",
+      "purpose_ja": "スコア、温度、採択履歴と明示状態を記録する",
+      "purpose_en": "Record scores, temperature, acceptance statistics and snapshots.",
+      "category": "other",
+      "import_code": "import atcoder/extra/debug/annealing_trace",
+      "apis": [
+        "traceAnnealingFile",
+        "sampleAnnealing",
+        "annealingSnapshot"
+      ],
+      "aliases": [
+        "AHC",
+        "Annealing search history",
+        "焼きなまし探索履歴"
+      ],
+      "source_sha256": "af08e0ab978475138c195f02d4dab89732d95ee3030b51f860cb42a016e79271",
+      "review_basis": "Independent score, rollback, trace and compiler regression evidence."
     }
   ]
 }

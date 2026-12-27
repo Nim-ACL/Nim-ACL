@@ -194,3 +194,6 @@ The complete standalone examples are examples/heuristic/neighborhood_design.nim 
 An M2 iteration-cost probe at length 1,024 measured about 2.14–2.30 µs for full scoring and 0.079–0.083 µs for local scoring (about 27–29×). A separate 30 ms experiment at that length had median cost 2,636 for full scoring, 2,554 for delta, and 2,554.5 for rollback. Iteration throughput is a different measurement from solution quality.
 
 The 40 ms neighborhood experiment improved one strong-boundary input from 3,532 to 3,106, about 12.06% lower cost. That experiment uses its own input and seed set. The 10 ms Beam experiment with 4 KiB states supported four times the width while the median cost stayed at 994. Choose smaller snapshots, deferred materialization or path replay according to which work is expensive in the problem. These observations come from specific workloads and do not combine into an overall speed or quality factor.
+
+
+[Annealing scores](../extra/heuristic/annealing.html) · [Delta and rollback validation](../extra/debug/annealing_check.html) · [Search history](../extra/debug/annealing_trace.html)
