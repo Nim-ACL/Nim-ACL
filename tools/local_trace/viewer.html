@@ -66,7 +66,9 @@ function jumpCheckpoint(run,c){
  if(data!==run){data=run;$('timeline').max=run.events.length;page=0;}
  $('timeline').value=c.event;
  $('filter').value='';$('axes').value='';
- select(checkpointSource(run,c).id);
+ const source=checkpointSource(run,c);
+ const observation=run.events.find(e=>e.id===c.event&&e.kind==='tree/checkpoint'&&e.key===c.key&&e.after===c.value);
+ select(source.id||observation?.id||0);
 }
 function renderCheckpoints(){
  const result=compareCheckpoints(), omitted=runs.reduce((sum,r)=>sum+(r.omittedCheckpoints||0),0);
