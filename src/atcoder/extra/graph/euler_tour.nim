@@ -2,6 +2,7 @@ when not declared ATCODER_EXTRA_GRAPH_EULER_TOUR_HPP:
   const ATCODER_EXTRA_GRAPH_EULER_TOUR_HPP* = 1
 
   import atcoder/extra/graph/graph_template
+  import atcoder/extra/debug/tree_trace
 
   type
     EulerTourFrame = object
@@ -202,6 +203,24 @@ when not declared ATCODER_EXTRA_GRAPH_EULER_TOUR_HPP:
       doAssert result.tin[vertex] >= 0
       doAssert result.tout[vertex] >= 0
 
+  when defined(naclTraceGraph) or defined(naclTraceAll):
+    proc snapshotTreeTrace*(tour:EulerTour, log:var ExecutionTrace) =
+      let count=min(tour.n,min(250,max(0,(log.limit-log.events.len) div 16)))
+      for i in 0..<count:
+        discard log.appendEvent("graph/vertex","vertex[" & $i & "]","",$i)
+        if i!=tour.root:
+          discard log.appendEvent("graph/edge","edge[" & $tour.parent[i] & "][" & $i & "]","","parent")
+        discard log.appendEvent("tree/parent","parent[" & $i & "]","",$tour.parent[i])
+        discard log.appendEvent("tree/node","vertex[" & $i & "]","",
+          "depth=" & $tour.depth[i] & " size=" & $(tour.tout[i]-tour.tin[i]) &
+          " interval=[" & $tour.tin[i] & "," & $tour.tout[i] & ") first=" & $tour.first[i])
+        discard log.appendEvent("tree/order","index[" & $tour.tin[i] & "]","",$i)
+      let walkCount=min(tour.walk.len,min(500,max(0,(log.limit-log.events.len) div 4)))
+      for i in 0..<walkCount:
+        discard log.appendEvent("tree/euler","walk[" & $i & "]","",$tour.walk[i])
+      if count<tour.n or walkCount<tour.walk.len:
+        discard log.appendEvent("tree/partial","metadata","",$count & "/" & $tour.n & " vertices, " & $walkCount & "/" & $tour.walk.len & " walk")
+
   proc len*(
     tour: EulerTour
   ): int {.inline.} =
@@ -214,10 +233,8 @@ when not declared ATCODER_EXTRA_GRAPH_EULER_TOUR_HPP:
     doAssert 0 <= vertex
     doAssert vertex < tour.n
 
-    (
-      l: tour.tin[vertex],
-      r: tour.tout[vertex],
-    )
+    result = (l: tour.tin[vertex], r: tour.tout[vertex])
+    treeObserve(tour,"tree/segment","subtree[" & $vertex & "]","", $result.l & ":" & $result.r)
 
   proc subtreeSize*(
     tour: EulerTour,

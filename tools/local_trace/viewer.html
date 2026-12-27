@@ -298,12 +298,12 @@ function renderAlgorithm(events){
  view.hidden=!tree&&!flow;details.replaceChildren();if(view.hidden)return;
  $('algorithmTitle').textContent=tree?'木・HLDの観測状態':'フローの観測状態';
  $('algorithmNote').textContent=(tree?'添字順と、実際に呼び出された半開区間。':'元辺と残余辺の対応、レベル・ポテンシャル・累積値。')+(data.omitted||events.some(e=>e.kind.endsWith('/partial'))?' 一部未観測。':'');
- const groups=tree?[['頂点','tree/node'],['HLD配列','tree/order'],['区間・ジャンプ','tree/segment','tree/jump','tree/swap','tree/result']]:[['元辺','flow/edge'],['残余容量','flow/residual'],['レベル・距離・ポテンシャル','flow/level','flow/settle','flow/potential'],['残余更新・総量','flow/push','flow/total','flow/slope','flow/result','flow/cut']];
+ const groups=tree?[['頂点','tree/node'],['HLD/DFS配列','tree/order'],['Euler walk','tree/euler'],['区間・ジャンプ','tree/segment','tree/jump','tree/swap','tree/result']]:[['元辺','flow/edge'],['残余容量','flow/residual'],['レベル・距離・ポテンシャル','flow/level','flow/settle','flow/potential'],['残余更新・総量','flow/push','flow/total','flow/slope','flow/result','flow/cut']];
  for(const [title,...kinds] of groups){
   const h=document.createElement('h4');h.textContent=title;details.append(h);
   let list=events.filter(e=>kinds.includes(e.kind));
-  if(['頂点','HLD配列','元辺','残余容量','レベル・距離・ポテンシャル'].includes(title))list=[...new Map(list.map(e=>[e.kind+e.key,e])).values()];
-  if(title==='HLD配列')list.sort((a,b)=>Number(a.key.match(/\d+/)?.[0])-Number(b.key.match(/\d+/)?.[0]));
+  if(['頂点','HLD/DFS配列','元辺','残余容量','レベル・距離・ポテンシャル'].includes(title))list=[...new Map(list.map(e=>[e.kind+e.key,e])).values()];
+  if(title==='HLD/DFS配列')list.sort((a,b)=>Number(a.key.match(/\d+/)?.[0])-Number(b.key.match(/\d+/)?.[0]));
   for(const e of list.slice(-200))details.append(button(e.key+' '+e.before+' → '+e.after,()=>select(e.id)));
   if(list.length>200)details.append(' … 200件表示');
  }

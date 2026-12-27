@@ -10,6 +10,8 @@ when not declared(ATCODER_EXTRA_DEBUG_TREE_TRACE_HPP):
     template treeTraceStorage(tree:untyped):pointer =
       when compiles(tree.par):
         (if tree.par.len>0: cast[pointer](unsafeAddr tree.par[0]) else: nil)
+      elif compiles(tree.parent):
+        (if tree.parent.len>0: cast[pointer](unsafeAddr tree.parent[0]) else: nil)
       else:
         (if tree.dep.len>0: cast[pointer](unsafeAddr tree.dep[0]) else: nil)
     proc treeTraceLog():ptr ExecutionTrace = currentTreeTrace.trace
@@ -41,6 +43,13 @@ when not declared(ATCODER_EXTRA_DEBUG_TREE_TRACE_HPP):
           treeTraceLog()[].checkpoints.add ExecutionCheckpoint(step:logicalStep,key:keyText,value:valueText,event:event)
         else:
           inc treeTraceLog()[].omittedCheckpoints
+    template traceTreeDiameter*(observed:untyped) =
+      if treeTraceLog()!=nil:
+        let diameter=observed
+        when diameter.len is SomeNumber:
+          recordExecution(treeTraceLog()[],"tree/result","diameter","",$diameter.len,0,@[])
+        for i,v in diameter.path:
+          recordExecution(treeTraceLog()[],"graph/path","diameter[" & $i & "]","",$v,0,@[])
     template traceTreeFile*(tree,path,body:untyped) =
       block:
         var fileLog=initExecutionTrace(4000)
@@ -54,6 +63,7 @@ when not declared(ATCODER_EXTRA_DEBUG_TREE_TRACE_HPP):
   else:
     template treeObserve*(tree,kind,key,before,after:untyped) = discard
     template traceTreeCheckpoint*(logicalStep,logicalKey,observed:untyped) = discard
+    template traceTreeDiameter*(observed:untyped) = discard
     template traceTree*(log,tree,body:untyped) =
       block:
         body
