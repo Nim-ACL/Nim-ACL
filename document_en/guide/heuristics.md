@@ -197,3 +197,11 @@ The 40 ms neighborhood experiment improved one strong-boundary input from 3,532 
 
 
 [Annealing scores](../extra/heuristic/annealing.html) · [Delta and rollback validation](../extra/debug/annealing_check.html) · [Search history](../extra/debug/annealing_trace.html)
+
+## Offline comparison and parameter search
+
+Run `python3 tools/ahc/tune.py batch experiment.json output-batch` for paired cases and seeds, or `python3 tools/ahc/tune.py run experiment.json output-tuning` for a bounded grid search. Use an external scorer and separate training, selection and holdout cases. Configuration and examples are in the repository at `tools/ahc/README.md`.
+
+[Neighborhood profiling](../extra/debug/annealing_profile.html) records stage-specific acceptance, gains and explicit timing samples. [Experiment parameters](../extra/heuristic/experiment_parameters.html) can be added to handwritten solvers. The ordinary build removes observation and environment lookup.
+
+Source `tools/ahc/ahc_preview.vim` in a trial session to use free `,b` and `,p` mappings with a source-sidecar `.ahc.json`. Stop or resume a background job with `:NaclAhcStop` or `:NaclAhcResume`. Existing `,s` and `,d` remain available.

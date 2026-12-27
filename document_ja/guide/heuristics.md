@@ -196,3 +196,11 @@ M2の長さ1,024の反復時間比較では、全評価が約2.14～2.30 µs、�
 
 
 [焼きなましスコア管理](../extra/heuristic/annealing.html) · [差分・復元検証](../extra/debug/annealing_check.html) · [探索履歴](../extra/debug/annealing_trace.html)
+
+## オフライン比較とパラメータ探索
+
+`python3 tools/ahc/tune.py batch experiment.json output-batch` で複数ケース・seedの一括比較、`python3 tools/ahc/tune.py run experiment.json output-tuning` で有限グリッド探索を行えます。外部scorerによるスコアを使用し、探索・選定・未使用評価を分離します。JSON設定例と詳細はリポジトリの `tools/ahc/README.md` を参照してください。
+
+[近傍統計](../extra/debug/annealing_profile.html) で段階別の採択率・利得・明示計測時間、[実験パラメータ](../extra/heuristic/experiment_parameters.html) で既存手書きコードの設定を扱えます。通常実行のコードからは観測と設定読取をコンパイル時に除去できます。
+
+試用セッションで `tools/ahc/ahc_preview.vim` をsourceすると、空いている場合にのみ `,b` と `,p` を割り当てます。ソースと同名の `.ahc.json` を用意し、バックグラウンド実験を実行します。中断・再開は `:NaclAhcStop`・`:NaclAhcResume`。既存の `,s`・`,d` は正当性検証と単一探索可視化に利用します。
