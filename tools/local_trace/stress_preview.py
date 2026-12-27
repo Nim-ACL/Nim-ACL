@@ -94,6 +94,11 @@ def main():
         p.error("saved Nim file required")
     if args.timeout <= 0:
         p.error("positive timeout required")
+    # Explicit final-line opt-in for the chaemon_header solveProc template.
+    # This is a compile define, independent of a same-named Nim const.
+    if source.read_text().rstrip().splitlines()[-1:] == ["# naclStress: DO_TEST"]:
+        if "DO_TEST" not in args.define:
+            args.define.append("DO_TEST")
     work = Path(tempfile.mkdtemp(prefix="nacl-stress-"))
     print(f"Workspace: {work}", flush=True)
     compat = work / "compat"

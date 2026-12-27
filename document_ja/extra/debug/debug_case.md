@@ -33,3 +33,24 @@ else:
 Neovimでは `:source /path/to/Nim-ACL/tools/local_trace/stress_preview.vim` を実行すると、競合がなければ `,s` が設定されます。必要に応じて `let g:nacl_stress_repo='/path/to/Nim-ACL'` を指定します。未保存バッファは明示的に保存してください。元のファイルと設定は書き換えません。試行ごとに新しい一時ディレクトリを用います。
 
 トレースJSONは個別ファイル名で保存してください。比較は同じ論理キーのチェックポイントを明示した場合に意味を持ちます。物理状態の違いから原因を断定しません。既存File APIの記録上限が適用されます。巨大入力・プロセス異常終了・任意コードの自動内部追跡は対象外です。
+
+## chaemon_header の solveProc
+
+既存の `when not defined(DO_TEST): ... else: discard` 形式では、入力処理やsolve呼び出しを編集する必要はありません。例えば既存の `solve(N, A)` が配列の総和をechoする場合は、末尾に以下を追記し、最後の非空行に明示マーカーを置きます。
+
+```nim
+when defined(naclStress):
+  import atcoder/extra/debug/debug_case
+  proc fast(a: seq[int]): string = solve(a.len, a, output_stdout = false)
+  proc naive(a: seq[int]): string =
+    var total = 0
+    for x in a: total += x
+    $total & "\n"
+  proc generate(rng: var Rand): seq[int] = rng.randomArray(5, 1..9)
+  debugCase(generate, fast, naive)
+# naclStress: DO_TEST
+```
+
+`solveProc` は既存のechoを文字列として返すため、`output_stdout=false` で標準出力を抑制しつつ複数行を比較できます。愚直解も `solveProc brute(...):` と定義して同様に呼び出せます。文字列を返す愚直解は末尾改行を含めて実際の出力を返します。既存のNaiveブロックで生成される `solve_naive` も再利用可能です。
+
+マーカーはローカルランナーだけが解釈し、`-d:DO_TEST` を通常の探索と再実行の両方に付けます。明示指定 `--define DO_TEST` と同等です。通常コンパイルではコメントです。既存の入力処理が `when not DO_TEST:` のような定数分岐の場合、またはDO_TEST側に別のテスト処理がある場合は、`naclStress` を用いて通常入力と既存テストを明示的に除外してください。任意の入力処理を自動的に移動・変換しません。
