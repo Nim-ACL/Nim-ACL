@@ -175,11 +175,23 @@ function renderGraph(events){
  }
  const all=[...vertices].filter(Number.isFinite).sort((a,b)=>a-b), shown=all.filter(v=>v>=Number($('graphStart').value||0)).slice(0,60);
  const distances=new Map(), settled=new Set(), sources=new Set(), targets=new Set(), parents=new Map(), queue=[], path=[];
- let current=null, activeEdge=null;
+ let current=null, activeEdge=null, hldRange=null;
+ const residual=new Map(), flowEdges=new Map(), hldIndex=new Map();
+ for(const e of events){
+  if(e.kind==='flow/edge')flowEdges.set(e.key,e);
+  if(e.kind==='flow/residual')residual.set(e.key,e.after);
+  if(e.kind==='tree/order')hldIndex.set(Number(e.after),idx(e.key)[0]);
+  if(e.kind==='tree/query')hldRange=null;
+  if(e.kind==='tree/segment')hldRange=e.after.split(':').map(Number);
+ }
  for(const e of events){
   const [v]=idx(e.key);
   if(['graph/start','graph/relax','graph/final','graph/negative'].includes(e.kind))distances.set(v,e.after);
   if(e.kind==='graph/start')sources.add(v);
+  if(e.kind==='flow/start'){const [s,t]=e.after.split(':').map(Number);sources.clear();targets.clear();sources.add(s);targets.add(t);distances.clear();}
+  if(e.kind==='flow/phase')distances.clear();
+  if(e.kind==='flow/level'||e.kind==='flow/settle'){distances.set(v,e.after);current=v;}
+  if(e.kind==='flow/push'){const [u,v]=idx(e.key);activeEdge={u,v};}
   if(e.kind==='graph/target')targets.add(v);
   if(e.kind==='graph/path')path.push(e.after);
   if(e.kind==='graph/pop'){current=v;activeEdge=null;const i=queue.findIndex(x=>x.v===v&&x.w===e.after);if(i>=0)queue.splice(i,1);}
@@ -210,20 +222,30 @@ function renderGraph(events){
   const curve=slot*18+((edge.u<edge.v)?10:-10);
   const mx=(x+a)/2-(b-y)/d*curve, my=(y+b)/2+(a-x)/d*curve;
   const shape=edge.u===edge.v?'M'+(x-12)+' '+(y-12)+' C'+(x-45)+' '+(y-55-slot*10)+' '+(x+45)+' '+(y-55-slot*10)+' '+(x+12)+' '+(y-12):'M'+(x+(a-x)*19/d)+' '+(y+(b-y)*19/d)+' Q'+mx+' '+my+' '+(a-(a-x)*20/d)+' '+(b-(b-y)*20/d);
-  const active=activeEdge&&edge.u===activeEdge.u&&edge.v===activeEdge.v&&edge.w===activeEdge.w;
+  const active=activeEdge&&edge.u===activeEdge.u&&edge.v===activeEdge.v&&(activeEdge.w===undefined||edge.w===activeEdge.w);
+  const meta=flowEdges.get('edge['+edge.w.replace(/^#/,'')+']');
+  let edgeLabel=edge.w;
+  if(meta&&/^#\d+$/.test(edge.w)){
+   const match=meta.before.match(/^(\d+):(\d+) -> (\d+):(\d+)$/);
+   const ids=match?['res['+match[1]+']['+match[2]+']','res['+match[3]+']['+match[4]+']']:meta.before.split(':').map(i=>'res['+i+']');
+   const values=meta.after.match(/^forward=(.*?) reverse=(.*?)(?: cost=(.*))?$/);
+   if(values&&ids.length===2)edgeLabel=edge.w+' f='+ (residual.get(ids[0])??values[1])+' r='+ (residual.get(ids[1])??values[2])+(values[3]===undefined?'':' c='+values[3]);
+  }
   const line=make('path',{d:shape,fill:'none',stroke:active?'#c55122':edge.w==='heavy'?'#2459ae':parents.get(edge.v)===edge.u?'#27836d':'#8da4ad','stroke-width':active?4:2,'marker-end':'url(#graphArrow)',tabindex:0,role:'button'});
   const click=()=>showHistory(events.filter(e=>e.id===edge.id||(e.kind==='graph/skip'&&idx(e.key).join(',')===edge.u+','+edge.v)||(e.reads||[]).some(r=>idx(r.key).join(',')===edge.u+','+edge.v&&r.value===edge.w)));
   line.onclick=click;line.onkeydown=e=>{if(e.key==='Enter')click();};svg.append(line);
-  const label=make('text',{x:edge.u===edge.v?x:mx,y:edge.u===edge.v?y-40-slot*10:my-5,'text-anchor':'middle','font-size':12,fill:'#28414a'},edge.w);label.onclick=click;svg.append(label);
+  const label=make('text',{x:edge.u===edge.v?x:mx,y:edge.u===edge.v?y-40-slot*10:my-5,'text-anchor':'middle','font-size':12,fill:'#28414a'},edgeLabel);label.onclick=click;svg.append(label);
  }
  for(const [v,[x,y]] of positions){
   const group=make('g',{tabindex:0,role:'button','aria-label':'頂点 '+v});
-  group.append(make('circle',{cx:x,cy:y,r:19,fill:current===v?'#ffd69a':settled.has(v)?'#b9e5d4':sources.has(v)?'#bcd7ff':'#fff',stroke:targets.has(v)?'#bd3f32':'#496675','stroke-width':targets.has(v)?3:1.5}));
+  group.append(make('circle',{cx:x,cy:y,r:19,fill:hldRange&&hldIndex.has(v)&&hldRange[0]<=hldIndex.get(v)&&hldIndex.get(v)<hldRange[1]?'#fff0b7':current===v?'#ffd69a':settled.has(v)?'#b9e5d4':sources.has(v)?'#bcd7ff':'#fff',stroke:targets.has(v)?'#bd3f32':'#496675','stroke-width':targets.has(v)?3:1.5}));
   group.append(make('text',{x,y:y+4,'text-anchor':'middle','font-size':13},String(v)));
   group.append(make('text',{x,y:y+33,'text-anchor':'middle','font-size':12},distances.get(v)??'未観測'));
   const click=()=>showHistory(events.filter(e=>['dist','vertex','parent'].some(k=>e.key===k+'['+v+']')||(e.kind==='tree/node'&&idx(e.key).includes(v))||(e.kind==='flow/push'&&idx(e.key).includes(v))||(e.reads||[]).some(r=>idx(r.key).includes(v))));group.onclick=click;group.onkeydown=e=>{if(e.key==='Enter')click();};svg.append(group);
  }
  $('graphNote').textContent='緑: 処理済み・観測親辺 / 橙: 現在の処理 / 赤枠: 終点。頂点・辺を選択すると未省略の履歴を表示。'+(data.omitted?' 記録省略あり。':'')+(all.length>60||edgeList.length>200?' 描画は指定範囲の60頂点・200辺まで。':'')+(!metadata.length||data.events.some(e=>e.kind==='graph/partial')?' 辺は観測分のみ。':'');
+ if(treeNodes.length)$('graphNote').textContent='青: heavy edge / 黄: 最後に観測されたHLD区間。部分描画・記録上限に注意。';
+ if(flowEdges.size)$('graphNote').textContent='f: 順方向残余容量 / r: 逆方向残余容量 / c: 単位費用。元辺IDで多重辺を区別。未観測の値は補完しない。';
  $('graphQueue').textContent='未取り出しの観測キュー要素（ヒープ内部順序は未観測）: '+queue.map(x=>x.v+' @ '+x.w).join(', ');
  $('graphPath').textContent='明示経路: '+(path.join(' → ')||'未記録');
 }
