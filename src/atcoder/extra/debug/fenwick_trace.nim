@@ -44,9 +44,12 @@ when not declared(ATCODER_EXTRA_DEBUG_FENWICK_TRACE_HPP):
         finally:
           activeFenwickTrace = previous
 
-    template observeFenwick*(trace, tree: untyped) =
-      for i in 0..<tree.len:
+    template observeFenwickCells(trace, tree, count: untyped) =
+      for i in 0..<count:
         recordExecution(trace,"fenwick/snapshot","cell[" & $(i+1) & "]","",fenwickText(tree.data[i]),0,@[])
+
+    template observeFenwick*(trace, tree: untyped) =
+      observeFenwickCells(trace,tree,tree.len)
 
     type FenwickFileScope = object
       trace: ptr ExecutionTrace
@@ -87,7 +90,11 @@ when not declared(ATCODER_EXTRA_DEBUG_FENWICK_TRACE_HPP):
         var fileLog = initExecutionTrace(4000)
         let selectedTree = addr tree
         let previous = enterFenwickFile(fileLog,fenwickStorage(selectedTree[]))
-        observeFenwick(fileLog,selectedTree[])
+        let cells = min(selectedTree[].len,min(1000,fileLog.limit div 4))
+        observeFenwickCells(fileLog,selectedTree[],cells)
+        if cells < selectedTree[].len:
+          fileLog.omitted += selectedTree[].len-cells
+          recordExecution(fileLog,"fenwick/partial-snapshot","snapshot","",$cells & "/" & $selectedTree[].len,0,@[])
         try:
           body
         finally:

@@ -15,16 +15,16 @@ when not declared ATCODER_DSU_HPP:
       ## Read the physical parent/size entries without path compression.
       for i, value in self.par_or_siz:
         yield (i,value)
-    proc observeDSU*(trace: var ExecutionTrace, dsu: DSU, phase: string) =
+    proc observeDSU*(trace: var ExecutionTrace, dsu: DSU, phase: string, maxEntries = int.high) =
       let count = dsu.par_or_siz.len
-      let recorded = min(count,trace.limit-trace.events.len)
+      let recorded = min(count,min(maxEntries,trace.limit-trace.events.len))
       for i in 0..<recorded:
         recordExecution(trace,"dsu/" & phase,"parentOrSize[" & $i & "]","",$dsu.par_or_siz[i],0,@[])
       if recorded == count:
         recordExecution(trace,"dsu/snapshot-end","snapshot",phase,$count,0,@[])
       else:
-        trace.omitted += count-recorded+1
-        trace.limitReached = true
+        trace.omitted += count-recorded
+        recordExecution(trace,"dsu/partial-snapshot","snapshot",phase,$recorded & "/" & $count,0,@[])
 
     proc checkpointDSU*(trace: var ExecutionTrace, dsu: DSU, step: int) =
       ## Canonical component labels, independent of representative and tree shape.
@@ -73,7 +73,7 @@ when not declared ATCODER_DSU_HPP:
         fileObserved = fileTrace[].events.len < fileTrace[].limit
         if fileObserved:
           recordExecution(fileTrace[],"dsu/operation","operation[" & $fileStep & "]","",name,0,@[])
-          observeDSU(fileTrace[],self,"before")
+          observeDSU(fileTrace[],self,"before",64)
         else:
           inc fileTrace[].omitted
           fileTrace[].limitReached = true
@@ -81,7 +81,7 @@ when not declared ATCODER_DSU_HPP:
         if dsuAutoActive:
           dsuFileScope.busy = false
           if fileObserved:
-            observeDSU(fileTrace[],self,"after")
+            observeDSU(fileTrace[],self,"after",64)
             if self.n <= fileTrace[].limit-fileTrace[].checkpoints.len:
               checkpointDSU(fileTrace[],self,fileStep)
             else:

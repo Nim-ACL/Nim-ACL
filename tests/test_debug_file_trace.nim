@@ -78,6 +78,15 @@ traceDsuFile(uf,"dsu-review.json"):
   doAssert alias.same(0,1)
   doAssert alias.size(0)==4
   discard alias.leader(3)
+# Bounded metadata must leave room for actual operations even for large trees.
+var bigBit=initFenwickTree[int](5000)
+traceFenwickFile(bigBit,"fenwick-large.json"):
+  bigBit.add(4999,2)
+  doAssert bigBit.sum(4999..<5000)==2
+let bigUf=initDSU(5000)
+traceDsuFile(bigUf,"dsu-large.json"):
+  bigUf.merge(0,4999)
+  doAssert bigUf.same(0,4999)
 when defined(naclTraceDS):
   import std/[json,sequtils]
   proc operations(path,kind:string):seq[string] =
@@ -88,6 +97,12 @@ when defined(naclTraceDS):
   doAssert operations("fenwick-inner.json","fenwick/operation")== @["add","sum"]
   doAssert operations("early.json","fenwick/operation")== @["add","sum"]
   doAssert operations("dsu-review.json","dsu/operation")== @["merge","merge","merge","same","size","leader"]
+  doAssert operations("fenwick-large.json","fenwick/operation")== @["add","sum"]
+  doAssert operations("dsu-large.json","dsu/operation")== @["merge","same"]
+  doAssert parseFile("fenwick-large.json")["omitted"].getInt>0
+  let largeDsu=parseFile("dsu-large.json")
+  doAssert largeDsu["omitted"].getInt>0 and largeDsu["omittedCheckpoints"].getInt>0
+  doAssert largeDsu["events"].len<4000
   let d= parseFile("dsu-review.json")
   doAssert d["checkpoints"].len==24
 echo "file API meaning, scopes, aliases and operation counts PASS"

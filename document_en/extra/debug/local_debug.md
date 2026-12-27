@@ -242,3 +242,8 @@ Both enabled and disabled variants use the same lexical block.
 Use explicit labels to escape an outer loop. Return and exception unwinding
 restore the scope and save in finally; debug I/O can fail. Disabled builds
 erase observation, file creation and evaluation of the trace target.
+
+To leave event room for actual operations on large inputs, automatic DSU
+snapshots record up to 64 entries and the initial Fenwick snapshot records
+up to 1000 entries. Partial snapshots and omitted counts are explicit;
+unobserved components and cells are not reconstructed.
