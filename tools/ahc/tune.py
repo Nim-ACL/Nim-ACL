@@ -204,13 +204,13 @@ def run_one(config, phase, label, index, param, block, root):
         if trace.is_file():
             try:
                 result["trace"] = trace_summary(trace)
-            except (KeyError, ValueError, TypeError, OSError) as error:
+            except (KeyError, ValueError, TypeError, OSError, ArithmeticError) as error:
                 result["trace_error"] = str(error)
         profile = directory / "annealing.profile.json"
         if profile.is_file():
             try:
                 result["profile"] = profile_summary(profile)
-            except (KeyError, ValueError, TypeError, OSError) as error:
+            except (KeyError, ValueError, TypeError, OSError, ArithmeticError) as error:
                 result["profile_error"] = str(error)
     except (OSError, ValueError, KeyError, TypeError, InvalidOperation) as error:
         result.update(status="invalid_result", error=str(error))
@@ -232,6 +232,11 @@ def experiment(config_path, root, batch=False, resume=False):
         if name in config:
             binary = Path(shutil.which(config[name][0]) or config[name][0]).resolve(strict=True)
             metadata["programs"][name] = {"path":str(binary), "sha256":sha256(binary)}
+            for arg in config[name][1:]:
+                file = Path(arg)
+                if file.is_absolute() and file.is_file():
+                    file = file.resolve()
+                    metadata["artifacts"][str(file)] = sha256(file)
     for name in config.get("artifacts", []):
         path = (config_path.parent / name).resolve(strict=True)
         metadata["artifacts"][str(path)] = sha256(path)

@@ -1,6 +1,7 @@
 """Analyze bounded observations from the shared trace and optional profile."""
 import json
 import math
+from decimal import Decimal
 
 
 def trace_summary(path):
@@ -32,7 +33,16 @@ def trace_summary(path):
 
 
 def ratio(numerator, denominator):
-    return numerator / denominator if denominator else None
+    if not denominator: return None
+    value = numerator / denominator
+    return value if math.isfinite(value) else None
+
+
+def rate_per_second(gain, nanoseconds):
+    if not nanoseconds: return None
+    # Scaling first in binary float can overflow even when the final rate is finite.
+    value = float(Decimal(str(gain)) * Decimal(1000000000) / Decimal(str(nanoseconds)))
+    return value if math.isfinite(value) else None
 
 
 def profile_summary(path):
@@ -57,7 +67,7 @@ def profile_summary(path):
             measured = c[kind+'Ns']
             samples = c[kind+'Samples']
             result[kind+'_mean_ns'] = ratio(measured, samples) if not c[kind+'Overflow'] else None
-            result[kind+'_sample_gain_per_second'] = (ratio(c[kind+'SampleGain']*1e9, measured)
+            result[kind+'_sample_gain_per_second'] = (rate_per_second(c[kind+'SampleGain'], measured)
                 if not c[kind+'Overflow'] and not c[kind+'GainOverflow'] and c[kind+'GainSamples']==samples else None)
         rows.append(result)
     return {"stages": doc['stages'], "rows": rows}

@@ -2,7 +2,7 @@
 import html
 from pathlib import Path
 from urllib.parse import quote
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from collections import defaultdict
 
 
@@ -75,7 +75,7 @@ def curve_panels(root, result):
                     curve[value['step']] = score_number(value['best'])
             if curve:
                 grouped[row['phase'],row['block'].split('-seed',1)[0],row['config']].append(curve)
-        except (KeyError, ValueError, TypeError, OSError): continue
+        except (KeyError, ValueError, TypeError, OSError, InvalidOperation): continue
     series=[]; panels=[]
     for (phase,case,config),curves in sorted(grouped.items()):
         common=sorted(set.intersection(*(set(c) for c in curves)))

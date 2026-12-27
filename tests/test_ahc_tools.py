@@ -8,7 +8,7 @@ from decimal import Decimal
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/ahc'))
 from comparison import rank_training, paired_summary, distribution, difference
-from trace_analysis import trace_summary, profile_summary, temperature_estimate
+from trace_analysis import trace_summary, profile_summary, temperature_estimate, rate_per_second
 from tune import experiment, validate, run_one
 
 
@@ -28,6 +28,11 @@ class AhcTools(unittest.TestCase):
         self.assertEqual(difference(Decimal('100000000000000000000000000001'), Decimal('100000000000000000000000000000')), Decimal(1))
         self.assertEqual(distribution([Decimal(-5),Decimal(0),Decimal(5)])['median'],'0')
         self.assertIsNone(paired_summary([dict(block='a',config=0,status='ok',score='0',wall_seconds=1),dict(block='a',config=1,status='ok',score='-1',wall_seconds=1)],1,'minimize')['pairs'][0]['relative_gain'])
+
+    def test_rate_range(self):
+        self.assertAlmostEqual(rate_per_second(1e300, 1e300), 1e9)
+        self.assertIsNone(rate_per_second(1e300, 1e-300))
+        self.assertIsNone(rate_per_second(1.0, 0.0))
 
     def test_temperature(self):
         self.assertAlmostEqual(temperature_estimate([10.0]*4, .5), 10/math.log(2), places=9)
