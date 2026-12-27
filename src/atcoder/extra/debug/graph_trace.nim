@@ -13,12 +13,14 @@ when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
         body
 
     var activeGraphTrace {.threadvar.}: ptr ExecutionTrace
+    var activeGraphHint {.threadvar.}: string
 
     template graphObserve*(kind, key, before, after: untyped) =
       if activeGraphTrace != nil:
         if activeGraphTrace[].events.len < activeGraphTrace[].limit:
           discard activeGraphTrace[].appendEvent(kind,key,before,after,
-            source=instantiationInfo().filename & ":" & $instantiationInfo().line)
+            source=instantiationInfo().filename & ":" & $instantiationInfo().line,
+            valueHint=(if kind in ["graph/start","graph/negative","graph/pop","graph/push","graph/push-first","graph/push-last","graph/settle","graph/stale"]: activeGraphHint else: "text"))
         else:
           inc activeGraphTrace[].omitted
           activeGraphTrace[].limitReached = true
@@ -30,13 +32,15 @@ when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
           let proposed = $candidateValue
           let id = activeGraphTrace[].appendEvent("graph/relax","dist[" & $v & "]",
             old,(if accepted: proposed else: old),
-            source=instantiationInfo().filename & ":" & $instantiationInfo().line)
+            source=instantiationInfo().filename & ":" & $instantiationInfo().line,
+            valueHint=traceNumberHint(typeof(previous)))
           let event = addr activeGraphTrace[].events[id-1]
           event[].hasCandidate = true
           event[].candidate = proposed
+          event[].candidateHint = traceNumberHint(typeof(candidateValue))
           event[].decision = if accepted: "accepted" else: "rejected"
           event[].reads.add ExecutionRead(key:"edge[" & $u & "][" & $v & "]",
-            value: $weight, version: -1)
+            value: $weight, version: -1, valueHint:traceNumberHint(typeof(weight)))
         else:
           inc activeGraphTrace[].omitted
           activeGraphTrace[].limitReached = true
@@ -46,7 +50,7 @@ when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
 
     proc graphEdge*[T](trace: var ExecutionTrace, u,v:int, weight:T) =
       if trace.events.len < trace.limit:
-        discard trace.appendEvent("graph/edge","edge[" & $u & "][" & $v & "]","",$weight)
+        discard trace.appendEvent("graph/edge","edge[" & $u & "][" & $v & "]","",$weight,valueHint=traceNumberHint(T))
       else:
         inc trace.omitted
         trace.limitReached = true
@@ -79,11 +83,19 @@ when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
         when compiles(observeGraph(trace,graph)):
           observeGraph(trace,graph)
         let previous = activeGraphTrace
+        let previousHint = activeGraphHint
         activeGraphTrace = addr trace
+        when typeof(graph) is Graph:
+          activeGraphHint = traceNumberHint(typeof(graph).T)
+        elif typeof(graph) is seq[seq[int]]:
+          activeGraphHint = traceNumberHint(int)
+        else:
+          activeGraphHint = ""
         try:
           body
         finally:
           activeGraphTrace = previous
+          activeGraphHint = previousHint
 
     template traceGraphFile*(graph, body: untyped) =
       block:
@@ -98,15 +110,16 @@ when not declared(ATCODER_EXTRA_DEBUG_GRAPH_TRACE_HPP):
         return
       let key = "dist[" & $v & "]"
       let valueText = $value
+      let hint = when T is string: activeGraphHint else: traceNumberHint(T)
       var source = -1
       for i in countdown(trace.events.high,0):
         let e = trace.events[i]
         if e.key == key and e.kind in ["graph/start","graph/relax","graph/negative"]:
           if e.after == valueText: source = e.id
           break
-      discard trace.appendEvent("graph/final",key,"",valueText)
+      discard trace.appendEvent("graph/final",key,"",valueText,valueHint=hint)
       trace.checkpoints.add ExecutionCheckpoint(step:0,event:trace.events.len,
-        key:key,value:valueText,physicalKey:key,sourceVersion:source)
+        key:key,value:valueText,valueHint:hint,physicalKey:key,sourceVersion:source)
 
     proc graphDistance*(value:int, unweighted=false): string =
       if (unweighted and value == -1) or (not unweighted and value == int.inf): "INF"

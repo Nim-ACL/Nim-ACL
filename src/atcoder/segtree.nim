@@ -19,7 +19,7 @@ when not declared ATCODER_SEGTREE_HPP:
       discard trace.appendEvent("ds/shape", "shape", $tree.size & ":" & $tree.len, "")
       let count = min(nodes, min(128, max(0, (trace.limit - trace.events.len) div 4)))
       for i in 1..count:
-        discard trace.appendEvent("ds/snapshot", "node[" & $i & "]", "", segText(tree.d[i]))
+        discard trace.appendEvent("ds/snapshot", "node[" & $i & "]", "", segText(tree.d[i]), valueHint=traceNumberHint(ST.S))
       if count < nodes:
         discard trace.appendEvent("ds/partial-snapshot", "snapshot", "", $count & "/" & $nodes)
         trace.omitted += nodes - count

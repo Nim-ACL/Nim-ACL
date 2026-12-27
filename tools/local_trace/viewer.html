@@ -2,7 +2,9 @@
 <title>Nim-ACL Execution Trace</title>
 <style>
 body{margin:0;background:#f4f7f8;color:#19303b;font:15px/1.5 system-ui,sans-serif}header,main{max-width:1200px;margin:auto;padding:1.4rem}header{border-bottom:1px solid #bccdd4}h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem}label{display:inline-flex;gap:.55rem;align-items:center;margin:.5rem}input,select,button{font:inherit;padding:.4rem;border:1px solid #afc1c9;border-radius:4px;background:white;color:inherit}main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2rem}section{background:white;padding:1rem;border:1px solid #ccdce2;border-radius:8px;min-width:0}#states{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:.4rem}#states[data-grid="true"]{grid-template-columns:repeat(var(--columns),minmax(75px,1fr));overflow:auto}#states button{text-align:left;overflow-wrap:anywhere}button[data-solution=true]{box-shadow:inset 0 0 0 2px #2459ae}button[data-mismatch=true]{border:2px solid #bd3f32;background:#fff0ee}button[aria-pressed=true]{background:#dbede8;border-color:#287c6c}#graphSvg{width:100%;min-height:250px;background:#f8fafb;border:1px solid #ccdce2}#graphHistory{max-height:14rem;overflow:auto}#graphQueue{overflow-wrap:anywhere}#treeLevels{overflow:auto}#treeLevels>div{display:flex;justify-content:center;gap:.3rem;margin:.3rem 0}#treeLevels button[data-range=true]{background:#fff0b7;border-color:#af7815}#treeLevels button{font-size:.8rem;white-space:pre-wrap;min-width:0}#detail,#history{overflow-wrap:anywhere;white-space:pre-wrap}li{margin:.3rem 0}#timeline{width:min(36vw,420px)}@media(max-width:740px){main{grid-template-columns:1fr}}
-</style><header><h1>実行トレース</h1><label>実行 <select id="run"></select></label><label>時点 <input id="timeline" type="range" min="0" value="0"><output id="count"></output></label><label>状態フィルタ <input id="filter"></label><label>次元フィルタ <input id="axes" placeholder="例: 1,*,3"></label></header>
+button[data-special="infinity"]:not([data-mismatch=true]){color:#60757e;background:#f0f4f5}button[data-special="nan"]{color:#8b4d00}#infCustom[hidden]{display:none}#infThreshold{width:15rem}#infNote{color:#526872;font-size:.85rem}
+</style><header><h1>実行トレース</h1><label>実行 <select id="run"></select></label><label>時点 <input id="timeline" type="range" min="0" value="0"><output id="count"></output></label><label>状態フィルタ <input id="filter"></label><label>次元フィルタ <input id="axes" placeholder="例: 1,*,3"></label>
+<label>無限大表示（実行ごと） <select id="infMode"><option value="auto">自動（型証跡）</option><option value="raw">元の値</option><option value="int8">int8</option><option value="int16">int16</option><option value="int32">int32 / 32-bit int</option><option value="int64">int64 / 64-bit int</option><option value="uint8">uint8</option><option value="uint16">uint16</option><option value="uint32">uint32 / 32-bit uint</option><option value="uint64">uint64 / 64-bit uint</option><option value="float">浮動小数点</option><option value="custom">任意閾値（正負対称）</option></select></label><label id="infCustom" hidden>閾値 <input id="infThreshold" placeholder="例: 1000000000"></label><output id="infNote"></output></header>
 <main><section><h2>観測した状態・イベント</h2><p id="status"></p><p id="comparison"></p><section><h3>論理チェックポイント比較</h3><p id="checkpointStatus"></p><div id="checkpointDetail"></div><button id="checkpointJump" disabled>不一致の観測時点へ</button><ul id="checkpointSources"></ul></section><button id="firstDiff" disabled>最初の不一致状態へ</button><div><button id="pagePrev">前の状態</button> <output id="pageInfo"></output> <button id="pageNext">次の状態</button></div><div id="states"></div><div id="graphView" hidden><h3>グラフ探索</h3><p id="graphNote"></p><label>頂点番号の下限 <input id="graphStart" type="number" min="0" value="0"></label><svg id="graphSvg" viewBox="0 0 640 420" role="img" aria-label="グラフ探索状態"></svg><p id="graphQueue"></p><p id="graphPath"></p><div id="graphHistory"></div></div><div id="algorithmView" hidden><h3 id="algorithmTitle"></h3><p id="algorithmNote"></p><div id="algorithmDetails"></div></div><div id="fenwickView" hidden><h3>Fenwick Tree 内部セル</h3><p>セル番号は1始まり、区間は0始まりの半開区間。値は内部表現。</p><div id="fenwickCells"></div><p id="fenwickSteps"></p><h4>明示された論理値</h4><div id="fenwickLogical"></div></div><div id="dsuView" hidden><h3>Union Find の観測集合</h3><p id="dsuSnapshot"></p><div id="dsuGroups"></div></div><div id="treeView" hidden><h3>木の物理ノード（観測値）</h3><p>観測された演算・ノード更新と操作前後の記録。黄色は対象区間との重なり。</p><div id="treeLevels"></div><p id="dsDifference"></p><div id="dsDifferenceLinks"></div></div></section><section><h2>選択状態</h2><div id="detail"></div><h3>観測した依存・呼び出し</h3><button id="ancestors">依存元を展開</button><button id="selectedPath" disabled>選択値の依存を追跡</button><button id="solution" disabled>明示復元経路</button><ul id="edges"></ul><h3>更新履歴</h3><div id="history"></div></section></main>
 <script>
 const runs=/*TRACE_DATA*/null;
@@ -11,6 +13,79 @@ let selected=0, data=runs[0], page=0, jumpToSelection=false;
 const pageSize=200;
 for(const [i,r] of runs.entries()){const o=document.createElement('option');o.value=i;o.textContent=r.name;$('run').append(o)}
 function button(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
+
+// Presentation only. Do not normalize values in events or checkpoints:
+ // all equality, provenance and arithmetic below still use the original strings.
+const infinityProfiles=new Map();
+function profile(run){return infinityProfiles.get(run)||{mode:'auto',threshold:''}}
+function decimalMagnitude(raw){
+ const m=/^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(raw);
+ if(!m||!(m[2]||m[3]))return null;
+ const digits=(m[2]+(m[3]||'')).replace(/^0+/,'');
+ if(!digits)return {digits:'',order:0n,negative:false};
+ return {digits,order:BigInt(m[4]||0)-BigInt((m[3]||'').length)+BigInt(digits.length),negative:m[1]==='-'};
+}
+function atLeastMagnitude(a,b){
+ if(!a.digits)return false;
+ if(a.order!==b.order)return a.order>b.order;
+ const width=Math.max(a.digits.length,b.digits.length);
+ return a.digits.padEnd(width,'0')>=b.digits.padEnd(width,'0');
+}
+function positiveThreshold(raw){const n=decimalMagnitude(raw);return n&&n.digits&&!n.negative?n:null}
+function displayValue(raw,hint='',run=data){
+ if(typeof raw!=='string'||!raw||hint==='text')return raw;
+ const p=profile(run);
+ if(p.mode==='raw'||(p.mode==='auto'&&hint==='unknown'))return raw;
+ // Existing graphs use INF and -INF sentinel text; typed float logs use inf/nan.
+ if(/^[+]?inf(?:inity)?$/i.test(raw))return '∞';
+ if(/^-inf(?:inity)?$/i.test(raw))return '−∞';
+ if(/^[+-]?nan$/i.test(raw))return 'NaN';
+ let threshold, unsigned=false, integersOnly=true;
+ if(p.mode==='auto'){
+  const m=/^(u?int):(\d+)$/.exec(hint);
+  if(!m)return raw; // A raw integer does not identify its Nim type.
+  threshold=m[2];unsigned=m[1]==='uint';
+ }else if(p.mode==='custom'){
+  threshold=p.threshold;integersOnly=false;unsigned=hint.startsWith('uint:');
+ }else{
+  const m=/^(u?int)(8|16|32|64)$/.exec(p.mode);
+  if(!m)return raw;
+  unsigned=m[1]==='uint';
+  const bits=BigInt(m[2]);
+  threshold=String((1n<<(bits-(unsigned?1n:2n)))-1n);
+ }
+ if(integersOnly&&!/^[+-]?\d+$/.test(raw))return raw;
+ const value=decimalMagnitude(raw),limit=positiveThreshold(threshold);
+ if(!value||!limit||(unsigned&&value.negative)||!atLeastMagnitude(value,limit))return raw;
+ return value.negative?'−∞':'∞';
+}
+const scalarEventKinds=new Set(['value','state/result','ds/snapshot','ds/read','ds/write','ds/pull','ds/mapping','ds/operand','ds/accumulator','ds/predicate','ds/result','graph/start','graph/relax','graph/final','graph/negative','graph/edge','graph/pop','graph/push','graph/push-first','graph/push-last','graph/settle','graph/stale','fenwick/add','fenwick/snapshot','fenwick/read','fenwick/result','fenwick/visit','fenwick/range-result','tree/combine','tree/accumulator','tree/result','flow/level','flow/settle','flow/potential','flow/residual','flow/reduced','flow/relax','flow/marginal']);
+function eventValue(event,field='after',run=data){
+ const raw=event[field];
+ const hint=field==='candidate'?(event.candidateHint||''):event.valueHint||'';
+ if(!hint&&field!=='value'&&!event.kind?.startsWith('dp/')&&!scalarEventKinds.has(event.kind))return raw;
+ return displayValue(raw,hint,run);
+}
+function specialValue(label){return label==='∞'||label==='−∞'?'infinity':label==='NaN'?'nan':''}
+function decorateValue(element,raw,label){
+ if(raw!==undefined)element.title=raw;
+ const special=raw!==label?specialValue(label):'';if(special)element.dataset.special=special;
+ return element;
+}
+function eventTransition(e,run=data){return eventValue(e,'before',run)+' → '+eventValue(e,'after',run)}
+function eventRaw(e){return e.before+' → '+e.after+(e.hasCandidate?' 候補 '+e.candidate:'')}
+function syncInfinityControls(){
+ const p=profile(data);
+ $('infMode').value=p.mode;$('infThreshold').value=p.threshold;
+ $('infCustom').hidden=p.mode!=='custom';
+ $('infNote').textContent=p.mode==='custom'&&!positiveThreshold(p.threshold)?'正の数を入力（無効時は元の値）':'数値型が不明な整数は自動で変換しません。元の値はツールチップで確認できます。';
+}
+function infinityChanged(){
+ infinityProfiles.set(data,{mode:$('infMode').value,threshold:$('infThreshold').value.trim()});
+ render();
+}
+$('infMode').onchange=infinityChanged;$('infThreshold').oninput=infinityChanged;
+
 function visible(){return data.events.filter(e=>e.id<=+$('timeline').value)}
 function select(id){selected=id;jumpToSelection=true;render()}
 function matchesState(key,text,axes){
@@ -75,7 +150,8 @@ function renderCheckpoints(){
  const active=runs.length>1&&runs.some(r=>(r.checkpoints||[]).length>0);
  $('checkpointStatus').textContent=active?`共通 ${result.shared} / 未観測 ${result.missing} / 重複 ${result.ambiguous}（実行ペア×状態） / 不一致 ${result.mismatches.length} 状態 / 省略 ${omitted}`:`比較用チェックポイント ${data.checkpoints?.length||0} 件`;
  const first=active?result.mismatches[0]:null;
- $('checkpointDetail').textContent=first?`最初の論理的不一致: ${first.c.step} ${first.c.key} = ${first.c.value} / ${first.others.map(r=>r.name+': '+r.value).join(' / ')}`:'';
+ $('checkpointDetail').textContent=first?`最初の論理的不一致: ${first.c.step} ${first.c.key} = ${eventValue(first.c,'value',data)} / ${first.others.map(r=>r.name+': '+eventValue(r.c,'value',r.run)).join(' / ')}`:'';
+ $('checkpointDetail').title=first?first.c.value+' / '+first.others.map(r=>r.name+': '+r.value).join(' / '):'';
  $('checkpointJump').disabled=!first;
  $('checkpointJump').onclick=()=>{if(first)jumpCheckpoint(data,first.c)};
  $('checkpointSources').replaceChildren();
@@ -157,7 +233,8 @@ function renderTree(latest){
    const tag=latest.get('lazy['+i+']');
    const width=size/start, l=width*(i-start), r=Math.min(n,l+width);
    const interval=size&&start<=size?' ['+Math.min(l,n)+','+r+')':'';
-   const b=button('node '+i+interval+' · '+event.after+(tag?'\nlazy '+tag.after:'')+(i>1?'\nparent '+Math.floor(i/2):''),()=>select(event.id));
+   const label=eventValue(event);
+   const b=decorateValue(button('node '+i+interval+' · '+label+(tag?'\nlazy '+eventValue(tag):'')+(i>1?'\nparent '+Math.floor(i/2):''),()=>select(event.id)),event.after+(tag?'\nlazy '+tag.after:''),label);
    b.dataset.range=String(Boolean(bounds&&interval&&Math.max(l,bounds[0])<Math.min(r,bounds[1])));
    row.append(b);
   }
@@ -167,8 +244,8 @@ function renderTree(latest){
   const observed=visible().filter(e=>e.parent===op.id&&['ds/read','ds/operand','ds/accumulator','ds/predicate','ds/write','ds/pull','ds/result'].includes(e.kind));
   const row=document.createElement('div');row.style.flexWrap='wrap';
   for(const e of observed.slice(-100)){
-   const label=e.kind==='ds/operand'?'op('+e.before+', '+e.after+')':e.before+' → '+e.after;
-   row.append(button('#'+e.id+' '+e.kind+' '+e.key+' '+label,()=>select(e.id)));
+   const label=e.kind==='ds/operand'?'op('+eventValue(e,'before')+', '+eventValue(e)+')':eventTransition(e);
+   row.append(decorateValue(button('#'+e.id+' '+e.kind+' '+e.key+' '+label,()=>select(e.id)),eventRaw(e),eventValue(e)));
   }
   if(observed.length>100)row.append(' … 末尾100件');
   if(observed.length)levels.append(row);
@@ -188,10 +265,10 @@ function renderGraph(events){
  const edgeKey=(u,v,w)=>JSON.stringify([u,v,w]);
  for(const e of topology){
   if(e.kind==='graph/vertex')vertices.add(idx(e.key)[0]);
-  if(e.kind==='graph/edge'){const [u,v]=idx(e.key);vertices.add(u);vertices.add(v);edgeList.push({u,v,w:e.after,id:e.id});edgeKeys.add(edgeKey(u,v,e.after));}
+  if(e.kind==='graph/edge'){const [u,v]=idx(e.key);vertices.add(u);vertices.add(v);edgeList.push({u,v,w:e.after,id:e.id,hint:e.valueHint});edgeKeys.add(edgeKey(u,v,e.after));}
   if(e.kind==='graph/start'||e.kind==='graph/pop'||e.kind==='graph/final')vertices.add(idx(e.key)[0]);
   if(e.kind==='graph/relax')for(const r of e.reads||[]){const [u,v]=idx(r.key);vertices.add(u);vertices.add(v);
-   if(!edgeKeys.has(edgeKey(u,v,r.value))){edgeKeys.add(edgeKey(u,v,r.value));edgeList.push({u,v,w:r.value,id:e.id});}}
+   if(!edgeKeys.has(edgeKey(u,v,r.value))){edgeKeys.add(edgeKey(u,v,r.value));edgeList.push({u,v,w:r.value,id:e.id,hint:r.valueHint});}}
  }
  const all=[...vertices].filter(Number.isFinite).sort((a,b)=>a-b), shown=all.filter(v=>v>=Number($('graphStart').value||0)).slice(0,60);
  const distances=new Map(), settled=new Set(), sources=new Set(), targets=new Set(), parents=new Map(), queue=[], path=[];
@@ -211,11 +288,11 @@ function renderGraph(events){
  }
  for(const e of events){
   const [v]=idx(e.key);
-  if(['graph/start','graph/relax','graph/final','graph/negative'].includes(e.kind))distances.set(v,e.after);
+  if(['graph/start','graph/relax','graph/final','graph/negative'].includes(e.kind))distances.set(v,e);
   if(e.kind==='graph/start')sources.add(v);
   if(e.kind==='flow/start'){const [s,t]=e.after.split(':').map(Number);sources.clear();targets.clear();sources.add(s);targets.add(t);distances.clear();}
   if(e.kind==='flow/phase')distances.clear();
-  if(e.kind==='flow/level'||e.kind==='flow/settle'){distances.set(v,e.after);current=v;}
+  if(e.kind==='flow/level'||e.kind==='flow/settle'){distances.set(v,e);current=v;}
   if(e.kind==='flow/push'&&!e.key.startsWith('res[')){const [u,v]=idx(e.key);activeEdge={u,v};}
   if(e.kind==='graph/target')targets.add(v);
   if(e.kind==='graph/path')path.push(e.after);
@@ -223,7 +300,7 @@ function renderGraph(events){
   if(e.kind==='graph/settle'){settled.add(v);current=v;}
   if(e.kind==='graph/parent')parents.set(v,Number(e.after));
   if(e.kind==='graph/relax'&&e.reads?.length){const [u,d]=idx(e.reads[0].key);activeEdge={u,v:d,w:e.reads[0].value};if(e.decision==='accepted')parents.set(d,u);}
-  if(e.kind.startsWith('graph/push')){const item={v,w:e.after};if(e.kind==='graph/push-first')queue.unshift(item);else queue.push(item);}
+  if(e.kind.startsWith('graph/push')){const item={v,w:e.after,e};if(e.kind==='graph/push-first')queue.unshift(item);else queue.push(item);}
  }
  svg.replaceChildren();history.replaceChildren();
  const ns='http://www.w3.org/2000/svg', make=(tag,attrs,text)=>{const x=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);if(text!==undefined)x.textContent=text;return x;};
@@ -238,7 +315,7 @@ function renderGraph(events){
   const levels=[...rows.keys()].sort((a,b)=>a-b);
   for(const [i,depth] of levels.entries())for(const [j,v] of rows.get(depth).entries())positions.set(v,[35+570*(j+1)/(rows.get(depth).length+1),30+350*i/Math.max(1,levels.length-1)]);
  }
- function showHistory(list){history.replaceChildren();for(const e of list.slice(-100).reverse())history.append(button('#'+e.id+' '+e.kind+' '+e.key+' '+e.before+' → '+e.after+(e.hasCandidate?' 候補 '+e.candidate:''),()=>select(e.id))); }
+ function showHistory(list){history.replaceChildren();for(const e of list.slice(-100).reverse())history.append(decorateValue(button('#'+e.id+' '+e.kind+' '+e.key+' '+eventTransition(e)+(e.hasCandidate?' 候補 '+eventValue(e,'candidate'):''),()=>select(e.id)),eventRaw(e),eventValue(e))); }
  const parallel=new Map();
  for(const edge of edgeList.filter(e=>positions.has(e.u)&&positions.has(e.v)).slice(0,200)){
   if(!positions.has(edge.u)||!positions.has(edge.v))continue;
@@ -249,7 +326,7 @@ function renderGraph(events){
   const shape=edge.u===edge.v?'M'+(x-12)+' '+(y-12)+' C'+(x-45)+' '+(y-55-slot*10)+' '+(x+45)+' '+(y-55-slot*10)+' '+(x+12)+' '+(y-12):'M'+(x+(a-x)*19/d)+' '+(y+(b-y)*19/d)+' Q'+mx+' '+my+' '+(a-(a-x)*20/d)+' '+(b-(b-y)*20/d);
   let active=activeEdge&&edge.u===activeEdge.u&&edge.v===activeEdge.v&&(activeEdge.w===undefined||edge.w===activeEdge.w);
   const meta=flowEdges.get('edge['+edge.w.replace(/^#/,'')+']');
-  let edgeLabel=edge.w, ids=[], reverseActive=false;
+  let edgeLabel=displayValue(edge.w,edge.hint), ids=[], reverseActive=false;
   if(meta&&/^#\d+$/.test(edge.w)){
    const match=meta.before.match(/^(\d+):(\d+) -> (\d+):(\d+)$/);
    ids=match?['res['+match[1]+']['+match[2]+']','res['+match[3]+']['+match[4]+']']:meta.before.split(':').map(i=>'res['+i+']');
@@ -265,19 +342,22 @@ function renderGraph(events){
    const reverse=make('path',{d:reverseShape,fill:'none',stroke:reverseActive?'#bd3f32':'#8da4ad','stroke-width':reverseActive?4:1,'stroke-dasharray':'5 4','marker-start':'url(#graphArrow)',tabindex:0,role:'button','aria-label':ids[1]+' reverse'});
    reverse.onclick=click;reverse.onkeydown=e=>{if(e.key==='Enter')click();};svg.append(reverse);
   }
-  const label=make('text',{x:edge.u===edge.v?x:mx,y:edge.u===edge.v?y-40-slot*10:my-5,'text-anchor':'middle','font-size':12,fill:'#28414a'},edgeLabel);label.onclick=click;svg.append(label);
+  const label=make('text',{x:edge.u===edge.v?x:mx,y:edge.u===edge.v?y-40-slot*10:my-5,'text-anchor':'middle','font-size':12,fill:'#28414a'},edgeLabel);label.append(make('title',{},edge.w));label.onclick=click;svg.append(label);
  }
  for(const [v,[x,y]] of positions){
   const group=make('g',{tabindex:0,role:'button','aria-label':'頂点 '+v});
   group.append(make('circle',{cx:x,cy:y,r:19,fill:hldRange&&hldIndex.has(v)&&hldRange[0]<=hldIndex.get(v)&&hldIndex.get(v)<hldRange[1]?'#fff0b7':current===v?'#ffd69a':settled.has(v)?'#b9e5d4':sources.has(v)?'#bcd7ff':'#fff',stroke:targets.has(v)?'#bd3f32':'#496675','stroke-width':targets.has(v)?3:1.5}));
   group.append(make('text',{x,y:y+4,'text-anchor':'middle','font-size':13},String(v)));
-  group.append(make('text',{x,y:y+33,'text-anchor':'middle','font-size':12},distances.get(v)??'未観測'));
+  const distance=distances.get(v),distanceLabel=distance?eventValue(distance):'未観測';
+  const distanceText=make('text',{x,y:y+33,'text-anchor':'middle','font-size':12,fill:!distance||(distanceLabel!==distance.after&&specialValue(distanceLabel)==='infinity')?'#60757e':'#19303b'},distanceLabel);
+  distanceText.append(make('title',{},distance?distance.after:'未観測'));group.append(distanceText);
   const click=()=>showHistory(events.filter(e=>['dist','vertex','parent'].some(k=>e.key===k+'['+v+']')||(e.kind==='tree/node'&&idx(e.key).includes(v))||(e.kind==='flow/push'&&(e.key.startsWith('res[')?e.before.split(':').map(Number).includes(v):idx(e.key).includes(v)))||(e.reads||[]).some(r=>idx(r.key).includes(v))));group.onclick=click;group.onkeydown=e=>{if(e.key==='Enter')click();};svg.append(group);
  }
  $('graphNote').textContent='緑: 処理済み・観測親辺 / 橙: 現在の処理 / 赤枠: 終点。頂点・辺を選択すると未省略の履歴を表示。'+(data.omitted?' 記録省略あり。':'')+(all.length>60||edgeList.length>200?' 描画は指定範囲の60頂点・200辺まで。':'')+(!metadata.length||data.events.some(e=>e.kind==='graph/partial')?' 辺は観測分のみ。':'');
  if(treeNodes.length)$('graphNote').textContent='青: heavy edge / 黄: 最後に観測されたHLD区間。部分描画・記録上限に注意。';
  if(flowEdges.size)$('graphNote').textContent='実線: 順辺 / 破線: 逆辺（赤は選択された逆辺）。f・r: 残余容量 / c: 単位費用。元辺IDで多重辺を区別。';
- $('graphQueue').textContent='未取り出しの観測キュー要素（ヒープ内部順序は未観測）: '+queue.map(x=>x.v+' @ '+x.w).join(', ');
+ $('graphQueue').textContent='未取り出しの観測キュー要素（ヒープ内部順序は未観測）: '+queue.map(x=>x.v+' @ '+eventValue(x.e)).join(', ');
+ $('graphQueue').title=queue.map(x=>x.v+' @ '+x.w).join(', ');
  $('graphPath').textContent='明示経路: '+(chosenArcs.size?[...chosenArcs].join(' → '):path.join(' → ')||'未記録');
 }
 $('graphStart').onchange=()=>render();
@@ -292,13 +372,14 @@ function renderFenwick(events){
  const touched=new Set(events.filter(x=>x.id>=operation&&(x.kind==='fenwick/add'||x.kind==='fenwick/read')).map(x=>x.key));
  for(const [key,e] of [...values].slice(0,200)){
    const match=key.match(/^cell\[(\d+)\]$/);if(!match)continue;
-   const i=BigInt(match[1]);if(i===0n)continue;const low=i&-i;const b=button(i+' ['+(i-low)+','+i+') = '+e.after,()=>select(e.id));
+   const i=BigInt(match[1]);if(i===0n)continue;const low=i&-i;const b=decorateValue(button(i+' ['+(i-low)+','+i+') = '+eventValue(e),()=>select(e.id)),e.after,eventValue(e));
    if(touched.has(key))b.dataset.solution='true';cells.append(b);
  }
- for(const [key,e] of [...observed].slice(0,200))logical.append(button(key+' = '+e.after,()=>select(e.id)));
+ for(const [key,e] of [...observed].slice(0,200))logical.append(decorateValue(button(key+' = '+eventValue(e),()=>select(e.id)),e.after,eventValue(e)));
  if(!observed.size)logical.textContent='未記録（元配列は推定しない）';
  const steps=events.filter(e=>e.id>=operation&&['fenwick/add','fenwick/read','fenwick/visit','fenwick/prefix','fenwick/range-result'].includes(e.kind));
- $('fenwickSteps').textContent=steps.map(e=>e.kind+' '+e.key+' '+e.before+' → '+e.after).join(' / ');
+ $('fenwickSteps').textContent=steps.map(e=>e.kind+' '+e.key+' '+eventTransition(e)).join(' / ');
+ $('fenwickSteps').title=steps.map(e=>e.kind+' '+e.key+' '+eventRaw(e)).join(' / ');
 }
 function renderDsu(events){
  const view=$('dsuView'), groups=$('dsuGroups');groups.replaceChildren();
@@ -363,12 +444,12 @@ function renderAlgorithm(events){
   let list=events.filter(e=>kinds.includes(e.kind));
   if(['頂点','HLD/DFS配列','元辺','残余容量','レベル・距離・ポテンシャル'].includes(title))list=[...new Map(list.map(e=>[e.kind+e.key,e])).values()];
   if(title==='HLD/DFS配列')list.sort((a,b)=>Number(a.key.match(/\d+/)?.[0])-Number(b.key.match(/\d+/)?.[0]));
-  for(const e of list.slice(-200))details.append(button(e.key+' '+e.before+' → '+e.after,()=>select(e.id)));
+  for(const e of list.slice(-200))details.append(decorateValue(button(e.key+' '+eventTransition(e),()=>select(e.id)),eventRaw(e),eventValue(e)));
   if(list.length>200)details.append(' … 200件表示');
  }
 }
 function render(){
- renderCheckpoints();
+ syncInfinityControls();renderCheckpoints();
  const events=visible();renderGraph(events);renderAlgorithm(events);renderFenwick(events);renderDsu(events); const latest=new Map(), hits=new Map();for(const e of events){latest.set(e.key,e);hits.set(e.key,(hits.get(e.key)||0)+1)}
  renderTree(latest);
  const mismatch=differences(), chosen=new Set(data.chosen||[]), chosenKeys=new Set(data.events.filter(e=>chosen.has(e.id)).map(e=>e.key));$('firstDiff').disabled=mismatch.size===0;$('solution').disabled=chosen.size===0;
@@ -386,20 +467,23 @@ function render(){
  const twoD=shown.map(([key])=>/^\[(\d+)\]\[(\d+)\]$/.exec(key));
  const isGrid=filtered.length<=pageSize&&twoD.length>0&&twoD.every(m=>m&&+m[1]<100&&+m[2]<80);
  $('states').dataset.grid=String(isGrid);if(isGrid)$('states').style.setProperty('--columns',1+Math.max(...twoD.map(m=>+m[2])));
- for(const [key,e] of shown){const b=button(key+' · '+e.after+' ('+hits.get(key)+')',()=>select(e.id));b.setAttribute('aria-pressed',String(selectedEvent?.key===key));b.dataset.mismatch=String(mismatch.has(key));b.dataset.solution=String(chosenKeys.has(key));if(isGrid){const m=/^\[(\d+)\]\[(\d+)\]$/.exec(key);b.style.gridRow=+m[1]+1;b.style.gridColumn=+m[2]+1}$('states').append(b)}
- const e=events.find(e=>e.id===selected);$('selectedPath').disabled=!e?.selectionKnown;$('edges').replaceChildren();$('history').textContent='';$('detail').textContent=e?('#'+e.id+' '+e.kind+'  '+e.key+'\n'+e.before+' → '+e.after+'\n'+e.source):'状態を選択してください。';
+ for(const [key,e] of shown){const b=decorateValue(button(key+' · '+eventValue(e)+' ('+hits.get(key)+')',()=>select(e.id)),e.after,eventValue(e));b.setAttribute('aria-pressed',String(selectedEvent?.key===key));b.dataset.mismatch=String(mismatch.has(key));b.dataset.solution=String(chosenKeys.has(key));if(isGrid){const m=/^\[(\d+)\]\[(\d+)\]$/.exec(key);b.style.gridRow=+m[1]+1;b.style.gridColumn=+m[2]+1}$('states').append(b)}
+ const e=events.find(e=>e.id===selected);$('selectedPath').disabled=!e?.selectionKnown;$('edges').replaceChildren();$('history').textContent='';$('detail').textContent=e?('#'+e.id+' '+e.kind+'  '+e.key+'\n'+eventTransition(e)+'\n'+e.source):'状態を選択してください。';
  if(!e)return;
  if(e.statement)$('detail').textContent+='\n文: '+e.statement;
- if(e.hasCandidate)$('detail').textContent+='\n候補値: '+e.candidate;
+ if(e.hasCandidate)$('detail').textContent+='\n候補値: '+eventValue(e,'candidate');
+ const rawTransition=eventRaw(e);$('detail').title=rawTransition;
+ if(eventValue(e,'before')!==e.before||eventValue(e)!==e.after||(e.hasCandidate&&eventValue(e,'candidate')!==e.candidate))$('detail').textContent+='\n元の記録値: '+rawTransition;
  if(e.decision)$('detail').textContent+='\n明示採否: '+(e.decision==='accepted'?'採用':'不採用');
  if(e.kind.startsWith('dp/'))$('detail').textContent+='\n表示値の変化: '+(e.before===e.after?'なし':'あり');
- const alternatives=runs.filter(r=>r!==data).map(r=>{const other=[...r.events].reverse().find(x=>x.key===e.key);return r.name+': '+(other?other.after:'未観測')});
+ const alternatives=runs.filter(r=>r!==data).map(r=>{const other=[...r.events].reverse().find(x=>x.key===e.key);return r.name+': '+(other?eventValue(other,'after',r):'未観測')});
  $('detail').textContent+='\n他の実行の最終観測値（状態ID対応）: '+alternatives.join(' / ');
  const add=(id,label)=>{const p=document.createElement('li');p.append(button(label+' #'+id,()=>select(id)));$('edges').append(p)};
  for(const id of sourceList(e))add(id,'依存元');
- for(const read of e.reads||[]){if(read.version>0)continue;const li=document.createElement('li');li.textContent=(read.version===0?'初期値':'由来不明')+' '+read.key+' = '+read.value;$('edges').append(li)}
+ for(const read of e.reads||[]){if(read.version>0)continue;const li=document.createElement('li');li.textContent=(read.version===0?'初期値':'由来不明')+' '+read.key+' = '+displayValue(read.value,read.valueHint);li.title=read.value;$('edges').append(li)}
  for(const later of events)if(sourceList(later).includes(e.id))add(later.id,'依存先');
- $('history').textContent=events.filter(x=>x.key===e.key).map(x=>'#'+x.id+' '+x.kind+' '+x.before+' → '+x.after+(x.hasCandidate?' (候補 '+x.candidate+')':'')+(x.decision?' ['+(x.decision==='accepted'?'採用':'不採用')+']':'')).join('\n');
+ $('history').textContent=events.filter(x=>x.key===e.key).map(x=>'#'+x.id+' '+x.kind+' '+eventTransition(x)+(x.hasCandidate?' (候補 '+eventValue(x,'candidate')+')':'')+(x.decision?' ['+(x.decision==='accepted'?'採用':'不採用')+']':'')).join('\n');
+ $('history').title=events.filter(x=>x.key===e.key).map(x=>'#'+x.id+' '+eventRaw(x)).join('\n');
 }
 function reset(){data=runs[+$('run').value];$('timeline').max=data.events.length;$('timeline').value=data.events.length;selected=0;page=0;render()}
 $('firstDiff').onclick=()=>{const key=differences().values().next().value;if(key===undefined)return;$('timeline').value=data.events.length;$('filter').value='';$('axes').value='';select(finalStates(data).get(key).id)};

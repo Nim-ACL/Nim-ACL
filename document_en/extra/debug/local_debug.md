@@ -247,3 +247,27 @@ To leave event room for actual operations on large inputs, automatic DSU
 snapshots record up to 64 entries and the initial Fenwick snapshot records
 up to 1000 entries. Partial snapshots and omitted counts are explicit;
 unobserved components and cells are not reconstructed.
+
+## Infinity display
+
+The shared HTML viewer has a per-run infinity display selector. Auto mode
+uses numeric type hints from DP, graph and ordinary Segment Tree traces.
+For signed integer types the thresholds are high div 2 and its negation;
+unsigned integer types use the positive threshold only. Floating-point
+Inf, -Inf and NaN are distinct. Tooltips and selected-state details
+retain the raw recorded value.
+
+For old logs without numeric hints, integer types are never inferred from
+their values. Select a signed/unsigned integer width, floating-point,
+a custom positive symmetric threshold, or raw display per run. Integer
+and decimal threshold comparisons do not round through JavaScript Number.
+Known text and composite values are not guessed to be numeric. Missing
+observations remain distinct from infinity.
+
+Hints and display transformations do not modify the recorded strings,
+algorithm results, logical comparisons or shrinking. Values that both
+render as infinity can still disagree in their original recorded values.
+The generic stress report retains the actual input and output strings.
+
+User-defined numeric types are not inferred automatically. Explicit profile
+selection can format their scalar output.

@@ -51,9 +51,12 @@ when not declared(ATCODER_EXTRA_DEBUG_SEG_TRACE_HPP):
       defer:
         endSegOperation(previousSegOperation)
 
-    template segObserve*(tree, kind, key, before, after: untyped) =
+    template segObserve*(tree, kind, key, beforeValue, afterValue: untyped) =
       if segActive(segTraceStorage(tree)):
-        recordExecution(segLog()[], kind, key, before, after, segParent(), @[])
+        let hint = if kind == "ds/target": "text"
+                   elif kind == "ds/result" and segLog()[].events[segParent()-1].after in ["max_right","min_left"]: "text"
+                   else: traceNumberHint(typeof(tree.d[0]))
+        recordExecution(segLog()[], kind, key, beforeValue, afterValue, segParent(), @[], hint)
 
     template segWrite*(tree, index, kind, body: untyped) =
       block:
@@ -97,7 +100,7 @@ when not declared(ATCODER_EXTRA_DEBUG_SEG_TRACE_HPP):
       traceSegFile(tree, "seg.trace.json", body)
   else:
     template segOperation*(tree, name: untyped) = discard
-    template segObserve*(tree, kind, key, before, after: untyped) = discard
+    template segObserve*(tree, kind, key, beforeValue, afterValue: untyped) = discard
     template segWrite*(tree, index, kind, body: untyped) = body
     template traceSeg*(log, tree, body: untyped) =
       block: body

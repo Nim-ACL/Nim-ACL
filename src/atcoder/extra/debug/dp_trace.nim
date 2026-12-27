@@ -19,14 +19,14 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
 
     type
       DPRead* = object
-        key*, value*: string
+        key*, value*, valueHint*: string
         version*: int
       DPUpdate* = object
         id*: int
-        key*, before*, after*, operation*, source*: string
+        key*, before*, after*, operation*, source*, valueHint*: string
         previous*: int
         hasCandidate*: bool
-        candidate*, statement*, decision*: string
+        candidate*, candidateHint*, statement*, decision*: string
         selectionKnown*: bool
         selectedDependencies*: seq[int]
         reads*: seq[DPRead]
@@ -88,7 +88,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
       true
 
     proc dpRead[T](trace: DPTrace, reads: var seq[DPRead], key: string, value: T): T =
-      reads.add DPRead(key:key,value: $value,
+      reads.add DPRead(key:key,value: $value,valueHint:traceNumberHint(T),
         version: (if trace.matchesFilter(key): trace.versionOf(key) else: -1))
       value
 
@@ -112,12 +112,12 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
 
     proc dpUpdate(trace: var DPTrace, key, before, after, operation, source: string,
                   reads: sink seq[DPRead], hasCandidate = false,
-                  candidate = "", statement = "") =
+                  candidate = "", statement = "", valueHint = "", candidateHint = "") =
       let id = trace.updates.len + 1
       let previous = trace.versionOf(key)
       trace.updates.add DPUpdate(id:id,key:key,before:before,after:after,
         operation:operation,source:source,reads:reads,previous:previous,
-        hasCandidate:hasCandidate,candidate:candidate,statement:statement)
+        hasCandidate:hasCandidate,candidate:candidate,statement:statement,valueHint:valueHint,candidateHint:candidateHint)
       trace.latest[key] = id
 
     proc traceUpdate*(trace: var DPTrace, key, before, after: string,
@@ -145,7 +145,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
           if version > 0 and trace.updates[version-1].after != display:
             version = -1
         trace.checkpoints.add ExecutionCheckpoint(step:step,
-          event:trace.updates.len,key:key,value:display,
+          event:trace.updates.len,key:key,value:display,valueHint:traceNumberHint(T),
           physicalKey:physicalKey,sourceVersion:version)
       else:
         inc trace.omittedCheckpoints
@@ -175,12 +175,13 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
           if read.version > 0 and read.version notin dependencies:
             dependencies.add read.version
         let id = result.appendEvent("dp/" & update.operation, update.key,
-          update.before, update.after, dependencies=dependencies, source=update.source)
+          update.before, update.after, dependencies=dependencies, source=update.source, valueHint=update.valueHint)
         for read in update.reads:
           result.events[id-1].reads.add ExecutionRead(key:read.key,
-            value:read.value,version:read.version)
+            value:read.value,version:read.version,valueHint:read.valueHint)
         result.events[id-1].hasCandidate = update.hasCandidate
         result.events[id-1].candidate = update.candidate
+        result.events[id-1].candidateHint = update.candidateHint
         result.events[id-1].statement = update.statement
         result.events[id-1].decision = update.decision
         result.events[id-1].selectionKnown = update.selectionKnown
@@ -190,8 +191,9 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
       result.checkpoints = trace.checkpoints
       result.omittedCheckpoints = trace.omittedCheckpoints
 
-    proc observeCandidate[T](output: var string, present: var bool, value: T): T =
+    proc observeCandidate[T](output, hint: var string, present: var bool, value: T): T =
       output = $value
+      hint = traceNumberHint(T)
       present = true
       value
 
@@ -321,6 +323,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
           let marked = rhs.kind == nnkCall and rhs.len == 2 and rhs[0].eqIdent("candidateDP")
           let candidate = genSym(nskVar,"candidate")
           let hasCandidate = genSym(nskVar,"hasCandidate")
+          let candidateHint = genSym(nskVar,"candidateHint")
           let spelling = newLit(node.repr)
           let fallback = rewriteRead(rhs,arrays,trace,reads)
           var transformed = fallback
@@ -330,7 +333,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
             transformed = quote do:
               when compiles(isCandidateMarker(`marker`)):
                 when isCandidateMarker(`marker`):
-                  observeCandidate(`candidate`,`hasCandidate`,`rewritten`)
+                  observeCandidate(`candidate`,`candidateHint`,`hasCandidate`,`rewritten`)
                 else: `fallback`
               else: `fallback`
           statements.add quote do:
@@ -340,7 +343,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
           tracked.add quote do:
             let `oldValue` = $`cell`[]
             var `reads`: seq[DPRead]
-            var `candidate`: string
+            var `candidate`, `candidateHint`: string
             var `hasCandidate`: bool
           if operation != "=":
             tracked.add quote do:
@@ -358,7 +361,7 @@ when not declared(ATCODER_EXTRA_DEBUG_DP_TRACE_HPP):
                 target.add newTree(nnkAsgn,destination,expression)
           tracked.add quote do:
             dpUpdate(`trace`,`savedKey`,`oldValue`,$`cell`[],`op`,`source`,`reads`,
-              `hasCandidate`,`candidate`,`spelling`)
+              `hasCandidate`,`candidate`,`spelling`,traceNumberHint(typeof(`cell`[])),`candidateHint`)
           statements.add quote do:
             if shouldRecordUpdate(`trace`,`savedKey`):
               `tracked`
