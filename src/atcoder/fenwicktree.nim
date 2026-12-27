@@ -30,6 +30,7 @@ when not declared ATCODER_FENWICKTREE_HPP:
   proc initFenwickTree*[T](n:int):auto = FenwickTreeType(T).init(n)
 
   proc add*[FT:FenwickTree](self: var FT, p:IndexType, x:FT.T) =
+    fenwickFileOperation(self,"add")
     var p = self^^p
     assert p in 0..<self.len
     p.inc
@@ -47,6 +48,7 @@ when not declared ATCODER_FENWICKTREE_HPP:
         result += self.data[r - 1]
       r -= r and -r
   proc sum*[FT:FenwickTree](self: FT, p:RangeType):FT.T =
+    fenwickFileOperation(self,"sum")
     let (l, r) = self.halfOpenEndpoints(p)
     assert 0 <= l and l <= r and r <= self.len
     result = cast[FT.T](self.sum(r) - self.sum(l))

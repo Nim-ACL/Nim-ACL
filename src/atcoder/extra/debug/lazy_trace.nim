@@ -6,34 +6,6 @@ when not declared(ATCODER_EXTRA_DEBUG_LAZY_TRACE_HPP):
     import atcoder/lazysegtree
     import atcoder/extra/debug/execution_trace
 
-    type LazyObservation = tuple[key, value: string]
-
-    proc snapshot[ST: LazySegTree](tree: ST, maxNodes: int): seq[LazyObservation] =
-      # Observe the existing storage only. get/prod would push lazy tags.
-      for i in 1..<min(2 * tree.size, min(tree.d.len, maxNodes + 1)):
-        result.add ("node[" & $i & "]", $tree.d[i])
-      for i in 1..<min(tree.size, min(tree.lz.len, maxNodes + 1)):
-        result.add ("lazy[" & $i & "]", $tree.lz[i])
-
-    proc recordLazyOperation[ST: LazySegTree](trace: var ExecutionTrace,
-        tree: ST, operation: int, before: seq[LazyObservation], maxNodes: int,
-        source: string) =
-      if operation < 0: return
-      let after = snapshot(tree, maxNodes)
-      # A reinitialized tree may have a different shape. No inferred node
-      # correspondence beyond the existing physical index.
-      for i, observed in after:
-        var previous = "unobserved"
-        if i < before.len and before[i].key == observed.key:
-          previous = before[i].value
-        else:
-          for old in before:
-            if old.key == observed.key:
-              previous = old.value
-              break
-        discard trace.appendEvent("ds/snapshot", observed.key, previous,
-          observed.value, parent = operation, source = source)
-
     macro traceLazyOperation*(trace, tree, step, maxNodes, body: untyped): untyped =
       ## Use an identifier for tree and trace. The body is one operation
       ## statement; no return/break or escaping declarations. Observations
@@ -51,7 +23,7 @@ when not declared(ATCODER_EXTRA_DEBUG_LAZY_TRACE_HPP):
             observedStep = `step`
             observedNodes = `maxNodes`
             doAssert observedNodes >= 0 and observedNodes < int.high
-            before = snapshot(`tree`, observedNodes)
+            before = lazyTraceSnapshot(`tree`, observedNodes)
           var operation = -1
           if observing:
             operation = `trace`.appendEvent("ds/operation", "operation[" & $observedStep & "]",
@@ -92,6 +64,25 @@ when not declared(ATCODER_EXTRA_DEBUG_LAZY_TRACE_HPP):
         event: trace.events.len, value: display, physicalKey: physical,
         sourceVersion: event)
 
+    template traceLazyFile*(tree, path, body: untyped) =
+      block:
+        var fileLog = initExecutionTrace(4000)
+        let previous = enterLazyFile(fileLog,tree,64)
+        try:
+          body
+        finally:
+          leaveLazyFile(previous)
+          fileLog.saveExecution(path)
+
+    template traceLazyFile*(tree, body: untyped) =
+      traceLazyFile(tree,"lazy.trace.json",body)
+
   else:
+    template traceLazyFile*(tree,path,body:untyped) =
+      block:
+        body
+    template traceLazyFile*(tree,body:untyped) =
+      block:
+        body
     template traceLazyOperation*(trace, tree, step, maxNodes, body: untyped): untyped = body
     template checkpointOperation*(trace, step, key, value: untyped, source: untyped = "") = discard

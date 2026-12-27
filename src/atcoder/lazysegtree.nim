@@ -16,16 +16,38 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
       trace: ptr ExecutionTrace
       treeAddress: pointer
       parent, maxNodes: int
+      safeFormatting: bool
     var activeLazyTrace {.threadvar.}: LazyTraceScope
 
     proc enterLazyTrace*[ST: LazySegTree](trace: var ExecutionTrace,
-        tree: var ST, parent, maxNodes: int): LazyTraceScope =
+        tree: var ST, parent, maxNodes: int, safeFormatting = false): LazyTraceScope =
       result = activeLazyTrace
       activeLazyTrace = LazyTraceScope(trace: (if parent > 0: addr trace else: nil),
-        treeAddress: cast[pointer](addr tree), parent: parent, maxNodes: maxNodes)
+        treeAddress: cast[pointer](addr tree), parent: parent, maxNodes: maxNodes,safeFormatting:safeFormatting)
 
     proc leaveLazyTrace*(previous: LazyTraceScope) =
       activeLazyTrace = previous
+
+    proc lazySafeText[T](value:T): string =
+      when T is SomeNumber or T is bool or T is char or T is string:
+        result = $value
+      elif T is tuple:
+        result = "("
+        for key, field in fieldPairs(value):
+          if result.len > 1: result.add ", "
+          result.add key & ": " & lazySafeText(field)
+        result.add ")"
+      else:
+        result = "<opaque>"
+
+    template lazyDisplay(value,safe:untyped): string =
+      if safe: lazySafeText(value)
+      else:
+        when compiles($value): $value
+        else: "<opaque>"
+
+    template lazyTraceText(value:untyped): string =
+      lazyDisplay(value,activeLazyTrace.safeFormatting)
 
     template lazyTraceActive(tree, k: untyped): bool =
       activeLazyTrace.trace != nil and
@@ -55,7 +77,86 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
         elif lazyTraceActive(tree,k):
           inc activeLazyTrace.trace[].omitted
           activeLazyTrace.trace[].limitReached = true
+    type LazyObservation* = tuple[key, value: string]
+
+    proc lazyTraceSnapshot*[ST: LazySegTree](tree: ST, maxNodes: int, safeFormatting = false): seq[LazyObservation] =
+      # Observe the existing storage only. get/prod would push lazy tags.
+      for i in 1..<min(2 * tree.size, min(tree.d.len, maxNodes + 1)):
+        result.add ("node[" & $i & "]", lazyDisplay(tree.d[i],safeFormatting))
+      for i in 1..<min(tree.size, min(tree.lz.len, maxNodes + 1)):
+        result.add ("lazy[" & $i & "]", lazyDisplay(tree.lz[i],safeFormatting))
+
+    proc recordLazyOperation*[ST: LazySegTree](trace: var ExecutionTrace,
+        tree: ST, operation: int, before: seq[LazyObservation], maxNodes: int,
+        source: string, safeFormatting = false) =
+      if operation < 0: return
+      let after = lazyTraceSnapshot(tree, maxNodes,safeFormatting)
+      # A reinitialized tree may have a different shape. No inferred node
+      # correspondence beyond the existing physical index.
+      for i, observed in after:
+        var previous = "unobserved"
+        if i < before.len and before[i].key == observed.key:
+          previous = before[i].value
+        else:
+          for old in before:
+            if old.key == observed.key:
+              previous = old.value
+              break
+        discard trace.appendEvent("ds/snapshot", observed.key, previous,
+          observed.value, parent = operation, source = source)
+
+    type LazyFileScope* = object
+      trace: ptr ExecutionTrace
+      target: pointer
+      next: int
+      maxNodes: int
+    var lazyFileScope {.threadvar.}: LazyFileScope
+
+    proc enterLazyFile*[ST: LazySegTree](trace: var ExecutionTrace, tree: var ST,
+        maxNodes: int): LazyFileScope =
+      result = lazyFileScope
+      lazyFileScope = LazyFileScope(trace: addr trace, target: cast[pointer](addr tree),
+        maxNodes: maxNodes)
+
+    proc leaveLazyFile*(previous: LazyFileScope) =
+      lazyFileScope = previous
+
+    template lazyFileOperation(tree, name: untyped) =
+      let fileTrace = lazyFileScope.trace
+      let fileActive = fileTrace != nil and activeLazyTrace.trace == nil and
+        lazyFileScope.target == cast[pointer](addr tree)
+      var fileOperation = -1
+      var fileBefore: seq[LazyObservation]
+      var filePrevious: LazyTraceScope
+      let fileNodes = lazyFileScope.maxNodes
+      if fileActive:
+        let step = lazyFileScope.next
+        inc lazyFileScope.next
+        if fileTrace[].events.len < fileTrace[].limit:
+          fileBefore = lazyTraceSnapshot(tree,fileNodes,true)
+          fileOperation = fileTrace[].appendEvent("ds/operation","operation[" & $step & "]",
+            $tree.size & ":" & $tree.len,name)
+          if fileOperation == 1:
+            for observation in fileBefore:
+              discard fileTrace[].appendEvent("ds/snapshot",observation.key,"",
+                observation.value,parent=fileOperation)
+          filePrevious = enterLazyTrace(fileTrace[],tree,fileOperation,fileNodes,true)
+        else:
+          inc fileTrace[].omitted
+          fileTrace[].limitReached = true
+      defer:
+        if fileOperation > 0:
+          leaveLazyTrace(filePrevious)
+          recordLazyOperation(fileTrace[],tree,fileOperation,fileBefore,fileNodes,"",true)
+
+    template lazyFileResult(tree, value: untyped) =
+      if lazyFileScope.trace != nil and activeLazyTrace.trace == lazyFileScope.trace and
+          lazyTraceActive(tree,0) and lazyTraceRoom():
+        discard activeLazyTrace.trace[].appendEvent("ds/result","queryResult","",lazySafeText(value),
+          parent=activeLazyTrace.parent)
   else:
+    template lazyFileOperation(tree,name:untyped) = discard
+    template lazyFileResult(tree,value:untyped) = discard
     template lazyTraceMark(tree, k, kind, key, before, after: untyped) = discard
     template lazyTraceWrite(tree, k, kind, key, before, after, body: untyped) = body
 
@@ -82,21 +183,21 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
       u
 
   proc update[ST:LazySegTree](self:var ST, k:int) =
-    lazyTraceWrite(self,k,"ds/pull","node[" & $k & "]",$self.d[k],$self.d[k]):
+    lazyTraceWrite(self,k,"ds/pull","node[" & $k & "]",lazyTraceText(self.d[k]),lazyTraceText(self.d[k])):
       self.d[k] = ST.calc_op(self.d[2 * k], self.d[2 * k + 1])
   proc all_apply*[ST:LazySegTree](self:var ST, k:int, f:ST.F) =
-    lazyTraceWrite(self,k,"ds/mapping","node[" & $k & "]",$self.d[k] & " | action " & $f,$self.d[k]):
+    lazyTraceWrite(self,k,"ds/mapping","node[" & $k & "]",lazyTraceText(self.d[k]) & " | action " & lazyTraceText(f),lazyTraceText(self.d[k])):
       self.d[k] = ST.calc_mapping(f, self.d[k])
     if k < self.size:
-      lazyTraceWrite(self,k,"ds/composition","lazy[" & $k & "]",$self.lz[k] & " | new " & $f,$self.lz[k]):
+      lazyTraceWrite(self,k,"ds/composition","lazy[" & $k & "]",lazyTraceText(self.lz[k]) & " | new " & lazyTraceText(f),lazyTraceText(self.lz[k])):
         self.lz[k] = ST.calc_composition(f, self.lz[k])
   proc all_apply*[ST:LazySegTree](self:var ST, f:ST.F) =
     self.all_apply(1, f)
   proc push*[ST:LazySegTree](self: var ST, k:int) =
-    lazyTraceMark(self,k,"ds/push","push[" & $k & "]",$self.lz[k],"children " & $(2*k) & "," & $(2*k+1))
+    lazyTraceMark(self,k,"ds/push","push[" & $k & "]",lazyTraceText(self.lz[k]),"children " & $(2*k) & "," & $(2*k+1))
     self.all_apply(2 * k, self.lz[k])
     self.all_apply(2 * k + 1, self.lz[k])
-    lazyTraceWrite(self,k,"ds/reset","lazy[" & $k & "]",$self.lz[k],$self.lz[k]):
+    lazyTraceWrite(self,k,"ds/reset","lazy[" & $k & "]",lazyTraceText(self.lz[k]),lazyTraceText(self.lz[k])):
       self.lz[k] = ST.calc_id()
 
   proc init[ST:LazySegTree](self:var ST, v:seq[ST.S]) =
@@ -134,6 +235,7 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
     LazySegTreeType[S, F](op, e, mapping, composition, id).init(v)
 
   proc set*[ST:LazySegTree](self: var ST, p:IndexType, x:ST.S) =
+    lazyFileOperation(self,"set")
     var p = self^^p
     assert p in 0..<self.len
     lazyTraceMark(self,0,"ds/target","target", "", $p & ":" & $(p+1))
@@ -143,21 +245,27 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
     for i in 1..self.log: self.update(p shr i)
 
   proc get*[ST:LazySegTree](self: var ST, p:IndexType):ST.S =
+    lazyFileOperation(self,"get")
     var p = self^^p
     assert p in 0..<self.len
     lazyTraceMark(self,0,"ds/target","target", "", $p & ":" & $(p+1))
     p += self.size
     for i in countdown(self.log, 1): self.push(p shr i)
-    return self.d[p]
+    result = self.d[p]
+    lazyFileResult(self,result)
 
   proc `[]=`*[ST:LazySegTree](self: var ST, p:IndexType, x:ST.S) = self.set(p, x)
   proc `[]`*[ST:LazySegTree](self: var ST, p:IndexType):ST.S = self.get(p)
 
   proc prod*[ST:LazySegTree](self:var ST, p:RangeType):ST.S =
+    lazyFileOperation(self,"prod")
     var (l, r) = self.halfOpenEndpoints(p)
     assert 0 <= l and l <= r and r <= self.len
     lazyTraceMark(self,0,"ds/target","target", "", $l & ":" & $r)
-    if l == r: return ST.calc_e()
+    if l == r:
+      result = ST.calc_e()
+      lazyFileResult(self,result)
+      return
 
     l += self.size
     r += self.size
@@ -172,13 +280,15 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
       if (r and 1) != 0: r.dec;smr = ST.calc_op(self.d[r], smr)
       l = l shr 1
       r = r shr 1
-    return ST.calc_op(sml, smr)
+    result = ST.calc_op(sml, smr)
+    lazyFileResult(self,result)
 
   proc `[]`*[ST:LazySegTree](self: var ST, p:RangeType):ST.S = self.prod(p)
 
   proc all_prod*[ST:LazySegTree](self:ST):auto = self.d[1]
 
   proc apply*[ST:LazySegTree](self: var ST, p:IndexType, f:ST.F) =
+    lazyFileOperation(self,"apply")
     var p = self^^p
     assert p in 0..<self.len
     lazyTraceMark(self,0,"ds/target","target", "", $p & ":" & $(p+1))
@@ -187,6 +297,7 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
     self.d[p] = ST.calc_mapping(f, self.d[p])
     for i in 1..self.log: self.update(p shr i)
   proc apply*[ST:LazySegTree](self: var ST, p:RangeType, f:ST.F) =
+    lazyFileOperation(self,"apply")
     var (l, r) = self.halfOpenEndpoints(p)
     assert 0 <= l and l <= r and r <= self.len
     lazyTraceMark(self,0,"ds/target","target", "", $l & ":" & $r)
@@ -215,6 +326,7 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
 #    return max_right(l, [](S x) { return g(x); });
 #  }
   proc max_right*[ST:LazySegTree](self:var ST, l:IndexType, g:proc(s:ST.S):bool):int =
+    lazyFileOperation(self,"max_right")
     var l = self^^l
     assert l in 0..self.len
     assert g(ST.calc_e())
@@ -241,6 +353,7 @@ when not declared ATCODER_LAZYSEGTREE_HPP:
 #    return min_left(r, [](S x) { return g(x); });
 #  }
   proc min_left*[ST:LazySegTree](self: var ST, r:IndexType, g:proc(s:ST.S):bool):int =
+    lazyFileOperation(self,"min_left")
     var r = self^^r
     assert r in 0..self.len
     assert(g(ST.calc_e()))

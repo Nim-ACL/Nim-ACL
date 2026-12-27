@@ -212,3 +212,33 @@ are opaque; explicit logical checkpoints support numbers and strings.
 
 Prefix accumulators have distinct keys from physical cells, and actual range
 results are recorded. Unobserved updates are not reconstructed after truncation.
+
+### File scopes for data structures
+
+Import the corresponding `lazy_trace`, `dsu_trace` or `fenwick_trace`
+module and wrap existing operations with `traceLazyFile(tree):`,
+`traceDsuFile(uf):` or `traceFenwickFile(bit):`. Use `-d:naclTraceDS`
+locally. Initialization, operation numbering and saving are automatic.
+The default files are lazy.trace.json, dsu.trace.json and fenwick.trace.json,
+with 4000 events per scope. An explicit second argument selects another
+filename. Use distinct filenames for multiple targets; nested scopes of the
+same kind temporarily select the inner target. Bind a stable storage variable
+and initialize or reallocate it outside the scope.
+
+Lazy traces observe actual apply/prod/get/set and max_right/min_left calls
+using existing internal hooks, with up to 64 physical nodes. The automatic
+formatter displays standard numeric/string-like types and tuple fields,
+and leaves other types opaque instead of invoking custom formatting.
+The detailed traceLazyOperation API retains its pure-formatting contract.
+all_prod and direct storage mutations are outside automatic tracing.
+
+Union Find observes merge/leader/same/size/groups, coalesces internal leader
+calls, and compares canonical component labels without path compression.
+Fenwick identifies the selected backing storage and observes add/sum.
+Empty backing storage cannot be uniquely identified, so its automatic
+operations are omitted. Original array values are never inferred.
+
+Both enabled and disabled variants use the same lexical block.
+Use explicit labels to escape an outer loop. Return and exception unwinding
+restore the scope and save in finally; debug I/O can fail. Disabled builds
+erase observation, file creation and evaluation of the trace target.

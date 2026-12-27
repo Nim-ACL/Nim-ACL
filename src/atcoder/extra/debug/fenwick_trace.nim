@@ -48,6 +48,43 @@ when not declared(ATCODER_EXTRA_DEBUG_FENWICK_TRACE_HPP):
       for i in 0..<tree.len:
         recordExecution(trace,"fenwick/snapshot","cell[" & $(i+1) & "]","",fenwickText(tree.data[i]),0,@[])
 
+    type FenwickFileScope = object
+      trace: ptr ExecutionTrace
+      storage: pointer
+      next: int
+    var fenwickFileScope {.threadvar.}: FenwickFileScope
+
+    template fenwickStorage(tree: untyped): pointer =
+      (if tree.data.len > 0: cast[pointer](unsafeAddr tree.data[0]) else: nil)
+
+    template fenwickFileOperation*(tree,name:untyped) =
+      let fileTrace = fenwickFileScope.trace
+      let fileActive = fileTrace != nil and activeFenwickTrace == nil and
+        fenwickFileScope.storage != nil and fenwickFileScope.storage == fenwickStorage(tree)
+      if fileActive:
+        activeFenwickTrace = fileTrace
+        let step = fenwickFileScope.next
+        inc fenwickFileScope.next
+        fenwickObserve("fenwick/operation","operation[" & $step & "]","",name)
+      defer:
+        if fileActive: activeFenwickTrace = nil
+
+    template traceFenwickFile*(tree,path,body:untyped) =
+      block:
+        var fileLog = initExecutionTrace(4000)
+        let previous = fenwickFileScope
+        let selectedTree = addr tree
+        fenwickFileScope = FenwickFileScope(trace: addr fileLog,storage:fenwickStorage(selectedTree[]))
+        observeFenwick(fileLog,selectedTree[])
+        try:
+          body
+        finally:
+          fenwickFileScope = previous
+          fileLog.saveExecution(path)
+
+    template traceFenwickFile*(tree,body:untyped) =
+      traceFenwickFile(tree,"fenwick.trace.json",body)
+
     proc checkpointFenwick*[T](trace:var ExecutionTrace, step:int, key:string, value:T) =
       when T isnot SomeNumber and T isnot string:
         inc trace.omittedCheckpoints
@@ -60,6 +97,13 @@ when not declared(ATCODER_EXTRA_DEBUG_FENWICK_TRACE_HPP):
           trace.checkpoints.add ExecutionCheckpoint(step:step,event:trace.events.len,key:key,
             value:text,physicalKey:key,sourceVersion:id)
   else:
+    template fenwickFileOperation*(tree,name:untyped) = discard
+    template traceFenwickFile*(tree,path,body:untyped) =
+      block:
+        body
+    template traceFenwickFile*(tree,body:untyped) =
+      block:
+        body
     template fenwickRangeResult*(l,r,value:untyped) = discard
     template fenwickRead*(index,cell:untyped) = discard
     template fenwickObserve*(kind,key,before,after:untyped) = discard

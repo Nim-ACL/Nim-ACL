@@ -183,3 +183,45 @@ BFSの距離は `graphDistance(d[v], true)` で到達不能値を正規化しま
 
 prefix累積値は内部セルと異なるキーで表示し、区間和の実際の結果も記録します。
 トレース上限に達した場合、未観測の更新は復元しません。
+
+### データ構造をまとめて記録する簡略API
+
+既存の1操作単位APIに加えて `traceLazyFile(tree):`、
+`traceDsuFile(uf):`、`traceFenwickFile(bit):` を利用できます。
+それぞれ `lazy_trace`、`dsu_trace`、`fenwick_trace` をimportし、
+ローカルで `-d:naclTraceDS` を指定します（共通ランナーの ,d は自動判定）。
+初期化・操作番号・保存を自動化し、既存の操作をそのまま実行します。
+
+```nim
+import atcoder/fenwicktree
+import atcoder/extra/debug/fenwick_trace
+var bit = initFenwickTree[int](4)
+traceFenwickFile(bit):
+  bit.add(0, 3)
+  echo bit.sum(0..<4)
+```
+
+ログは `lazy.trace.json`、`dsu.trace.json`、`fenwick.trace.json` に
+保存し、既定上限は4000イベントです。別ファイルへ保存する場合は
+`traceFenwickFile(bit, "another.json"):` のように第二引数を指定できます。
+同じ方式の複数対象は別のブロックと異なるファイル名を使います。
+ネストされた同方式は内側の対象を優先します。対象は実体のある安定した変数に
+してください。初期化・再確保はブロックの前で行ってください。
+
+Lazy Segment Treeはapply/prod/get/set、max_right/min_leftの実際の
+呼出しを入口で記録し、既存の内部演算フックを再利用します。
+内部スナップショットは64ノードまでです。自動表示では標準数値・文字列等と
+tupleを直接表示し、他の型はopaque（利用者の文字列化を呼ばない）にします。
+詳細版の `traceLazyOperation` は従来どおり純粋な表示関数を前提とします。
+all_prodや直接の内部配列変更は自動追跡対象外です。
+
+Union Findはmerge/leader/same/size/groupsを記録し、内部のleader呼出しは
+親操作にまとめます。集合の最小番号による論理チェックポイントも利用し、
+観測目的の経路圧縮はしません。Fenwick Treeは選択した実体の格納配列を識別し、
+add/sumを記録します。空の格納配列は同一性を区別できないため簡略版での
+操作追跡は省略されます。元配列の値は推定せず、詳細版の明示観測を使えます。
+
+有効・無効とも本体を同じ字句ブロックに置きます。ブロック内の通常のループ・
+条件分岐、returnは実行されます。外側のループから脱出する場合はラベルを
+明示してください。ログの保存はfinallyで行うためデバッグI/Oのエラーはあり得ます。
+無効時にはログ・観測・対象式の評価を生成しません。
