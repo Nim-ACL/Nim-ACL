@@ -1,0 +1,61 @@
+when not declared(ATCODER_EXTRA_DEBUG_FLOW_TRACE_HPP):
+  const ATCODER_EXTRA_DEBUG_FLOW_TRACE_HPP* = 1
+  when defined(naclTraceGraph) or defined(naclTraceAll):
+    import atcoder/extra/debug/execution_trace
+    export execution_trace
+    type FlowTraceScope = object
+      trace: ptr ExecutionTrace
+      target: pointer
+      active: bool
+    var currentFlowTrace {.threadvar.}: FlowTraceScope
+    template flowText*(value:untyped):string =
+      when value is SomeNumber or value is seq[bool]:
+        $value
+      else:
+        "<opaque>"
+    proc flowRecording*():bool = currentFlowTrace.active
+    template flowObserve*(kind,key,before,after:untyped) =
+      if flowRecording():
+        recordExecution(currentFlowTrace.trace[],kind,key,before,after,0,@[])
+    proc beginFlow(target:pointer,s,t:int):bool =
+      result=currentFlowTrace.trace!=nil and currentFlowTrace.target==target
+      if result:
+        currentFlowTrace.active=true
+        flowObserve("flow/start","source/sink","",$s & ":" & $t)
+    proc endFlow() =
+      currentFlowTrace.active=false
+    template flowOperation*(g,s,t:untyped) =
+      let flowActive=beginFlow(cast[pointer](addr g),s,t)
+      defer:
+        if flowActive: endFlow()
+    template traceFlow*(log,g,body:untyped) =
+      block:
+        let previous=currentFlowTrace
+        currentFlowTrace=FlowTraceScope(trace:addr log,target:cast[pointer](addr g))
+        try:
+          body
+        finally:
+          currentFlowTrace=previous
+    template traceFlowFile*(g,path,body:untyped) =
+      block:
+        var fileLog=initExecutionTrace(4000)
+        try:
+          traceFlow(fileLog,g):
+            body
+        finally:
+          fileLog.saveExecution(path)
+    template traceFlowFile*(g,body:untyped) =
+      traceFlowFile(g,"flow.trace.json",body)
+    template traceFlowCut*(cut:untyped) =
+      if currentFlowTrace.trace!=nil:
+        recordExecution(currentFlowTrace.trace[],"flow/cut","cut","",flowText(cut),0,@[])
+  else:
+    template flowOperation*(g,s,t:untyped) = discard
+    template flowObserve*(kind,key,before,after:untyped) = discard
+    template traceFlow*(log,g,body:untyped) =
+      block: body
+    template traceFlowFile*(g,path,body:untyped) =
+      block: body
+    template traceFlowFile*(g,body:untyped) =
+      block: body
+    template traceFlowCut*(cut:untyped) = discard

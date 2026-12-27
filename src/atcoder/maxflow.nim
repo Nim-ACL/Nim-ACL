@@ -1,6 +1,7 @@
 when not declared ATCODER_MAXFLOW_HPP:
   const ATCODER_MAXFLOW_HPP* = 1
   
+  import atcoder/extra/debug/flow_trace
   import atcoder/internal_queue
   import std/algorithm
   import atcoder/extra/numeric/int128
@@ -61,6 +62,16 @@ when not declared ATCODER_MAXFLOW_HPP:
     assert t in 0..<self.len
     assert s != t
   
+    flowOperation(self,s,t)
+    when defined(naclTraceGraph) or defined(naclTraceAll):
+      if flowRecording():
+        for i in 0..<min(self.pos.len,250):
+          let (u,j)=self.pos[i]
+          let e=self.g[u][j]
+          flowObserve("graph/edge","edge[" & $u & "][" & $e.dst & "]","","#" & $i)
+          flowObserve("flow/edge","edge[" & $i & "]",$u & ":" & $j & " -> " & $e.dst & ":" & $e.rev,
+            "forward=" & flowText(e.cap) & " reverse=" & flowText(self.g[e.dst][e.rev].cap))
+        if self.pos.len>250: flowObserve("flow/partial","edges","",$self.pos.len)
     var level, iter = newSeq[int](self.len)
     var que = init_simple_queue[int]()
 #    internal::simple_queue<int> que;
@@ -68,6 +79,7 @@ when not declared ATCODER_MAXFLOW_HPP:
     proc bfs(self: MFGraph[Cap]) =
       level.fill(-1)
       level[s] = 0
+      flowObserve("flow/level","level[" & $s & "]","","0")
       que.clear()
       que.push(s)
       while not que.empty():
@@ -78,6 +90,7 @@ when not declared ATCODER_MAXFLOW_HPP:
           if e.cap == default(Cap) or nextLevel >= 0: continue
           let currentLevel: int = level[v]
           level[e.dst] = currentLevel + 1
+          flowObserve("flow/level","level[" & $e.dst & "]",$v,$level[e.dst])
           if e.dst == t: return
           que.push(e.dst)
     proc dfs(self: var MFGraph[Cap], v:int, up:Cap):Cap =
@@ -97,8 +110,15 @@ when not declared ATCODER_MAXFLOW_HPP:
         if d <= default(Cap):
           i[].inc
           continue
+        when defined(naclTraceGraph) or defined(naclTraceAll):
+          if flowRecording():
+            flowObserve("flow/residual","res[" & $v & "][" & $i[] & "]","",flowText(self.g[v][i[]].cap))
+            flowObserve("flow/residual","res[" & $e[].dst & "][" & $e[].rev & "]","",flowText(self.g[e[].dst][e[].rev].cap))
         self.g[v][i[]].cap += d
         self.g[e[].dst][e[].rev].cap -= d
+        flowObserve("flow/residual","res[" & $v & "][" & $i[] & "]","",flowText(self.g[v][i[]].cap))
+        flowObserve("flow/residual","res[" & $e[].dst & "][" & $e[].rev & "]","",flowText(self.g[e[].dst][e[].rev].cap))
+        flowObserve("flow/push","arc[" & $e[].dst & "][" & $v & "]","",flowText(d))
         result += d
         if result == up: return
         i[].inc
@@ -106,6 +126,7 @@ when not declared ATCODER_MAXFLOW_HPP:
 
     var flow = default(Cap)
     while flow < flow_limit:
+      flowObserve("flow/phase","level graph","","reset")
       self.bfs()
       let sinkLevel: int = level[t]
       if sinkLevel == -1: break
@@ -113,6 +134,8 @@ when not declared ATCODER_MAXFLOW_HPP:
       let f = self.dfs(t, flow_limit - flow)
       if f == default(Cap): break
       flow += f
+      flowObserve("flow/total","flow",flowText(f),flowText(flow))
+    flowObserve("flow/result","flow","",flowText(flow))
     return flow
 
   proc flow*[Cap](self: var MFGraph[Cap], s,t:int):auto = self.flow(s, t, Cap.high)
