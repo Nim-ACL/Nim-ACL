@@ -90,7 +90,7 @@ function renderCheckpoints(){
 const dsDifferenceCache=new Map();
 function firstDsDifference(run){
  if(dsDifferenceCache.has(run))return dsDifferenceCache.get(run);
- const kinds=new Set(['ds/mapping','ds/composition','ds/pull','ds/push','ds/reset']);
+ const kinds=new Set(['ds/mapping','ds/composition','ds/pull','ds/push','ds/reset','ds/write','ds/read','ds/operand','ds/accumulator','ds/predicate']);
  const operations=run.events.filter(e=>e.kind==='ds/operation');
  const groups=r=>{const map=new Map();for(const e of r.events)if(kinds.has(e.kind)){
    if(!map.has(e.parent))map.set(e.parent,[]);map.get(e.parent).push(e);
@@ -125,7 +125,9 @@ function jumpDs(run,event){
 }
 function renderTree(latest){
  const view=$('treeView'), levels=$('treeLevels');levels.replaceChildren();
- const nodes=[...latest].filter(([key,event])=>event.kind.startsWith('ds/')&&/^node\[\d+\]$/.test(key));
+ const stateKinds=new Set(['ds/snapshot','ds/read','ds/write','ds/pull','ds/mapping']);
+ const nodes=[...new Map(visible().filter(e=>stateKinds.has(e.kind)&&/^node\[\d+\]$/.test(e.key)).map(e=>[e.key,e]))];
+
  view.hidden=nodes.length===0;
  if(view.hidden)return;
  const difference=firstDsDifference(data), links=$('dsDifferenceLinks');
@@ -158,7 +160,18 @@ function renderTree(latest){
   }
   if(row.childNodes.length)levels.append(row);
  }
- if(nodes.length>31){const note=document.createElement('p');note.textContent='先頭31ノードのみ表示。残りは状態フィルタを使用してください。';levels.append(note);}
+ if(op){
+  const observed=visible().filter(e=>e.parent===op.id&&['ds/read','ds/operand','ds/accumulator','ds/predicate','ds/write','ds/pull','ds/result'].includes(e.kind));
+  const row=document.createElement('div');row.style.flexWrap='wrap';
+  for(const e of observed.slice(-100)){
+   const label=e.kind==='ds/operand'?'op('+e.before+', '+e.after+')':e.before+' → '+e.after;
+   row.append(button('#'+e.id+' '+e.kind+' '+e.key+' '+label,()=>select(e.id)));
+  }
+  if(observed.length>100)row.append(' … 末尾100件');
+  if(observed.length)levels.append(row);
+ }
+ if(visible().some(e=>e.kind==='ds/partial-snapshot')){const note=document.createElement('p');note.textContent='初期ノードの観測は一部のみ。観測されていない値は補完しない。';levels.append(note);}
+ if(nodes.some(([key])=>Number(key.slice(5,-1))>31)){const note=document.createElement('p');note.textContent='先頭31ノードのみ表示。残りは状態フィルタを使用してください。';levels.append(note);}
 }
 function renderGraph(events){
  const view=$('graphView'), svg=$('graphSvg'), history=$('graphHistory');
@@ -353,7 +366,7 @@ function renderAlgorithm(events){
 }
 function render(){
  renderCheckpoints();
- const events=visible();renderGraph(events);renderAlgorithm(events);renderFenwick(events);renderDsu(events); const latest=new Map(), hits=new Map();for(const e of events){latest.set(e.key,e);hits.set(e.key,(hits.get(e.key)||0)+1)}
+ const events=visible();renderGraph(events);renderAlgorithm(events);renderFenwick(events);renderDsu(events); const latest=new Map(), hits=new Map();for(const e of events){const key=['ds/operand','ds/predicate'].includes(e.kind)?e.kind+' '+e.key:e.key;latest.set(key,e);hits.set(key,(hits.get(key)||0)+1)}
  renderTree(latest);
  const mismatch=differences(), chosen=new Set(data.chosen||[]), chosenKeys=new Set(data.events.filter(e=>chosen.has(e.id)).map(e=>e.key));$('firstDiff').disabled=mismatch.size===0;$('solution').disabled=chosen.size===0;
  $('comparison').textContent=runs.length<2?'単独実行':`${data.events.some(e=>e.kind.startsWith("flow/"))?"最適値":data.events.some(e=>e.kind.startsWith("tree/"))?"論理チェックポイント":data.events.some(e=>e.kind.startsWith("graph/"))?"最終距離":"物理キーの最終観測値"}の不一致 ${mismatch.size} 状態（論理比較は上のチェックポイント）`;
