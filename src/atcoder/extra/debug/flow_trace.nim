@@ -56,7 +56,6 @@ when not declared(ATCODER_EXTRA_DEBUG_FLOW_TRACE_HPP):
         recordExecution(flowTraceLog()[],"flow/cut","cut","",flowText(cut),0,@[])
   else:
     template flowOperation*(g,s,t:untyped) = discard
-    proc flowTraceLog():ptr ExecutionTrace = currentFlowTrace.trace
     template flowObserve*(kind,key,before,after:untyped) = discard
     template traceFlow*(log,g,body:untyped) =
       block: body
