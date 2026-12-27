@@ -163,10 +163,12 @@ function renderGraph(events){
  view.hidden=!data.events.some(e=>e.kind.startsWith('graph/'));
  if(view.hidden)return;
  const idx=key=>[...key.matchAll(/\[(\d+)\]/g)].map(m=>Number(m[1]));
- const metadata=data.events.filter(e=>e.kind==='graph/edge');
+ const lastFlowStart=events.filter(e=>e.kind==='flow/start').at(-1)?.id;
+ const topology=lastFlowStart?events.filter(e=>e.id>=lastFlowStart):data.events;
+ const metadata=topology.filter(e=>e.kind==='graph/edge');
  const vertices=new Set(), edgeList=[], edgeKeys=new Set();
  const edgeKey=(u,v,w)=>JSON.stringify([u,v,w]);
- for(const e of data.events){
+ for(const e of topology){
   if(e.kind==='graph/vertex')vertices.add(idx(e.key)[0]);
   if(e.kind==='graph/edge'){const [u,v]=idx(e.key);vertices.add(u);vertices.add(v);edgeList.push({u,v,w:e.after,id:e.id});edgeKeys.add(edgeKey(u,v,e.after));}
   if(e.kind==='graph/start'||e.kind==='graph/pop'||e.kind==='graph/final')vertices.add(idx(e.key)[0]);
@@ -177,7 +179,12 @@ function renderGraph(events){
  const distances=new Map(), settled=new Set(), sources=new Set(), targets=new Set(), parents=new Map(), queue=[], path=[];
  let current=null, activeEdge=null, hldRange=null;
  const residual=new Map(), flowEdges=new Map(), hldIndex=new Map();
+ let chosenArcs=new Set(), activeResidual=null;
  for(const e of events){
+  if(e.kind==='flow/start'){flowEdges.clear();residual.clear();chosenArcs.clear();activeResidual=null;}
+  if(e.kind==='flow/phase'){chosenArcs.clear();activeResidual=null;}
+  if(e.kind==='flow/path')chosenArcs=new Set(e.after.split(' '));
+  if(e.kind==='flow/push'&&e.key.startsWith('res['))activeResidual=e.key;
   if(e.kind==='flow/edge')flowEdges.set(e.key,e);
   if(e.kind==='flow/residual')residual.set(e.key,e.after);
   if(e.kind==='tree/order')hldIndex.set(Number(e.after),idx(e.key)[0]);
@@ -191,7 +198,7 @@ function renderGraph(events){
   if(e.kind==='flow/start'){const [s,t]=e.after.split(':').map(Number);sources.clear();targets.clear();sources.add(s);targets.add(t);distances.clear();}
   if(e.kind==='flow/phase')distances.clear();
   if(e.kind==='flow/level'||e.kind==='flow/settle'){distances.set(v,e.after);current=v;}
-  if(e.kind==='flow/push'){const [u,v]=idx(e.key);activeEdge={u,v};}
+  if(e.kind==='flow/push'&&!e.key.startsWith('res[')){const [u,v]=idx(e.key);activeEdge={u,v};}
   if(e.kind==='graph/target')targets.add(v);
   if(e.kind==='graph/path')path.push(e.after);
   if(e.kind==='graph/pop'){current=v;activeEdge=null;const i=queue.findIndex(x=>x.v===v&&x.w===e.after);if(i>=0)queue.splice(i,1);}
@@ -222,18 +229,23 @@ function renderGraph(events){
   const curve=slot*18+((edge.u<edge.v)?10:-10);
   const mx=(x+a)/2-(b-y)/d*curve, my=(y+b)/2+(a-x)/d*curve;
   const shape=edge.u===edge.v?'M'+(x-12)+' '+(y-12)+' C'+(x-45)+' '+(y-55-slot*10)+' '+(x+45)+' '+(y-55-slot*10)+' '+(x+12)+' '+(y-12):'M'+(x+(a-x)*19/d)+' '+(y+(b-y)*19/d)+' Q'+mx+' '+my+' '+(a-(a-x)*20/d)+' '+(b-(b-y)*20/d);
-  const active=activeEdge&&edge.u===activeEdge.u&&edge.v===activeEdge.v&&(activeEdge.w===undefined||edge.w===activeEdge.w);
+  let active=activeEdge&&edge.u===activeEdge.u&&edge.v===activeEdge.v&&(activeEdge.w===undefined||edge.w===activeEdge.w);
   const meta=flowEdges.get('edge['+edge.w.replace(/^#/,'')+']');
-  let edgeLabel=edge.w;
+  let edgeLabel=edge.w, ids=[], reverseActive=false;
   if(meta&&/^#\d+$/.test(edge.w)){
    const match=meta.before.match(/^(\d+):(\d+) -> (\d+):(\d+)$/);
-   const ids=match?['res['+match[1]+']['+match[2]+']','res['+match[3]+']['+match[4]+']']:meta.before.split(':').map(i=>'res['+i+']');
+   ids=match?['res['+match[1]+']['+match[2]+']','res['+match[3]+']['+match[4]+']']:meta.before.split(':').map(i=>'res['+i+']');
    const values=meta.after.match(/^forward=(.*?) reverse=(.*?)(?: cost=(.*))?$/);
+   if(ids.length===2){active=active||chosenArcs.has(ids[0])||activeResidual===ids[0];reverseActive=chosenArcs.has(ids[1])||activeResidual===ids[1];}
    if(values&&ids.length===2)edgeLabel=edge.w+' f='+ (residual.get(ids[0])??values[1])+' r='+ (residual.get(ids[1])??values[2])+(values[3]===undefined?'':' c='+values[3]);
   }
   const line=make('path',{d:shape,fill:'none',stroke:active?'#c55122':edge.w==='heavy'?'#2459ae':parents.get(edge.v)===edge.u?'#27836d':'#8da4ad','stroke-width':active?4:2,'marker-end':'url(#graphArrow)',tabindex:0,role:'button'});
-  const click=()=>showHistory(events.filter(e=>e.id===edge.id||(e.kind==='graph/skip'&&idx(e.key).join(',')===edge.u+','+edge.v)||(e.reads||[]).some(r=>idx(r.key).join(',')===edge.u+','+edge.v&&r.value===edge.w)));
+  const click=()=>showHistory(events.filter(e=>e.id===edge.id||ids.includes(e.key)||(e.kind==='flow/path'&&e.after.split(' ').some(id=>ids.includes(id)))||(e.kind==='graph/skip'&&idx(e.key).join(',')===edge.u+','+edge.v)||(e.reads||[]).some(r=>idx(r.key).join(',')===edge.u+','+edge.v&&r.value===edge.w)));
   line.onclick=click;line.onkeydown=e=>{if(e.key==='Enter')click();};svg.append(line);
+  if(ids.length===2){
+   const reverse=make('path',{d:shape,fill:'none',stroke:reverseActive?'#bd3f32':'#8da4ad','stroke-width':reverseActive?4:1,'stroke-dasharray':'5 4','marker-start':'url(#graphArrow)',tabindex:0,role:'button','aria-label':ids[1]+' reverse'});
+   reverse.onclick=click;reverse.onkeydown=e=>{if(e.key==='Enter')click();};svg.append(reverse);
+  }
   const label=make('text',{x:edge.u===edge.v?x:mx,y:edge.u===edge.v?y-40-slot*10:my-5,'text-anchor':'middle','font-size':12,fill:'#28414a'},edgeLabel);label.onclick=click;svg.append(label);
  }
  for(const [v,[x,y]] of positions){
@@ -245,9 +257,9 @@ function renderGraph(events){
  }
  $('graphNote').textContent='緑: 処理済み・観測親辺 / 橙: 現在の処理 / 赤枠: 終点。頂点・辺を選択すると未省略の履歴を表示。'+(data.omitted?' 記録省略あり。':'')+(all.length>60||edgeList.length>200?' 描画は指定範囲の60頂点・200辺まで。':'')+(!metadata.length||data.events.some(e=>e.kind==='graph/partial')?' 辺は観測分のみ。':'');
  if(treeNodes.length)$('graphNote').textContent='青: heavy edge / 黄: 最後に観測されたHLD区間。部分描画・記録上限に注意。';
- if(flowEdges.size)$('graphNote').textContent='f: 順方向残余容量 / r: 逆方向残余容量 / c: 単位費用。元辺IDで多重辺を区別。未観測の値は補完しない。';
+ if(flowEdges.size)$('graphNote').textContent='実線: 順辺 / 破線: 逆辺（赤は選択された逆辺）。f・r: 残余容量 / c: 単位費用。元辺IDで多重辺を区別。';
  $('graphQueue').textContent='未取り出しの観測キュー要素（ヒープ内部順序は未観測）: '+queue.map(x=>x.v+' @ '+x.w).join(', ');
- $('graphPath').textContent='明示経路: '+(path.join(' → ')||'未記録');
+ $('graphPath').textContent='明示経路: '+(chosenArcs.size?[...chosenArcs].join(' → '):path.join(' → ')||'未記録');
 }
 $('graphStart').onchange=()=>render();
 function renderFenwick(events){
@@ -298,7 +310,20 @@ function renderAlgorithm(events){
  view.hidden=!tree&&!flow;details.replaceChildren();if(view.hidden)return;
  $('algorithmTitle').textContent=tree?'木・HLDの観測状態':'フローの観測状態';
  $('algorithmNote').textContent=(tree?'添字順と、実際に呼び出された半開区間。':'元辺と残余辺の対応、レベル・ポテンシャル・累積値。')+(data.omitted||events.some(e=>e.kind.endsWith('/partial'))?' 一部未観測。':'');
- const groups=tree?[['頂点','tree/node'],['HLD/DFS配列','tree/order'],['Euler walk','tree/euler'],['区間・ジャンプ','tree/segment','tree/jump','tree/swap','tree/result']]:[['元辺','flow/edge'],['残余容量','flow/residual'],['レベル・距離・ポテンシャル','flow/level','flow/settle','flow/potential'],['残余更新・総量','flow/push','flow/total','flow/slope','flow/result','flow/cut']];
+ const groups=tree?[['頂点','tree/node'],['HLD/DFS配列','tree/order'],['Euler walk','tree/euler'],['区間・ジャンプ','tree/query','tree/segment','tree/jump','tree/swap'],['演算の実順序','tree/combine','tree/accumulator','tree/result']]:[['元辺','flow/edge','flow/arc'],['残余容量','flow/residual'],['レベル・距離・ポテンシャル','flow/level','flow/settle','flow/potential'],['増加路と探索','flow/path','flow/examine','flow/reject','flow/reduced','flow/relax'],['残余更新・総量','flow/push','flow/total','flow/marginal','flow/slope','flow/result','flow/cut']];
+ if(flow){
+  const start=events.filter(e=>e.kind==='flow/start').at(-1)?.id??0;
+  const points=events.filter(e=>e.id>=start&&e.kind==='flow/slope').map(e=>({e,xy:e.after.split(':').map(Number)}));
+  if(points.length&&points.every(p=>p.xy.length===2&&p.xy.every(Number.isFinite))){
+   const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
+   svg.setAttribute('viewBox','0 0 480 200');svg.setAttribute('width','100%');svg.setAttribute('aria-label','flow and cost');
+   const maxX=Math.max(1,...points.map(p=>p.xy[0])),maxY=Math.max(1,...points.map(p=>p.xy[1]));
+   const xy=p=>[30+420*p.xy[0]/maxX,170-140*p.xy[1]/maxY];
+   const line=document.createElementNS(ns,'polyline');line.setAttribute('points',['30,170',...points.map(p=>xy(p).join(','))].join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#2459ae');line.setAttribute('stroke-width','2');svg.append(line);
+   for(const p of points){const [x,y]=xy(p),dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',4);dot.onclick=()=>select(p.e.id);svg.append(dot);}
+   const caption=document.createElement('p');caption.textContent='横: 累積流量 / 縦: 費用（描画座標は近似、正確な観測値はイベント）';details.append(caption,svg);
+  }
+ }
  for(const [title,...kinds] of groups){
   const h=document.createElement('h4');h.textContent=title;details.append(h);
   let list=events.filter(e=>kinds.includes(e.kind));

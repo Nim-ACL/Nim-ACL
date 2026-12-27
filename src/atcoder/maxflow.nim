@@ -69,6 +69,8 @@ when not declared ATCODER_MAXFLOW_HPP:
           let (u,j)=self.pos[i]
           let e=self.g[u][j]
           flowObserve("graph/edge","edge[" & $u & "][" & $e.dst & "]","","#" & $i)
+          flowObserve("flow/arc","res[" & $u & "][" & $j & "]",$u & ":" & $e.dst,"forward")
+          flowObserve("flow/arc","res[" & $e.dst & "][" & $e.rev & "]",$e.dst & ":" & $u,"reverse")
           flowObserve("flow/edge","edge[" & $i & "]",$u & ":" & $j & " -> " & $e.dst & ":" & $e.rev,
             "forward=" & flowText(e.cap) & " reverse=" & flowText(self.g[e.dst][e.rev].cap))
         if self.pos.len>250: flowObserve("flow/partial","edges","",$self.pos.len)
