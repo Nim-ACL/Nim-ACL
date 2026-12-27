@@ -39,5 +39,5 @@ for k in 0..<300:
     discard tour.subtreeRange(0)
     traceTreeDiameter(diameter)
     when defined(naclTraceGraph):
-      if k==0: log.saveExecution("euler.trace.json")
+      doAssert log.events.len>0
 echo "300 tree diameter + subtree oracle PASS"
