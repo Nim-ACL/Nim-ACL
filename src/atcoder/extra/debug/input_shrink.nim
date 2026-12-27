@@ -60,4 +60,3 @@ when not declared(ATCODER_EXTRA_DEBUG_INPUT_SHRINK_HPP):
       if not changed: break
     result.budgetExhausted = result.attempts >= maxAttempts
     result.elapsedNs = (getMonoTime() - started).inNanoseconds
-
