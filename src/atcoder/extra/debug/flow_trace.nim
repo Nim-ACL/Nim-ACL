@@ -18,16 +18,16 @@ when not declared(ATCODER_EXTRA_DEBUG_FLOW_TRACE_HPP):
       if flowRecording():
         recordExecution(currentFlowTrace.trace[],kind,key,before,after,0,@[])
     proc beginFlow(target:pointer,s,t:int):bool =
-      result=currentFlowTrace.trace!=nil and currentFlowTrace.target==target
-      if result:
-        currentFlowTrace.active=true
+      result=currentFlowTrace.active
+      currentFlowTrace.active=currentFlowTrace.trace!=nil and currentFlowTrace.target==target
+      if currentFlowTrace.active:
         flowObserve("flow/start","source/sink","",$s & ":" & $t)
-    proc endFlow() =
-      currentFlowTrace.active=false
+    proc endFlow(previous:bool) =
+      currentFlowTrace.active=previous
     template flowOperation*(g,s,t:untyped) =
-      let flowActive=beginFlow(cast[pointer](addr g),s,t)
+      let previousFlowActive=beginFlow(cast[pointer](addr g),s,t)
       defer:
-        if flowActive: endFlow()
+        endFlow(previousFlowActive)
     template traceFlow*(log,g,body:untyped) =
       block:
         let previous=currentFlowTrace

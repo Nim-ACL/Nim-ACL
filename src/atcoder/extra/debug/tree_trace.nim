@@ -30,6 +30,15 @@ when not declared(ATCODER_EXTRA_DEBUG_TREE_TRACE_HPP):
           body
         finally:
           leaveTreeTrace(previous)
+    template traceTreeCheckpoint*(logicalStep,logicalKey,observed:untyped) =
+      if currentTreeTrace.trace!=nil:
+        let keyText=logicalKey
+        let valueText = $observed
+        let event=currentTreeTrace.trace[].appendEvent("tree/checkpoint",keyText,"",valueText)
+        if event>0:
+          currentTreeTrace.trace[].checkpoints.add ExecutionCheckpoint(step:logicalStep,key:keyText,value:valueText,event:event)
+        else:
+          inc currentTreeTrace.trace[].omittedCheckpoints
     template traceTreeFile*(tree,path,body:untyped) =
       block:
         var fileLog=initExecutionTrace(4000)
@@ -42,6 +51,7 @@ when not declared(ATCODER_EXTRA_DEBUG_TREE_TRACE_HPP):
       traceTreeFile(tree,"tree.trace.json",body)
   else:
     template treeObserve*(tree,kind,key,before,after:untyped) = discard
+    template traceTreeCheckpoint*(logicalStep,logicalKey,observed:untyped) = discard
     template traceTree*(log,tree,body:untyped) =
       block:
         body
