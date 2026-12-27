@@ -1,6 +1,7 @@
 when not declared ATCODER_MINCOSTFLOW_HPP:
   const ATCODER_MINCOSTFLOW_HPP* = 1
 
+  import atcoder/extra/debug/flow_trace
   import std/heapqueue, std/algorithm
   import atcoder/internal_csr, atcoder/internal_queue, atcoder/internal_heap
 
@@ -81,6 +82,7 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
           heap_r.dec
         if vis[v]: continue
         vis[v] = true
+        flowObserve("flow/settle","vertex[" & $v & "]","",flowText(dual_dist[v].dist))
         if v == t: break
         ## dist[v] = shortest(s, v) + dual[s] - dual[v]
         ## dist[v] >= 0 (all reduced cost are positive)
@@ -92,10 +94,12 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
           ## |-dual[e.to] + dual[v]| <= (n-1)C
           ## cost <= C - -(n-1)C + 0 = nC
           let cost = e.cost + (dual_v - dual_dist[e.dst].dual)
+          flowObserve("flow/reduced","res[" & $i & "]",flowText(e.cost),flowText(cost))
           let slack = dual_dist[e.dst].dist - dist_v
           # Cost.high can be a valid distance as well as the initial value.
           if slack > cost or (slack == cost and prev_e[e.dst] < 0):
             let dist_to = dist_v + cost
+            flowObserve("flow/relax","arc[" & $v & "][" & $e.dst & "]",flowText(dual_dist[e.dst].dist),flowText(dist_to))
             dual_dist[e.dst].dist = dist_to
             prev_e[e.dst] = e.rev
             if dist_to == dist_v:
@@ -112,7 +116,9 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
         #     (shortest(s, v) + dual[s] - dual[v]) = - shortest(s,
         #     t) + dual[t] + shortest(s, v) = shortest(s, v) -
         #     shortest(s, t) >= 0 - (n-1)C
+        flowObserve("flow/potential","potential[" & $v & "]","",flowText(dual_dist[v].dual))
         dual_dist[v].dual -= dual_dist[t].dist - dual_dist[v].dist
+        flowObserve("flow/potential","potential[" & $v & "]","",flowText(dual_dist[v].dual))
       return true
     var
       flow:Cap = 0
@@ -120,6 +126,7 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
       prev_cost_per_flow:Cost = -1
     result = @[(Cap(0), Cost(0))]
     while flow < flow_limit:
+      flowObserve("flow/phase","shortest path","","reset")
       if not g.dual_ref(): break
       var c = flow_limit - flow
       block:
@@ -131,8 +138,13 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
         var v = t
         while v != s:
           var e = g.elist[prev_e[v]].addr
+          flowObserve("flow/residual","res[" & $prev_e[v] & "]","",flowText(e[].cap))
+          flowObserve("flow/residual","res[" & $e[].rev & "]","",flowText(g.elist[e[].rev].cap))
           e[].cap += c
           g.elist[e[].rev].cap -= c
+          flowObserve("flow/residual","res[" & $prev_e[v] & "]","",flowText(e[].cap))
+          flowObserve("flow/residual","res[" & $e[].rev & "]","",flowText(g.elist[e[].rev].cap))
+          flowObserve("flow/push","arc[" & $e[].dst & "][" & $v & "]","",flowText(c))
           v = g.elist[prev_e[v]].dst
       let d = -dual_dist[s].dual
       flow += c
@@ -140,6 +152,7 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
       if prev_cost_per_flow == d:
         discard result.pop()
       result.add((flow, cost))
+      flowObserve("flow/slope","slope",flowText(c),flowText(flow) & ":" & flowText(cost))
       prev_cost_per_flow = d
 
   proc slope*[Cap, Cost](self:var MCFGraph[Cap, Cost], s, t:int, flow_limit:Cap):seq[tuple[cap:Cap, cost:Cost]] =
@@ -147,6 +160,7 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
     assert t in 0..<self.n
     assert s != t
 
+    flowOperation(self,s,t)
     let m = self.edges.len
     var edge_idx = newSeq[int](m)
 
@@ -169,9 +183,18 @@ when not declared ATCODER_MINCOSTFLOW_HPP:
         redge_idx[i] += g.start[e.dst]
         g.elist[edge_idx[i]].rev = redge_idx[i];
         g.elist[redge_idx[i]].rev = edge_idx[i];
+        when defined(naclTraceGraph) or defined(naclTraceAll):
+          if flowRecording() and i<250:
+            flowObserve("graph/edge","edge[" & $e.src & "][" & $e.dst & "]","","#" & $i)
+            flowObserve("flow/edge","edge[" & $i & "]",$edge_idx[i] & ":" & $redge_idx[i],
+              "forward=" & flowText(g.elist[edge_idx[i]].cap) & " reverse=" & flowText(e.flow) & " cost=" & flowText(e.cost))
       g
 
+    when defined(naclTraceGraph) or defined(naclTraceAll):
+      if m>250: flowObserve("flow/partial","edges","",$m)
     result = self.slope(g, s, t, flow_limit)
+    flowObserve("flow/result","flow","",flowText(result[^1].cap))
+    flowObserve("flow/result","cost","",flowText(result[^1].cost))
 
     for i in 0..<m:
       let e = g.elist[edge_idx[i]]
