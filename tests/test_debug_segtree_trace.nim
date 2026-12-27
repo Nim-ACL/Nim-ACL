@@ -3,6 +3,10 @@ import atcoder/extra/debug/seg_trace
 type Value=object
   x:int
 var calls:seq[string]
+var copies=0
+proc `=copy`(dst:var Value,src:Value) =
+  inc copies
+  dst.x=src.x
 proc op(a,b:Value):Value =
   calls.add "op:" & $a.x & ":" & $b.x
   Value(x:a.x+b.x)
@@ -33,16 +37,19 @@ var a=initSegTree[Value](@[Value(x:1),Value(x:2),Value(x:3),Value(x:4)],op,ident
 var b=initSegTree[Value](@[Value(x:1),Value(x:2),Value(x:3),Value(x:4)],op,identity)
 var other=initSegTree[Value](@[Value(x:0)],op,identity)
 calls.setLen(0)
+copies=0
 let expected=run(a)
 let prior=calls
+let priorCopies=copies
 calls.setLen(0)
+copies=0
 let alias=addr b
 when defined(naclTraceDS) or defined(naclTraceAll):
   var log=initExecutionTrace(4000)
   var inner=initExecutionTrace(40)
 traceSeg(log,b):
   let actual=run(alias[])
-  doAssert actual==expected and calls==prior
+  doAssert actual==expected and calls==prior and copies==priorCopies
   discard other.all_prod()
   # Inner scope must restore the previous scope even on exception.
   try:

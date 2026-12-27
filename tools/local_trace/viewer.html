@@ -59,7 +59,7 @@ function checkpointSource(run,c){
  if(!c.physicalKey)return {label:'格納位置未指定',id:0};
  if(c.sourceVersion===0)return {label:'初期値 '+c.physicalKey,id:0};
  const e=run.events.find(e=>e.id===c.sourceVersion&&e.id<=c.event&&e.key===c.physicalKey&&e.after===c.value);
- return e?{label:'観測された更新 #'+e.id+' '+e.key,id:e.id}:{label:'由来不明 '+c.physicalKey,id:0};
+ return e?{label:(e.kind==='state/result'?'観測された結果 #':'観測された更新 #')+e.id+' '+e.key,id:e.id}:{label:'由来不明 '+c.physicalKey,id:0};
 }
 function jumpCheckpoint(run,c){
  $('run').value=runs.indexOf(run);

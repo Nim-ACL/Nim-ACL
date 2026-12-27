@@ -102,7 +102,7 @@ when defined(naclTraceDS) or defined(naclTraceAll):
   doAssert not fileExists(fastPath) and not fileExists(referencePath)
 doAssert firstOperationDifference(@[1,2],@[1,3]).step==1
 doAssert firstOperationDifference(@[1],@[1,2]).reason=="length"
-doAssert firstOperationDifference(@[1],@[1]).step== -1
+doAssert firstOperationDifference(@[1],@[1]).step == -1
 proc invalid(rng:var Rand):seq[Op] = @[(Assign,n,0,1)]
 try:
   discard stressOperations(invalid,correct,reference,valid,trials=1)
@@ -113,4 +113,7 @@ try:
   discard stressOperations(generate,wrongLength,reference,valid,trials=1)
   doAssert false
 except ValueError: discard
-
+proc tolerance(a,b:int):string =
+  if abs(a-b)>1: "tolerance" else: ""
+doAssert firstOperationDifference(@[1,2],@[2,3],tolerance).step == -1
+doAssert firstOperationDifference(@[1],@[3],tolerance).reason == "tolerance"
