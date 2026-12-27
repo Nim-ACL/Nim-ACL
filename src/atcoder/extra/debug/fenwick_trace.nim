@@ -57,29 +57,41 @@ when not declared(ATCODER_EXTRA_DEBUG_FENWICK_TRACE_HPP):
     template fenwickStorage(tree: untyped): pointer =
       (if tree.data.len > 0: cast[pointer](unsafeAddr tree.data[0]) else: nil)
 
-    template fenwickFileOperation*(tree,name:untyped) =
+    proc beginFenwickFile(storage:pointer,name:string):bool =
       let fileTrace = fenwickFileScope.trace
-      let fileActive = fileTrace != nil and activeFenwickTrace == nil and
-        fenwickFileScope.storage != nil and fenwickFileScope.storage == fenwickStorage(tree)
-      if fileActive:
+      result = fileTrace != nil and activeFenwickTrace == nil and
+        fenwickFileScope.storage != nil and fenwickFileScope.storage == storage
+      if result:
         activeFenwickTrace = fileTrace
         let step = fenwickFileScope.next
         inc fenwickFileScope.next
         fenwickObserve("fenwick/operation","operation[" & $step & "]","",name)
+
+    proc endFenwickFile() =
+      activeFenwickTrace = nil
+
+    proc enterFenwickFile(trace:var ExecutionTrace,storage:pointer):FenwickFileScope =
+      result = fenwickFileScope
+      fenwickFileScope = FenwickFileScope(trace:addr trace,storage:storage)
+
+    proc leaveFenwickFile(previous:FenwickFileScope) =
+      fenwickFileScope = previous
+
+    template fenwickFileOperation*(tree,name:untyped) =
+      let fileActive = beginFenwickFile(fenwickStorage(tree),name)
       defer:
-        if fileActive: activeFenwickTrace = nil
+        if fileActive: endFenwickFile()
 
     template traceFenwickFile*(tree,path,body:untyped) =
       block:
         var fileLog = initExecutionTrace(4000)
-        let previous = fenwickFileScope
         let selectedTree = addr tree
-        fenwickFileScope = FenwickFileScope(trace: addr fileLog,storage:fenwickStorage(selectedTree[]))
+        let previous = enterFenwickFile(fileLog,fenwickStorage(selectedTree[]))
         observeFenwick(fileLog,selectedTree[])
         try:
           body
         finally:
-          fenwickFileScope = previous
+          leaveFenwickFile(previous)
           fileLog.saveExecution(path)
 
     template traceFenwickFile*(tree,body:untyped) =
