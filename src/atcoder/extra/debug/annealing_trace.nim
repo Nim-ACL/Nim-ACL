@@ -44,7 +44,7 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP):
 
     proc recordSample[S: SomeNumber](log: var AnnealingTrace;
         elapsedMs: float; current, best: S; temperature: float;
-        neighborhood: string; accepted, newBest: bool) =
+        neighborhood: string; accepted, newBest: bool; source: string) =
       var neighborhoods = newJObject()
       for name, counts in tables.pairs(log.neighborhoods):
         neighborhoods[name] = %*counts
@@ -52,7 +52,7 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP):
         "current": $current, "best": $best, "temperature": $temperature,
         "neighborhood": neighborhood, "accepted": accepted, "newBest": newBest,
         "counts": log.total, "neighborhoods": neighborhoods}
-      recordExecution(log.execution, "anneal/sample", "annealing/sample", "", $payload, 0, @[], "text")
+      discard log.execution.appendEvent("anneal/sample", "annealing/sample", "", $payload, source=source, valueHint="text")
 
     template sampleAnnealing*(log, elapsedMs, current, best, temperature, neighborhood,
         accepted, improved, worsened, newBest: untyped) =
@@ -68,7 +68,26 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP):
         if observeProposal(traceLog[], observedNeighborhood, observedAccepted,
             observedImproved, observedWorsened, observedBest):
           recordSample(traceLog[], elapsedMs, current, best, temperature,
-            observedNeighborhood, observedAccepted, observedBest)
+            observedNeighborhood, observedAccepted, observedBest,
+            instantiationInfo().filename & ":" & $instantiationInfo().line)
+
+    proc canSnapshot(log: var AnnealingTrace): bool =
+      if log.execution.events.len < log.execution.limit: return true
+      inc log.execution.omitted
+      log.execution.limitReached = true
+      false
+
+    proc writeAnnealingSnapshot(log: var AnnealingTrace; label, state, source: string) =
+      discard log.execution.appendEvent("anneal/snapshot", label, "", state,
+        source=source, valueHint="text")
+
+    template annealingSnapshot*(log, label, state: untyped) =
+      ## The caller controls frequency and representation. No implicit state copy.
+      block:
+        let traceLog = addr log
+        if canSnapshot(traceLog[]):
+          writeAnnealingSnapshot(traceLog[], label, state,
+            instantiationInfo().filename & ":" & $instantiationInfo().line)
 
     proc saveAnnealing*(log: AnnealingTrace; path: string) =
       log.execution.saveExecution(path)
@@ -86,6 +105,7 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_TRACE_HPP):
   else:
     template sampleAnnealing*(log, elapsedMs, current, best, temperature, neighborhood,
         accepted, improved, worsened, newBest: untyped) = discard
+    template annealingSnapshot*(log, label, state: untyped) = discard
     template traceAnnealingFile*(log, path, limit, every, body: untyped) =
       block: body
     template traceAnnealingFile*(log, body: untyped) =

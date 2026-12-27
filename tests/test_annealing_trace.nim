@@ -21,6 +21,7 @@ traceAnnealingFile(log,"annealing-test.trace.json",8,4):
     doAssert reference.consider(other,temp,refRng)==decision
     sampleAnnealing(log,elapsed(),score.current,score.best,temp,"swap",decision!=rejected,
       proposed>before,proposed<before,decision==newBest)
+    if decision==newBest: annealingSnapshot(log,"best",$score.best)
 doAssert score.current==reference.current and score.best==reference.best and rng.next==refRng.next
 when defined(naclTraceGraph) or defined(naclTraceAll):
   import std/json
