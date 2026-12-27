@@ -95,19 +95,21 @@ function firstDsDifference(run){
  const groups=r=>{const map=new Map();for(const e of r.events)if(kinds.has(e.kind)){
    if(!map.has(e.parent))map.set(e.parent,[]);map.get(e.parent).push(e);
  }return map;};
- const opKey=e=>JSON.stringify([e.key,e.after]);
+ const opKey=(e,targets)=>JSON.stringify([e.key,e.before,e.after,targets.get(e.id)??null]);
+ const targets=r=>new Map(r.events.filter(e=>e.kind==='ds/target').map(e=>[e.parent,e.after]));
+ const ownTargets=targets(run);
  const own=groups(run);
  const others=runs.filter(r=>r!==run).map(other=>{
-  const byOperation=new Map();
+  const byOperation=new Map(),otherTargets=targets(other);
   for(const e of other.events)if(e.kind==='ds/operation'){
-   const key=opKey(e), entries=byOperation.get(key)||[];
+   const key=opKey(e,otherTargets), entries=byOperation.get(key)||[];
    entries.push(e);byOperation.set(key,entries);
   }
   return {other,byOperation,groups:groups(other)};
  });
  for(const op of operations){
   for(const {other,byOperation,groups:otherGroups} of others){
-   const matches=byOperation.get(opKey(op))||[];
+   const matches=byOperation.get(opKey(op,ownTargets))||[];
    if(matches.length!==1)continue;
    const a=own.get(op.id)||[], b=otherGroups.get(matches[0].id)||[];
    if(a.length!==b.length||a.some((e,i)=>e.kind!==b[i].kind||e.key!==b[i].key))continue;
@@ -139,7 +141,8 @@ function renderTree(latest){
  }
  const operations=visible().filter(e=>e.kind==='ds/operation');
  const op=operations[operations.length-1];
- const sizeMatch=op?.before?.match(/^(\d+):(\d+)$/);
+ const shape=visible().filter(e=>e.kind==='ds/shape').at(-1);
+ const sizeMatch=(op?.before??shape?.before)?.match(/^(\d+):(\d+)$/);
  const size=sizeMatch?Number(sizeMatch[1]):0, n=sizeMatch?Number(sizeMatch[2]):0;
  const target=latest.get('target');
  const range=target&&target.parent===op?.id?target.after.match(/^(\d+):(\d+)$/):null;
@@ -366,7 +369,7 @@ function renderAlgorithm(events){
 }
 function render(){
  renderCheckpoints();
- const events=visible();renderGraph(events);renderAlgorithm(events);renderFenwick(events);renderDsu(events); const latest=new Map(), hits=new Map();for(const e of events){const key=['ds/operand','ds/predicate'].includes(e.kind)?e.kind+' '+e.key:e.key;latest.set(key,e);hits.set(key,(hits.get(key)||0)+1)}
+ const events=visible();renderGraph(events);renderAlgorithm(events);renderFenwick(events);renderDsu(events); const latest=new Map(), hits=new Map();for(const e of events){latest.set(e.key,e);hits.set(e.key,(hits.get(e.key)||0)+1)}
  renderTree(latest);
  const mismatch=differences(), chosen=new Set(data.chosen||[]), chosenKeys=new Set(data.events.filter(e=>chosen.has(e.id)).map(e=>e.key));$('firstDiff').disabled=mismatch.size===0;$('solution').disabled=chosen.size===0;
  $('comparison').textContent=runs.length<2?'単独実行':`${data.events.some(e=>e.kind.startsWith("flow/"))?"最適値":data.events.some(e=>e.kind.startsWith("tree/"))?"論理チェックポイント":data.events.some(e=>e.kind.startsWith("graph/"))?"最終距離":"物理キーの最終観測値"}の不一致 ${mismatch.size} 状態（論理比較は上のチェックポイント）`;

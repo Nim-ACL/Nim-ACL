@@ -1,6 +1,6 @@
 when not declared(ATCODER_EXTRA_DEBUG_STATEFUL_TEST_HPP):
   const ATCODER_EXTRA_DEBUG_STATEFUL_TEST_HPP* = 1
-  import std/[options, random]
+  import std/[json, options, random]
   import atcoder/extra/debug/[stress_test, shrink_case]
   export stress_test, shrink_case
 
@@ -62,10 +62,17 @@ when not declared(ATCODER_EXTRA_DEBUG_STATEFUL_TEST_HPP):
     let actual = fastRun(minimized.value)
     let difference = firstOperationDifference(expected, actual, compare)
     doAssert difference.step >= 0
+    if failurePath.len > 0:
+      writeFile(failurePath & ".minimized.json", pretty(%*{
+        "seed": seed, "trial": original.trial, "input": $minimized.value,
+        "expected": $expected, "actual": $actual,
+        "firstStep": difference.step, "reason": difference.reason,
+        "attempts": minimized.attempts, "accepted": minimized.accepted,
+        "budgetExhausted": minimized.budgetExhausted}) & "\n")
     result = some(OperationFailure[Op, Value](original: original, minimized: minimized,
       expected: expected, actual: actual, first: difference))
 
-  when defined(naclTraceDS) or defined(naclTraceAll):
+  when defined(naclTraceDS) or defined(naclTraceAll) or defined(naclTraceDP) or defined(naclTraceGraph) or defined(naclTraceRecursion) or defined(naclTraceMemo):
     import atcoder/extra/debug/execution_trace
     export execution_trace
 

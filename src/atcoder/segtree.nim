@@ -16,6 +16,7 @@ when not declared ATCODER_SEGTREE_HPP:
 
     proc snapshotSegTrace*[ST: SegTree](tree: ST, trace: var ExecutionTrace) =
       let nodes = min(max(0, 2 * tree.size - 1), max(0, tree.d.len - 1))
+      discard trace.appendEvent("ds/shape", "shape", $tree.size & ":" & $tree.len, "")
       let count = min(nodes, min(128, max(0, (trace.limit - trace.events.len) div 4)))
       for i in 1..count:
         discard trace.appendEvent("ds/snapshot", "node[" & $i & "]", "", segText(tree.d[i]))
@@ -28,7 +29,7 @@ when not declared ATCODER_SEGTREE_HPP:
   template calc_e*[ST:SegTree](self:ST or typedesc[ST]):auto =
     ST.p.e()
   proc update[ST:SegTree](self: var ST, k:int) =
-    segObserve(self, "ds/operand", "node[" & $k & "]", segText(self.d[2*k]), segText(self.d[2*k+1]))
+    segObserve(self, "ds/operand", "pullOperands[" & $k & "]", segText(self.d[2*k]), segText(self.d[2*k+1]))
     segWrite(self, k, "ds/pull"):
       self.d[k] = ST.calc_op(self.d[2 * k], self.d[2 * k + 1])
 
@@ -91,19 +92,19 @@ when not declared ATCODER_SEGTREE_HPP:
     while l < r:
       if (l and 1) != 0:
         segObserve(self, "ds/read", "node[" & $l & "]", "", segText(self.d[l]))
-        segObserve(self, "ds/operand", "left", segText(sml), segText(self.d[l]))
+        segObserve(self, "ds/operand", "leftOperands", segText(sml), segText(self.d[l]))
         sml = ST.calc_op(sml, self.d[l])
         segObserve(self, "ds/accumulator", "left", "", segText(sml))
         l.inc
       if (r and 1) != 0:
         r.dec
         segObserve(self, "ds/read", "node[" & $r & "]", "", segText(self.d[r]))
-        segObserve(self, "ds/operand", "right", segText(self.d[r]), segText(smr))
+        segObserve(self, "ds/operand", "rightOperands", segText(self.d[r]), segText(smr))
         smr = ST.calc_op(self.d[r], smr)
         segObserve(self, "ds/accumulator", "right", "", segText(smr))
       l = l shr 1
       r = r shr 1
-    segObserve(self, "ds/operand", "final", segText(sml), segText(smr))
+    segObserve(self, "ds/operand", "finalOperands", segText(sml), segText(smr))
     result = ST.calc_op(sml, smr)
     segObserve(self, "ds/result", "queryResult", "", segText(result))
   proc `[]`*[ST:SegTree](self:ST, p:IndexType):auto = self.get(p)
@@ -134,14 +135,14 @@ when not declared ATCODER_SEGTREE_HPP:
       segObserve(self, "ds/read", "node[" & $l & "]", "", segText(self.d[l]))
       let nextSmOuter = ST.calc_op(sm, self.d[l])
       let acceptedOuter = f(nextSmOuter)
-      segObserve(self, "ds/predicate", "node[" & $l & "]", segText(nextSmOuter), $acceptedOuter)
+      segObserve(self, "ds/predicate", "predicate[" & $l & "]", segText(nextSmOuter), $acceptedOuter)
       if not acceptedOuter:
         while l < self.size:
           l = (2 * l)
           segObserve(self, "ds/read", "node[" & $l & "]", "", segText(self.d[l]))
           let nextSmInner = ST.calc_op(sm, self.d[l])
           let acceptedInner = f(nextSmInner)
-          segObserve(self, "ds/predicate", "node[" & $l & "]", segText(nextSmInner), $acceptedInner)
+          segObserve(self, "ds/predicate", "predicate[" & $l & "]", segText(nextSmInner), $acceptedInner)
           if acceptedInner:
             sm = nextSmInner
             l.inc
@@ -171,14 +172,14 @@ when not declared ATCODER_SEGTREE_HPP:
       segObserve(self, "ds/read", "node[" & $r & "]", "", segText(self.d[r]))
       let nextSmOuter = ST.calc_op(self.d[r], sm)
       let acceptedOuter = f(nextSmOuter)
-      segObserve(self, "ds/predicate", "node[" & $r & "]", segText(nextSmOuter), $acceptedOuter)
+      segObserve(self, "ds/predicate", "predicate[" & $r & "]", segText(nextSmOuter), $acceptedOuter)
       if not acceptedOuter:
         while r < self.size:
           r = (2 * r + 1)
           segObserve(self, "ds/read", "node[" & $r & "]", "", segText(self.d[r]))
           let nextSmInner = ST.calc_op(self.d[r], sm)
           let acceptedInner = f(nextSmInner)
-          segObserve(self, "ds/predicate", "node[" & $r & "]", segText(nextSmInner), $acceptedInner)
+          segObserve(self, "ds/predicate", "predicate[" & $r & "]", segText(nextSmInner), $acceptedInner)
           if acceptedInner:
             sm = nextSmInner
             r.dec
