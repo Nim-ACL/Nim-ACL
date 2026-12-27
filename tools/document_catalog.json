@@ -6654,6 +6654,26 @@
       "review_basis": "Independent score, rollback, trace and compiler regression evidence."
     },
     {
+      "module": "extra/debug/annealing_profile",
+      "name_ja": "焼きなまし近傍統計",
+      "name_en": "Annealing neighborhood profile",
+      "purpose_ja": "段階別の近傍操作・利得・時間を集計する",
+      "purpose_en": "Aggregate neighborhood outcomes, gains, and measured costs by stage.",
+      "category": "other",
+      "import_code": "import atcoder/extra/debug/annealing_profile",
+      "apis": [
+        "profileAnnealingFile",
+        "profileAnnealingMove"
+      ],
+      "aliases": [
+        "AHC",
+        "Annealing neighborhood profile",
+        "焼きなまし近傍統計"
+      ],
+      "source_sha256": "7546933aa3fa223692beda98028afb2a19b91eff4ed1495585b623ebf560e7d9",
+      "review_basis": "Nim 1.6.20 and 2.2.x enabled and disabled profile tests."
+    },
+    {
       "module": "extra/debug/annealing_debug_case",
       "name_ja": "手書き探索のランダム検証",
       "name_en": "Handwritten annealing stress tests",
