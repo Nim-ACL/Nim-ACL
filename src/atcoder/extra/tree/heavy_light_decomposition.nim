@@ -108,6 +108,48 @@ when not declared ATCODER_HEAVY_LIGHT_DECOMPOSITION_HPP:
     return s(f(q(self.in_a[u] + edge.int, self.in_a[v] + 1), l), r)
   proc query*[T,U](self: HeavyLightDecomposition[T]; u, v:int, ti:U, q:(int, int)->U, f:(U,U)->U, edge = false):U = self.query(u, v, ti, q, f, f, edge)
 
+  proc queryDirected*[T,U](self: HeavyLightDecomposition[T]; u,v:int,
+      identity:U, q:proc(l,r:int,reverse:bool):U, op:proc(a,b:U):U,
+      edge=false):U =
+    ## Fold the path from u to v in that order. q folds a half-open HLD
+    ## interval, in decreasing index order when reverse is true.
+    ## For edge values, the deeper endpoint represents the edge.
+    var (a,b)=(u,v)
+    var left=identity
+    var right=identity
+    treeObserve(self,"tree/query","directed-path","",$u & ":" & $v & " edge=" & $edge)
+    while self.head[a]!=self.head[b]:
+      if self.dep[self.head[a]]>=self.dep[self.head[b]]:
+        let l=self.in_a[self.head[a]]
+        let r=self.in_a[a]+1
+        treeObserve(self,"tree/segment","directed-path","reverse append-left",$l & ":" & $r)
+        let part=q(l,r,true)
+        treeObserve(self,"tree/combine","left",treeValue(left),treeValue(part))
+        left=op(left,part)
+        treeObserve(self,"tree/accumulator","left","",treeValue(left))
+        a=self.par[self.head[a]]
+      else:
+        let l=self.in_a[self.head[b]]
+        let r=self.in_a[b]+1
+        treeObserve(self,"tree/segment","directed-path","forward prepend-right",$l & ":" & $r)
+        let part=q(l,r,false)
+        treeObserve(self,"tree/combine","right",treeValue(part),treeValue(right))
+        right=op(part,right)
+        treeObserve(self,"tree/accumulator","right","",treeValue(right))
+        b=self.par[self.head[b]]
+    let reverse=self.dep[a]>self.dep[b]
+    let l=min(self.in_a[a],self.in_a[b])+edge.int
+    let r=max(self.in_a[a],self.in_a[b])+1
+    treeObserve(self,"tree/segment","directed-path",
+      (if reverse:"reverse append-left" else:"forward append-left"),$l & ":" & $r)
+    let part=q(l,r,reverse)
+    treeObserve(self,"tree/combine","left",treeValue(left),treeValue(part))
+    left=op(left,part)
+    treeObserve(self,"tree/accumulator","left","",treeValue(left))
+    treeObserve(self,"tree/combine","final",treeValue(left),treeValue(right))
+    result=op(left,right)
+    treeObserve(self,"tree/result","directed-path","",treeValue(result))
+
   proc add*[T](self: HeavyLightDecomposition[T]; u, v:int, q:(int,int)->void, edge = false) =
     var (u,v) = (u,v)
     treeObserve(self,"tree/query","path-update","",$u & ":" & $v & " edge=" & $edge)

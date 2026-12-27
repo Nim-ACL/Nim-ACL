@@ -14,6 +14,11 @@ when not declared(ATCODER_EXTRA_DEBUG_TREE_TRACE_HPP):
         (if tree.parent.len>0: cast[pointer](unsafeAddr tree.parent[0]) else: nil)
       else:
         (if tree.dep.len>0: cast[pointer](unsafeAddr tree.dep[0]) else: nil)
+    template treeValue*(value:untyped):string =
+      when value is SomeNumber or value is string or value is bool:
+        system.$(value)
+      else:
+        "<opaque>"
     proc treeTraceLog():ptr ExecutionTrace = currentTreeTrace.trace
     proc treeRecording(storage:pointer):bool =
       currentTreeTrace.trace!=nil and currentTreeTrace.storage!=nil and storage==currentTreeTrace.storage
