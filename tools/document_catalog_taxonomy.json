@@ -607,7 +607,8 @@
                 "extra/heuristic/sampling",
                 "extra/heuristic/temperature",
                 "extra/heuristic/acceptance",
-                "extra/heuristic/annealing"
+                "extra/heuristic/annealing",
+                "extra/heuristic/experiment_parameters"
               ]
             }
           }

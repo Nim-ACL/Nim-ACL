@@ -6613,6 +6613,26 @@
       "review_basis": "Independent score, rollback, trace and compiler regression evidence."
     },
     {
+      "module": "extra/heuristic/experiment_parameters",
+      "name_ja": "オフライン実験パラメータ",
+      "name_en": "Offline experiment parameters",
+      "purpose_ja": "手書き探索の設定とseedをデバッグ時だけ読み取る",
+      "purpose_en": "Read settings and seed only during a local experiment.",
+      "category": "algorithm",
+      "import_code": "import atcoder/extra/heuristic/experiment_parameters",
+      "apis": [
+        "experimentParameter",
+        "experimentSeed"
+      ],
+      "aliases": [
+        "AHC",
+        "Offline experiment parameters",
+        "オフライン実験パラメータ"
+      ],
+      "source_sha256": "eb823187ceb1cd9af38b7ab52915f8e470e4752bbed139ee894ccc5e90e470c4",
+      "review_basis": "Nim 1.6.20 and 2.2.x enabled/disabled tests."
+    },
+    {
       "module": "extra/debug/annealing_check",
       "name_ja": "差分スコア・復元検証",
       "name_en": "Annealing delta and rollback validation",

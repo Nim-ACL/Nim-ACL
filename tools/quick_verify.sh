@@ -102,6 +102,7 @@ trap nacl_finish EXIT
     tests/test_annealing_debug_case.nim
     tests/test_annealing_trace.nim
     tests/test_annealing_profile.nim
+    tests/test_ahc_experiment_parameters.nim
     tests/test_extra_fps.nim
     tests/test_extra_formal_power_series.nim
     tests/test_extra_multipoint_evaluation_backup.nim
@@ -239,6 +240,10 @@ trap nacl_finish EXIT
 
   STEP="enabled annealing profile"
   nim cpp -r -d:naclAnnealingProfile tests/test_annealing_profile.nim
+
+  STEP="enabled AHC experiment parameters"
+  NACL_AHC_PARAMETERS='{"start":12.25,"n":-5,"flag":true,"schedule":"geometric"}' NACL_AHC_SEED=73 \
+    nim cpp -r -d:naclAhcExperiment tests/test_ahc_experiment_parameters.nim
 
   STEP="Expander transformation, provenance and conditional-scope regressions"
   NACL_EXPANDER_NIM="$(command -v nim)" \
