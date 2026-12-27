@@ -1137,7 +1137,8 @@
                 "extra/geometry/visualizer",
                 "extra/other/uncompress",
                 "extra/debug/annealing_check",
-                "extra/debug/annealing_trace"
+                "extra/debug/annealing_trace",
+                "extra/debug/annealing_debug_case"
               ]
             }
           }

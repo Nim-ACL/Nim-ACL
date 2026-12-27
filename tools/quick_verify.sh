@@ -98,6 +98,8 @@ trap nacl_finish EXIT
   tests=(
     tests/test_annealing.nim
     tests/test_annealing_check.nim
+    tests/test_annealing_applied_check.nim
+    tests/test_annealing_debug_case.nim
     tests/test_annealing_trace.nim
     tests/test_extra_fps.nim
     tests/test_extra_formal_power_series.nim

@@ -5,7 +5,7 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_CHECK_HPP):
   type
     MoveFailure* = enum
       moveOK, invalidBefore, scoreOverflow, deltaMismatch, invalidAfter,
-      undoScoreMismatch, undoStateMismatch, invalidUndo
+      undoScoreMismatch, undoStateMismatch, invalidUndo, cachedScoreMismatch
     MoveCheck*[S: SomeNumber] = object
       failure*: MoveFailure
       before*, delta*, predicted*, observed*, restored*: S
@@ -74,3 +74,56 @@ when not declared(ATCODER_EXTRA_DEBUG_ANNEALING_CHECK_HPP):
     if not equal:
       result.failure = undoStateMismatch
       return
+
+  type AppliedMoveCheck*[S: SomeNumber] = object
+    failure*: MoveFailure
+    before*, beforeClaimed*, claimed*, observed*, restored*, restoredClaimed*: S
+
+  proc checkAnnealingAppliedMove*[State, Move, Token, Snapshot; S: SomeNumber](
+      state: var State; move: Move; keep: bool;
+      calcScore, claimedScore: proc(state: State): S;
+      apply: proc(state: var State, move: Move): Token;
+      undo: proc(state: var State, token: Token);
+      snapshot: proc(state: State): Snapshot;
+      valid: proc(state: State): bool = nil;
+      sameScore: proc(expected, actual: S): bool = nil;
+      sameState: proc(expected, actual: Snapshot): bool = nil): AppliedMoveCheck[S] =
+    ## Fused in-place proposal: apply once, compare its claimed score with the
+    ## independent oracle, then undo once if rejected. No invented pre-delta.
+    template equalScore(a, b: S): bool =
+      if sameScore != nil: sameScore(a, b) else: a == b
+    if valid != nil and not valid(state):
+      result.failure = invalidBefore
+      return
+    result.before = calcScore(state)
+    result.beforeClaimed = claimedScore(state)
+    if not equalScore(result.before, result.beforeClaimed):
+      result.failure = cachedScoreMismatch
+      return
+    var original: Snapshot
+    if not keep: original = snapshot(state)
+    let token = apply(state, move)
+    if valid != nil and not valid(state):
+      result.failure = invalidAfter
+      return
+    result.claimed = claimedScore(state)
+    result.observed = calcScore(state)
+    if not equalScore(result.claimed, result.observed):
+      result.failure = deltaMismatch
+      return
+    if keep: return
+    undo(state, token)
+    if valid != nil and not valid(state):
+      result.failure = invalidUndo
+      return
+    result.restored = calcScore(state)
+    if not equalScore(result.before, result.restored):
+      result.failure = undoScoreMismatch
+      return
+    result.restoredClaimed = claimedScore(state)
+    if not equalScore(result.restored, result.restoredClaimed):
+      result.failure = cachedScoreMismatch
+      return
+    let restored = snapshot(state)
+    let equal = if sameState != nil: sameState(original, restored) else: original == restored
+    if not equal: result.failure = undoStateMismatch

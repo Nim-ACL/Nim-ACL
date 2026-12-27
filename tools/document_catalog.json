@@ -6629,7 +6629,7 @@
         "Annealing delta and rollback validation",
         "差分スコア・復元検証"
       ],
-      "source_sha256": "55be2a2ba36eee3e45a235fb3bc4312e2e0870d895789e0bdda367581fc6e08b",
+      "source_sha256": "3440571d7237afcbaafcf7102fb776543bd34a74110f94b138736a4be814e80c",
       "review_basis": "Independent score, rollback, trace and compiler regression evidence."
     },
     {
@@ -6652,6 +6652,27 @@
       ],
       "source_sha256": "dc9fb643c23cdfc9f1dcbaf5e6daa7df6f90d185cd4e23a940e3de473ffd832f",
       "review_basis": "Independent score, rollback, trace and compiler regression evidence."
+    },
+    {
+      "module": "extra/debug/annealing_debug_case",
+      "name_ja": "手書き探索のランダム検証",
+      "name_en": "Handwritten annealing stress tests",
+      "purpose_ja": "差分や融合更新を登録して操作列を検証・縮小する",
+      "purpose_en": "Register delta or fused proposal functions for testing and shrinking operation sequences.",
+      "category": "other",
+      "import_code": "import atcoder/extra/debug/annealing_debug_case",
+      "apis": [
+        "AnnealingInput",
+        "debugAnnealingCase",
+        "debugAnnealingAppliedCase"
+      ],
+      "aliases": [
+        "AHC",
+        "annealing",
+        "差分検証"
+      ],
+      "source_sha256": "5afaa36b96f911da04abfa85f79106e9f78e6dafe6db748554598418b81461f7",
+      "review_basis": "Registration regressions, handwritten solver and isolated proof without annealing module."
     }
   ]
 }
