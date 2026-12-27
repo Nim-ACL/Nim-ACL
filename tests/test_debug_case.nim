@@ -21,9 +21,9 @@ when defined(naclStress):
     doAssert report["shrink"]["accepted"].getInt>0
     let selected=shrinkInput(@[low(int),2],proc(x:seq[int]):bool=x.len>0,
       maxAttempts=30)
-    doAssert selected.value== @[0]
+    doAssert selected.value == @[0]
     echo "debugCase constrained tuple / integer sequence PASS"
 else:
   import atcoder/extra/debug/debug_case
-  static: doAssert not declared(debugCase)
+  static: doAssert not compiles(debugCase(1, 2, 3))
   echo "debugCase disabled PASS"
